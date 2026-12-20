@@ -62,10 +62,11 @@ inline void mole_fractions(const Cantera::ThermoPhase& phase, double* data, std:
 }
 
 inline void attach_phase(Cantera::MultiPhase& mixture,
-                         const std::shared_ptr<Cantera::ThermoPhase>& phase, double kmol)
+                         const std::shared_ptr<Cantera::ThermoPhase>& phase, double kmol,
+                         bool allow_empty_condensed = false)
 {
-    if (!phase || !std::isfinite(kmol) || kmol <= 0.0) {
-        throw std::invalid_argument("expected an owned phase and positive kmol");
+    if (!phase || !std::isfinite(kmol) || (kmol < 0.0 || (kmol == 0.0 && !allow_empty_condensed))) {
+        throw std::invalid_argument("expected an owned phase and valid initial kmol");
     }
     mixture.addPhase(phase, kmol);
 }

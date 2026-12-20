@@ -1,0 +1,77 @@
+{
+  "tag": "light_200",
+  "view": "eq",
+  "theme": "light",
+  "devicePixelRatio": 2,
+  "innerWidth": 1280,
+  "innerHeight": 726,
+  "window_env": {
+    "app_version": "0.3.0",
+    "high_contrast": false,
+    "is_rdp": false,
+    "mica_active": true,
+    "mica_reason": "Mica active (Win11 build 26200)",
+    "os_build": "26200",
+    "platform": "windows",
+    "solid_forced": false,
+    "transparency_enabled": true
+  },
+  "dot_slots": {
+    "reactants_X": {
+      "count": 3,
+      "spread_px": 0,
+      "min_x": 491.211,
+      "max_x": 491.211
+    },
+    "products_X": {
+      "count": 15,
+      "spread_px": 0,
+      "min_x": 1016.211,
+      "max_x": 1016.211
+    },
+    "products_ppm": {
+      "count": 15,
+      "spread_px": 0,
+      "min_x": 1180.445,
+      "max_x": 1180.445
+    },
+    "props_left": {
+      "count": 15,
+      "spread_px": 0,
+      "min_x": 204.148,
+      "max_x": 204.148
+    },
+    "props_right": {
+      "count": 15,
+      "spread_px": 0,
+      "min_x": 1042.992,
+      "max_x": 1042.992
+    }
+  },
+  "selected_reactant_card": {
+    "collapsed": false,
+    "no_struct": false,
+    "has_svg": true,
+    "height": 160,
+    "text": "SELECTED REACTANT Fuel Methane · CH4 Molar mass 16.043 g/mol Feed share 9.506 % Geometry Tetrahedral Species data"
+  },
+  "panel_boxes": {
+    "header": 38,
+    "strip": 32,
+    "drawer": 0,
+    "thermal": 288
+  },
+  "solve_summary": {
+    "ok": true,
+    "mode": "HP",
+    "frozen": false,
+    "status_label": "Solved · B05 Ref",
+    "t2_k": 2224.78,
+    "p2_pa": 100000,
+    "residual_name": "Element residuals",
+    "residual_value": null,
+    "residual_unit": "Not reported (CEA printout)",
+    "const_gamma_compare": null
+  },
+  "species_count": 22
+}

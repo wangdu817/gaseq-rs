@@ -1,0 +1,1 @@
+1b480089f44d27c392fc3436c00b1e13391f124f198a4bb7b3a82d349b39cf9d  /home/wd/gaseq-rs-w1/w3_ui_linux/gaseq-ui-precheck

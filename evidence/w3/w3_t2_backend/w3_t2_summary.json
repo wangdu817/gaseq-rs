@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "win": {
+    "PASS": 50
+  },
+  "linux": {
+    "PASS": 50
+  },
+  "linux_zh": {
+    "PASS": 50
+  },
+  "pass_on_all_by_group": {
+    "B": 16,
+    "C": 10,
+    "CR10": 2,
+    "He": 13,
+    "D1": 6,
+    "D2": 3
+  },
+  "max_CEA_delta_T": [
+    0.004681397430431389,
+    "Win",
+    "B06"
+  ],
+  "max_CEA_UV_relative_P": [
+    2.2266409319682268e-05,
+    "Win",
+    "B10"
+  ],
+  "max_CEA_relative_rho": [
+    6.236726329222897e-05,
+    "Win",
+    "B16"
+  ],
+  "max_CEA_X": [
+    4.960519921493045e-06,
+    "Win",
+    "B09"
+  ],
+  "max_CEA_trace_log": [
+    2.1019206371875043e-05,
+    "Linux",
+    "B12"
+  ],
+  "max_cross_platform_all_endpoints": [
+    [
+      1.3869794202037156e-11,
+      "C-SV-Equilibrium",
+      "state"
+    ],
+    [
+      3.3306690738754696e-15,
+      "B06",
+      "state"
+    ],
+    [
+      9.992007221626409e-16,
+      "C-SV-Equilibrium",
+      "reverse"
+    ]
+  ],
+  "max_cross_platform_final": [
+    [
+      1.3869794202037156e-11,
+      "C-SV-Equilibrium",
+      "state"
+    ],
+    [
+      3.3306690738754696e-15,
+      "B06",
+      "state"
+    ],
+    [
+      9.43689570931383e-16,
+      "B08",
+      "state"
+    ]
+  ],
+  "nonpassing": []
+}

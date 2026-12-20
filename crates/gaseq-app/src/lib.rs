@@ -1,3 +1,5 @@
+mod isentropic;
+
 use gaseq_domain::{
     BackendFactory, Budget, Catalog, Chemistry, Error, ErrorKind, FeedState, MixtureState,
     ProductSet, SolveControl, SolverPolicy, Target, ThermoBackend,
@@ -133,4 +135,79 @@ mod tests {
         assert_eq!(result.unwrap_err().kind, ErrorKind::DataMismatch);
         assert_eq!(factory.0.get(), 1);
     }
+}
+
+pub fn solve(
+    factory: &dyn BackendFactory,
+    catalog: &Catalog,
+    spec: &gaseq_domain::ProblemSpec,
+    control: &SolveControl<'_>,
+) -> Result<gaseq_domain::Outcome, Error> {
+    let start = std::time::Instant::now();
+    let backend_build = factory.identity()?;
+    let mut outcome = gaseq_domain::Outcome {
+        run_id: spec.id.clone(),
+        page: spec.page.clone(),
+        revision: spec.revision.clone(),
+        point_index: 0,
+        input_hash: gaseq_domain::sha256::hex_digest(format!("{spec:?}").as_bytes()),
+        initial: None,
+        final_or_stations: Vec::new(),
+        status: Ok(()),
+        diagnostics: Vec::new(),
+        elapsed: std::time::Duration::ZERO,
+        backend_build,
+    };
+    let result = factory
+        .open(catalog, spec.solver_policy)
+        .and_then(|mut backend| {
+            if isentropic::eligible(spec, backend.as_ref()) {
+                match isentropic::solve(catalog, spec, backend.as_mut(), control) {
+                    Ok(result) => return Ok(result),
+                    Err(error)
+                        if matches!(
+                            error.kind,
+                            ErrorKind::NonConverged
+                                | ErrorKind::OutOfRange
+                                | ErrorKind::UnstablePhase
+                                | ErrorKind::PhaseBoundary
+                                | ErrorKind::Unsupported
+                        ) =>
+                    {
+                        let fallback_control = isentropic::remaining_time(spec, control, start)?;
+                        let mut result = gaseq_domain::solver::solve_problem(
+                            catalog,
+                            spec,
+                            backend.as_mut(),
+                            &fallback_control,
+                        )
+                        .map_err(|fallback| {
+                            Error::new(
+                                fallback.kind,
+                                format!(
+                                    "audited isentrope failed: {error}; domain fallback: {fallback}"
+                                ),
+                            )
+                        })?;
+                        result
+                            .final_state
+                            .attempts
+                            .insert(0, format!("audited isentrope discarded: {error}"));
+                        return Ok(result);
+                    }
+                    Err(error) => return Err(error),
+                }
+            }
+            gaseq_domain::solver::solve_problem(catalog, spec, backend.as_mut(), control)
+        });
+    match result {
+        Ok(result) => {
+            outcome.diagnostics = result.final_state.attempts.clone();
+            outcome.initial = Some(result.initial);
+            outcome.final_or_stations.push(result.final_state);
+        }
+        Err(error) => outcome.status = Err(error),
+    }
+    outcome.elapsed = start.elapsed();
+    Ok(outcome)
 }

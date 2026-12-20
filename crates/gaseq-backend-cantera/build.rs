@@ -97,7 +97,12 @@ fn main() {
     for name in ["CANTERA_PREFIX", "CONDA_PREFIX", "CARGO_CFG_TARGET_FEATURE"] {
         println!("cargo:rerun-if-env-changed={name}");
     }
-    for path in ["src/lib.rs", "cpp", "../../Cargo.lock"] {
+    for path in [
+        "src/lib.rs",
+        "src/multispecies.rs",
+        "cpp",
+        "../../Cargo.lock",
+    ] {
         println!("cargo:rerun-if-changed={path}");
     }
     let prefix = env::var_os("CANTERA_PREFIX")
@@ -246,7 +251,14 @@ fn main() {
         let path = path.to_str().expect("UTF-8 SDK path");
         path.strip_prefix(r"\\?\").unwrap_or(path).to_owned()
     };
-    let mut build = cxx_build::bridge("src/lib.rs");
+    let mut build = if probe {
+        cxx_build::bridge("src/lib.rs")
+    } else {
+        cxx_build::bridges(["src/lib.rs", "src/multispecies.rs"])
+    };
+    if !probe {
+        build.file("cpp/multispecies.cpp");
+    }
     build
         .file("cpp/smoke.cpp")
         .include(".")

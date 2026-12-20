@@ -18,3 +18,15 @@
 **/__pycache__/
 /spikes/**/*.crate
 /spikes/**/gen/schemas/
+
+/evidence/w3/w3_t2_backend/target-*/
+/evidence/w3/w3_t2_backend/*-stage/
+/evidence/w3/w3_t2_backend/win*-smoke-final/
+/evidence/w3/w3_t2_backend/*.tar
+/spikes/w3_tauri_shell/target/
+/spikes/w3_tauri_shell/.tmp/
+**/*.exe
+**/*.dll
+**/*.so
+**/*.pdb
+**/*.lib

@@ -1,0 +1,246 @@
+{
+  "CEA_sha256": "337a6aad5934bc7967965552f200391466ab7876aa9543e9b402c1459cdbfadb",
+  "cards": [
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B01",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B02",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B03",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B04",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B05",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B06",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B07",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B08",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B09",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B10",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B11",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B12",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B13",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B14",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B15",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "B",
+      "id": "B16",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "C",
+      "id": "C-positive",
+      "status": "FAIL"
+    },
+    {
+      "error_kind": "OutOfRange",
+      "group": "C",
+      "id": "C-GRI-out-of-range",
+      "message": "target is outside the continuous monotone sampled range; domain [200, 3500] K limited by CO2 and CO2",
+      "status": "PASS"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "C",
+      "id": "C-infeasible",
+      "status": "FAIL"
+    },
+    {
+      "error": "B05 initial snapshot unavailable",
+      "group": "C",
+      "id": "C-SP-Frozen",
+      "status": "FAIL"
+    },
+    {
+      "error": "B05 initial snapshot unavailable",
+      "group": "C",
+      "id": "C-SV-Frozen",
+      "status": "FAIL"
+    },
+    {
+      "error": "B05 initial snapshot unavailable",
+      "group": "C",
+      "id": "C-SP-Equilibrium",
+      "status": "FAIL"
+    },
+    {
+      "error": "B05 initial snapshot unavailable",
+      "group": "C",
+      "id": "C-SV-Equilibrium",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "CR10",
+      "id": "CR10-Frozen",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "CR10",
+      "id": "CR10-Equilibrium",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "He",
+      "id": "He-H2-TP",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "He",
+      "id": "He-H2-HP",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "He",
+      "id": "He-H2-UV",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "He",
+      "id": "He-H2-SP",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "He",
+      "id": "He-H2-SV",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "He",
+      "id": "He-CH4-TP",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "He",
+      "id": "He-CH4-HP",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "He",
+      "id": "He-CH4-UV",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "He",
+      "id": "He-CH4-SP",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "He",
+      "id": "He-CH4-SV",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "He",
+      "id": "He-no-carrier",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "He",
+      "id": "He-Ar-mixed",
+      "status": "FAIL"
+    },
+    {
+      "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+      "group": "He",
+      "id": "He-zero",
+      "status": "FAIL"
+    }
+  ],
+  "catalogs": [
+    "38db1502e73452dd74dc0d2d403676623d5c39841113068fb996b0a82fbb98c3",
+    "5e77c1bd0d986739a884dc94a99fe71c46a9ceabb4f55556f5d8868e3baeb4b2",
+    "22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214"
+  ],
+  "git_commit": "unknown",
+  "lang_env": null,
+  "numeric_locale_env": null,
+  "platform": "windows",
+  "schema": "gaseq.w3-t2.qual.v1",
+  "status": "FAIL",
+  "version": "3.2.0"
+}

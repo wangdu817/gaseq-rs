@@ -1,0 +1,43 @@
+description: Gaseq-RS FINAL_SPEC v1.1-RC §8.1 self-contained pure C(gr) thermo-only fixed-stoichiometry catalog from Cantera 3.2.0 graphite.yaml
+generator: generate_w1_ref_cards.py (Gaseq-RS W1-T2)
+cantera-version: 3.2.0
+source-sha256: 6074b6dd691785403dee1eeebf8e583b747681c34a148746bab2256282939cbd
+phases:
+  - name: graphite
+    thermo: fixed-stoichiometry
+    elements:
+      - C
+    species:
+      - 'C(gr)'
+    state:
+      T: 300.0
+      P: 101325.0
+species:
+  - name: 'C(gr)'
+    composition:
+      C: 1
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 5000.0
+      data:
+        -   - -0.310872072
+            - 0.00440353686
+            - 1.90394118e-06
+            - -6.38546966e-09
+            - 2.98964248e-12
+            - -108.650794
+            - 1.11382953
+        -   - 1.45571829
+            - 0.00171702216
+            - -6.97562786e-07
+            - 1.35277032e-10
+            - -9.67590652e-15
+            - -695.138814
+            - -8.52583033
+      reference-pressure: 101325.0
+    equation-of-state:
+      model: constant-volume
+      density: 2160.0 kg/m^3

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gaseq RS</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header class="flex" data-tauri-drag-region>
+    <svg class="logo" viewBox="0 0 24 26" aria-label="Gaseq" data-tauri-drag-region>
+      <path fill="var(--accent)" d="M12 0Q14 6 8 11T8 25Q-3 20 4 10L5 14Q5 8 12 0"/>
+      <path fill="var(--product)" d="M15 5Q27 15 18 23Q15 26 11 25Q6 20 13 14Q16 11 15 5"/>
+    </svg>
+    <b class="brand" data-tauri-drag-region>Gaseq<span class="r"> RS</span></b>
+    <span class="sep" data-tauri-drag-region></span>
+    <span class="doc" id="docTitle" data-tauri-drag-region>CH<sub>4</sub> + Air</span>
+    <nav aria-label="Workspace views">
+      <button data-view="eq" aria-pressed="true" data-i="sliders">Equilibrium</button>
+      <button data-view="sweep" aria-pressed="false" data-i="wave">Sweep</button>
+      <button data-view="species" aria-pressed="false" data-i="book">Species</button>
+    </nav>
+    <div class="drag-spacer" data-tauri-drag-region></div>
+    <button id="search" data-i="search">Search species &amp; commands <kbd class="push">Ctrl+K</kbd></button>
+    <div class="drag-spacer" data-tauri-drag-region></div>
+    <button id="theme" class="chrome-icon" title="Switch theme" data-i="sun"></button>
+    <button id="details" class="chrome-pill" aria-pressed="false" data-i="side">Details</button>
+    <div class="win">
+      <button id="winMin" data-i="min" title="Minimize"></button>
+      <button id="winMax" data-i="max" title="Maximize / Restore"></button>
+      <button id="winClose" class="close" data-i="x" title="Close"></button>
+    </div>
+  </header>
+
+  <div class="flex" id="strip">
+    <label class="sel">
+      <select id="mode" aria-label="Problem type">
+        <option value="TP">TP</option>
+        <option value="HP" selected>HP</option>
+        <option value="UV">UV</option>
+        <option value="SP">SP</option>
+        <option value="SV">SV</option>
+      </select>
+    </label>
+    <button id="freeze" aria-pressed="false"><span class="toggle"></span>Frozen</button>
+    <span class="sep"></span>
+    <label class="chip">T₁ <input class="val" id="temp" inputmode="decimal"><span class="tu"></span></label>
+    <label class="chip">P₁ <input class="val" id="press" inputmode="decimal"><span class="pu"></span></label>
+    <span id="targetChips" class="flex" style="gap:6px"></span>
+    <button class="r" id="phi"></button>
+    <span class="sep"></span>
+    <label class="sel"><select id="tunit" aria-label="Temperature unit"><option value="K">K</option><option value="°C">°C</option></select></label>
+    <label class="sel"><select id="punit" aria-label="Pressure unit"><option value="bar">bar</option><option value="atm">atm</option><option value="Pa">Pa</option><option value="MPa">MPa</option></select></label>
+    <button class="push ok" id="status" title="Inspect solver diagnostics"></button>
+  </div>
+
+  <main id="eq">
+    <div class="twin">
+      <section class="panel pane">
+        <div class="head">
+          <span class="r" data-i="flask"></span>
+          <h2>Reactants</h2>
+          <span id="feedCount" class="tag mute">3</span>
+          <span class="push meta opt" id="feedTag">nasa22_gas_he · Read only</span>
+          <button id="addFeed" title="Add reactant species from nasa22_gas_he">+ Add</button>
+          <button id="reset" data-i="reset" title="Restore B05"></button>
+        </div>
+        <div class="row feed cap">
+          <span>Species</span>
+          <span class="right">Amount · mol</span>
+          <span class="colx">Mole fraction <span>Xᵢ</span></span>
+        </div>
+        <div id="react"></div>
+        <footer>
+          <b class="r" id="ratio"></b>
+          <span class="sep"></span>
+          <span class="meta">Elements</span>
+          <span id="elemBadges" class="flex" style="gap:4px"></span>
+          <span class="push mono" id="total"></span>
+        </footer>
+      </section>
+
+      <div class="rail">
+        <button id="compute"><span class="flex" data-i="play">Compute</span><kbd>F10</kbd></button>
+        <button id="toP">R » P</button>
+        <button id="toR" aria-disabled="true" title="Full snapshot unavailable · inspect reason">R « P</button>
+        <button id="setPhi" data-i="scale">Set Φ</button>
+        <hr>
+        <button id="paste" data-i="paste">Paste</button>
+        <button id="copy" data-i="copy">Copy TSV</button>
+        <button id="exportCsv" data-i="copy">CSV</button>
+        <button id="undo" data-i="undo">Undo</button>
+      </div>
+
+      <section class="panel pane">
+        <div class="head">
+          <span class="p" data-i="atom"></span>
+          <h2>Products</h2>
+          <span id="count" class="tag mute">15</span>
+          <span class="meta push" id="source">CEA2 · HP</span>
+          <button id="traces" data-i="filter" aria-pressed="true">Traces</button>
+          <button id="pcopy" data-i="copy" title="Copy product TSV"></button>
+        </div>
+        <div class="row prod cap">
+          <span>Species</span>
+          <span class="colx">Mole fraction <span>Xᵢ</span></span>
+          <span class="right">ppm · molar</span>
+        </div>
+        <div class="scroll" id="products"></div>
+        <footer>
+          <span class="flex p" data-i="layers">Gas phase</span>
+          <span class="sep"></span>
+          <span class="meta" id="traceNote"></span>
+          <button class="push" id="diag" data-i="pulse">Diagnostics</button>
+        </footer>
+      </section>
+    </div>
+
+    <section id="thermal" class="panel" aria-label="Thermodynamic properties"></section>
+  </main>
+
+  <main hidden id="sweep">
+    <section class="panel">
+      <div class="head">
+        <span class="r" data-i="wave"></span>
+        <h2>Equivalence ratio sweep</h2>
+        <span class="tag warn">SAMPLE · 1,000 points</span>
+        <span class="push flex r"><svg width="26" height="6"><path d="M0 3H26" stroke="currentColor" stroke-width="2"/></svg>T (K) · Left</span>
+        <span class="flex p"><svg width="26" height="6"><path d="M0 3H26" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3"/></svg>X_OH (−) · Right</span>
+        <span id="skip" class="tag warn" hidden>77 skipped</span>
+        <div class="seg">
+          <button id="linear" aria-pressed="true">Linear</button>
+          <button id="log" aria-pressed="false">Log</button>
+        </div>
+        <button id="expSvg" title="Export pure vector SVG">SVG</button>
+        <button id="expPng" title="Export 2400×1600 PNG">PNG</button>
+      </div>
+      <div class="chart" id="chart" tabindex="0" aria-label="Sweep, arrow keys inspect points">
+        <svg class="plot" id="plot"></svg>
+        <div id="tip" hidden></div>
+      </div>
+    </section>
+    <section class="panel scroll" id="samples"></section>
+  </main>
+
+  <main hidden id="species">
+    <section class="panel list">
+      <div class="head">
+        <span class="r" data-i="book"></span>
+        <h2>Species</h2>
+        <span class="tag">Layer 0 · Read only</span>
+        <span class="push mono" id="matches"></span>
+      </div>
+      <div>
+        <input id="query" placeholder="Filter by raw name or 中文" aria-label="Filter species">
+      </div>
+      <div id="library" class="scroll"></div>
+    </section>
+    <section class="panel" id="detail"></section>
+  </main>
+
+  <aside id="drawer" hidden>
+    <div class="head">
+      <h2>Diagnostics</h2>
+      <button class="push" data-i="x" id="dismiss" title="Close details"></button>
+    </div>
+    <div id="drawerBody"></div>
+  </aside>
+
+  <div id="toast" role="status" hidden></div>
+</div>
+
+<dialog id="palette">
+  <div class="flex" data-i="search">
+    <input id="find" autocomplete="off" placeholder="Species or command · 物种 / 命令" aria-label="Search">
+    <span id="ime" class="meta">中 / EN</span>
+  </div>
+  <div id="hits"></div>
+  <div class="flex meta">↑ ↓ Navigate　 Enter Open　 Esc Close <span class="push">Layer 0 · 只读</span></div>
+</dialog>
+
+<dialog id="edit">
+  <div class="flex">
+    <h2 id="title"></h2>
+    <button class="push" id="cancel" data-i="x" title="Cancel"></button>
+  </div>
+  <article id="form"></article>
+  <div class="flex">
+    <span id="error" class="bad"></span>
+    <button id="apply" class="primary push">Apply</button>
+  </div>
+</dialog>
+
+<script src="structures.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

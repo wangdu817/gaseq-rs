@@ -1,0 +1,77 @@
+{
+  "tag": "reactant_6rows",
+  "view": "eq",
+  "theme": "dark",
+  "devicePixelRatio": 1,
+  "innerWidth": 1280,
+  "innerHeight": 800,
+  "window_env": {
+    "app_version": "0.3.0",
+    "high_contrast": false,
+    "is_rdp": false,
+    "mica_active": true,
+    "mica_reason": "Mica active (Win11 build 26200)",
+    "os_build": "26200",
+    "platform": "windows",
+    "solid_forced": false,
+    "transparency_enabled": true
+  },
+  "dot_slots": {
+    "reactants_X": {
+      "count": 6,
+      "spread_px": 0,
+      "min_x": 491.219,
+      "max_x": 491.219
+    },
+    "products_X": {
+      "count": 0,
+      "spread_px": 0,
+      "min_x": null,
+      "max_x": null
+    },
+    "products_ppm": {
+      "count": 0,
+      "spread_px": 0,
+      "min_x": null,
+      "max_x": null
+    },
+    "props_left": {
+      "count": 15,
+      "spread_px": 0,
+      "min_x": 204.141,
+      "max_x": 204.141
+    },
+    "props_right": {
+      "count": 15,
+      "spread_px": 0,
+      "min_x": 1042.984,
+      "max_x": 1042.984
+    }
+  },
+  "selected_reactant_card": {
+    "collapsed": true,
+    "no_struct": false,
+    "has_svg": false,
+    "height": 28,
+    "text": "SELECTED REACTANT H2O Diluent Auto-collapsed (6 rows ≥ 6) Species data"
+  },
+  "panel_boxes": {
+    "header": 38,
+    "strip": 32,
+    "drawer": 0,
+    "thermal": 288
+  },
+  "solve_summary": {
+    "ok": false,
+    "mode": "HP",
+    "frozen": false,
+    "status_label": "Backend Pending",
+    "t2_k": null,
+    "p2_pa": null,
+    "residual_name": "N/A",
+    "residual_value": null,
+    "residual_unit": "",
+    "const_gamma_compare": null
+  },
+  "species_count": 22
+}

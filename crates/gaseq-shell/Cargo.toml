@@ -21,3 +21,7 @@ gaseq-app = { path = "../gaseq-app" }
 gaseq-view-model = { path = "../gaseq-view-model" }
 gaseq-backend-cantera = { path = "../gaseq-backend-cantera", default-features = false }
 serde_json.workspace = true
+
+[[bin]]
+name = "gaseq-qual"
+path = "src/qual.rs"

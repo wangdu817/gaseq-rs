@@ -1,0 +1,130 @@
+description: Gaseq-RS FINAL_SPEC v1.1-RC §8.1 self-contained 4-species GRI30 thermo-only subset (max 3500 K) for OutOfRange counterexample
+generator: generate_w1_ref_cards.py (Gaseq-RS W1-T2)
+cantera-version: 3.2.0
+source-sha256: 06650b1e0ee0012f6903d5328b1bb218cb6007d07f8ebe375d18f24811039345
+phases:
+  - name: gas
+    thermo: ideal-gas
+    elements:
+      - C
+      - H
+      - O
+    species:
+      - CH4
+      - O2
+      - CO2
+      - H2O
+    state:
+      T: 298.15
+      P: 101325.0
+      X:
+        CH4: 1.0
+        O2: 2.0
+species:
+  - name: CH4
+    composition:
+      C: 1
+      H: 4
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 3500.0
+      data:
+        -   - 5.14987613
+            - -0.0136709788
+            - 4.91800599e-05
+            - -4.84743026e-08
+            - 1.66693956e-11
+            - -10246.6476
+            - -4.64130376
+        -   - 0.074851495
+            - 0.0133909467
+            - -5.73285809e-06
+            - 1.22292535e-09
+            - -1.0181523e-13
+            - -9468.34459
+            - 18.437318
+      reference-pressure: 101325.0
+      note: L8/88
+  - name: O2
+    composition:
+      O: 2
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 3500.0
+      data:
+        -   - 3.78245636
+            - -0.00299673416
+            - 9.84730201e-06
+            - -9.68129509e-09
+            - 3.24372837e-12
+            - -1063.94356
+            - 3.65767573
+        -   - 3.28253784
+            - 0.00148308754
+            - -7.57966669e-07
+            - 2.09470555e-10
+            - -2.16717794e-14
+            - -1088.45772
+            - 5.45323129
+      reference-pressure: 101325.0
+      note: TPIS89
+  - name: CO2
+    composition:
+      C: 1
+      O: 2
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 3500.0
+      data:
+        -   - 2.35677352
+            - 0.00898459677
+            - -7.12356269e-06
+            - 2.45919022e-09
+            - -1.43699548e-13
+            - -48371.9697
+            - 9.90105222
+        -   - 3.85746029
+            - 0.00441437026
+            - -2.21481404e-06
+            - 5.23490188e-10
+            - -4.72084164e-14
+            - -48759.166
+            - 2.27163806
+      reference-pressure: 101325.0
+      note: L7/88
+  - name: H2O
+    composition:
+      H: 2
+      O: 1
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 3500.0
+      data:
+        -   - 4.19864056
+            - -0.0020364341
+            - 6.52040211e-06
+            - -5.48797062e-09
+            - 1.77197817e-12
+            - -30293.7267
+            - -0.849032208
+        -   - 3.03399249
+            - 0.00217691804
+            - -1.64072518e-07
+            - -9.7041987e-11
+            - 1.68200992e-14
+            - -30004.2971
+            - 4.9667701
+      reference-pressure: 101325.0
+      note: L8/89

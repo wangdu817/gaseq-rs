@@ -1,3 +1,10 @@
+#[cfg(not(feature = "ct40-probe"))]
+mod multispecies;
+#[cfg(not(feature = "ct40-probe"))]
+pub use multispecies::{
+    FixedDefect, diagnose_raw, enable_qualification_warnings, protected_diagnostic,
+};
+
 use gaseq_domain::{
     Amount, BackendFactory, BackendIdentity, Capabilities, Catalog, Chemistry, Density, Element,
     Energy, Entropy, Eos, Error, ErrorKind, FeedState, Inventory, Mass, MixtureState, MolarMass,
@@ -161,7 +168,16 @@ impl BackendFactory for CanteraFactory {
         Capabilities {
             schema_version: 1,
             equations_of_state: vec![Eos::IdealGas],
-            state_pairs: vec![StatePair::Tp, StatePair::Hp],
+            state_pairs: {
+                #[cfg(feature = "ct40-probe")]
+                {
+                    vec![StatePair::Tp, StatePair::Hp]
+                }
+                #[cfg(not(feature = "ct40-probe"))]
+                {
+                    vec![StatePair::Tp, StatePair::Tv, StatePair::Hp]
+                }
+            },
         }
     }
 
@@ -170,12 +186,6 @@ impl BackendFactory for CanteraFactory {
         catalog: &Catalog,
         policy: SolverPolicy,
     ) -> Result<Box<dyn ThermoBackend>, Error> {
-        if catalog.id != CATALOG_ID || catalog.hash != CATALOG_HASH {
-            return Err(Error::new(
-                ErrorKind::DataMismatch,
-                "only the compiled smoke catalog is available",
-            ));
-        }
         if !(policy.relative_tolerance > 0.0 && policy.relative_tolerance < 1.0)
             || policy.max_steps == 0
             || policy.max_iterations == 0
@@ -185,6 +195,15 @@ impl BackendFactory for CanteraFactory {
             return Err(Error::new(
                 ErrorKind::InvalidInput,
                 "invalid equilibrium solver policy",
+            ));
+        }
+        if catalog.id != CATALOG_ID || catalog.hash != CATALOG_HASH {
+            #[cfg(not(feature = "ct40-probe"))]
+            return multispecies::open(catalog, policy);
+            #[cfg(feature = "ct40-probe")]
+            return Err(Error::new(
+                ErrorKind::Unsupported,
+                "probe supports the W1 smoke catalog",
             ));
         }
         let native = ffi::new_session().map_err(failure)?;

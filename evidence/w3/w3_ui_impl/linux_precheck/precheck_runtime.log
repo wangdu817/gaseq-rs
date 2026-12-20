@@ -1,0 +1,17 @@
+=== Gaseq-RS UI Preflight Check (mode=runtime, simulate_missing=false) ===
+[PASS] runtime  libwebkit2gtk-4.1.so.0           | /lib/x86_64-linux-gnu/libwebkit2gtk-4.1.so.0 (pkg: libwebkit2gtk-4.1-0)
+[PASS] runtime  libgtk-3.so.0                    | /lib/x86_64-linux-gnu/libgtk-3.so.0 (pkg: libgtk-3-0)
+[PASS] runtime  libjavascriptcoregtk-4.1.so.0    | /lib/x86_64-linux-gnu/libjavascriptcoregtk-4.1.so.0 (pkg: libjavascriptcoregtk-4.1-0)
+[PASS] runtime  libsoup-3.0.so.0                 | /lib/x86_64-linux-gnu/libsoup-3.0.so.0 (pkg: libsoup-3.0-0)
+[PASS] runtime  libayatana-appindicator3.so.1    | /lib/x86_64-linux-gnu/libayatana-appindicator3.so.1 (pkg: libayatana-appindicator3-1)
+[MISS] build    webkit2gtk-4.1                   | missing webkit2gtk-4.1.pc / pkg-config unavailable (pkg: libwebkit2gtk-4.1-dev)
+[MISS] build    gtk+-3.0                         | missing gtk+-3.0.pc / pkg-config unavailable (pkg: libgtk-3-dev)
+[MISS] build    javascriptcoregtk-4.1            | missing javascriptcoregtk-4.1.pc / pkg-config unavailable (pkg: libjavascriptcoregtk-4.1-dev)
+[MISS] build    libsoup-3.0                      | missing libsoup-3.0.pc / pkg-config unavailable (pkg: libsoup-3.0-dev)
+[MISS] build    pkg-config                       | NOT FOUND in PATH (pkg: pkg-config)
+[MISS] display  DISPLAY/WAYLAND                  | DISPLAY=<unset> WAYLAND_DISPLAY=<unset> XDG_SESSION_TYPE=tty Xvfb=<missing> (pkg: xvfb)
+[PASS] fonts    zh-CN fonts                      | 74 families (e.g. AR PL UKai CN, AR PL UKai HK, AR PL UKai TW) (pkg: fonts-noto-cjk)
+
+[诊断 / DIAGNOSTIC] 当前 mode=runtime 核心运行库齐全；可选/开发包仍缺失:
+  sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libjavascriptcoregtk-4.1-dev libsoup-3.0-dev pkg-config xvfb
+EXIT_CODE=0

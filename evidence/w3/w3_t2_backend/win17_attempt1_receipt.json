@@ -1,0 +1,370 @@
+{
+  "clean_environment": [
+    "SystemRoot",
+    "WINDIR",
+    "PATH"
+  ],
+  "result": {
+    "CEA_sha256": "337a6aad5934bc7967965552f200391466ab7876aa9543e9b402c1459cdbfadb",
+    "cards": [
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B01",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B02",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B03",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B04",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B05",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B06",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B07",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B08",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B09",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B10",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B11",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B12",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B13",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B14",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B15",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "B",
+        "id": "B16",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "C",
+        "id": "C-positive",
+        "status": "FAIL"
+      },
+      {
+        "error_kind": "OutOfRange",
+        "group": "C",
+        "id": "C-GRI-out-of-range",
+        "message": "target is outside the continuous monotone sampled range; domain [200, 3500] K limited by CO2 and CO2",
+        "status": "PASS"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "C",
+        "id": "C-infeasible",
+        "status": "FAIL"
+      },
+      {
+        "error": "B05 initial snapshot unavailable",
+        "group": "C",
+        "id": "C-SP-Frozen",
+        "status": "FAIL"
+      },
+      {
+        "error": "B05 initial snapshot unavailable",
+        "group": "C",
+        "id": "C-SV-Frozen",
+        "status": "FAIL"
+      },
+      {
+        "error": "B05 initial snapshot unavailable",
+        "group": "C",
+        "id": "C-SP-Equilibrium",
+        "status": "FAIL"
+      },
+      {
+        "error": "B05 initial snapshot unavailable",
+        "group": "C",
+        "id": "C-SV-Equilibrium",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "CR10",
+        "id": "CR10-Frozen",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "CR10",
+        "id": "CR10-Equilibrium",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "He",
+        "id": "He-H2-TP",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "He",
+        "id": "He-H2-HP",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "He",
+        "id": "He-H2-UV",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "He",
+        "id": "He-H2-SP",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "He",
+        "id": "He-H2-SV",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "He",
+        "id": "He-CH4-TP",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "He",
+        "id": "He-CH4-HP",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "He",
+        "id": "He-CH4-UV",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "He",
+        "id": "He-CH4-SP",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "He",
+        "id": "He-CH4-SV",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "He",
+        "id": "He-no-carrier",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "He",
+        "id": "He-Ar-mixed",
+        "status": "FAIL"
+      },
+      {
+        "error": "InvalidInput: invalid or duplicate NASA7 catalog species",
+        "group": "He",
+        "id": "He-zero",
+        "status": "FAIL"
+      }
+    ],
+    "catalogs": [
+      "38db1502e73452dd74dc0d2d403676623d5c39841113068fb996b0a82fbb98c3",
+      "5e77c1bd0d986739a884dc94a99fe71c46a9ceabb4f55556f5d8868e3baeb4b2",
+      "22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214"
+    ],
+    "git_commit": "unknown",
+    "lang_env": null,
+    "numeric_locale_env": null,
+    "platform": "windows",
+    "schema": "gaseq.w3-t2.qual.v1",
+    "status": "FAIL",
+    "version": "3.2.0"
+  },
+  "clean_path": "C:\\WINDOWS\\System32;C:\\WINDOWS",
+  "stderr": "",
+  "workdir": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w3\\w3_t2_backend\\win17-stage",
+  "staged_hashes": [
+    {
+      "sha256": "011f0ba896e0ad976ae25e8f70493e95f376c6bd1aa7662712f567b332005a96",
+      "name": "cantera_shared.dll"
+    },
+    {
+      "sha256": "c6a44c6fedfd5e4bb7c075401f72db44719aab23ee86b9a409e5cd502a9d3a8a",
+      "name": "fmt.dll"
+    },
+    {
+      "sha256": "767644789d19008432930713ed1f5d669b539b6b5e453462d7b8bfaa5189aa16",
+      "name": "gaseq-qual.exe"
+    },
+    {
+      "sha256": "49a8736f42acaabce3a1cfca7fcbd1f1c2879a29143a95603f29faebc004a2b1",
+      "name": "hdf5.dll"
+    },
+    {
+      "sha256": "f3443cf33599cc636ab54d214b95bd64bd13f30e1083b892f7fc419f9f99b7a8",
+      "name": "icudt79.dll"
+    },
+    {
+      "sha256": "2029b7604d21c4f03139ca7c59726f2aced8cb6e45665f3166d1ab9b5579d1c8",
+      "name": "icuuc79.dll"
+    },
+    {
+      "sha256": "7ff26fb03c914b87e22f55c6abed6eda0bfbfc628f9c1f1fde67993ddf1f8d47",
+      "name": "libcrypto-3-x64.dll"
+    },
+    {
+      "sha256": "04e10da8fc055208026b03275c7165a23dfed3b50905a14fc3cfd9b244569275",
+      "name": "libcurl.dll"
+    },
+    {
+      "sha256": "efcef2b6df6cc9d67291a8625fc2e35419b10648b6744a2526e661fe56cacad9",
+      "name": "liblapack.dll"
+    },
+    {
+      "sha256": "d6c5396f79c474cf5ec155e012daf9d025bda37c6bbf62344ba77e70a6983c87",
+      "name": "libssh2.dll"
+    },
+    {
+      "sha256": "d0073463ce449d6bb4a3f720b1ebf8a858b49ca2e376271585a7f75f6a1795d8",
+      "name": "openblas.dll"
+    },
+    {
+      "sha256": "c91d69cfcb4d33c141bd632531ded1e0e6c9381f115c94bc31abb2c1236ddbac",
+      "name": "psl-5.dll"
+    },
+    {
+      "sha256": "ab76c8378bef31486831c27457977f8db20eeaf5a308bf52caa2511ba0357397",
+      "name": "sundials_core.dll"
+    },
+    {
+      "sha256": "29f6a0cc790c2471b3788361679ee527e037d760f78af974a2ae32d814e3542e",
+      "name": "sundials_cvodes.dll"
+    },
+    {
+      "sha256": "51a57d63d7aa430da62aa87bb0d6b6eab4e1efb06694e1d448c6bd713c60b0d6",
+      "name": "sundials_idas.dll"
+    },
+    {
+      "sha256": "0979d5fbf0f71bfbca9980d768650b18f37f38b71484c01255f201f88efbc174",
+      "name": "sundials_sunlinsollapackband.dll"
+    },
+    {
+      "sha256": "1fe96efb68db39e06fc7503041ec13d2485fb31c7464c648bec5267ca080e7ce",
+      "name": "sundials_sunlinsollapackdense.dll"
+    },
+    {
+      "sha256": "1ad671859662cec8b55ae45f72cf8e64f0701604eb8673b456e9ddcb464cb872",
+      "name": "sundials_sunmatrixband.dll"
+    },
+    {
+      "sha256": "bb043eacba409ceb6a99e11b7f87977a879ee03709700ef61fee31b43404ac3d",
+      "name": "sundials_sunmatrixdense.dll"
+    },
+    {
+      "sha256": "773bee94d772ae2d14a5e50aa6582850a0468341970dac1c2fdc8b107ed36d2a",
+      "name": "szip.dll"
+    },
+    {
+      "sha256": "c15dae2c127510ffb1cfb46732768aa7071f97a06bc79b0e7d2c4dace4b7d538",
+      "name": "yaml-cpp.dll"
+    },
+    {
+      "sha256": "60c49bbb5ef31b5c46e159b1fffa4ce806d1ca0bbc51c065d22cb3987c6ca108",
+      "name": "zlib.dll"
+    }
+  ],
+  "os": {
+    "Caption": "Microsoft Windows 11 专业版",
+    "Version": "10.0.26200",
+    "BuildNumber": "26200"
+  },
+  "loaded_modules": [
+    {
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w3\\w3_t2_backend\\win17-stage\\gaseq-qual.exe",
+      "name": "gaseq-qual.exe"
+    },
+    {
+      "path": "C:\\WINDOWS\\SYSTEM32\\ntdll.dll",
+      "name": "ntdll.dll"
+    },
+    {
+      "path": "C:\\WINDOWS\\System32\\KERNEL32.DLL",
+      "name": "KERNEL32.DLL"
+    },
+    {
+      "path": "C:\\WINDOWS\\System32\\KERNELBASE.dll",
+      "name": "KERNELBASE.dll"
+    }
+  ],
+  "exit_code": 1
+}

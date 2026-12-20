@@ -1,0 +1,30 @@
+   Compiling gaseq-domain v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-domain)
+   Compiling gaseq-app v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-app)
+   Compiling gaseq-view-model v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-view-model)
+error: couldn't read `crates/gaseq-domain/tests/../../../data/catalogs/CATALOG_MANIFEST.json`: No such file or directory (os error 2)
+  --> crates/gaseq-domain/tests/catalog_phi.rs:15:20
+   |
+15 |     let manifest = include_str!("../../../data/catalogs/CATALOG_MANIFEST.json");
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the macro `include_str` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `crates/gaseq-domain/tests/../../../evidence/w1/ref_cards/C_subset_counterexamples.json`: No such file or directory (os error 2)
+   --> crates/gaseq-domain/tests/solve.rs:268:16
+    |
+268 |     let card = include_str!("../../../evidence/w1/ref_cards/C_subset_counterexamples.json");
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: this error originates in the macro `include_str` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `crates/gaseq-domain/tests/../../../data/catalogs/nasa22_gas_he.yaml`: No such file or directory (os error 2)
+  --> crates/gaseq-domain/tests/catalog_phi.rs:46:18
+   |
+46 |     let source = include_str!("../../../data/catalogs/nasa22_gas_he.yaml");
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the macro `include_str` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: could not compile `gaseq-domain` (test "catalog_phi") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `gaseq-domain` (test "solve") due to 1 previous error

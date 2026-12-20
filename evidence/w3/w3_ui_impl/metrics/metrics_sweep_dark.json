@@ -1,0 +1,77 @@
+{
+  "tag": "sweep_dark",
+  "view": "sweep",
+  "theme": "dark",
+  "devicePixelRatio": 1,
+  "innerWidth": 1280,
+  "innerHeight": 800,
+  "window_env": {
+    "app_version": "0.3.0",
+    "high_contrast": false,
+    "is_rdp": false,
+    "mica_active": true,
+    "mica_reason": "Mica active (Win11 build 26200)",
+    "os_build": "26200",
+    "platform": "windows",
+    "solid_forced": false,
+    "transparency_enabled": true
+  },
+  "dot_slots": {
+    "reactants_X": {
+      "count": 0,
+      "spread_px": 0,
+      "min_x": null,
+      "max_x": null
+    },
+    "products_X": {
+      "count": 0,
+      "spread_px": 0,
+      "min_x": null,
+      "max_x": null
+    },
+    "products_ppm": {
+      "count": 0,
+      "spread_px": 0,
+      "min_x": null,
+      "max_x": null
+    },
+    "props_left": {
+      "count": 0,
+      "spread_px": 0,
+      "min_x": null,
+      "max_x": null
+    },
+    "props_right": {
+      "count": 0,
+      "spread_px": 0,
+      "min_x": null,
+      "max_x": null
+    }
+  },
+  "selected_reactant_card": {
+    "collapsed": false,
+    "no_struct": false,
+    "has_svg": true,
+    "height": 0,
+    "text": "Selected ReactantFuel Methane · CH4 Molar mass 16.043 g/mol Feed share 9.506 % Geometry Tetrahedral Species data"
+  },
+  "panel_boxes": {
+    "header": 38,
+    "strip": 32,
+    "drawer": 0,
+    "thermal": 0
+  },
+  "solve_summary": {
+    "ok": true,
+    "mode": "HP",
+    "frozen": false,
+    "status_label": "Solved · B05 Ref",
+    "t2_k": 2224.78,
+    "p2_pa": 100000,
+    "residual_name": "Element residuals",
+    "residual_value": null,
+    "residual_unit": "Not reported (CEA printout)",
+    "const_gamma_compare": null
+  },
+  "species_count": 22
+}
