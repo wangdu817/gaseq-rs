@@ -1,0 +1,18 @@
+{
+  "productName": "Gaseq W2 Tauri",
+  "version": "0.1.0",
+  "identifier": "org.gaseq.w2tauri",
+  "build": {
+    "frontendDist": "web"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": false
+  }
+}

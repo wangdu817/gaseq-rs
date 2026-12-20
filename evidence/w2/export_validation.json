@@ -1,0 +1,50 @@
+{
+  "tauri": {
+    "status": "PASS",
+    "png_size": [
+      2400,
+      1600
+    ],
+    "paths": 49,
+    "texts": 23,
+    "image_elements": 0,
+    "long_path_discontinuities": [
+      0,
+      2
+    ],
+    "artifacts": {
+      "tauri_sweep.svg": {
+        "bytes": 33359,
+        "sha256": "4155ba641340ef5836813766a732bf682cbdc6d481148887cc898abdb76b53ad"
+      },
+      "tauri_sweep.png": {
+        "bytes": 140171,
+        "sha256": "2bcba632cf8da0ff304d66219722b45e01ff6b66f31fc426ff9087c97bbfd8ce"
+      }
+    }
+  },
+  "egui": {
+    "status": "PASS",
+    "png_size": [
+      2400,
+      1600
+    ],
+    "paths": 9,
+    "texts": 23,
+    "image_elements": 0,
+    "long_path_discontinuities": [
+      0,
+      2
+    ],
+    "artifacts": {
+      "egui_sweep.svg": {
+        "bytes": 31163,
+        "sha256": "4a02cf510aa2b266a7576ff3b4b111716494542572f63f2595b1eddaa54e7548"
+      },
+      "egui_sweep.png": {
+        "bytes": 211153,
+        "sha256": "430e01f9eca2eddb1e27c6fb58234b1a55adc4d3bc9ce0263859b57028c6d97c"
+      }
+    }
+  }
+}

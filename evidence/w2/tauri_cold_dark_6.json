@@ -1,0 +1,817 @@
+{
+  "exe": "E:\\gaseq-rust\\gaseq-rs\\spikes\\w2_ui\\tauri_v2\\target\\debug\\tauri-spike.exe",
+  "bytes": 12156416,
+  "sha256": "0f5c7e6f171237ec274e631ec65a4fc6661b3f5d5cb190301964d14609321497",
+  "pid": 97816,
+  "mode": "cold",
+  "theme": "dark",
+  "mica_requested": true,
+  "profile_preexisted": false,
+  "rss": [
+    {
+      "ms": 78.07,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 6787072
+        }
+      ]
+    },
+    {
+      "ms": 174.74,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 28598272
+        }
+      ]
+    },
+    {
+      "ms": 271.62,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 35155968
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 8794112
+        }
+      ]
+    },
+    {
+      "ms": 368.31,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 35155968
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 19496960
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11304960
+        }
+      ]
+    },
+    {
+      "ms": 464.69,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 35160064
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 34418688
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11304960
+        }
+      ]
+    },
+    {
+      "ms": 561.11,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 35160064
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 58716160
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11304960
+        }
+      ]
+    },
+    {
+      "ms": 658.95,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 35160064
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 81133568
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11304960
+        }
+      ]
+    },
+    {
+      "ms": 755.69,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 35160064
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 98701312
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11304960
+        }
+      ]
+    },
+    {
+      "ms": 852.56,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 35160064
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 126304256
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11317248
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 8892416
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 8986624
+        }
+      ]
+    },
+    {
+      "ms": 952.77,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 35426304
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 142241792
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11317248
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 19288064
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 25022464
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 8986624
+        }
+      ]
+    },
+    {
+      "ms": 1059.47,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 35971072
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 154370048
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11317248
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 21295104
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 34947072
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 21213184
+        },
+        {
+          "pid": 44956,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 3719168
+        }
+      ]
+    },
+    {
+      "ms": 1159.79,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 35971072
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 155815936
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11321344
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 26640384
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 41586688
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 21499904
+        },
+        {
+          "pid": 44956,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 29720576
+        }
+      ]
+    },
+    {
+      "ms": 1260.42,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 43302912
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 163495936
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11321344
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 30687232
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 42463232
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 21614592
+        },
+        {
+          "pid": 44956,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 45367296
+        }
+      ]
+    },
+    {
+      "ms": 1360.96,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 44756992
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 152883200
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11325440
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 33013760
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 43491328
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 22122496
+        },
+        {
+          "pid": 44956,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 61284352
+        }
+      ]
+    },
+    {
+      "ms": 1460.07,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 45006848
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 154284032
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11325440
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 37392384
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 45006848
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 22126592
+        },
+        {
+          "pid": 44956,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 67452928
+        }
+      ]
+    },
+    {
+      "ms": 1557.57,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 45006848
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 154456064
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11325440
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 46645248
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 45064192
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 22585344
+        },
+        {
+          "pid": 44956,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 68104192
+        }
+      ]
+    },
+    {
+      "ms": 1656.45,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 45010944
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 158060544
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11325440
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 88342528
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 45699072
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 22675456
+        },
+        {
+          "pid": 44956,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 73269248
+        }
+      ]
+    },
+    {
+      "ms": 1756.77,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 45010944
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 158105600
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11325440
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 82698240
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 45699072
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 22675456
+        },
+        {
+          "pid": 44956,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 73269248
+        }
+      ]
+    },
+    {
+      "ms": 1854.81,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 45010944
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 158142464
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11325440
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 84963328
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 45699072
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 22675456
+        },
+        {
+          "pid": 44956,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 73506816
+        }
+      ]
+    },
+    {
+      "ms": 1949.95,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 45010944
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 158142464
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11325440
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 82874368
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 45371392
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 22691840
+        },
+        {
+          "pid": 44956,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 73506816
+        }
+      ]
+    },
+    {
+      "ms": 2043.21,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 45010944
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 158232576
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11325440
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 82874368
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 45371392
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 22691840
+        },
+        {
+          "pid": 44956,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 73588736
+        }
+      ]
+    },
+    {
+      "ms": 2302.55,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 45010944
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 157257728
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11325440
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 82874368
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 45371392
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 22691840
+        },
+        {
+          "pid": 44956,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 73449472
+        }
+      ]
+    },
+    {
+      "ms": 2561.17,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 45010944
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 157474816
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11325440
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 82874368
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 45371392
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 22691840
+        },
+        {
+          "pid": 44956,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 73449472
+        }
+      ]
+    },
+    {
+      "ms": 2819.43,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 45010944
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 157569024
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11325440
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 82923520
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 45408256
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 22691840
+        },
+        {
+          "pid": 44956,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 73449472
+        }
+      ]
+    },
+    {
+      "ms": 3080.97,
+      "tree": [
+        {
+          "pid": 97816,
+          "exe": "tauri-spike.exe",
+          "rss_bytes": 45010944
+        },
+        {
+          "pid": 115368,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 157589504
+        },
+        {
+          "pid": 97044,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 11325440
+        },
+        {
+          "pid": 66028,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 82923520
+        },
+        {
+          "pid": 110744,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 45424640
+        },
+        {
+          "pid": 120604,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 22691840
+        },
+        {
+          "pid": 44956,
+          "exe": "msedgewebview2.exe",
+          "rss_bytes": 73449472
+        }
+      ]
+    }
+  ],
+  "first_visible_window_ms": 174.74,
+  "artifact_pending": false,
+  "process_status_before_close": null,
+  "exit_code": 0,
+  "peak_tree_rss_bytes": 444383232
+}

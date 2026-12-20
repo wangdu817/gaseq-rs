@@ -1,0 +1,429 @@
+{
+  "schema": "gaseq-rs.w2-t2.cea_manifest.v1",
+  "generated_at_utc": "2026-12-20T01:20:54.932249+00:00",
+  "spec": "E:\\gaseq-rust\\reviews\\FINAL_SPEC.md (v1.2-RC \u00a78.1-8.3)",
+  "B_CEA_EXTERNAL_STATUS": "PASS",
+  "provenance": {
+    "source_repo": "https://github.com/civilwargeeky/CEA_Wrap.git",
+    "source_commit": "0defe405fbf36e35b881586b500739cf93d15f41",
+    "package_version": "2.1.2",
+    "solver_banner": "NASA-GLENN CHEMICAL EQUILIBRIUM PROGRAM CEA2, MAY 21, 2004 (Bonnie McBride & Sanford Gordon, NASA RP-1311 Part I 1994 / Part II 1996)",
+    "executable_type": "Pre-compiled legacy Fortran FCEA2.exe distributed in civilwargeeky/CEA_Wrap"
+  },
+  "binaries_and_thermo": {
+    "FCEA2_exe": {
+      "path": "E:\\gaseq-rust\\tools\\cea\\run_same_data\\FCEA2.exe",
+      "size_bytes": 834560,
+      "sha256": "e6c230ed1834a1ff6ca7d617022201ebc5d80ecf253a7e257c50c05e663179fd"
+    },
+    "thermo_nasa21_inp": {
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\thermo_nasa21.inp",
+      "size_bytes": 14350,
+      "sha256": "fa8c43751572b076cc4ce8dbcf556b0419614582e9d8d80b7d5a60a85e36961b"
+    },
+    "thermo_nasa21_lib": {
+      "path": "E:\\gaseq-rust\\tools\\cea\\run_same_data\\thermo.lib",
+      "size_bytes": 6929,
+      "sha256": "461026d5a3ab7ee5dbc3c885a7062a7aa655b76e147de1cb444d72c62e7badde"
+    },
+    "thermo_native_spg_inp": {
+      "path": "E:\\gaseq-rust\\tools\\cea\\CEA_Wrap\\CEA_Wrap\\assets\\thermo_spg.inp",
+      "size_bytes": 1290939,
+      "sha256": "884b80bd45de615513bb9ee49e0e21a3e49e1eed951eaef459f11c04ec2ee20a"
+    },
+    "thermo_native_lib": {
+      "path": "E:\\gaseq-rust\\tools\\cea\\CEA_Wrap\\CEA_Wrap\\assets\\thermo.lib",
+      "size_bytes": 611589,
+      "sha256": "bd29483abff95844872c16c656334a9767ca871726577614135b3f183cf61111"
+    },
+    "trans_lib": {
+      "path": "E:\\gaseq-rust\\tools\\cea\\run_same_data\\trans.lib",
+      "size_bytes": 35108,
+      "sha256": "c203d9330746405e1b57008cd697354745ab991694b4ca11ed556b18cb834111"
+    },
+    "nasa21_gas_yaml": {
+      "path": "E:\\gaseq-rust\\gaseq-rs\\data\\catalogs\\nasa21_gas.yaml",
+      "size_bytes": 13127,
+      "sha256": "38db1502e73452dd74dc0d2d403676623d5c39841113068fb996b0a82fbb98c3"
+    }
+  },
+  "original_inputs_readonly": {
+    "B_cantera32_diagnostic_json": {
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B_cantera32_diagnostic.json",
+      "size_bytes": 42454,
+      "sha256": "a4ebb8cf3fa7b009f06c84534501e6a7067c6e54646d73c714e71a82e29767a3"
+    },
+    "cards_orig": [
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B01_CH4_air_phi0p6_1bar_HP.inp",
+        "size_bytes": 638,
+        "sha256": "194acad8dd52d338f4df5d16cc498ec0798e6302b15537f64ccfbd8133656073"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B02_CH4_air_phi0p6_1bar_UV.inp",
+        "size_bytes": 654,
+        "sha256": "a91ffedcdb5be298ead232beca5d6a88dfdb149c13213099fd53ff8a83c5ef49"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B03_CH4_air_phi0p6_10bar_HP.inp",
+        "size_bytes": 641,
+        "sha256": "7e5e1d499f7fbe39deb03817e5428c9e59379f3e1b02fb66088492da137e6073"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B04_CH4_air_phi0p6_10bar_UV.inp",
+        "size_bytes": 656,
+        "sha256": "fcb5f961306678fa0fc639c0a130a1d8f45527a48ca41da15501b186d2e0e7ae"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B05_CH4_air_phi1p0_1bar_HP.inp",
+        "size_bytes": 617,
+        "sha256": "bef90421510172bf792d6214cc1e791ea24e59169325fe7fb46bc5d22d76fa95"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B06_CH4_air_phi1p0_1bar_UV.inp",
+        "size_bytes": 633,
+        "sha256": "571143cc750807c641e9ed57a11d789daa3343cf7aeea16f5e902d7b54f224e0"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B07_CH4_air_phi1p0_10bar_HP.inp",
+        "size_bytes": 620,
+        "sha256": "0e2007d6fef1582edaab12d71e8844e5e4a056e3c65ada5f64f199ec336a8919"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B08_CH4_air_phi1p0_10bar_UV.inp",
+        "size_bytes": 635,
+        "sha256": "0201413368aed425fd5e662348c51360d4a0b5829a8020c3cf540c1b499f4265"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B09_CH4_air_phi1p4_1bar_HP.inp",
+        "size_bytes": 638,
+        "sha256": "1cbaf41f69e904976025b2cccda24343c770247a1a5cf65def81380e70b85255"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B10_CH4_air_phi1p4_1bar_UV.inp",
+        "size_bytes": 654,
+        "sha256": "1c75a482ffc2fc33c725119c0b6337d39360a0a8c31abecac7bf8cdf1c6edaad"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B11_CH4_air_phi1p4_10bar_HP.inp",
+        "size_bytes": 641,
+        "sha256": "1b5be5384fa809fb8076a1a30002983343e4c3145755130f8fdfa72535292691"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B12_CH4_air_phi1p4_10bar_UV.inp",
+        "size_bytes": 656,
+        "sha256": "6c08382d247eb5ba1142c6c7a542f806c24240cae1eb16f9d890fa358d7ab176"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B13_CH4_air_phi0p6_1bar_TP2000K.inp",
+        "size_bytes": 663,
+        "sha256": "1e785708359f5eb1d5fcf4fad7410eab2e972b006070eb77aace107ee4a7bb54"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B14_CH4_air_phi1p0_1bar_TP2000K.inp",
+        "size_bytes": 642,
+        "sha256": "b9344fd10a5b265a03e31524cfae6bdfd76f0876e4bfba6d6f1630b2cf8ed001"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B15_CH4_air_phi1p4_1bar_TP2000K.inp",
+        "size_bytes": 663,
+        "sha256": "916dea369c2f5fb97303c7db6d354decf2cbb2e831a3a7c229f6a07f9c99399d"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B16_H2_O2_Ar_300K_1atm_HP.inp",
+        "size_bytes": 585,
+        "sha256": "a2bffeeaf170ea55c022d101f3624449f72334b13b256d63966c8f4fb81fd543"
+      }
+    ]
+  },
+  "run_artifacts": {
+    "cards_run": [
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B01_CH4_air_phi0p6_1bar_HP.inp",
+        "size_bytes": 623,
+        "sha256": "d5723338e1f63de0a179efec8192157f64c8a950d1640eceadc0bb144518887f"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B02_CH4_air_phi0p6_1bar_UV.inp",
+        "size_bytes": 639,
+        "sha256": "868ab2c12fac0cfac07e17a340a2f08d73802e251a344d4168689a9434c0f15f"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B03_CH4_air_phi0p6_10bar_HP.inp",
+        "size_bytes": 626,
+        "sha256": "322cb3ca5661a525de29879d3219732d52264f76e57a4b6483b0a44673c7114b"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B04_CH4_air_phi0p6_10bar_UV.inp",
+        "size_bytes": 641,
+        "sha256": "2b5cdf40e82e3d2a98bbf5f9003e40dfeab0ea92cef6c8486b95a06e85fa326d"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B05_CH4_air_phi1p0_1bar_HP.inp",
+        "size_bytes": 602,
+        "sha256": "3df34daac80b3ebdb3fdcc017dbaf6abf95c7cc9c310d4516eb9745900631fd5"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B06_CH4_air_phi1p0_1bar_UV.inp",
+        "size_bytes": 618,
+        "sha256": "76520963cbb018042bf3e2c5118db17d6f999c25de047ed0cbf52d4ffa2073f2"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B07_CH4_air_phi1p0_10bar_HP.inp",
+        "size_bytes": 605,
+        "sha256": "99b5af7be095f4313d983914b63365155e97037ef2bbd61ed76c8056a354d22a"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B08_CH4_air_phi1p0_10bar_UV.inp",
+        "size_bytes": 620,
+        "sha256": "a6b38ae574b5b8179bdbdb22278965bd94e32015392ef57dd5756c59b0ede206"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B09_CH4_air_phi1p4_1bar_HP.inp",
+        "size_bytes": 623,
+        "sha256": "47a2eb88cf0fe98a47247aa13d8b32a48a5e8cd3b64abd54abbcb4d4f2e05683"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B10_CH4_air_phi1p4_1bar_UV.inp",
+        "size_bytes": 639,
+        "sha256": "c3274dcc9f174b2f3eefef9cf06d4fa55b80ee38374b7ad060fe5b6a71dc9945"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B11_CH4_air_phi1p4_10bar_HP.inp",
+        "size_bytes": 626,
+        "sha256": "a6dcd8de1754f660bc9cfee24c432169ea05f928a799de2313c74e11f5b4fc8e"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B12_CH4_air_phi1p4_10bar_UV.inp",
+        "size_bytes": 641,
+        "sha256": "b07f523b885cc47c27778f1040c3c9fd64913fcacfef364838785e48f332d850"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B13_CH4_air_phi0p6_1bar_TP2000K.inp",
+        "size_bytes": 648,
+        "sha256": "91fd2ba8635eee86c9f51f85c733db35235699491fed0e2fef8db8129b67e05e"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B14_CH4_air_phi1p0_1bar_TP2000K.inp",
+        "size_bytes": 627,
+        "sha256": "36b591663587ffc09c944c0fd3011b3a2f7922eaecfd7fd49b430e7fa3fb08c6"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B15_CH4_air_phi1p4_1bar_TP2000K.inp",
+        "size_bytes": 648,
+        "sha256": "655ff2dbb9ff0ea8741b0d23f7010fe6739fe1b78666ecf3a7e64d1699d9c0e4"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\cards_run\\B16_H2_O2_Ar_300K_1atm_HP.inp",
+        "size_bytes": 570,
+        "sha256": "17bdc2b5f21475cdd482d39e626a112cdbbe905a3f7d1bb3330a1cfcead07e22"
+      }
+    ],
+    "raw_out_samedata": [
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B01_CH4_air_phi0p6_1bar_HP.out",
+        "size_bytes": 4845,
+        "sha256": "5c9b53dff81d85d97a08a23a79a61b69210307881336061999b3fa1298656f2b"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B02_CH4_air_phi0p6_1bar_UV.out",
+        "size_bytes": 4887,
+        "sha256": "311552a5d16be8893a5d209fc4bb75a7b5e7d223816e4f4cdfa1206e29c0d298"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B03_CH4_air_phi0p6_10bar_HP.out",
+        "size_bytes": 4837,
+        "sha256": "d6ac40a41fd1c453200017acaf0fb62bdbc70dcd1d03150d8b1238ea4da47069"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B04_CH4_air_phi0p6_10bar_UV.out",
+        "size_bytes": 4889,
+        "sha256": "7b09b5834bc3e4ba2f843d6259b0b8b5fd7be4b8bb45f41f0850d6a3738437d7"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B05_CH4_air_phi1p0_1bar_HP.out",
+        "size_bytes": 4833,
+        "sha256": "9f42df4f1d5d76cd54592092b38eb85abdf11ff291a2a6fd4ead4b7271e2c27a"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B06_CH4_air_phi1p0_1bar_UV.out",
+        "size_bytes": 4866,
+        "sha256": "1955fe245b470948862f58a5a5f1aa2d4181b867a90e4a962b568523579b88a4"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B07_CH4_air_phi1p0_10bar_HP.out",
+        "size_bytes": 4836,
+        "sha256": "334588d19aa7b5913dbd7541fdd9e34e85c97be0dc9f7defaafb1d676050f0e9"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B08_CH4_air_phi1p0_10bar_UV.out",
+        "size_bytes": 4868,
+        "sha256": "2a54a869f725d788966d242fd243c53c7482d8240c5ba8e80690c6cf6ada4511"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B09_CH4_air_phi1p4_1bar_HP.out",
+        "size_bytes": 4865,
+        "sha256": "22bf83fcc50a23501f7e2eba1a26a1c1c8ed8634dd1bd040588798104e5bfd04"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B10_CH4_air_phi1p4_1bar_UV.out",
+        "size_bytes": 4909,
+        "sha256": "50f7c35bc897d67e91a6f7ba422615a62ef4c95cc142945d5dbf1d9cb2d2ee05"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B11_CH4_air_phi1p4_10bar_HP.out",
+        "size_bytes": 4879,
+        "sha256": "965c06a7bf8a4081f035662074ac5cb7fa8a12d40f6d747b8fc99091bbb37e7b"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B12_CH4_air_phi1p4_10bar_UV.out",
+        "size_bytes": 4922,
+        "sha256": "58bce571a1fecafcf7e254ea8e8478d649a3577e5ac6db55b57d07387ea37323"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B13_CH4_air_phi0p6_1bar_TP2000K.out",
+        "size_bytes": 4902,
+        "sha256": "98eef1fa5401e932d1cbd251cb8da2f075b3758a1d4b38d6ad3887323f108620"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B14_CH4_air_phi1p0_1bar_TP2000K.out",
+        "size_bytes": 4881,
+        "sha256": "2aa674d2e0d054cfef10154926124810ca29601a92d66b55a2837a57523add5b"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B15_CH4_air_phi1p4_1bar_TP2000K.out",
+        "size_bytes": 4913,
+        "sha256": "5c905331ea3eb8638d6e8a001266034b5d8dc5293b537c8d1933ea7fb90332c4"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out\\B16_H2_O2_Ar_300K_1atm_HP.out",
+        "size_bytes": 4960,
+        "sha256": "b67e0c819ad950555c65b51375bfe8c6b4c341be6a412aa59b43e541511fee69"
+      }
+    ],
+    "raw_out_native": [
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B01_CH4_air_phi0p6_1bar_HP.out",
+        "size_bytes": 4845,
+        "sha256": "9c42dc0cd6233be48f74b08309aed493c754a5748b5af024ec307b876252a353"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B02_CH4_air_phi0p6_1bar_UV.out",
+        "size_bytes": 4887,
+        "sha256": "f2cf735726bdb6d1f1f46d4237a0fb8230b80f5900465bac90de1fe45dd1e568"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B03_CH4_air_phi0p6_10bar_HP.out",
+        "size_bytes": 4837,
+        "sha256": "d0a9e9de1255ab6cb75773b02e8f5ee36849bebac0dd75babe11aebe2e43e8aa"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B04_CH4_air_phi0p6_10bar_UV.out",
+        "size_bytes": 4889,
+        "sha256": "61f1943be28537e39da2c4080db7d71b294930b67542291cc04f480e9215654f"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B05_CH4_air_phi1p0_1bar_HP.out",
+        "size_bytes": 4833,
+        "sha256": "158e0be0784e4dc5267300f2e22d70b7d28f185b4a63f1c1a23d12dcffa8d02b"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B06_CH4_air_phi1p0_1bar_UV.out",
+        "size_bytes": 4866,
+        "sha256": "07b7ae8e299102314962cf5b4a52371b12a508d026755253fa788baa2ea2277a"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B07_CH4_air_phi1p0_10bar_HP.out",
+        "size_bytes": 4836,
+        "sha256": "53e0fe833a3f8db56ccd736f5e7069f8bb66e6380e7d5a0d05871c23c42223f1"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B08_CH4_air_phi1p0_10bar_UV.out",
+        "size_bytes": 4868,
+        "sha256": "fc830a99310c3fc49c51f1b45fd84392b8d9fdecb3265b76dcf4eb111921b302"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B09_CH4_air_phi1p4_1bar_HP.out",
+        "size_bytes": 4865,
+        "sha256": "0a7d117236af1619083c2d62436621e6b5c30ac9a441d1ca39c2cd5299960dc1"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B10_CH4_air_phi1p4_1bar_UV.out",
+        "size_bytes": 4909,
+        "sha256": "c808df3bc4b8c916c7f2a5107693c09f92e381395e7eec6821df5dbc464b4356"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B11_CH4_air_phi1p4_10bar_HP.out",
+        "size_bytes": 4879,
+        "sha256": "f4ab61bfae20bc789ff565a17a22bb412ed2747287d6dc35a9bfe7e2a8a3c404"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B12_CH4_air_phi1p4_10bar_UV.out",
+        "size_bytes": 4922,
+        "sha256": "ebb4e79e739a8a8242b4e1bbdd69bcaafd8d41d4657b3c413af28ced8126b54d"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B13_CH4_air_phi0p6_1bar_TP2000K.out",
+        "size_bytes": 4902,
+        "sha256": "f408039cd3296680fbe5294670dd00dc5ea738123c1c5edce2a55e3c2ea972e3"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B14_CH4_air_phi1p0_1bar_TP2000K.out",
+        "size_bytes": 4881,
+        "sha256": "3750d521e1f3e91daa34ce70f7407e2bdffbe0e428c2ab2dae3baae7c62c91b1"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B15_CH4_air_phi1p4_1bar_TP2000K.out",
+        "size_bytes": 4913,
+        "sha256": "84f4d092209eed644f2fd397eaf48f4224a290c54588634b94b52a95623681d9"
+      },
+      {
+        "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\raw_out_native\\B16_H2_O2_Ar_300K_1atm_HP.out",
+        "size_bytes": 4960,
+        "sha256": "4094f0ef9515b1f9b66ad419f2e490ca41f041d1aa43bc64cd844add73654dc9"
+      }
+    ],
+    "B_cea_reference_json": {
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\B_cea_reference.json",
+      "size_bytes": 35650,
+      "sha256": "337a6aad5934bc7967965552f200391466ab7876aa9543e9b402c1459cdbfadb"
+    },
+    "B_cea_audit_json": {
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\B_cea_audit.json",
+      "size_bytes": 35066,
+      "sha256": "ecd87c94b711446c4e9a21ac295e58c861bc26394b1f7c7afd6df45fa9dc04f4"
+    },
+    "thermo_alignment_native_json": {
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\thermo_alignment_native.json",
+      "size_bytes": 22184,
+      "sha256": "860b46365b9f1c4e8696e6f9c9bb65ca7219bd6414b4a809f49bfe4fd4f0bff8"
+    },
+    "thermo_alignment_samedata_json": {
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\thermo_alignment_samedata.json",
+      "size_bytes": 6171,
+      "sha256": "8a54aff69fd0f816e754d6d9446dc2b11fad5d06915a338719033cf72366eb3a"
+    }
+  },
+  "helper_scripts": [
+    {
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\check_thermo_alignment.py",
+      "size_bytes": 8814,
+      "sha256": "f32e99899f30d4bf34a9d8e657eef7c16bdce6981323c7ef71dc32a3da58b644"
+    },
+    {
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\build_thermo_nasa21.py",
+      "size_bytes": 6629,
+      "sha256": "d8bb2e5fa1b476f5e77c43de656c4fa77ce01825954e5b27a3fbd618dcc7fe61"
+    },
+    {
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\run_and_audit_cea.py",
+      "size_bytes": 16517,
+      "sha256": "afde30715c05dc394d0bc2f7d075b6ccf7708aaddb33a06701bcc67b0e7d4671"
+    },
+    {
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\cea_ref\\generate_manifest_and_report.py",
+      "size_bytes": 14081,
+      "sha256": "42f276304139a44cffb688510801d1554f8b744384ba68a31a682749833d917f"
+    }
+  ]
+}

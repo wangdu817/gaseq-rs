@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-12-20T09:16:46.2375201+08:00",
+  "os": {
+    "Caption": "Microsoft Windows 11 专业版",
+    "Version": "10.0.26200",
+    "BuildNumber": "26200"
+  },
+  "cpu": {
+    "Name": "13th Gen Intel(R) Core(TM) i7-13700F",
+    "NumberOfLogicalProcessors": 24
+  },
+  "ram_bytes": 34060619776,
+  "gpus": [
+    {
+      "Name": "Todesk Virtual Display Adapter",
+      "DriverVersion": "16.44.2.509",
+      "CurrentHorizontalResolution": null,
+      "CurrentVerticalResolution": null
+    },
+    {
+      "Name": "Todesk Virtual Display Adapter",
+      "DriverVersion": "16.44.2.509",
+      "CurrentHorizontalResolution": null,
+      "CurrentVerticalResolution": null
+    },
+    {
+      "Name": "GameViewer Virtual Display Adapter",
+      "DriverVersion": "15.6.5.199",
+      "CurrentHorizontalResolution": null,
+      "CurrentVerticalResolution": null
+    },
+    {
+      "Name": "NVIDIA GeForce RTX 3060 Ti",
+      "DriverVersion": "32.0.16.1060",
+      "CurrentHorizontalResolution": 2560,
+      "CurrentVerticalResolution": 1440
+    }
+  ],
+  "power": "电源方案 GUID: f93641d6-d2de-40b3-b33b-20d7c927aeb4  (Lenovo 默认)",
+  "webview": [
+    {
+      "name": "Microsoft Edge WebView2 Runtime",
+      "pv": "159.0.4402.72",
+      "location": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application"
+    }
+  ],
+  "spec": "0011F224E5506DC5A8AA1E321F6D07EE8874126ABE74E198724834FA287917CB",
+  "process_session": 1
+}

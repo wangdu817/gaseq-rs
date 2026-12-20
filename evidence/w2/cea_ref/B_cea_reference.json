@@ -1,0 +1,1353 @@
+{
+  "label": "NASA_CEA_FCEA2_SAME_DATA_NASA21",
+  "generated_at_utc": "2026-12-20T01:20:24.730045+00:00",
+  "solver": "NASA-Glenn Chemical Equilibrium Program CEA2 (May 21, 2004, FCEA2.exe)",
+  "thermo_lib_mode": "same_data_nasa21_gas_yaml",
+  "cases_count": 16,
+  "cases": [
+    {
+      "id": "B01_CH4_air_phi0p6_1bar_HP",
+      "problem": "HP",
+      "inp_orig": "B01_CH4_air_phi0p6_1bar_HP.inp",
+      "inp_run": "cards_run/B01_CH4_air_phi0p6_1bar_HP.inp",
+      "raw_out": "raw_out/B01_CH4_air_phi0p6_1bar_HP.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "CH4",
+            "moles": 1.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 3.333333,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "N2",
+            "moles": 12.533333,
+            "T_K": 298.15
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "CO",
+          "CO2",
+          "CH4",
+          "CH3",
+          "C",
+          "C2H4",
+          "C2H2,acetylene",
+          "N2",
+          "NO",
+          "NO2",
+          "N",
+          "NH3"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 100000.0,
+        "T_K": 1665.48,
+        "rho_kg_m3": 0.20285000000000003,
+        "h_J_kg": -157450.0,
+        "u_J_kg": -650430.0,
+        "s_J_kgK": 9198.0,
+        "MW_kg_kmol": 28.089,
+        "cp_eq_J_kgK": 1400.0,
+        "gamma_s": 1.2687,
+        "a_eq_m_s": 790.9,
+        "X": {
+          "H2": 5.9295e-06,
+          "O2": 0.07823400000000001,
+          "H": 2.5942e-07,
+          "O": 8.663299999999999e-06,
+          "OH": 0.00024427,
+          "H2O": 0.11843999999999999,
+          "HO2": 2.9188e-07,
+          "H2O2": 1.6863999999999998e-08,
+          "CO": 9.721799999999999e-06,
+          "CO2": 0.059275,
+          "N2": 0.74228,
+          "NO": 0.0015026,
+          "NO2": 3.1152999999999996e-06,
+          "N": 2.388e-12
+        }
+      }
+    },
+    {
+      "id": "B02_CH4_air_phi0p6_1bar_UV",
+      "problem": "UV",
+      "inp_orig": "B02_CH4_air_phi0p6_1bar_UV.inp",
+      "inp_run": "cards_run/B02_CH4_air_phi0p6_1bar_UV.inp",
+      "raw_out": "raw_out/B02_CH4_air_phi0p6_1bar_UV.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "CH4",
+            "moles": 1.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 3.333333,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "N2",
+            "moles": 12.533333,
+            "T_K": 298.15
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "CO",
+          "CO2",
+          "CH4",
+          "CH3",
+          "C",
+          "C2H4",
+          "C2H2,acetylene",
+          "N2",
+          "NO",
+          "NO2",
+          "N",
+          "NH3"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 677620.0,
+        "T_K": 2019.44,
+        "rho_kg_m3": 1.1332,
+        "h_J_kg": 352280.0,
+        "u_J_kg": -245700.0,
+        "s_J_kgK": 8908.8,
+        "MW_kg_kmol": 28.079,
+        "cp_eq_J_kgK": 1500.3,
+        "gamma_s": 1.2487,
+        "a_eq_m_s": 864.1,
+        "X": {
+          "H2": 5.5031e-05,
+          "O2": 0.076399,
+          "H": 5.3197e-06,
+          "O": 8.2907e-05,
+          "OH": 0.0011793,
+          "H2O": 0.11788000000000001,
+          "HO2": 2.5139999999999996e-06,
+          "H2O2": 1.7185e-07,
+          "CO": 0.0001285,
+          "CO2": 0.059135,
+          "N2": 0.7404000000000001,
+          "NO": 0.0047215,
+          "NO2": 1.2367e-05,
+          "N": 3.964e-10,
+          "NH3": 4.57e-11
+        }
+      }
+    },
+    {
+      "id": "B03_CH4_air_phi0p6_10bar_HP",
+      "problem": "HP",
+      "inp_orig": "B03_CH4_air_phi0p6_10bar_HP.inp",
+      "inp_run": "cards_run/B03_CH4_air_phi0p6_10bar_HP.inp",
+      "raw_out": "raw_out/B03_CH4_air_phi0p6_10bar_HP.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "CH4",
+            "moles": 1.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 3.333333,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "N2",
+            "moles": 12.533333,
+            "T_K": 298.15
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "CO",
+          "CO2",
+          "CH4",
+          "CH3",
+          "C",
+          "C2H4",
+          "C2H2,acetylene",
+          "N2",
+          "NO",
+          "NO2",
+          "N",
+          "NH3"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 1000000.0,
+        "T_K": 1666.03,
+        "rho_kg_m3": 2.0279,
+        "h_J_kg": -157450.0,
+        "u_J_kg": -650580.0,
+        "s_J_kgK": 8516.400000000001,
+        "MW_kg_kmol": 28.09,
+        "cp_eq_J_kgK": 1393.8999999999999,
+        "gamma_s": 1.2699,
+        "a_eq_m_s": 791.3,
+        "X": {
+          "H2": 1.8871e-06,
+          "O2": 0.078252,
+          "H": 4.6529999999999994e-08,
+          "O": 2.7566e-06,
+          "OH": 0.00013794,
+          "H2O": 0.11850000000000001,
+          "HO2": 5.209399999999999e-07,
+          "H2O2": 5.3501000000000004e-08,
+          "CO": 3.095e-06,
+          "CO2": 0.059283,
+          "N2": 0.7423000000000001,
+          "NO": 0.0015061,
+          "NO2": 9.862299999999999e-06
+        }
+      }
+    },
+    {
+      "id": "B04_CH4_air_phi0p6_10bar_UV",
+      "problem": "UV",
+      "inp_orig": "B04_CH4_air_phi0p6_10bar_UV.inp",
+      "inp_run": "cards_run/B04_CH4_air_phi0p6_10bar_UV.inp",
+      "raw_out": "raw_out/B04_CH4_air_phi0p6_10bar_UV.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "CH4",
+            "moles": 1.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 3.333333,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "N2",
+            "moles": 12.533333,
+            "T_K": 298.15
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "CO",
+          "CO2",
+          "CH4",
+          "CH3",
+          "C",
+          "C2H4",
+          "C2H2,acetylene",
+          "N2",
+          "NO",
+          "NO2",
+          "N",
+          "NH3"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 6787699.999999999,
+        "T_K": 2023.33,
+        "rho_kg_m3": 11.332,
+        "h_J_kg": 353290.0,
+        "u_J_kg": -245700.0,
+        "s_J_kgK": 8227.1,
+        "MW_kg_kmol": 28.086,
+        "cp_eq_J_kgK": 1473.2,
+        "gamma_s": 1.2528,
+        "a_eq_m_s": 866.3,
+        "X": {
+          "H2": 1.7937e-05,
+          "O2": 0.07645400000000001,
+          "H": 9.8484e-07,
+          "O": 2.6982e-05,
+          "OH": 0.00067635,
+          "H2O": 0.11819,
+          "HO2": 4.5502e-06,
+          "H2O2": 5.5245e-07,
+          "CO": 4.1967e-05,
+          "CO2": 0.059234999999999996,
+          "N2": 0.7405300000000001,
+          "NO": 0.0047733,
+          "NO2": 3.9333000000000004e-05,
+          "N": 1.323e-10,
+          "NH3": 8.465e-11
+        }
+      }
+    },
+    {
+      "id": "B05_CH4_air_phi1p0_1bar_HP",
+      "problem": "HP",
+      "inp_orig": "B05_CH4_air_phi1p0_1bar_HP.inp",
+      "inp_run": "cards_run/B05_CH4_air_phi1p0_1bar_HP.inp",
+      "raw_out": "raw_out/B05_CH4_air_phi1p0_1bar_HP.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "CH4",
+            "moles": 1.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 2.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "N2",
+            "moles": 7.52,
+            "T_K": 298.15
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "CO",
+          "CO2",
+          "CH4",
+          "CH3",
+          "C",
+          "C2H4",
+          "C2H2,acetylene",
+          "N2",
+          "NO",
+          "NO2",
+          "N",
+          "NH3"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 100000.0,
+        "T_K": 2224.78,
+        "rho_kg_m3": 0.14828,
+        "h_J_kg": -256620.0,
+        "u_J_kg": -931040.0,
+        "s_J_kgK": 9881.7,
+        "MW_kg_kmol": 27.428,
+        "cp_eq_J_kgK": 2200.0,
+        "gamma_s": 1.1853,
+        "a_eq_m_s": 894.1,
+        "X": {
+          "H2": 0.0036075,
+          "O2": 0.004633,
+          "H": 0.00039115000000000005,
+          "O": 0.00021651,
+          "OH": 0.0028804,
+          "H2O": 0.18346,
+          "HO2": 4.9715e-07,
+          "H2O2": 4.6344e-08,
+          "CO": 0.0090014,
+          "CO2": 0.08535000000000001,
+          "N2": 0.70858,
+          "NO": 0.0018803000000000001,
+          "NO2": 3.4352e-07,
+          "N": 1.4151e-08,
+          "NH3": 2.5845e-09
+        }
+      }
+    },
+    {
+      "id": "B06_CH4_air_phi1p0_1bar_UV",
+      "problem": "UV",
+      "inp_orig": "B06_CH4_air_phi1p0_1bar_UV.inp",
+      "inp_run": "cards_run/B06_CH4_air_phi1p0_1bar_UV.inp",
+      "raw_out": "raw_out/B06_CH4_air_phi1p0_1bar_UV.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "CH4",
+            "moles": 1.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 2.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "N2",
+            "moles": 7.52,
+            "T_K": 298.15
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "CO",
+          "CO2",
+          "CH4",
+          "CH3",
+          "C",
+          "C2H4",
+          "C2H2,acetylene",
+          "N2",
+          "NO",
+          "NO2",
+          "N",
+          "NH3"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 879740.0,
+        "T_K": 2585.55,
+        "rho_kg_m3": 1.1147,
+        "h_J_kg": 442870.0,
+        "u_J_kg": -346330.0,
+        "s_J_kgK": 9511.5,
+        "MW_kg_kmol": 27.24,
+        "cp_eq_J_kgK": 2504.0,
+        "gamma_s": 1.1736,
+        "a_eq_m_s": 962.4,
+        "X": {
+          "H2": 0.0061536,
+          "O2": 0.0075644,
+          "H": 0.0009631700000000001,
+          "O": 0.00064307,
+          "OH": 0.0063336,
+          "H2O": 0.1776,
+          "HO2": 3.3642e-06,
+          "H2O2": 3.9253999999999994e-07,
+          "CO": 0.017077000000000002,
+          "CO2": 0.076627,
+          "N2": 0.7022700000000001,
+          "NO": 0.0047634999999999995,
+          "NO2": 2.184e-06,
+          "N": 1.7886999999999999e-07,
+          "NH3": 3.3497e-08
+        }
+      }
+    },
+    {
+      "id": "B07_CH4_air_phi1p0_10bar_HP",
+      "problem": "HP",
+      "inp_orig": "B07_CH4_air_phi1p0_10bar_HP.inp",
+      "inp_run": "cards_run/B07_CH4_air_phi1p0_10bar_HP.inp",
+      "raw_out": "raw_out/B07_CH4_air_phi1p0_10bar_HP.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "CH4",
+            "moles": 1.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 2.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "N2",
+            "moles": 7.52,
+            "T_K": 298.15
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "CO",
+          "CO2",
+          "CH4",
+          "CH3",
+          "C",
+          "C2H4",
+          "C2H2,acetylene",
+          "N2",
+          "NO",
+          "NO2",
+          "N",
+          "NH3"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 1000000.0,
+        "T_K": 2267.54,
+        "rho_kg_m3": 1.4595,
+        "h_J_kg": -256620.0,
+        "u_J_kg": -941790.0,
+        "s_J_kgK": 9184.900000000001,
+        "MW_kg_kmol": 27.516,
+        "cp_eq_J_kgK": 1901.8,
+        "gamma_s": 1.206,
+        "a_eq_m_s": 909.0,
+        "X": {
+          "H2": 0.0020328,
+          "O2": 0.0025155,
+          "H": 0.00011711000000000001,
+          "O": 6.5474e-05,
+          "OH": 0.0016541,
+          "H2O": 0.18639,
+          "HO2": 6.465099999999999e-07,
+          "H2O2": 1.2279e-07,
+          "CO": 0.005358,
+          "CO2": 0.089297,
+          "N2": 0.7110400000000001,
+          "NO": 0.0015234,
+          "NO2": 6.1313e-07,
+          "N": 7.3165e-09,
+          "NH3": 1.0356e-08
+        }
+      }
+    },
+    {
+      "id": "B08_CH4_air_phi1p0_10bar_UV",
+      "problem": "UV",
+      "inp_orig": "B08_CH4_air_phi1p0_10bar_UV.inp",
+      "inp_run": "cards_run/B08_CH4_air_phi1p0_10bar_UV.inp",
+      "raw_out": "raw_out/B08_CH4_air_phi1p0_10bar_UV.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "CH4",
+            "moles": 1.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 2.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "N2",
+            "moles": 7.52,
+            "T_K": 298.15
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "CO",
+          "CO2",
+          "CH4",
+          "CH3",
+          "C",
+          "C2H4",
+          "C2H2,acetylene",
+          "N2",
+          "NO",
+          "NO2",
+          "N",
+          "NH3"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 9037000.0,
+        "T_K": 2670.4,
+        "rho_kg_m3": 11.147,
+        "h_J_kg": 464370.0,
+        "u_J_kg": -346330.0,
+        "s_J_kgK": 8810.7,
+        "MW_kg_kmol": 27.388,
+        "cp_eq_J_kgK": 2124.7,
+        "gamma_s": 1.1924,
+        "a_eq_m_s": 983.2,
+        "X": {
+          "H2": 0.0037481,
+          "O2": 0.0044136,
+          "H": 0.00032896000000000005,
+          "O": 0.00022384,
+          "OH": 0.0039835,
+          "H2O": 0.18252000000000002,
+          "HO2": 4.9778e-06,
+          "H2O2": 1.1646e-06,
+          "CO": 0.011323000000000001,
+          "CO2": 0.082889,
+          "N2": 0.7063900000000001,
+          "NO": 0.004175900000000001,
+          "NO2": 4.3279e-06,
+          "N": 1.1406e-07,
+          "NH3": 1.5163e-07
+        }
+      }
+    },
+    {
+      "id": "B09_CH4_air_phi1p4_1bar_HP",
+      "problem": "HP",
+      "inp_orig": "B09_CH4_air_phi1p4_1bar_HP.inp",
+      "inp_run": "cards_run/B09_CH4_air_phi1p4_1bar_HP.inp",
+      "raw_out": "raw_out/B09_CH4_air_phi1p4_1bar_HP.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "CH4",
+            "moles": 1.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 1.428571,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "N2",
+            "moles": 5.371429,
+            "T_K": 298.15
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "CO",
+          "CO2",
+          "CH4",
+          "CH3",
+          "C",
+          "C2H4",
+          "C2H2,acetylene",
+          "N2",
+          "NO",
+          "NO2",
+          "N",
+          "NH3"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 100000.0,
+        "T_K": 1979.16,
+        "rho_kg_m3": 0.15402000000000002,
+        "h_J_kg": -351510.0,
+        "u_J_kg": -1000770.0,
+        "s_J_kgK": 10346.8,
+        "MW_kg_kmol": 25.345,
+        "cp_eq_J_kgK": 1615.6999999999998,
+        "gamma_s": 1.2568,
+        "a_eq_m_s": 903.3,
+        "X": {
+          "H2": 0.06274,
+          "O2": 4.821699999999999e-07,
+          "H": 0.00035517,
+          "O": 3.9788e-07,
+          "OH": 9.563300000000001e-05,
+          "H2O": 0.17589,
+          "HO2": 2.037e-10,
+          "H2O2": 2.1669999999999999e-10,
+          "CO": 0.073628,
+          "CO2": 0.045798,
+          "CH4": 5.761e-12,
+          "N2": 0.64148,
+          "NO": 9.8821e-06,
+          "NO2": 2.6729999999999998e-11,
+          "N": 5.367e-10,
+          "NH3": 2.5851e-07
+        }
+      }
+    },
+    {
+      "id": "B10_CH4_air_phi1p4_1bar_UV",
+      "problem": "UV",
+      "inp_orig": "B10_CH4_air_phi1p4_1bar_UV.inp",
+      "inp_run": "cards_run/B10_CH4_air_phi1p4_1bar_UV.inp",
+      "raw_out": "raw_out/B10_CH4_air_phi1p4_1bar_UV.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "CH4",
+            "moles": 1.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 1.428571,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "N2",
+            "moles": 5.371429,
+            "T_K": 298.15
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "CO",
+          "CO2",
+          "CH4",
+          "CH3",
+          "C",
+          "C2H4",
+          "C2H2,acetylene",
+          "N2",
+          "NO",
+          "NO2",
+          "N",
+          "NH3"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 866290.0,
+        "T_K": 2403.73,
+        "rho_kg_m3": 1.0976,
+        "h_J_kg": 346640.0,
+        "u_J_kg": -442620.0,
+        "s_J_kgK": 9957.5,
+        "MW_kg_kmol": 25.322,
+        "cp_eq_J_kgK": 1746.1,
+        "gamma_s": 1.2394,
+        "a_eq_m_s": 989.1,
+        "X": {
+          "H2": 0.057949,
+          "O2": 1.5066000000000001e-05,
+          "H": 0.001333,
+          "O": 1.1745000000000002e-05,
+          "OH": 0.00076303,
+          "H2O": 0.17964000000000002,
+          "HO2": 1.9761e-08,
+          "H2O2": 1.1890000000000001e-08,
+          "CO": 0.078316,
+          "CO2": 0.041001,
+          "CH4": 3.4129999999999996e-11,
+          "CH3": 1.443e-11,
+          "N2": 0.64083,
+          "NO": 0.00014729,
+          "NO2": 3.6211000000000002e-09,
+          "N": 3.1662e-08,
+          "NH3": 1.1004999999999999e-06
+        }
+      }
+    },
+    {
+      "id": "B11_CH4_air_phi1p4_10bar_HP",
+      "problem": "HP",
+      "inp_orig": "B11_CH4_air_phi1p4_10bar_HP.inp",
+      "inp_run": "cards_run/B11_CH4_air_phi1p4_10bar_HP.inp",
+      "raw_out": "raw_out/B11_CH4_air_phi1p4_10bar_HP.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "CH4",
+            "moles": 1.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 1.428571,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "N2",
+            "moles": 5.371429,
+            "T_K": 298.15
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "CO",
+          "CO2",
+          "CH4",
+          "CH3",
+          "C",
+          "C2H4",
+          "C2H2,acetylene",
+          "N2",
+          "NO",
+          "NO2",
+          "N",
+          "NH3"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 1000000.0,
+        "T_K": 1981.05,
+        "rho_kg_m3": 1.539,
+        "h_J_kg": -351510.0,
+        "u_J_kg": -1001290.0,
+        "s_J_kgK": 9591.5,
+        "MW_kg_kmol": 25.35,
+        "cp_eq_J_kgK": 1593.2,
+        "gamma_s": 1.2599,
+        "a_eq_m_s": 904.8,
+        "X": {
+          "H2": 0.062786,
+          "O2": 4.965200000000001e-08,
+          "H": 0.00011384000000000001,
+          "O": 4.0979e-08,
+          "OH": 3.0766e-05,
+          "H2O": 0.17603000000000002,
+          "HO2": 6.639e-11,
+          "H2O2": 2.214e-10,
+          "CO": 0.073681,
+          "CO2": 0.045764,
+          "CH4": 5.7e-10,
+          "CH3": 2.051e-11,
+          "N2": 0.64159,
+          "NO": 3.1882999999999996e-06,
+          "NO2": 8.722e-12,
+          "N": 1.7450000000000002e-10,
+          "NH3": 2.5798e-06
+        }
+      }
+    },
+    {
+      "id": "B12_CH4_air_phi1p4_10bar_UV",
+      "problem": "UV",
+      "inp_orig": "B12_CH4_air_phi1p4_10bar_UV.inp",
+      "inp_run": "cards_run/B12_CH4_air_phi1p4_10bar_UV.inp",
+      "raw_out": "raw_out/B12_CH4_air_phi1p4_10bar_UV.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "CH4",
+            "moles": 1.0,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 1.428571,
+            "T_K": 298.15
+          },
+          {
+            "role": "N:",
+            "name": "N2",
+            "moles": 5.371429,
+            "T_K": 298.15
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "CO",
+          "CO2",
+          "CH4",
+          "CH3",
+          "C",
+          "C2H4",
+          "C2H2,acetylene",
+          "N2",
+          "NO",
+          "NO2",
+          "N",
+          "NH3"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 8698000.0,
+        "T_K": 2415.36,
+        "rho_kg_m3": 10.975999999999999,
+        "h_J_kg": 349840.0,
+        "u_J_kg": -442620.0,
+        "s_J_kgK": 9201.800000000001,
+        "MW_kg_kmol": 25.342,
+        "cp_eq_J_kgK": 1658.8,
+        "gamma_s": 1.2493,
+        "a_eq_m_s": 995.0,
+        "X": {
+          "H2": 0.057988,
+          "O2": 1.7074e-06,
+          "H": 0.00044462000000000006,
+          "O": 1.3272e-06,
+          "OH": 0.00025923,
+          "H2O": 0.18046,
+          "HO2": 7.1141000000000005e-09,
+          "H2O2": 1.3087e-08,
+          "CO": 0.078427,
+          "CO2": 0.040983,
+          "CH4": 3.2637000000000002e-09,
+          "CH3": 4.587e-10,
+          "C2H2,acetylene": 1.852e-12,
+          "N2": 0.6413700000000001,
+          "NO": 5.0708e-05,
+          "NO2": 1.3125000000000002e-09,
+          "N": 1.1225000000000001e-08,
+          "NH3": 1.0922000000000001e-05
+        }
+      }
+    },
+    {
+      "id": "B13_CH4_air_phi0p6_1bar_TP2000K",
+      "problem": "TP",
+      "inp_orig": "B13_CH4_air_phi0p6_1bar_TP2000K.inp",
+      "inp_run": "cards_run/B13_CH4_air_phi0p6_1bar_TP2000K.inp",
+      "raw_out": "raw_out/B13_CH4_air_phi0p6_1bar_TP2000K.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "CH4",
+            "moles": 1.0,
+            "T_K": 2000.0
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 3.333333,
+            "T_K": 2000.0
+          },
+          {
+            "role": "N:",
+            "name": "N2",
+            "moles": 12.533333,
+            "T_K": 2000.0
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "CO",
+          "CO2",
+          "CH4",
+          "CH3",
+          "C",
+          "C2H4",
+          "C2H2,acetylene",
+          "N2",
+          "NO",
+          "NO2",
+          "N",
+          "NH3"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 100000.0,
+        "T_K": 2000.0,
+        "rho_kg_m3": 0.1688,
+        "h_J_kg": 330590.0,
+        "u_J_kg": -261810.0,
+        "s_J_kgK": 9464.7,
+        "MW_kg_kmol": 28.071,
+        "cp_eq_J_kgK": 1540.0,
+        "gamma_s": 1.2432,
+        "a_eq_m_s": 858.2,
+        "X": {
+          "H2": 0.00012342,
+          "O2": 0.076431,
+          "H": 1.8186000000000002e-05,
+          "O": 0.00018620000000000003,
+          "OH": 0.0017289000000000002,
+          "H2O": 0.11749000000000001,
+          "HO2": 1.4398e-06,
+          "H2O2": 6.176300000000001e-08,
+          "CO": 0.0002839,
+          "CO2": 0.058961,
+          "N2": 0.74029,
+          "NO": 0.0044786,
+          "NO2": 4.6551e-06,
+          "N": 7.814e-10,
+          "NH3": 2.339e-11
+        }
+      }
+    },
+    {
+      "id": "B14_CH4_air_phi1p0_1bar_TP2000K",
+      "problem": "TP",
+      "inp_orig": "B14_CH4_air_phi1p0_1bar_TP2000K.inp",
+      "inp_run": "cards_run/B14_CH4_air_phi1p0_1bar_TP2000K.inp",
+      "raw_out": "raw_out/B14_CH4_air_phi1p0_1bar_TP2000K.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "CH4",
+            "moles": 1.0,
+            "T_K": 2000.0
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 2.0,
+            "T_K": 2000.0
+          },
+          {
+            "role": "N:",
+            "name": "N2",
+            "moles": 7.52,
+            "T_K": 2000.0
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "CO",
+          "CO2",
+          "CH4",
+          "CH3",
+          "C",
+          "C2H4",
+          "C2H2,acetylene",
+          "N2",
+          "NO",
+          "NO2",
+          "N",
+          "NH3"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 100000.0,
+        "T_K": 2000.0,
+        "rho_kg_m3": 0.16577,
+        "h_J_kg": -698840.0,
+        "u_J_kg": -1302090.0,
+        "s_J_kgK": 9672.5,
+        "MW_kg_kmol": 27.566,
+        "cp_eq_J_kgK": 1775.1,
+        "gamma_s": 1.2172,
+        "a_eq_m_s": 856.9,
+        "X": {
+          "H2": 0.0013443,
+          "O2": 0.0016471,
+          "H": 6.001800000000001e-05,
+          "O": 2.7334000000000003e-05,
+          "OH": 0.0008376,
+          "H2O": 0.18786000000000003,
+          "HO2": 1.024e-07,
+          "H2O2": 1.4497e-08,
+          "CO": 0.0030115,
+          "CO2": 0.091813,
+          "N2": 0.7127600000000001,
+          "NO": 0.0006451100000000001,
+          "NO2": 9.843299999999999e-08,
+          "N": 7.667e-10,
+          "NH3": 8.25e-10
+        }
+      }
+    },
+    {
+      "id": "B15_CH4_air_phi1p4_1bar_TP2000K",
+      "problem": "TP",
+      "inp_orig": "B15_CH4_air_phi1p4_1bar_TP2000K.inp",
+      "inp_run": "cards_run/B15_CH4_air_phi1p4_1bar_TP2000K.inp",
+      "raw_out": "raw_out/B15_CH4_air_phi1p4_1bar_TP2000K.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "CH4",
+            "moles": 1.0,
+            "T_K": 2000.0
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 1.428571,
+            "T_K": 2000.0
+          },
+          {
+            "role": "N:",
+            "name": "N2",
+            "moles": 5.371429,
+            "T_K": 2000.0
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "CO",
+          "CO2",
+          "CH4",
+          "CH3",
+          "C",
+          "C2H4",
+          "C2H2,acetylene",
+          "N2",
+          "NO",
+          "NO2",
+          "N",
+          "NH3"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 100000.0,
+        "T_K": 2000.0,
+        "rho_kg_m3": 0.15241000000000002,
+        "h_J_kg": -317770.0,
+        "u_J_kg": -973890.0,
+        "s_J_kgK": 10363.699999999999,
+        "MW_kg_kmol": 25.345,
+        "cp_eq_J_kgK": 1622.6000000000001,
+        "gamma_s": 1.2557,
+        "a_eq_m_s": 907.7,
+        "X": {
+          "H2": 0.062430000000000006,
+          "O2": 6.7146e-07,
+          "H": 0.00040900999999999996,
+          "O": 5.519e-07,
+          "OH": 0.00011525000000000001,
+          "H2O": 0.17615000000000003,
+          "HO2": 2.8450000000000005e-10,
+          "H2O2": 2.7450000000000003e-10,
+          "CO": 0.073919,
+          "CO2": 0.045503,
+          "CH4": 4.947e-12,
+          "N2": 0.64146,
+          "NO": 1.2357e-05,
+          "NO2": 3.807e-11,
+          "N": 7.274e-10,
+          "NH3": 2.4771e-07
+        }
+      }
+    },
+    {
+      "id": "B16_H2_O2_Ar_300K_1atm_HP",
+      "problem": "HP",
+      "inp_orig": "B16_H2_O2_Ar_300K_1atm_HP.inp",
+      "inp_run": "cards_run/B16_H2_O2_Ar_300K_1atm_HP.inp",
+      "raw_out": "raw_out/B16_H2_O2_Ar_300K_1atm_HP.out",
+      "exit_code": 0,
+      "cea_result": {
+        "fatal_error": false,
+        "warnings": [
+          "WARNING!!  CO              NOT A PRODUCT IN thermo.lib FILE (SEARCH)",
+          "WARNING!!  CO2             NOT A PRODUCT IN thermo.lib FILE (SEARCH)",
+          "WARNING!!  CH4             NOT A PRODUCT IN thermo.lib FILE (SEARCH)",
+          "WARNING!!  CH3             NOT A PRODUCT IN thermo.lib FILE (SEARCH)",
+          "WARNING!!  C               NOT A PRODUCT IN thermo.lib FILE (SEARCH)",
+          "WARNING!!  C2H4            NOT A PRODUCT IN thermo.lib FILE (SEARCH)",
+          "WARNING!!  C2H2,acetylene  NOT A PRODUCT IN thermo.lib FILE (SEARCH)",
+          "WARNING!!  N2              NOT A PRODUCT IN thermo.lib FILE (SEARCH)",
+          "WARNING!!  NO              NOT A PRODUCT IN thermo.lib FILE (SEARCH)",
+          "WARNING!!  NO2             NOT A PRODUCT IN thermo.lib FILE (SEARCH)",
+          "WARNING!!  N               NOT A PRODUCT IN thermo.lib FILE (SEARCH)",
+          "WARNING!!  NH3             NOT A PRODUCT IN thermo.lib FILE (SEARCH)"
+        ],
+        "reactants_read": [
+          {
+            "role": "N:",
+            "name": "H2",
+            "moles": 2.0,
+            "T_K": 300.0
+          },
+          {
+            "role": "N:",
+            "name": "O2",
+            "moles": 1.0,
+            "T_K": 300.0
+          },
+          {
+            "role": "N:",
+            "name": "Ar",
+            "moles": 7.0,
+            "T_K": 300.0
+          }
+        ],
+        "species_considered": [
+          "H2",
+          "O2",
+          "H",
+          "O",
+          "OH",
+          "H2O",
+          "HO2",
+          "H2O2",
+          "Ar"
+        ],
+        "trace_threshold": 1e-12,
+        "P_Pa": 101320.00000000001,
+        "T_K": 2267.7,
+        "rho_kg_m3": 0.18756,
+        "h_J_kg": 1363.0,
+        "u_J_kg": -538860.0,
+        "s_J_kgK": 6250.8,
+        "MW_kg_kmol": 34.902,
+        "cp_eq_J_kgK": 1126.1000000000001,
+        "gamma_s": 1.3007,
+        "a_eq_m_s": 838.2,
+        "X": {
+          "H2": 0.0069664,
+          "O2": 0.0027458,
+          "H": 0.0006816600000000001,
+          "O": 0.00021511000000000002,
+          "OH": 0.0031996000000000004,
+          "H2O": 0.21223000000000003,
+          "HO2": 4.1585999999999997e-07,
+          "H2O2": 4.6516000000000004e-08,
+          "Ar": 0.77397
+        }
+      }
+    }
+  ]
+}

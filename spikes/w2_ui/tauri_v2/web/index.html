@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaseq W2</title>
+<link rel="stylesheet" href="app.css">
+<header>
+  <strong>Gaseq</strong>
+  <label class="search">Filter species <input id="search" placeholder="Raw ID or chemical label"></label>
+  <button id="details" type="button">Details</button>
+  <button id="theme" type="button">Light theme</button>
+</header>
+<nav aria-label="Views">
+  <button data-page="equilibrium" aria-current="page">Equilibrium</button>
+  <button data-page="sweep">Sweep</button>
+  <button data-page="species">Species</button>
+</nav>
+<div class="metrics">
+  <span>TP · Equilibrium</span><span id="phi">Φ —</span>
+  <label>Temperature (K) <input id="temp" inputmode="decimal" value="1800"></label>
+  <label>Pressure (Pa) <input id="pressure" inputmode="decimal" value="101325"></label>
+  <output id="status" role="status">Ready</output>
+</div>
+<div id="workspace">
+  <main>
+    <section id="equilibrium">
+      <div class="balance">
+        <article><h2>Reactants <small>kmol</small></h2><div id="reactants"></div></article>
+        <div class="actions">
+          <button id="compute" class="primary">Compute <kbd>F10</kbd></button>
+          <button id="paste">Paste TSV</button>
+          <button id="undo" disabled>Undo</button>
+          <button id="copy">Copy TSV</button>
+        </div>
+        <article><h2>Products <small>kmol</small></h2><div id="products"></div></article>
+      </div>
+      <article class="properties">
+        <table aria-label="Mirrored properties"><thead><tr><th>Reactants</th><th>Property</th><th>Products</th></tr></thead><tbody id="properties"></tbody></table>
+      </article>
+    </section>
+    <section id="sweep" hidden>
+      <div class="bar"><h2>Sweep <b class="sample">SAMPLE</b></h2>
+      <label><input id="log" type="checkbox"> Log Y axes</label><button id="svg">Export SVG</button>
+      <button id="png">Export PNG</button><output id="gaps"></output></div>
+      <div class="chart" id="chart"></div>
+      <output id="cursor">Move the pointer over the plot to inspect raw values.</output>
+    </section>
+    <section id="species" hidden>
+      <div class="bar"><h2>Species <b class="sample">SAMPLE</b></h2><output id="count"></output></div>
+      <div class="columns"><strong>Chemical label</strong><strong>Raw ID</strong></div>
+      <div id="scroller" tabindex="0" aria-label="Virtual species catalog"><div id="virtual"></div></div>
+    </section>
+  </main>
+  <aside id="drawer" hidden>
+    <h2>Case details</h2>
+    <p>Cantera 3.2.0 · smoke-gas</p>
+    <p>Ideal gas · equilibrium · transport disabled</p>
+    <p>Available feed IDs: H2, O2, H2O, AR.</p>
+    <output id="detail-version"></output>
+    <p>TSV uses UTF‑8, CRLF and reversible name escapes.</p>
+  </aside>
+</div>
+<dialog id="paste-dialog">
+  <h2>Paste reactants</h2>
+  <textarea id="paste-text" rows="6" placeholder="raw_name [TAB] amount_kmol"></textarea>
+  <div id="preview" role="status"></div>
+  <div class="bar"><button id="validate">Preview</button><button id="apply" disabled>Apply</button><button id="cancel">Cancel</button></div>
+</dialog>
+<script src="echarts.min.js"></script>
+<script type="module" src="app.js"></script>
+</html>

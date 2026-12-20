@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "tsc && node build-web.cjs",
+    "test": "node --test tsv.test.mjs"
+  },
+  "dependencies": {
+    "echarts": "5.6.0"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  },
+  "type": "module"
+}

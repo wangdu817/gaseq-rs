@@ -1,0 +1,2 @@
+./gaseq-smoke: /lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.32' not found (required by /home/wd/gaseq-rs-w1/evidence-linux-lc/ct32_cxx20/staging/lib/libcantera.so.3)
+./gaseq-smoke: /lib/x86_64-linux-gnu/libstdc++.so.6: version `CXXABI_1.3.15' not found (required by /home/wd/gaseq-rs-w1/evidence-linux-lc/ct32_cxx20/staging/lib/libcantera.so.3)

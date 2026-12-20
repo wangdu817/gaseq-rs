@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
+export LC_ALL=C LANG=C LANGUAGE=C
 
 root=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
 cd -- "$root"
@@ -93,13 +94,29 @@ mkdir -p -- "$stage/lib" "$evidence/private_elf"
 cp -- "$exe" "$stage/gaseq-smoke"
 sha256sum "$exe" "$CARGO_TARGET_DIR/debug/gaseq-smoke" "$stage/gaseq-smoke" > "$evidence/exe_hashes.txt"
 
+stage_private_so() {
+    local soname=$1
+    local src=$2
+    [[ $soname =~ ^[a-zA-Z0-9_.+-]+$ ]]
+    local dest="$stage/lib/$soname"
+    [[ ! -e "$dest" ]]
+    sha256sum "$src" >> "$evidence/private_elf_original_hashes.txt"
+    cp -L -- "$src" "$dest"
+    if [[ $(patchelf --print-rpath "$dest") != '$ORIGIN' ]]; then
+        patchelf --set-rpath '$ORIGIN' "$dest"
+    fi
+    readelf -h -d --version-info "$dest" > "$evidence/private_elf/$soname.txt"
+    grep -F '(RUNPATH)' "$evidence/private_elf/$soname.txt" | grep -F '[$ORIGIN]'
+    sha256sum "$dest" >> "$evidence/private_elf_staged_hashes.txt"
+}
+
 # SDK paths are used only for discovering the trusted ELF closure.
 LD_LIBRARY_PATH="$CANTERA_PREFIX/lib" ldd "$exe" > "$evidence/development_ldd.txt"
 if grep -F 'not found' "$evidence/development_ldd.txt"; then exit 1; fi
 while read -r soname arrow path _; do
     [[ $arrow == '=>' ]] || continue
     case "$soname" in
-        libc.so.*|libdl.so.*|libm.so.*|libpthread.so.*|librt.so.*|libresolv.so.*|libutil.so.*|libstdc++.so.*|libgcc_s.so.*)
+        libc.so.*|libdl.so.*|libm.so.*|libpthread.so.*|librt.so.*|libresolv.so.*|libutil.so.*)
             continue ;;
     esac
     case "$path" in
@@ -107,31 +124,49 @@ while read -r soname arrow path _; do
         /lib/*|/lib64/*|/usr/lib/*|/usr/lib64/*) continue ;;
         *) echo "Untrusted library resolution: $path" >&2; exit 1 ;;
     esac
-    [[ $soname =~ ^[a-zA-Z0-9_.+-]+$ ]]
-    sha256sum "$path" >> "$evidence/private_elf_original_hashes.txt"
-    dest="$stage/lib/$soname"
-    [[ ! -e "$dest" ]]
-    cp -L -- "$path" "$dest"
-    if [[ $(patchelf --print-rpath "$dest") != '$ORIGIN' ]]; then
-        patchelf --set-rpath '$ORIGIN' "$dest"
-    fi
-    readelf -h -d --version-info "$dest" > "$evidence/private_elf/$soname.txt"
-    grep -F '(RUNPATH)' "$evidence/private_elf/$soname.txt" | grep -F '[$ORIGIN]'
-    sha256sum "$dest" >> "$evidence/private_elf_staged_hashes.txt"
+    stage_private_so "$soname" "$path"
 done < "$evidence/development_ldd.txt"
+# ldd deduplicates symlink aliases (e.g. libblas.so.3 -> libopenblasp-r0.3.34.so
+# sharing the same inode as liblapack.so.3), so ensure required conda runtime
+# libraries are always staged from $CANTERA_PREFIX/lib/.
+for req in libstdc++.so.6 libgcc_s.so.1 libblas.so.3; do
+    if [[ ! -e "$stage/lib/$req" ]]; then
+        if [[ ! -e "$CANTERA_PREFIX/lib/$req" ]]; then
+            echo "Required private library missing in CANTERA_PREFIX/lib: $req" >&2
+            exit 1
+        fi
+        stage_private_so "$req" "$CANTERA_PREFIX/lib/$req"
+    fi
+done
 compgen -G "$stage/lib/libcantera.so*" > /dev/null
+for req in libstdc++.so.6 libgcc_s.so.1 libblas.so.3; do
+    [[ -f "$stage/lib/$req" ]]
+done
 
+prefix_real=$CANTERA_PREFIX
 unset CANTERA_PREFIX CONDA_PREFIX CANTERA_DATA LD_LIBRARY_PATH LD_PRELOAD
 loader_path=/usr/bin:/bin
 env -i PATH="$loader_path" /usr/bin/ldd "$stage/gaseq-smoke" > "$evidence/staged_ldd.txt"
 if grep -F 'not found' "$evidence/staged_ldd.txt"; then exit 1; fi
-grep -F "$stage/lib/libcantera.so" "$evidence/staged_ldd.txt"
 if grep -F "$prefix/" "$evidence/staged_ldd.txt"; then exit 1; fi
-set +e
+if grep -F "$prefix_real/" "$evidence/staged_ldd.txt"; then exit 1; fi
+grep -F "=> $stage/lib/libcantera.so" "$evidence/staged_ldd.txt"
+for req in libstdc++.so.6 libgcc_s.so.1 libblas.so.3; do
+    grep -F "=> $stage/lib/$req " "$evidence/staged_ldd.txt"
+done
+if grep -F '/lib/x86_64-linux-gnu/libblas.so.3' "$evidence/staged_ldd.txt"; then
+    echo 'Unexpected system libblas.so.3 resolution' >&2
+    exit 1
+fi
+if grep -F '/lib/x86_64-linux-gnu/libstdc++.so.6' "$evidence/staged_ldd.txt"; then
+    echo 'Unexpected system libstdc++.so.6 resolution' >&2
+    exit 1
+fi
+set +x +e
 (cd -- "$stage" && env -i PATH="$loader_path" ./gaseq-smoke) \
     > "$evidence/offline_smoke.stdout.json" 2> "$evidence/offline_smoke.stderr.log"
 smoke_code=$?
-set -e
+set -e -x
 echo "$smoke_code" > "$evidence/offline_smoke.exit"
 [[ $smoke_code == 0 && ! -s "$evidence/offline_smoke.stderr.log" ]]
 python3 -B - "$evidence/offline_smoke.stdout.json" <<'PY'

@@ -1,0 +1,362 @@
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.2.0
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[DEBUG:ext\vcvars.bat] Found potential v145 version file: 'Microsoft.VCToolsVersion.VC.14.50.18.0.txt'
+[DEBUG:ext\vcvars.bat] Testing v145 version file: 'Microsoft.VCToolsVersion.VC.14.50.18.0.txt'
+[vcvarsall.bat] Environment initialized for: 'x64'
+    Blocking waiting for file lock on package cache
+    Updating crates.io index
+    Blocking waiting for file lock on package cache
+     Locking 392 packages to latest Rust 1.85 compatible versions
+      Adding android-activity v0.6.1 (available: v0.6.2, requires Rust 1.90.0)
+      Adding calloop v0.14.4 (available: v0.14.5, requires Rust 1.86.0)
+      Adding cc v1.2.57 (available: v1.15.0)
+      Adding cxx v1.0.194 (available: v1.0.198)
+      Adding cxx-build v1.0.194 (available: v1.0.198)
+      Adding cxxbridge-cmd v1.0.194 (available: v1.0.198)
+      Adding cxxbridge-flags v1.0.194 (available: v1.0.198)
+      Adding cxxbridge-macro v1.0.194 (available: v1.0.198)
+      Adding eframe v0.31.1 (available: v0.32.3)
+      Adding egui_extras v0.31.1 (available: v0.32.3)
+      Adding generic-array v0.14.7 (available: v0.14.9)
+      Adding icu_collections v2.1.1 (available: v2.4.0, requires Rust 1.88)
+      Adding icu_locale_core v2.1.1 (available: v2.4.0, requires Rust 1.88)
+      Adding icu_normalizer v2.1.1 (available: v2.4.0, requires Rust 1.88)
+      Adding icu_normalizer_data v2.1.1 (available: v2.4.0, requires Rust 1.88)
+      Adding icu_properties v2.1.2 (available: v2.4.0, requires Rust 1.88)
+      Adding icu_properties_data v2.1.2 (available: v2.4.0, requires Rust 1.88)
+      Adding icu_provider v2.1.1 (available: v2.4.0, requires Rust 1.88)
+      Adding idna_adapter v1.2.1 (available: v1.2.2, requires Rust 1.86)
+      Adding image v0.25.9 (available: v0.25.10, requires Rust 1.88.0)
+      Adding resvg v0.45.1 (available: v0.50.0)
+      Adding wayland-protocols v0.32.12 (available: v0.32.13, requires Rust 1.86)
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+ Downloading crates ...
+  Downloaded ab_glyph v0.2.33
+  Downloaded ab_glyph_rasterizer v0.1.10
+  Downloaded arrayref v0.3.9
+  Downloaded byteorder-lite v0.1.0
+  Downloaded arrayvec v0.7.9
+  Downloaded core_maths v0.1.1
+  Downloaded color_quant v1.1.0
+  Downloaded ecolor v0.31.1
+  Downloaded eframe v0.31.1
+  Downloaded enum-map v2.7.3
+  Downloaded emath v0.31.1
+  Downloaded euclid v0.22.14
+  Downloaded gl_generator v0.14.0
+  Downloaded gif v0.13.3
+  Downloaded gpu-alloc-types v0.3.1
+  Downloaded glutin_egl_sys v0.7.1
+  Downloaded error-code v3.4.0
+  Downloaded hashbrown v0.15.5
+  Downloaded half v2.7.1
+  Downloaded kurbo v0.11.3
+  Downloaded memoffset v0.9.1
+  Downloaded khronos_api v3.1.0
+  Downloaded owned_ttf_parser v0.25.3
+  Downloaded naga v24.0.0
+  Downloaded phf_macros v0.11.3
+  Downloaded pxfm v0.1.30
+  Downloaded rustc-hash v1.1.0
+  Downloaded quick-error v2.0.1
+  Downloaded rustversion v1.0.23
+  Downloaded rustybuzz v0.20.1
+  Downloaded strum v0.26.3
+  Downloaded tiff v0.10.3
+  Downloaded unicase v2.10.0
+  Downloaded tiny-skia v0.11.4
+  Downloaded unicode-bidi-mirroring v0.4.0
+  Downloaded unicode-bidi v0.3.18
+  Downloaded unicode-xid v0.2.6
+  Downloaded usvg v0.45.1
+  Downloaded wgpu-types v24.0.0
+  Downloaded wgpu-hal v24.0.4
+  Downloaded windows-result v0.2.0
+  Downloaded windows-interface v0.58.0
+  Downloaded xmlwriter v0.1.0
+  Downloaded xml-rs v0.8.29
+  Downloaded bytemuck v1.25.2
+  Downloaded ash v0.38.0+1.3.281
+  Downloaded codespan-reporting v0.11.1
+  Downloaded egui-wgpu v0.31.1
+  Downloaded egui v0.31.1
+  Downloaded fax v0.2.7
+  Downloaded enum-map-derive v0.17.0
+  Downloaded fontdb v0.23.0
+  Downloaded glow v0.16.0
+  Downloaded gpu-descriptor v0.3.2
+  Downloaded image v0.25.9
+  Downloaded litrs v1.1.0
+  Downloaded mime_guess2 v2.3.1
+  Downloaded memmap2 v0.9.12
+  Downloaded png v0.18.1
+  Downloaded simplecss v0.2.2
+  Downloaded roxmltree v0.20.0
+  Downloaded strict-num v0.1.1
+  Downloaded static_assertions v1.1.0
+  Downloaded type-map v0.5.1
+  Downloaded pkg-config v0.3.34
+  Downloaded ttf-parser v0.25.1
+  Downloaded jobserver v0.1.36
+  Downloaded wgpu v24.0.5
+  Downloaded windows-implement v0.58.0
+  Downloaded windows-core v0.58.0
+  Downloaded zune-core v0.4.12
+  Downloaded zerocopy-derive v0.8.66
+  Downloaded data-url v0.3.2
+  Downloaded cfg_aliases v0.2.2
+  Downloaded unicode-width v0.1.14
+  Downloaded egui_glow v0.31.1
+  Downloaded egui_extras v0.31.1
+  Downloaded glutin_wgl_sys v0.6.1
+  Downloaded glutin-winit v0.5.0
+  Downloaded imagesize v0.13.0
+  Downloaded khronos-egl v6.0.0
+  Downloaded pico-args v0.5.0
+  Downloaded profiling v1.0.18
+  Downloaded slotmap v1.1.1
+  Downloaded strum_macros v0.26.4
+  Downloaded unicode-ccc v0.4.0
+  Downloaded unicode-properties v0.1.5
+  Downloaded webbrowser v1.2.8
+  Downloaded winit v0.30.13
+  Downloaded arboard v3.7.0
+  Downloaded cursor-icon v1.2.0
+  Downloaded epaint v0.31.1
+  Downloaded windows v0.58.0
+  Downloaded gpu-descriptor-types v0.2.0
+  Downloaded foldhash v0.1.5
+  Downloaded hexf-parse v0.2.1
+  Downloaded image-webp v0.2.5
+  Downloaded resvg v0.45.1
+  Downloaded rgb v0.8.53
+  Downloaded tinyvec v1.13.3
+  Downloaded unicode-script v0.5.9
+  Downloaded wgpu-core v24.0.5
+  Downloaded clipboard-win v5.5.0
+  Downloaded document-features v0.2.12
+  Downloaded windows-sys v0.52.0
+  Downloaded gpu-alloc v0.6.2
+  Downloaded moxcms v0.7.11
+  Downloaded spirv v0.3.0+sdk-1.3.268.0
+  Downloaded nohash-hasher v0.2.0
+  Downloaded unicode-vo v0.1.0
+  Downloaded web-time v1.1.0
+  Downloaded bytemuck_derive v1.12.1
+  Downloaded egui-winit v0.31.1
+  Downloaded libm v0.2.16
+  Downloaded weezl v0.1.12
+  Downloaded ordered-float v4.6.0
+  Downloaded windows-strings v0.1.0
+  Downloaded renderdoc-sys v1.1.0
+  Downloaded winapi v0.3.9
+  Downloaded zune-jpeg v0.4.21
+  Downloaded tiny-skia-path v0.11.4
+  Downloaded glutin v0.32.3
+  Downloaded libloading v0.8.9
+  Downloaded smol_str v0.2.2
+  Downloaded svgtypes v0.15.3
+  Downloaded ahash v0.8.17
+  Downloaded float-cmp v0.9.0
+  Downloaded epaint_default_fonts v0.31.1
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling version_check v0.9.5
+   Compiling cfg-if v1.0.5
+   Compiling windows-link v0.2.1
+   Compiling smallvec v1.16.7
+   Compiling stable_deref_trait v1.2.1
+   Compiling libm v0.2.16
+   Compiling bitflags v2.13.2
+   Compiling log v0.4.35
+   Compiling simd-adler32 v0.3.10
+   Compiling adler2 v2.0.1
+   Compiling khronos_api v3.1.0
+   Compiling autocfg v1.5.2
+   Compiling crc32fast v1.5.6
+   Compiling windows_x86_64_msvc v0.52.6
+   Compiling find-msvc-tools v0.1.18
+   Compiling cfg_aliases v0.2.2
+   Compiling shlex v1.3.0
+   Compiling cc v1.2.57
+   Compiling syn v3.0.10
+   Compiling core_maths v0.1.1
+   Compiling miniz_oxide v0.9.1
+   Compiling ttf-parser v0.25.1
+   Compiling xml-rs v0.8.29
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling flate2 v1.1.11
+   Compiling gl_generator v0.14.0
+   Compiling syn v2.0.119
+   Compiling synstructure v0.14.0
+   Compiling generic-array v0.14.7
+   Compiling zerocopy v0.8.66
+   Compiling once_cell v1.21.4
+   Compiling icu_normalizer_data v2.1.1
+   Compiling parking_lot_core v0.9.12
+   Compiling icu_properties_data v2.1.2
+   Compiling siphasher v1.0.5
+   Compiling zerofrom-derive v0.1.8
+   Compiling bytemuck_derive v1.12.1
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling bytemuck v1.25.2
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling windows-targets v0.52.6
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling zerotrie v0.2.5
+   Compiling ahash v0.8.17
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling scopeguard v1.2.0
+   Compiling typenum v1.20.1
+   Compiling icu_locale_core v2.1.1
+   Compiling icu_collections v2.1.1
+   Compiling lock_api v0.4.14
+   Compiling emath v0.31.1
+   Compiling icu_provider v2.1.1
+   Compiling owned_ttf_parser v0.25.3
+   Compiling num-traits v0.2.19
+   Compiling windows-sys v0.61.2
+   Compiling zmij v1.0.23
+   Compiling hashbrown v0.17.2
+   Compiling equivalent v1.0.3
+   Compiling ab_glyph_rasterizer v0.1.10
+   Compiling indexmap v2.15.0
+   Compiling ab_glyph v0.2.33
+   Compiling winapi-util v0.1.11
+   Compiling parking_lot v0.12.5
+   Compiling icu_normalizer v2.1.1
+   Compiling icu_properties v2.1.2
+   Compiling ecolor v0.31.1
+   Compiling windows-sys v0.52.0
+   Compiling link-cplusplus v1.0.12
+   Compiling utf_types v1.0.0
+   Compiling scratch v1.0.9
+   Compiling epaint_default_fonts v0.31.1
+   Compiling unicase v2.10.0
+   Compiling profiling v1.0.18
+   Compiling byteorder-lite v0.1.0
+   Compiling serde_json v1.0.157
+   Compiling serde_core v1.0.230
+   Compiling nohash-hasher v0.2.0
+   Compiling epaint v0.31.1
+   Compiling phf_shared v0.11.3
+   Compiling idna_adapter v1.2.1
+   Compiling utf8_iter v1.1.0
+   Compiling termcolor v1.4.1
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling glutin_egl_sys v0.7.1
+   Compiling glutin_wgl_sys v0.6.1
+   Compiling winit v0.30.13
+   Compiling slotmap v1.1.1
+   Compiling memchr v2.8.4
+   Compiling raw-window-handle v0.6.2
+   Compiling pin-project-lite v0.2.19
+   Compiling tracing-core v0.1.37
+   Compiling unicode-width v0.2.3
+   Compiling arrayvec v0.7.9
+   Compiling cxxbridge-flags v1.0.194
+   Compiling percent-encoding v2.3.2
+   Compiling itoa v1.0.19
+   Compiling pxfm v0.1.30
+   Compiling float-cmp v0.9.0
+   Compiling form_urlencoded v1.2.3
+   Compiling cxx v1.0.194
+   Compiling strict-num v0.1.1
+   Compiling tracing v0.1.45
+   Compiling codespan-reporting v0.13.1
+   Compiling digest v0.10.7
+   Compiling idna v1.1.0
+   Compiling egui v0.31.1
+   Compiling phf v0.11.3
+   Compiling png v0.18.1
+   Compiling glutin v0.32.3
+   Compiling memoffset v0.9.1
+   Compiling moxcms v0.7.11
+   Compiling cpufeatures v0.2.17
+   Compiling serde v1.0.230
+   Compiling unicode-segmentation v1.14.0
+   Compiling error-code v3.4.0
+   Compiling dpi v0.1.2
+   Compiling arrayref v0.3.9
+   Compiling cursor-icon v1.2.0
+   Compiling smol_str v0.2.2
+   Compiling tiny-skia-path v0.11.4
+   Compiling clipboard-win v5.5.0
+   Compiling sha2 v0.10.9
+   Compiling mime_guess2 v2.3.1
+   Compiling url v2.5.9
+   Compiling cxx-build v1.0.194
+   Compiling image v0.25.9
+   Compiling kurbo v0.11.3
+   Compiling serde_derive v1.0.230
+   Compiling glutin-winit v0.5.0
+   Compiling libloading v0.8.9
+   Compiling bitflags v1.3.2
+   Compiling memmap2 v0.9.12
+   Compiling unicode-bidi-mirroring v0.4.0
+   Compiling unicode-properties v0.1.5
+   Compiling unicode-script v0.5.9
+   Compiling winapi v0.3.9
+   Compiling tinyvec v1.13.3
+   Compiling unicode-ccc v0.4.0
+   Compiling rustybuzz v0.20.1
+   Compiling fontdb v0.23.0
+   Compiling arboard v3.7.0
+   Compiling png v0.17.16
+   Compiling gaseq-backend-cantera v0.1.0 (E:\gaseq-rust\gaseq-rs\crates\gaseq-backend-cantera)
+   Compiling svgtypes v0.15.3
+   Compiling webbrowser v1.2.8
+   Compiling cxxbridge-macro v1.0.194
+   Compiling enum-map-derive v0.17.0
+   Compiling simplecss v0.2.2
+   Compiling foldhash v0.2.0
+   Compiling quick-error v2.0.1
+   Compiling web-time v1.1.0
+   Compiling zune-core v0.4.12
+   Compiling unicode-bidi v0.3.18
+   Compiling pico-args v0.5.0
+   Compiling xmlwriter v0.1.0
+   Compiling base64 v0.22.1
+   Compiling roxmltree v0.20.0
+   Compiling unicode-vo v0.1.0
+   Compiling glow v0.16.0
+   Compiling mime v0.3.18
+   Compiling data-url v0.3.2
+   Compiling color_quant v1.1.0
+   Compiling litrs v1.1.0
+   Compiling weezl v0.1.12
+   Compiling imagesize v0.13.0
+   Compiling document-features v0.2.12
+   Compiling usvg v0.45.1
+   Compiling gif v0.13.3
+   Compiling egui_glow v0.31.1
+   Compiling zune-jpeg v0.4.21
+   Compiling egui-winit v0.31.1
+   Compiling image-webp v0.2.5
+   Compiling enum-map v2.7.3
+   Compiling tiny-skia v0.11.4
+   Compiling windows-sys v0.59.0
+   Compiling rgb v0.8.53
+   Compiling gaseq-domain v0.1.0 (E:\gaseq-rust\gaseq-rs\crates\gaseq-domain)
+   Compiling static_assertions v1.1.0
+   Compiling resvg v0.45.1
+   Compiling eframe v0.31.1
+   Compiling egui_extras v0.31.1
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/include/cantera/base/config.h SHA-256 d118719b58a25bab04b1e802538fedc2dcad4b8126644d81a0cd522ea49a2872
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/lib/cantera_shared.lib SHA-256 8c7ba0afde8215bf8e941607de86b8faffd1e2b7d5797aaf0ba2c27c976f5111
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/bin/cantera_shared.dll SHA-256 011f0ba896e0ad976ae25e8f70493e95f376c6bd1aa7662712f567b332005a96
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK \\?\E:\gaseq-rust\envs\ct32-win target=x86_64-pc-windows-msvc, config=ct32-prod, compiler="E:\\Program Files\\VSC\\VC\\Tools\\MSVC\\14.50.35717\\bin\\HostX64\\x64\\cl.exe"
+   Compiling egui-spike v0.1.0 (E:\gaseq-rust\gaseq-rs\spikes\w2_ui\egui_app)
+    Finished `dev` profile [unoptimized] target(s) in 5m 34s

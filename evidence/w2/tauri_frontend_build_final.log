@@ -1,0 +1,4 @@
+
+> build
+> tsc && node build-web.cjs
+

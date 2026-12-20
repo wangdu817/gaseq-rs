@@ -1,0 +1,1505 @@
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v conda
+/home/wd/anaconda3/bin/conda
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v cargo
+/home/wd/gaseq-rs-w1/.cargo/bin/cargo
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v rustc
+/home/wd/gaseq-rs-w1/.cargo/bin/rustc
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v gcc
+/usr/bin/gcc
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v g++
+/usr/bin/g++
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v readelf
+/usr/bin/readelf
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v ldd
+/usr/bin/ldd
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v patchelf
+/home/wd/gaseq-rs-w1/tools/bin/patchelf
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v sha256sum
+/usr/bin/sha256sum
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v python3
+/home/wd/anaconda3/bin/python3
++ unset CONDA_PREFIX CANTERA_PREFIX CANTERA_DATA LD_LIBRARY_PATH LD_PRELOAD CARGO_ENCODED_RUSTFLAGS RUSTFLAGS
++ export CONDA_SUBDIR=linux-64 CONDA_REGISTER_ENVS=false CONDA_NUMBER_CHANNEL_NOTICES=0
++ CONDA_SUBDIR=linux-64
++ CONDA_REGISTER_ENVS=false
++ CONDA_NUMBER_CHANNEL_NOTICES=0
++ export CONDA_PKGS_DIRS=/home/wd/gaseq-rs-w1/envs/ct32-linux.w1-package-cache
++ CONDA_PKGS_DIRS=/home/wd/gaseq-rs-w1/envs/ct32-linux.w1-package-cache
++ export CARGO_TARGET_DIR=/home/wd/gaseq-rs-w1/evidence-linux-v2/target
++ CARGO_TARGET_DIR=/home/wd/gaseq-rs-w1/evidence-linux-v2/target
++ export CC=gcc CXX=g++
++ CC=gcc
++ CXX=g++
++ uname -a
+Linux wd-virtual-machine 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC  x86_64 x86_64 x86_64 GNU/Linux
++ cat /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
++ rustc -Vv
+rustc 1.85.0 (4d91de4e4 2025-02-17)
+binary: rustc
+commit-hash: 4d91de4e48198da2e33413efdcd9cd2cc0c46688
+commit-date: 2025-02-17
+host: x86_64-unknown-linux-gnu
+release: 1.85.0
+LLVM version: 19.1.7
++ cargo -V
+cargo 1.85.0 (d73d2caf9 2024-12-31)
++ gcc --version
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
++ ldd --version
+ldd (Ubuntu GLIBC 2.35-0ubuntu3.19) 2.35
+Copyright (C) 2022 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+Written by Roland McGrath and Ulrich Drepper.
++ cargo fetch --locked
++ cargo test --locked --offline -p gaseq-domain -p gaseq-app -p gaseq-view-model
+   Compiling gaseq-domain v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-domain)
+   Compiling gaseq-app v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-app)
+   Compiling gaseq-view-model v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-view-model)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.92s
+     Running unittests src/lib.rs (/home/wd/gaseq-rs-w1/evidence-linux-v2/target/debug/deps/gaseq_app-66ac3a955d25255c)
+
+running 1 test
+test tests::injected_backend_preserves_typed_error_and_stops_before_prepare ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/wd/gaseq-rs-w1/evidence-linux-v2/target/debug/deps/gaseq_domain-73c82a12d2949044)
+
+running 2 tests
+test tests::si_conversion_rejects_overflow_and_non_finite_inputs ... ok
+test tests::element_whitelist_is_case_sensitive ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/wd/gaseq-rs-w1/evidence-linux-v2/target/debug/deps/gaseq_view_model-1b3267ec5539c2d4)
+
+running 2 tests
+test tests::pressure_round_trip_preserves_value ... ok
+test tests::temperature_format_and_invalid_input ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests gaseq_app
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests gaseq_domain
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests gaseq_view_model
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
++ [[ ! -e /home/wd/gaseq-rs-w1/envs/ct32-linux ]]
++ python3 -B - /home/wd/gaseq-rs-w1/envs/ct32-linux /home/wd/gaseq-rs-w1/envs/ct32-linux.w1-package-cache /home/wd/gaseq-rs-w1/evidence-linux-v2
++ export CANTERA_PREFIX
+++ realpath -- /home/wd/gaseq-rs-w1/envs/ct32-linux
++ CANTERA_PREFIX=/home/wd/gaseq-rs-w1/envs/ct32-linux
++ sdk_so=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libcantera.so
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libcantera.so
++ sha256sum /home/wd/gaseq-rs-w1/repo/Cargo.lock /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/base/config.h /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libcantera.so
++ cargo build --locked --offline -p gaseq-shell --bin gaseq-smoke
+   Compiling shlex v1.3.0
+   Compiling find-msvc-tools v0.1.18
+   Compiling proc-macro2 v1.0.107
+   Compiling version_check v0.9.5
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling typenum v1.20.1
+   Compiling hashbrown v0.17.2
+   Compiling equivalent v1.0.3
+   Compiling zmij v1.0.23
+   Compiling cc v1.2.57
+   Compiling serde_core v1.0.230
+   Compiling generic-array v0.14.7
+   Compiling scratch v1.0.9
+   Compiling serde_json v1.0.157
+   Compiling unicode-width v0.2.3
+   Compiling termcolor v1.4.1
+   Compiling cxxbridge-flags v1.0.194
+   Compiling indexmap v2.15.0
+   Compiling memchr v2.8.4
+   Compiling codespan-reporting v0.13.1
+   Compiling syn v2.0.119
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.5
+   Compiling itoa v1.0.19
+   Compiling foldhash v0.2.0
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling link-cplusplus v1.0.12
+   Compiling cxx v1.0.194
+   Compiling sha2 v0.10.9
+   Compiling cxx-build v1.0.194
+   Compiling cxxbridge-macro v1.0.194
+   Compiling gaseq-backend-cantera v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-backend-cantera)
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK include/cantera/base/config.h SHA-256 81a4e67de6ce3abbaabac747e7ab16b17b93e899dc0992e88102a4c45c4d7d21
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK lib/libcantera.so.3.2.0 SHA-256 c2e23ccb87e7579d64d8f1c91a21984fdfb1526a6228662ecf308dadde7f32cf
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK /home/wd/gaseq-rs-w1/envs/ct32-linux target=x86_64-unknown-linux-gnu, config=ct32-prod, compiler="g++"
+warning: gaseq-backend-cantera@0.1.0: In file included from /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:14,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/ct_compat.hpp:5,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/smoke.cpp:2:
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h: In member function 'virtual void Cantera::Phase::setPressure(double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h:683:37: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   683 |     virtual void setPressure(double p) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h: In member function 'virtual void Cantera::Phase::setElectronTemperature(double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h:701:48: warning: unused parameter 'etemp' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   701 |     virtual void setElectronTemperature(double etemp) {
+warning: gaseq-backend-cantera@0.1.0:       |                                         ~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: In file included from /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/MultiSpeciesThermo.h:13,
+warning: gaseq-backend-cantera@0.1.0:                  from /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:15,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/ct_compat.hpp:5,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/smoke.cpp:2:
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/SpeciesThermoInterpType.h: In member function 'virtual void Cantera::SpeciesThermoInterpType::validate(const string&)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/SpeciesThermoInterpType.h:159:41: warning: unused parameter 'name' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   159 |     virtual void validate(const string& name) {}
+warning: gaseq-backend-cantera@0.1.0:       |                           ~~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: In file included from cpp/ct_compat.hpp:5,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/smoke.cpp:2:
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getActivityConcentrations(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:740:52: warning: unused parameter 'c' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   740 |     virtual void getActivityConcentrations(double* c) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                            ~~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual double Cantera::ThermoPhase::standardConcentration(size_t) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:762:49: warning: unused parameter 'k' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   762 |     virtual double standardConcentration(size_t k=0) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getChemPotentials(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:821:44: warning: unused parameter 'mu' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   821 |     virtual void getChemPotentials(double* mu) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                    ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarEnthalpies(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:848:52: warning: unused parameter 'hbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   848 |     virtual void getPartialMolarEnthalpies(double* hbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                            ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarEntropies(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:859:51: warning: unused parameter 'sbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   859 |     virtual void getPartialMolarEntropies(double* sbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                           ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarIntEnergies(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:870:53: warning: unused parameter 'ubar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   870 |     virtual void getPartialMolarIntEnergies(double* ubar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                             ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarCp(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:882:44: warning: unused parameter 'cpbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   882 |     virtual void getPartialMolarCp(double* cpbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                    ~~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarVolumes(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:893:49: warning: unused parameter 'vbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   893 |     virtual void getPartialMolarVolumes(double* vbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                         ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getStandardChemPotentials(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:912:52: warning: unused parameter 'mu' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   912 |     virtual void getStandardChemPotentials(double* mu) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                            ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEnthalpy_RT(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:923:41: warning: unused parameter 'hrt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   923 |     virtual void getEnthalpy_RT(double* hrt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                 ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEntropy_R(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:934:39: warning: unused parameter 'sr' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   934 |     virtual void getEntropy_R(double* sr) const {
+warning: gaseq-backend-cantera@0.1.0:       |                               ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getGibbs_RT(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:945:38: warning: unused parameter 'grt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   945 |     virtual void getGibbs_RT(double* grt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPureGibbs(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:959:39: warning: unused parameter 'gpure' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   959 |     virtual void getPureGibbs(double* gpure) const {
+warning: gaseq-backend-cantera@0.1.0:       |                               ~~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getIntEnergy_RT(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:970:42: warning: unused parameter 'urt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   970 |     virtual void getIntEnergy_RT(double* urt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                  ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getCp_R(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:982:34: warning: unused parameter 'cpr' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   982 |     virtual void getCp_R(double* cpr) const {
+warning: gaseq-backend-cantera@0.1.0:       |                          ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getStandardVolumes(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:995:45: warning: unused parameter 'vol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   995 |     virtual void getStandardVolumes(double* vol) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                     ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEnthalpy_RT_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1011:45: warning: unused parameter 'hrt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1011 |     virtual void getEnthalpy_RT_ref(double* hrt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                     ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getGibbs_RT_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1023:42: warning: unused parameter 'grt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1023 |     virtual void getGibbs_RT_ref(double* grt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                  ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getGibbs_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1035:39: warning: unused parameter 'g' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1035 |     virtual void getGibbs_ref(double* g) const {
+warning: gaseq-backend-cantera@0.1.0:       |                               ~~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEntropy_R_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1047:43: warning: unused parameter 'er' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1047 |     virtual void getEntropy_R_ref(double* er) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getIntEnergy_RT_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1059:46: warning: unused parameter 'urt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1059 |     virtual void getIntEnergy_RT_ref(double* urt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                      ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getCp_R_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1072:38: warning: unused parameter 'cprt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1072 |     virtual void getCp_R_ref(double* cprt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getStandardVolumes_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1085:49: warning: unused parameter 'vol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1085 |     virtual void getStandardVolumes_ref(double* vol) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                         ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_ST(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1290:37: warning: unused parameter 's' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1290 |     virtual void setState_ST(double s, double t, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1290:47: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1290 |     virtual void setState_ST(double s, double t, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1290:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1290 |     virtual void setState_ST(double s, double t, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_TV(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1307:37: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1307 |     virtual void setState_TV(double t, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1307:47: warning: unused parameter 'v' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1307 |     virtual void setState_TV(double t, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1307:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1307 |     virtual void setState_TV(double t, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_PV(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1324:37: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1324 |     virtual void setState_PV(double p, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1324:47: warning: unused parameter 'v' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1324 |     virtual void setState_PV(double p, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1324:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1324 |     virtual void setState_PV(double p, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_UP(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1341:37: warning: unused parameter 'u' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1341 |     virtual void setState_UP(double u, double p, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1341:47: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1341 |     virtual void setState_UP(double u, double p, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1341:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1341 |     virtual void setState_UP(double u, double p, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_VH(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1358:37: warning: unused parameter 'v' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1358 |     virtual void setState_VH(double v, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1358:47: warning: unused parameter 'h' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1358 |     virtual void setState_VH(double v, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1358:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1358 |     virtual void setState_VH(double v, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_TH(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1375:37: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1375 |     virtual void setState_TH(double t, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1375:47: warning: unused parameter 'h' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1375 |     virtual void setState_TH(double t, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1375:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1375 |     virtual void setState_TH(double t, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_SH(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1392:37: warning: unused parameter 's' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1392 |     virtual void setState_SH(double s, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1392:47: warning: unused parameter 'h' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1392 |     virtual void setState_SH(double s, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1392:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1392 |     virtual void setState_SH(double s, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_DP(double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1411:37: warning: unused parameter 'rho' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1411 |     virtual void setState_DP(double rho, double p) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1411:49: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1411 |     virtual void setState_DP(double rho, double p) {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setToEquilState(const double*)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1739:48: warning: unused parameter 'mu_RT' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1739 |     virtual void setToEquilState(const double* mu_RT) {
+warning: gaseq-backend-cantera@0.1.0:       |                                  ~~~~~~~~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual double Cantera::ThermoPhase::satTemperature(double) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1793:42: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1793 |     virtual double satTemperature(double p) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual double Cantera::ThermoPhase::satPressure(double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1801:39: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1801 |     virtual double satPressure(double t) {
+warning: gaseq-backend-cantera@0.1.0:       |                                ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_Tsat(double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1815:39: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1815 |     virtual void setState_Tsat(double t, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1815:49: warning: unused parameter 'x' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1815 |     virtual void setState_Tsat(double t, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_Psat(double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1824:39: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1824 |     virtual void setState_Psat(double p, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1824:49: warning: unused parameter 'x' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1824 |     virtual void setState_Psat(double p, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getSpeciesParameters(const string&, Cantera::AnyMap&) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1916:53: warning: unused parameter 'name' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1916 |     virtual void getSpeciesParameters(const string& name, AnyMap& speciesNode) const {}
+warning: gaseq-backend-cantera@0.1.0:       |                                       ~~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1916:67: warning: unused parameter 'speciesNode' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1916 |     virtual void getSpeciesParameters(const string& name, AnyMap& speciesNode) const {}
+warning: gaseq-backend-cantera@0.1.0:       |                                                           ~~~~~~~~^~~~~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getdlnActCoeffds(double, const double*, double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1946:48: warning: unused parameter 'dTds' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1946 |     virtual void getdlnActCoeffds(const double dTds, const double* const dXds,
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1946:74: warning: unused parameter 'dXds' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1946 |     virtual void getdlnActCoeffds(const double dTds, const double* const dXds,
+warning: gaseq-backend-cantera@0.1.0:       |                                                      ~~~~~~~~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1947:43: warning: unused parameter 'dlnActCoeffds' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1947 |                                   double* dlnActCoeffds) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~~^~~~~~~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getdlnActCoeffdlnX_diag(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1966:50: warning: unused parameter 'dlnActCoeffdlnX_diag' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1966 |     virtual void getdlnActCoeffdlnX_diag(double* dlnActCoeffdlnX_diag) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getdlnActCoeffdlnN_diag(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1986:50: warning: unused parameter 'dlnActCoeffdlnN_diag' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1986 |     virtual void getdlnActCoeffdlnN_diag(double* dlnActCoeffdlnN_diag) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+   Compiling gaseq-shell v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-shell)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 15.40s
++ cargo build --locked --offline -p gaseq-shell --bin gaseq-smoke --release
+   Compiling find-msvc-tools v0.1.18
+   Compiling shlex v1.3.0
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling zmij v1.0.23
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling typenum v1.20.1
+   Compiling cc v1.2.57
+   Compiling serde_json v1.0.157
+   Compiling hashbrown v0.17.2
+   Compiling equivalent v1.0.3
+   Compiling scratch v1.0.9
+   Compiling generic-array v0.14.7
+   Compiling unicode-width v0.2.3
+   Compiling cxxbridge-flags v1.0.194
+   Compiling termcolor v1.4.1
+   Compiling cpufeatures v0.2.17
+   Compiling memchr v2.8.4
+   Compiling codespan-reporting v0.13.1
+   Compiling cfg-if v1.0.5
+   Compiling itoa v1.0.19
+   Compiling indexmap v2.15.0
+   Compiling syn v2.0.119
+   Compiling gaseq-domain v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-domain)
+   Compiling foldhash v0.2.0
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling link-cplusplus v1.0.12
+   Compiling cxx v1.0.194
+   Compiling sha2 v0.10.9
+   Compiling gaseq-app v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-app)
+   Compiling gaseq-view-model v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-view-model)
+   Compiling cxx-build v1.0.194
+   Compiling cxxbridge-macro v1.0.194
+   Compiling gaseq-backend-cantera v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-backend-cantera)
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK include/cantera/base/config.h SHA-256 81a4e67de6ce3abbaabac747e7ab16b17b93e899dc0992e88102a4c45c4d7d21
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK lib/libcantera.so.3.2.0 SHA-256 c2e23ccb87e7579d64d8f1c91a21984fdfb1526a6228662ecf308dadde7f32cf
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK /home/wd/gaseq-rs-w1/envs/ct32-linux target=x86_64-unknown-linux-gnu, config=ct32-prod, compiler="g++"
+warning: gaseq-backend-cantera@0.1.0: In file included from /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:14,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/ct_compat.hpp:5,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/smoke.cpp:2:
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h: In member function 'virtual void Cantera::Phase::setPressure(double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h:683:37: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   683 |     virtual void setPressure(double p) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h: In member function 'virtual void Cantera::Phase::setElectronTemperature(double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h:701:48: warning: unused parameter 'etemp' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   701 |     virtual void setElectronTemperature(double etemp) {
+warning: gaseq-backend-cantera@0.1.0:       |                                         ~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: In file included from /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/MultiSpeciesThermo.h:13,
+warning: gaseq-backend-cantera@0.1.0:                  from /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:15,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/ct_compat.hpp:5,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/smoke.cpp:2:
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/SpeciesThermoInterpType.h: In member function 'virtual void Cantera::SpeciesThermoInterpType::validate(const string&)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/SpeciesThermoInterpType.h:159:41: warning: unused parameter 'name' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   159 |     virtual void validate(const string& name) {}
+warning: gaseq-backend-cantera@0.1.0:       |                           ~~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: In file included from cpp/ct_compat.hpp:5,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/smoke.cpp:2:
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getActivityConcentrations(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:740:52: warning: unused parameter 'c' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   740 |     virtual void getActivityConcentrations(double* c) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                            ~~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual double Cantera::ThermoPhase::standardConcentration(size_t) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:762:49: warning: unused parameter 'k' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   762 |     virtual double standardConcentration(size_t k=0) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getChemPotentials(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:821:44: warning: unused parameter 'mu' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   821 |     virtual void getChemPotentials(double* mu) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                    ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarEnthalpies(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:848:52: warning: unused parameter 'hbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   848 |     virtual void getPartialMolarEnthalpies(double* hbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                            ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarEntropies(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:859:51: warning: unused parameter 'sbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   859 |     virtual void getPartialMolarEntropies(double* sbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                           ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarIntEnergies(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:870:53: warning: unused parameter 'ubar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   870 |     virtual void getPartialMolarIntEnergies(double* ubar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                             ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarCp(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:882:44: warning: unused parameter 'cpbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   882 |     virtual void getPartialMolarCp(double* cpbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                    ~~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarVolumes(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:893:49: warning: unused parameter 'vbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   893 |     virtual void getPartialMolarVolumes(double* vbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                         ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getStandardChemPotentials(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:912:52: warning: unused parameter 'mu' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   912 |     virtual void getStandardChemPotentials(double* mu) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                            ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEnthalpy_RT(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:923:41: warning: unused parameter 'hrt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   923 |     virtual void getEnthalpy_RT(double* hrt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                 ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEntropy_R(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:934:39: warning: unused parameter 'sr' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   934 |     virtual void getEntropy_R(double* sr) const {
+warning: gaseq-backend-cantera@0.1.0:       |                               ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getGibbs_RT(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:945:38: warning: unused parameter 'grt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   945 |     virtual void getGibbs_RT(double* grt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPureGibbs(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:959:39: warning: unused parameter 'gpure' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   959 |     virtual void getPureGibbs(double* gpure) const {
+warning: gaseq-backend-cantera@0.1.0:       |                               ~~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getIntEnergy_RT(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:970:42: warning: unused parameter 'urt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   970 |     virtual void getIntEnergy_RT(double* urt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                  ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getCp_R(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:982:34: warning: unused parameter 'cpr' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   982 |     virtual void getCp_R(double* cpr) const {
+warning: gaseq-backend-cantera@0.1.0:       |                          ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getStandardVolumes(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:995:45: warning: unused parameter 'vol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   995 |     virtual void getStandardVolumes(double* vol) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                     ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEnthalpy_RT_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1011:45: warning: unused parameter 'hrt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1011 |     virtual void getEnthalpy_RT_ref(double* hrt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                     ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getGibbs_RT_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1023:42: warning: unused parameter 'grt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1023 |     virtual void getGibbs_RT_ref(double* grt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                  ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getGibbs_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1035:39: warning: unused parameter 'g' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1035 |     virtual void getGibbs_ref(double* g) const {
+warning: gaseq-backend-cantera@0.1.0:       |                               ~~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEntropy_R_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1047:43: warning: unused parameter 'er' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1047 |     virtual void getEntropy_R_ref(double* er) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getIntEnergy_RT_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1059:46: warning: unused parameter 'urt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1059 |     virtual void getIntEnergy_RT_ref(double* urt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                      ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getCp_R_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1072:38: warning: unused parameter 'cprt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1072 |     virtual void getCp_R_ref(double* cprt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getStandardVolumes_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1085:49: warning: unused parameter 'vol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1085 |     virtual void getStandardVolumes_ref(double* vol) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                         ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_ST(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1290:37: warning: unused parameter 's' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1290 |     virtual void setState_ST(double s, double t, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1290:47: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1290 |     virtual void setState_ST(double s, double t, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1290:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1290 |     virtual void setState_ST(double s, double t, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_TV(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1307:37: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1307 |     virtual void setState_TV(double t, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1307:47: warning: unused parameter 'v' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1307 |     virtual void setState_TV(double t, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1307:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1307 |     virtual void setState_TV(double t, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_PV(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1324:37: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1324 |     virtual void setState_PV(double p, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1324:47: warning: unused parameter 'v' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1324 |     virtual void setState_PV(double p, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1324:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1324 |     virtual void setState_PV(double p, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_UP(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1341:37: warning: unused parameter 'u' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1341 |     virtual void setState_UP(double u, double p, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1341:47: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1341 |     virtual void setState_UP(double u, double p, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1341:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1341 |     virtual void setState_UP(double u, double p, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_VH(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1358:37: warning: unused parameter 'v' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1358 |     virtual void setState_VH(double v, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1358:47: warning: unused parameter 'h' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1358 |     virtual void setState_VH(double v, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1358:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1358 |     virtual void setState_VH(double v, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_TH(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1375:37: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1375 |     virtual void setState_TH(double t, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1375:47: warning: unused parameter 'h' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1375 |     virtual void setState_TH(double t, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1375:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1375 |     virtual void setState_TH(double t, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_SH(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1392:37: warning: unused parameter 's' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1392 |     virtual void setState_SH(double s, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1392:47: warning: unused parameter 'h' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1392 |     virtual void setState_SH(double s, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1392:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1392 |     virtual void setState_SH(double s, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_DP(double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1411:37: warning: unused parameter 'rho' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1411 |     virtual void setState_DP(double rho, double p) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1411:49: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1411 |     virtual void setState_DP(double rho, double p) {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setToEquilState(const double*)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1739:48: warning: unused parameter 'mu_RT' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1739 |     virtual void setToEquilState(const double* mu_RT) {
+warning: gaseq-backend-cantera@0.1.0:       |                                  ~~~~~~~~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual double Cantera::ThermoPhase::satTemperature(double) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1793:42: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1793 |     virtual double satTemperature(double p) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual double Cantera::ThermoPhase::satPressure(double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1801:39: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1801 |     virtual double satPressure(double t) {
+warning: gaseq-backend-cantera@0.1.0:       |                                ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_Tsat(double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1815:39: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1815 |     virtual void setState_Tsat(double t, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1815:49: warning: unused parameter 'x' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1815 |     virtual void setState_Tsat(double t, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_Psat(double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1824:39: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1824 |     virtual void setState_Psat(double p, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1824:49: warning: unused parameter 'x' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1824 |     virtual void setState_Psat(double p, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getSpeciesParameters(const string&, Cantera::AnyMap&) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1916:53: warning: unused parameter 'name' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1916 |     virtual void getSpeciesParameters(const string& name, AnyMap& speciesNode) const {}
+warning: gaseq-backend-cantera@0.1.0:       |                                       ~~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1916:67: warning: unused parameter 'speciesNode' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1916 |     virtual void getSpeciesParameters(const string& name, AnyMap& speciesNode) const {}
+warning: gaseq-backend-cantera@0.1.0:       |                                                           ~~~~~~~~^~~~~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getdlnActCoeffds(double, const double*, double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1946:48: warning: unused parameter 'dTds' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1946 |     virtual void getdlnActCoeffds(const double dTds, const double* const dXds,
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1946:74: warning: unused parameter 'dXds' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1946 |     virtual void getdlnActCoeffds(const double dTds, const double* const dXds,
+warning: gaseq-backend-cantera@0.1.0:       |                                                      ~~~~~~~~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1947:43: warning: unused parameter 'dlnActCoeffds' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1947 |                                   double* dlnActCoeffds) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~~^~~~~~~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getdlnActCoeffdlnX_diag(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1966:50: warning: unused parameter 'dlnActCoeffdlnX_diag' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1966 |     virtual void getdlnActCoeffdlnX_diag(double* dlnActCoeffdlnX_diag) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getdlnActCoeffdlnN_diag(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1986:50: warning: unused parameter 'dlnActCoeffdlnN_diag' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1986 |     virtual void getdlnActCoeffdlnN_diag(double* dlnActCoeffdlnN_diag) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+   Compiling gaseq-shell v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-shell)
+    Finished `release` profile [optimized] target(s) in 17.15s
++ exe=/home/wd/gaseq-rs-w1/evidence-linux-v2/target/release/gaseq-smoke
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/target/release/gaseq-smoke
++ grep -E 'Machine:.*X86-64' /home/wd/gaseq-rs-w1/evidence-linux-v2/release_readelf.txt
+  Machine:                           Advanced Micro Devices X86-64
++ grep -E '\(NEEDED\).*Shared library: \[libcantera\.so([.0-9]+)?\]' /home/wd/gaseq-rs-w1/evidence-linux-v2/release_readelf.txt
+ 0x0000000000000001 (NEEDED)             Shared library: [libcantera.so.3]
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/release_readelf.txt
++ grep -F '[$ORIGIN/lib]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/lib]
++ grep -F '(RPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/release_readelf.txt
++ stage=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging
++ mkdir -p -- /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf
++ cp -- /home/wd/gaseq-rs-w1/evidence-linux-v2/target/release/gaseq-smoke /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/gaseq-smoke
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/target/release/gaseq-smoke /home/wd/gaseq-rs-w1/evidence-linux-v2/target/debug/gaseq-smoke /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/gaseq-smoke
++ LD_LIBRARY_PATH=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib
++ ldd /home/wd/gaseq-rs-w1/evidence-linux-v2/target/release/gaseq-smoke
++ grep -F 'not found' /home/wd/gaseq-rs-w1/evidence-linux-v2/development_ldd.txt
++ read -r soname arrow path _
++ [[ (0x00007fffaa832000) == \=\> ]]
++ continue
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libcantera.so.3 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libcantera.so.3
++ local soname=libcantera.so.3
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libcantera.so.3
++ [[ libcantera.so.3 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcantera.so.3
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcantera.so.3 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libcantera.so.3
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libcantera.so.3 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcantera.so.3
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcantera.so.3
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcantera.so.3
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcantera.so.3
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libcantera.so.3.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcantera.so.3
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libstdc++.so.6 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libstdc++.so.6
++ local soname=libstdc++.so.6
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libstdc++.so.6
++ [[ libstdc++.so.6 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libstdc++.so.6
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libstdc++.so.6 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libstdc++.so.6
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libstdc++.so.6 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libstdc++.so.6
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libstdc++.so.6
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libstdc++.so.6
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libstdc++.so.6
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libstdc++.so.6.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libstdc++.so.6
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libgcc_s.so.1 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libgcc_s.so.1
++ local soname=libgcc_s.so.1
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libgcc_s.so.1
++ [[ libgcc_s.so.1 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgcc_s.so.1
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgcc_s.so.1 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libgcc_s.so.1
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libgcc_s.so.1 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgcc_s.so.1
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgcc_s.so.1
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgcc_s.so.1
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgcc_s.so.1
++ grep -F '[$ORIGIN]'
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libgcc_s.so.1.txt
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgcc_s.so.1
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ continue
++ read -r soname arrow path _
++ [[ (0x000072483cc14000) == \=\> ]]
++ continue
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libgomp.so.1 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libgomp.so.1
++ local soname=libgomp.so.1
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libgomp.so.1
++ [[ libgomp.so.1 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgomp.so.1
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgomp.so.1 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libgomp.so.1
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libgomp.so.1 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgomp.so.1
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgomp.so.1
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgomp.so.1
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgomp.so.1
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libgomp.so.1.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgomp.so.1
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libsundials_cvodes.so.7 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_cvodes.so.7
++ local soname=libsundials_cvodes.so.7
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_cvodes.so.7
++ [[ libsundials_cvodes.so.7 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_cvodes.so.7
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_cvodes.so.7 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_cvodes.so.7
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_cvodes.so.7 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_cvodes.so.7
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_cvodes.so.7
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_cvodes.so.7
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_cvodes.so.7
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libsundials_cvodes.so.7.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_cvodes.so.7
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libsundials_idas.so.6 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_idas.so.6
++ local soname=libsundials_idas.so.6
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_idas.so.6
++ [[ libsundials_idas.so.6 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_idas.so.6
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_idas.so.6 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_idas.so.6
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_idas.so.6 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_idas.so.6
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_idas.so.6
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_idas.so.6
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_idas.so.6
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libsundials_idas.so.6.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_idas.so.6
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libsundials_nvecserial.so.7 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_nvecserial.so.7
++ local soname=libsundials_nvecserial.so.7
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_nvecserial.so.7
++ [[ libsundials_nvecserial.so.7 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_nvecserial.so.7
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_nvecserial.so.7 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_nvecserial.so.7
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_nvecserial.so.7 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_nvecserial.so.7
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_nvecserial.so.7
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_nvecserial.so.7
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_nvecserial.so.7
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libsundials_nvecserial.so.7.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_nvecserial.so.7
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libsundials_core.so.7 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_core.so.7
++ local soname=libsundials_core.so.7
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_core.so.7
++ [[ libsundials_core.so.7 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_core.so.7
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_core.so.7 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_core.so.7
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_core.so.7 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_core.so.7
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_core.so.7
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_core.so.7
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_core.so.7
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libsundials_core.so.7.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_core.so.7
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libsundials_sunlinsollapackdense.so.5 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_sunlinsollapackdense.so.5
++ local soname=libsundials_sunlinsollapackdense.so.5
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_sunlinsollapackdense.so.5
++ [[ libsundials_sunlinsollapackdense.so.5 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunlinsollapackdense.so.5
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunlinsollapackdense.so.5 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_sunlinsollapackdense.so.5
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_sunlinsollapackdense.so.5 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunlinsollapackdense.so.5
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunlinsollapackdense.so.5
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunlinsollapackdense.so.5
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunlinsollapackdense.so.5
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libsundials_sunlinsollapackdense.so.5.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunlinsollapackdense.so.5
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libsundials_sunlinsollapackband.so.5 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_sunlinsollapackband.so.5
++ local soname=libsundials_sunlinsollapackband.so.5
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_sunlinsollapackband.so.5
++ [[ libsundials_sunlinsollapackband.so.5 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunlinsollapackband.so.5
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunlinsollapackband.so.5 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_sunlinsollapackband.so.5
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libsundials_sunlinsollapackband.so.5 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunlinsollapackband.so.5
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunlinsollapackband.so.5
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunlinsollapackband.so.5
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunlinsollapackband.so.5
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libsundials_sunlinsollapackband.so.5.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunlinsollapackband.so.5
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ continue
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libhdf5.so.310 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libhdf5.so.310
++ local soname=libhdf5.so.310
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libhdf5.so.310
++ [[ libhdf5.so.310 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libhdf5.so.310
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libhdf5.so.310 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libhdf5.so.310
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libhdf5.so.310 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libhdf5.so.310
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libhdf5.so.310
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libhdf5.so.310
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libhdf5.so.310
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libhdf5.so.310.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libhdf5.so.310
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libfmt.so.12 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libfmt.so.12
++ local soname=libfmt.so.12
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libfmt.so.12
++ [[ libfmt.so.12 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libfmt.so.12
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libfmt.so.12 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libfmt.so.12
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libfmt.so.12 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libfmt.so.12
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libfmt.so.12
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libfmt.so.12
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libfmt.so.12
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libfmt.so.12.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libfmt.so.12
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libyaml-cpp.so.0.8 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libyaml-cpp.so.0.8
++ local soname=libyaml-cpp.so.0.8
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libyaml-cpp.so.0.8
++ [[ libyaml-cpp.so.0.8 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libyaml-cpp.so.0.8
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libyaml-cpp.so.0.8 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libyaml-cpp.so.0.8
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libyaml-cpp.so.0.8 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libyaml-cpp.so.0.8
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libyaml-cpp.so.0.8
++ [[ $ORIGIN/ != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libyaml-cpp.so.0.8
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libyaml-cpp.so.0.8
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libyaml-cpp.so.0.8.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libyaml-cpp.so.0.8
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so liblapack.so.3 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./liblapack.so.3
++ local soname=liblapack.so.3
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./liblapack.so.3
++ [[ liblapack.so.3 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/liblapack.so.3
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/liblapack.so.3 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./liblapack.so.3
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./liblapack.so.3 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/liblapack.so.3
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/liblapack.so.3
++ [[ $ORIGIN/ != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/liblapack.so.3
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/liblapack.so.3
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/liblapack.so.3.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/liblapack.so.3
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ continue
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ continue
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libsundials_sunmatrixdense.so.5 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libsundials_sunmatrixdense.so.5
++ local soname=libsundials_sunmatrixdense.so.5
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libsundials_sunmatrixdense.so.5
++ [[ libsundials_sunmatrixdense.so.5 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunmatrixdense.so.5
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunmatrixdense.so.5 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libsundials_sunmatrixdense.so.5
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libsundials_sunmatrixdense.so.5 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunmatrixdense.so.5
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunmatrixdense.so.5
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunmatrixdense.so.5
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunmatrixdense.so.5
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libsundials_sunmatrixdense.so.5.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunmatrixdense.so.5
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libsundials_sunmatrixband.so.5 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libsundials_sunmatrixband.so.5
++ local soname=libsundials_sunmatrixband.so.5
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libsundials_sunmatrixband.so.5
++ [[ libsundials_sunmatrixband.so.5 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunmatrixband.so.5
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunmatrixband.so.5 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libsundials_sunmatrixband.so.5
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libsundials_sunmatrixband.so.5 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunmatrixband.so.5
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunmatrixband.so.5
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunmatrixband.so.5
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunmatrixband.so.5
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libsundials_sunmatrixband.so.5.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsundials_sunmatrixband.so.5
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libcrypto.so.3 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libcrypto.so.3
++ local soname=libcrypto.so.3
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libcrypto.so.3
++ [[ libcrypto.so.3 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcrypto.so.3
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcrypto.so.3 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libcrypto.so.3
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libcrypto.so.3 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcrypto.so.3
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcrypto.so.3
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcrypto.so.3
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcrypto.so.3
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libcrypto.so.3.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcrypto.so.3
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libcurl.so.4 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libcurl.so.4
++ local soname=libcurl.so.4
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libcurl.so.4
++ [[ libcurl.so.4 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcurl.so.4
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcurl.so.4 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libcurl.so.4
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libcurl.so.4 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcurl.so.4
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcurl.so.4
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcurl.so.4
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcurl.so.4
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libcurl.so.4.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcurl.so.4
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libsz.so.2 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libsz.so.2
++ local soname=libsz.so.2
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libsz.so.2
++ [[ libsz.so.2 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsz.so.2
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsz.so.2 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libsz.so.2
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libsz.so.2 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsz.so.2
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsz.so.2
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsz.so.2
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsz.so.2
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libsz.so.2.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libsz.so.2
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libz.so.1 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libz.so.1
++ local soname=libz.so.1
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libz.so.1
++ [[ libz.so.1 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libz.so.1
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libz.so.1 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libz.so.1
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libz.so.1 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libz.so.1
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libz.so.1
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libz.so.1
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libz.so.1
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libz.so.1.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libz.so.1
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libgfortran.so.5 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libgfortran.so.5
++ local soname=libgfortran.so.5
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libgfortran.so.5
++ [[ libgfortran.so.5 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgfortran.so.5
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgfortran.so.5 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libgfortran.so.5
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./libgfortran.so.5 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgfortran.so.5
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgfortran.so.5
++ [[ $ORIGIN/../lib64:$ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgfortran.so.5
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgfortran.so.5
++ grep -F '[$ORIGIN]'
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libgfortran.so.5.txt
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgfortran.so.5
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libnghttp2.so.14 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libnghttp2.so.14
++ local soname=libnghttp2.so.14
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libnghttp2.so.14
++ [[ libnghttp2.so.14 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libnghttp2.so.14
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libnghttp2.so.14 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libnghttp2.so.14
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libnghttp2.so.14 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libnghttp2.so.14
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libnghttp2.so.14
++ [[ $ORIGIN/ != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libnghttp2.so.14
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libnghttp2.so.14
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libnghttp2.so.14.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libnghttp2.so.14
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libssh2.so.1 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libssh2.so.1
++ local soname=libssh2.so.1
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libssh2.so.1
++ [[ libssh2.so.1 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libssh2.so.1
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libssh2.so.1 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libssh2.so.1
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libssh2.so.1 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libssh2.so.1
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libssh2.so.1
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libssh2.so.1
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libssh2.so.1
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libssh2.so.1.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libssh2.so.1
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libpsl.so.5 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libpsl.so.5
++ local soname=libpsl.so.5
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libpsl.so.5
++ [[ libpsl.so.5 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libpsl.so.5
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libpsl.so.5 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libpsl.so.5
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libpsl.so.5 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libpsl.so.5
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libpsl.so.5
++ [[ $ORIGIN/ != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libpsl.so.5
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libpsl.so.5
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libpsl.so.5.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libpsl.so.5
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libssl.so.3 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libssl.so.3
++ local soname=libssl.so.3
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libssl.so.3
++ [[ libssl.so.3 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libssl.so.3
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libssl.so.3 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libssl.so.3
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libssl.so.3 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libssl.so.3
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libssl.so.3
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libssl.so.3
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libssl.so.3
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libssl.so.3.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libssl.so.3
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libgssapi_krb5.so.2 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libgssapi_krb5.so.2
++ local soname=libgssapi_krb5.so.2
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libgssapi_krb5.so.2
++ [[ libgssapi_krb5.so.2 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgssapi_krb5.so.2
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgssapi_krb5.so.2 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libgssapi_krb5.so.2
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libgssapi_krb5.so.2 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgssapi_krb5.so.2
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgssapi_krb5.so.2
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgssapi_krb5.so.2
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgssapi_krb5.so.2
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libgssapi_krb5.so.2.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgssapi_krb5.so.2
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libzstd.so.1 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libzstd.so.1
++ local soname=libzstd.so.1
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libzstd.so.1
++ [[ libzstd.so.1 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libzstd.so.1
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libzstd.so.1 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libzstd.so.1
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libzstd.so.1 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libzstd.so.1
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libzstd.so.1
++ [[ $ORIGIN/ != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libzstd.so.1
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libzstd.so.1
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libzstd.so.1.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libzstd.so.1
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libquadmath.so.0 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libquadmath.so.0
++ local soname=libquadmath.so.0
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libquadmath.so.0
++ [[ libquadmath.so.0 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libquadmath.so.0
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libquadmath.so.0 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libquadmath.so.0
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././libquadmath.so.0 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libquadmath.so.0
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libquadmath.so.0
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libquadmath.so.0
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libquadmath.so.0
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libquadmath.so.0.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libquadmath.so.0
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libicuuc.so.79 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libicuuc.so.79
++ local soname=libicuuc.so.79
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libicuuc.so.79
++ [[ libicuuc.so.79 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libicuuc.so.79
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libicuuc.so.79 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libicuuc.so.79
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libicuuc.so.79 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libicuuc.so.79
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libicuuc.so.79
++ [[ $ORIGIN/ != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libicuuc.so.79
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libicuuc.so.79
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libicuuc.so.79.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libicuuc.so.79
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libkrb5.so.3 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libkrb5.so.3
++ local soname=libkrb5.so.3
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libkrb5.so.3
++ [[ libkrb5.so.3 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkrb5.so.3
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkrb5.so.3 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libkrb5.so.3
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libkrb5.so.3 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkrb5.so.3
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkrb5.so.3
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkrb5.so.3
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkrb5.so.3
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libkrb5.so.3.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkrb5.so.3
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libk5crypto.so.3 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libk5crypto.so.3
++ local soname=libk5crypto.so.3
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libk5crypto.so.3
++ [[ libk5crypto.so.3 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libk5crypto.so.3
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libk5crypto.so.3 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libk5crypto.so.3
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libk5crypto.so.3 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libk5crypto.so.3
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libk5crypto.so.3
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libk5crypto.so.3
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libk5crypto.so.3
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libk5crypto.so.3.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libk5crypto.so.3
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libcom_err.so.3 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libcom_err.so.3
++ local soname=libcom_err.so.3
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libcom_err.so.3
++ [[ libcom_err.so.3 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcom_err.so.3
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcom_err.so.3 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libcom_err.so.3
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libcom_err.so.3 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcom_err.so.3
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcom_err.so.3
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcom_err.so.3
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcom_err.so.3
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libcom_err.so.3.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcom_err.so.3
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libkrb5support.so.0 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libkrb5support.so.0
++ local soname=libkrb5support.so.0
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libkrb5support.so.0
++ [[ libkrb5support.so.0 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkrb5support.so.0
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkrb5support.so.0 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libkrb5support.so.0
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libkrb5support.so.0 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkrb5support.so.0
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkrb5support.so.0
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkrb5support.so.0
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkrb5support.so.0
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libkrb5support.so.0.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkrb5support.so.0
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libkeyutils.so.1 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libkeyutils.so.1
++ local soname=libkeyutils.so.1
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libkeyutils.so.1
++ [[ libkeyutils.so.1 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkeyutils.so.1
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkeyutils.so.1 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libkeyutils.so.1
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/././././libkeyutils.so.1 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkeyutils.so.1
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkeyutils.so.1
++ [[ $ORIGIN/. != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkeyutils.so.1
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkeyutils.so.1
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libkeyutils.so.1.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libkeyutils.so.1
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ continue
++ read -r soname arrow path _
++ [[ => == \=\> ]]
++ case "$soname" in
++ case "$path" in
++ stage_private_so libicudata.so.79 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libicudata.so.79
++ local soname=libicudata.so.79
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libicudata.so.79
++ [[ libicudata.so.79 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libicudata.so.79
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libicudata.so.79 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libicudata.so.79
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/./././libicudata.so.79 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libicudata.so.79
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libicudata.so.79
++ [[ $ORIGIN/ != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libicudata.so.79
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libicudata.so.79
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libicudata.so.79.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libicudata.so.79
++ read -r soname arrow path _
++ for req in libstdc++.so.6 libgcc_s.so.1 libblas.so.3
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libstdc++.so.6 ]]
++ for req in libstdc++.so.6 libgcc_s.so.1 libblas.so.3
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgcc_s.so.1 ]]
++ for req in libstdc++.so.6 libgcc_s.so.1 libblas.so.3
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libblas.so.3 ]]
++ [[ ! -e /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libblas.so.3 ]]
++ stage_private_so libblas.so.3 /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libblas.so.3
++ local soname=libblas.so.3
++ local src=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libblas.so.3
++ [[ libblas.so.3 =~ ^[a-zA-Z0-9_.+-]+$ ]]
++ local dest=/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libblas.so.3
++ [[ ! -e /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libblas.so.3 ]]
++ sha256sum /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libblas.so.3
++ cp -L -- /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libblas.so.3 /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libblas.so.3
+++ patchelf --print-rpath /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libblas.so.3
++ [[ $ORIGIN/ != \$\O\R\I\G\I\N ]]
++ patchelf --set-rpath '$ORIGIN' /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libblas.so.3
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libblas.so.3
++ grep -F '(RUNPATH)' /home/wd/gaseq-rs-w1/evidence-linux-v2/private_elf/libblas.so.3.txt
++ grep -F '[$ORIGIN]'
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
++ sha256sum /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libblas.so.3
++ compgen -G '/home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcantera.so*'
++ for req in libstdc++.so.6 libgcc_s.so.1 libblas.so.3
++ [[ -f /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libstdc++.so.6 ]]
++ for req in libstdc++.so.6 libgcc_s.so.1 libblas.so.3
++ [[ -f /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgcc_s.so.1 ]]
++ for req in libstdc++.so.6 libgcc_s.so.1 libblas.so.3
++ [[ -f /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libblas.so.3 ]]
++ prefix_real=/home/wd/gaseq-rs-w1/envs/ct32-linux
++ unset CANTERA_PREFIX CONDA_PREFIX CANTERA_DATA LD_LIBRARY_PATH LD_PRELOAD
++ loader_path=/usr/bin:/bin
++ env -i PATH=/usr/bin:/bin /usr/bin/ldd /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/gaseq-smoke
++ grep -F 'not found' /home/wd/gaseq-rs-w1/evidence-linux-v2/staged_ldd.txt
++ grep -F /home/wd/gaseq-rs-w1/envs/ct32-linux/ /home/wd/gaseq-rs-w1/evidence-linux-v2/staged_ldd.txt
++ grep -F /home/wd/gaseq-rs-w1/envs/ct32-linux/ /home/wd/gaseq-rs-w1/evidence-linux-v2/staged_ldd.txt
++ grep -F '=> /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcantera.so' /home/wd/gaseq-rs-w1/evidence-linux-v2/staged_ldd.txt
+	libcantera.so.3 => /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libcantera.so.3 (0x000078121e000000)
++ for req in libstdc++.so.6 libgcc_s.so.1 libblas.so.3
++ grep -F '=> /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libstdc++.so.6 ' /home/wd/gaseq-rs-w1/evidence-linux-v2/staged_ldd.txt
+	libstdc++.so.6 => /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libstdc++.so.6 (0x000078121dc00000)
++ for req in libstdc++.so.6 libgcc_s.so.1 libblas.so.3
++ grep -F '=> /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgcc_s.so.1 ' /home/wd/gaseq-rs-w1/evidence-linux-v2/staged_ldd.txt
+	libgcc_s.so.1 => /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libgcc_s.so.1 (0x000078121e93f000)
++ for req in libstdc++.so.6 libgcc_s.so.1 libblas.so.3
++ grep -F '=> /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libblas.so.3 ' /home/wd/gaseq-rs-w1/evidence-linux-v2/staged_ldd.txt
+	libblas.so.3 => /home/wd/gaseq-rs-w1/evidence-linux-v2/staging/lib/libblas.so.3 (0x0000781218530000)
++ grep -F /lib/x86_64-linux-gnu/libblas.so.3 /home/wd/gaseq-rs-w1/evidence-linux-v2/staged_ldd.txt
++ grep -F /lib/x86_64-linux-gnu/libstdc++.so.6 /home/wd/gaseq-rs-w1/evidence-linux-v2/staged_ldd.txt
++ set +x +e
++ echo 0
++ [[ 0 == 0 ]]
++ [[ ! -s /home/wd/gaseq-rs-w1/evidence-linux-v2/offline_smoke.stderr.log ]]
++ python3 -B - /home/wd/gaseq-rs-w1/evidence-linux-v2/offline_smoke.stdout.json
+Linux smoke passed; independently review ABI, runtime Git identity, licences and the target VM baseline.
++ status=0
++ echo exit_code=0
+exit_code=0
++ exit 0

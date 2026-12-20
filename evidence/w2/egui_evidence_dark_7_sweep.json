@@ -1,0 +1,276 @@
+{
+  "exe": "E:\\gaseq-rust\\gaseq-rs\\spikes\\w2_ui\\egui_app\\target\\debug\\egui-spike.exe",
+  "bytes": 15752192,
+  "sha256": "7139df596278dd1f106b8409fe229f386d2edade3f50bc72b6c32d692be840b0",
+  "pid": 117464,
+  "mode": "evidence",
+  "theme": "dark",
+  "mica_requested": false,
+  "profile_preexisted": false,
+  "rss": [
+    {
+      "ms": 87.73,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 2076672
+        }
+      ]
+    },
+    {
+      "ms": 189.51,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 2076672
+        }
+      ]
+    },
+    {
+      "ms": 289.51,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 24010752
+        }
+      ]
+    },
+    {
+      "ms": 386.65,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 43085824
+        }
+      ]
+    },
+    {
+      "ms": 485.27,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 62763008
+        }
+      ]
+    },
+    {
+      "ms": 582.03,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 123109376
+        }
+      ]
+    },
+    {
+      "ms": 678.34,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 127311872
+        }
+      ]
+    },
+    {
+      "ms": 775.15,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 128311296
+        }
+      ]
+    },
+    {
+      "ms": 871.04,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 127672320
+        }
+      ]
+    },
+    {
+      "ms": 966.67,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 127782912
+        }
+      ]
+    },
+    {
+      "ms": 1063.92,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 127807488
+        }
+      ]
+    },
+    {
+      "ms": 1161.52,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 130113536
+        }
+      ]
+    },
+    {
+      "ms": 1260.28,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 130306048
+        }
+      ]
+    },
+    {
+      "ms": 1357.49,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 130396160
+        }
+      ]
+    },
+    {
+      "ms": 1453.36,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 154341376
+        }
+      ]
+    },
+    {
+      "ms": 1549.46,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 161742848
+        }
+      ]
+    },
+    {
+      "ms": 1645.83,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 161845248
+        }
+      ]
+    },
+    {
+      "ms": 1744.61,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 161845248
+        }
+      ]
+    },
+    {
+      "ms": 1841.19,
+      "tree": [
+        {
+          "pid": 117464,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 136130560
+        }
+      ]
+    }
+  ],
+  "first_visible_window_ms": 678.34,
+  "artifact_ready_ms": 1841.19,
+  "screenshot": {
+    "size": [
+      1280,
+      800
+    ],
+    "bbox": [
+      320,
+      343,
+      1600,
+      1143
+    ],
+    "file": "egui_dark_sweep.png",
+    "dpi": 96,
+    "method": "PrintWindow client"
+  },
+  "cantera_images": [
+    "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\cantera_shared.dll"
+  ],
+  "webview_exes": [],
+  "result": {
+    "dpr": 1.0,
+    "export_errors": [
+      null,
+      null
+    ],
+    "ready_ms": 1564.1969,
+    "result": {
+      "catalog_hash": "cc80e7aab574d3f5334b3ae5b19bca8d338198521b26308fdd619641431f323c",
+      "native_revision": "unknown",
+      "product_amounts": [
+        0.004880232677785484,
+        0.0024401163705523644,
+        1.9951197673371157,
+        6.999999999967924
+      ],
+      "products": [
+        1800.0000000000005,
+        101324.99999985532,
+        4.212144398286384,
+        1329.6897436510462,
+        9.002440116353377,
+        -474420.54577454017,
+        -901216.0769302987,
+        6019.505374952715,
+        35.06604830689757,
+        0.2374087650952392,
+        315.6800000000001
+      ],
+      "reactants": [
+        1800.0,
+        101325.0,
+        4.678891882467291,
+        1477.0325894572743,
+        10.0,
+        1110887.5402306132,
+        636798.820239615,
+        6452.580811323729,
+        31.567999999999998,
+        0.2137258190870348,
+        315.67999999999995
+      ],
+      "residual_kmol": 7.822031911075555e-11,
+      "version": "3.2.0"
+    },
+    "viewport": [
+      1280.0,
+      800.0
+    ]
+  },
+  "process_status_before_close": null,
+  "exit_code": 0,
+  "peak_tree_rss_bytes": 161845248
+}

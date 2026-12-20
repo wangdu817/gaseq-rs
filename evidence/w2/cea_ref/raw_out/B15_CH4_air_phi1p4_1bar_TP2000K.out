@@ -1,0 +1,138 @@
+
+ *******************************************************************************
+
+         NASA-GLENN CHEMICAL EQUILIBRIUM PROGRAM CEA2, MAY 21, 2004
+                   BY  BONNIE MCBRIDE AND SANFORD GORDON
+      REFS: NASA RP-1311, PART I, 1994 AND NASA RP-1311, PART II, 1996
+
+ *******************************************************************************
+
+
+
+ ! Gaseq-RS W1-T2 NASA CEA input card (B15_CH4_air_phi1p4_1bar_TP2000K)
+ ! Explicit molar air O2:N2 = 1:3.76 (do NOT use built-in CEA Air).
+ ! Species subset (21, from nasa_gas.yaml): H2 O2 H O OH H2O HO2 H2O2 CO CO2 CH4 
+ CH3 C C2H4 C2H2,acetylene N2 NO NO2 N NH3 Ar
+ ! NOTE: Explicit O2:N2 = 1:3.76; DO NOT substitute library Air.
+ prob case=B15_CH4_air_phi1p4_1bar_TP2000K tp
+   p,bar=1.0 t,k=2000.00
+ react
+   name=CH4 moles=1 t,k=2000.00
+   name=O2 moles=1.42857142857 t,k=2000.00
+   name=N2 moles=5.37142857143 t,k=2000.00
+ only H2 O2 H O OH H2O HO2 H2O2 CO CO2 CH4 CH3 C C2H4 C2H2,acetylene N2 NO NO2 N 
+ NH3 Ar
+ output trace=1e-12 siunits
+ end
+
+ OPTIONS: TP=T  HP=F  SP=F  TV=F  UV=F  SV=F  DETN=F  SHOCK=F  REFL=F  INCD=F
+ RKT=F  FROZ=F  EQL=F  IONS=F  SIUNIT=T  DEBUGF=F  SHKDBG=F  DETDBG=F  TRNSPT=F
+
+ T,K =  2000.0000
+
+ TRACE= 1.00E-12  S/R= 0.000000E+00  H/R= 0.000000E+00  U/R= 0.000000E+00
+
+ P,BAR =     1.000000
+
+    REACTANT           MOLES    (ENERGY/R),K   TEMP,K  DENSITY
+        EXPLODED FORMULA
+ N: CH4              1.000000   0.638744E+04  2000.00  0.0000
+          C  1.00000  H  4.00000
+ N: O2               1.428571   0.711628E+04  2000.00  0.0000
+          O  2.00000
+ N: N2               5.371429   0.674624E+04  2000.00  0.0000
+          N  2.00000
+
+ WARNING!!  Ar              NOT A PRODUCT IN thermo.lib FILE (SEARCH)
+
+  SPECIES BEING CONSIDERED IN THIS SYSTEM
+ (CONDENSED PHASE MAY HAVE NAME LISTED SEVERAL TIMES)
+  LAST thermo.inp UPDATE:    12/20/2
+
+  TPIS78  H2               TPIS89  O2               L 5/93  H              
+  L 1/90  O                TPIS78  OH               L 8/89  H2O            
+  L 5/89  HO2              L 2/93  H2O2             TPIS79  CO             
+  L 7/88  CO2              L 8/88  CH4              L11/89  CH3            
+  L11/88  C                L 1/91  C2H4             L 1/91  C2H2,acetylene 
+  TPIS78  N2               TPIS89  NO               L 7/88  NO2            
+  L 6/88  N                TPIS89  NH3            
+
+ O/F =   0.000000
+
+                       EFFECTIVE FUEL     EFFECTIVE OXIDANT        MIXTURE
+ ENTHALPY                  h(2)/R              h(1)/R               h0/R
+ (KG-MOL)(K)/KG        0.24874534E+03      0.00000000E+00      0.24874534E+03
+
+ KG-FORM.WT./KG             bi(2)               bi(1)               b0i
+  C                    0.47119356E-02      0.00000000E+00      0.47119356E-02
+  H                    0.18847742E-01      0.00000000E+00      0.18847742E-01
+  O                    0.13462673E-01      0.00000000E+00      0.13462673E-01
+  N                    0.50619651E-01      0.00000000E+00      0.50619651E-01
+
+ POINT ITN      T            C           H           O           N 
+
+   1   13    2000.000     -15.472     -11.134     -21.495     -13.699
+
+
+
+
+
+               THERMODYNAMIC EQUILIBRIUM PROPERTIES AT ASSIGNED
+
+                           TEMPERATURE AND PRESSURE
+
+ CASE = B15_CH4_air_phi
+
+             REACTANT                       MOLES         ENERGY      TEMP
+                                                         KJ/KG-MOL      K
+ NAME        CH4                          1.0000000     53108.397   2000.000
+ NAME        O2                           1.4285714     59168.393   2000.000
+ NAME        N2                           5.3714286     56091.649   2000.000
+
+ O/F=    0.00000  %FUEL=  0.000000  R,EQ.RATIO= 1.400000  PHI,EQ.RATIO= 0.000000
+
+ THERMODYNAMIC PROPERTIES
+
+ P, BAR            1.0000
+ T, K             2000.00
+ RHO, KG/CU M    1.5241-1
+ H, KJ/KG         -317.77
+ U, KJ/KG         -973.89
+ G, KJ/KG        -21045.2
+ S, KJ/(KG)(K)    10.3637
+
+ M, (1/n)          25.345
+ (dLV/dLP)t      -1.00014
+ (dLV/dLT)p        1.0039
+ Cp, KJ/(KG)(K)    1.6226
+ GAMMAs            1.2557
+ SON VEL,M/SEC      907.7
+
+ MOLE FRACTIONS
+
+ H2              6.2430-2
+ O2              6.7146-7
+ H               4.0901-4
+ O               5.5190-7
+ OH              1.1525-4
+ H2O             1.7615-1
+ HO2             2.845-10
+ H2O2            2.745-10
+ CO              7.3919-2
+ CO2             4.5503-2
+ CH4             4.947-12
+ N2              6.4146-1
+ NO              1.2357-5
+ NO2             3.807-11
+ N               7.274-10
+ NH3             2.4771-7
+
+  * THERMODYNAMIC PROPERTIES FITTED TO 20000.K
+
+    PRODUCTS WHICH WERE CONSIDERED BUT WHOSE MOLE FRACTIONS
+    WERE LESS THAN 1.000000E-12 FOR ALL ASSIGNED CONDITIONS
+
+ CH3             C               C2H4            C2H2,acetylene 
+
+
+

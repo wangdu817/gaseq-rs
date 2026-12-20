@@ -1,0 +1,125 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Position-Independent Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0xcfd0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          790720 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         14
+  Size of section headers:           64 (bytes)
+  Number of section headers:         34
+  Section header string table index: 33
+
+Dynamic section at offset 0x9d0d8 contains 32 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libcantera.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/lib]
+ 0x000000000000000c (INIT)               0xa000
+ 0x000000000000000d (FINI)               0x7a2ec
+ 0x0000000000000019 (INIT_ARRAY)         0x9a358
+ 0x000000000000001b (INIT_ARRAYSZ)       32 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x9a378
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x3d8
+ 0x0000000000000005 (STRTAB)             0x13c8
+ 0x0000000000000006 (SYMTAB)             0x528
+ 0x000000000000000a (STRSZ)              4364 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x9e318
+ 0x0000000000000002 (PLTRELSZ)           1296 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x9658
+ 0x0000000000000007 (RELA)               0x27a0
+ 0x0000000000000008 (RELASZ)             28344 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
+ 0x000000006ffffffe (VERNEED)            0x2610
+ 0x000000006fffffff (VERNEEDNUM)         4
+ 0x000000006ffffff0 (VERSYM)             0x24d4
+ 0x000000006ffffff9 (RELACOUNT)          1099
+ 0x0000000000000000 (NULL)               0x0
+
+Version symbols section '.gnu.version' contains 156 entries:
+ Addr: 0x00000000000024d4  Offset: 0x0024d4  Link: 6 (.dynsym)
+  000:   0 (*local*)       1 (*global*)      2 (GLIBC_2.2.5)   3 (GCC_3.0)    
+  004:   4 (CXXABI_1.3)    5 (GLIBCXX_3.4.11)    2 (GLIBC_2.2.5)   6 (CXXABI_1.3.9)
+  008:   1 (*global*)      7 (GLIBCXX_3.4.20)    2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  00c:   8 (GLIBC_2.3.4)   2 (GLIBC_2.2.5)   1 (*global*)      9 (GLIBCXX_3.4)
+  010:   a (GLIBCXX_3.4.21)    1 (*global*)      2 (GLIBC_2.2.5)   b (GLIBC_2.4)  
+  014:   3 (GCC_3.0)       1 (*global*)      c (GLIBC_2.34)    4 (CXXABI_1.3) 
+  018:   5 (GLIBCXX_3.4.11)    5 (GLIBCXX_3.4.11)    1 (*global*)      1 (*global*)   
+  01c:   3 (GCC_3.0)       1 (*global*)      1 (*global*)      d (GLIBC_2.3)  
+  020:   1 (*global*)      4 (CXXABI_1.3)    9 (GLIBCXX_3.4)   2 (GLIBC_2.2.5)
+  024:   1 (*global*)      3 (GCC_3.0)       1 (*global*)      e (GLIBC_2.18) 
+  028:   2 (GLIBC_2.2.5)   1 (*global*)      a (GLIBCXX_3.4.21)    2 (GLIBC_2.2.5)
+  02c:   c (GLIBC_2.34)    1 (*global*)      1 (*global*)      3 (GCC_3.0)    
+  030:   2 (GLIBC_2.2.5)   f (GLIBC_2.32)    1 (*global*)      1 (*global*)   
+  034:   1 (*global*)      2 (GLIBC_2.2.5)   c (GLIBC_2.34)    3 (GCC_3.0)    
+  038:   3 (GCC_3.0)       9 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)   
+  03c:   2 (GLIBC_2.2.5)   c (GLIBC_2.34)    9 (GLIBCXX_3.4)   1 (*global*)   
+  040:   2 (GLIBC_2.2.5)   9 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)   
+  044:  11 (GCC_4.2.0)     2 (GLIBC_2.2.5)   1 (*global*)      2 (GLIBC_2.2.5)
+  048:   a (GLIBCXX_3.4.21)    2 (GLIBC_2.2.5)   1 (*global*)      3 (GCC_3.0)    
+  04c:   1 (*global*)      1 (*global*)      2 (GLIBC_2.2.5)   c (GLIBC_2.34) 
+  050:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   9 (GLIBCXX_3.4)   9 (GLIBCXX_3.4)
+  054:   2 (GLIBC_2.2.5)   1 (*global*)     12 (GLIBC_2.28)    4 (CXXABI_1.3) 
+  058:   3 (GCC_3.0)      13 (GLIBC_2.3)     2 (GLIBC_2.2.5)   1 (*global*)   
+  05c:   2 (GLIBC_2.2.5)  14 (GLIBC_2.16)    c (GLIBC_2.34)    4 (CXXABI_1.3) 
+  060:   1 (*global*)      1 (*global*)      9 (GLIBCXX_3.4)   2 (GLIBC_2.2.5)
+  064:  15 (GLIBC_2.33)    2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   1 (*global*)   
+  068:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   1 (*global*)   
+  06c:   5 (GLIBCXX_3.4.11)    4 (CXXABI_1.3)    1 (*global*)      1 (*global*)   
+  070:   4 (CXXABI_1.3)    9 (GLIBCXX_3.4)   2 (GLIBC_2.2.5)   4 (CXXABI_1.3) 
+  074:   4 (CXXABI_1.3)    2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   c (GLIBC_2.34) 
+  078:   a (GLIBCXX_3.4.21)    2 (GLIBC_2.2.5)  15 (GLIBC_2.33)    9 (GLIBCXX_3.4)
+  07c:   2 (GLIBC_2.2.5)  16 (GCC_3.3)       9 (GLIBCXX_3.4)   1 (*global*)   
+  080:   f (GLIBC_2.32)    3 (GCC_3.0)       1 (*global*)      1 (*global*)   
+  084:   1 (*global*)      1 (*global*)      2 (GLIBC_2.2.5)   1 (*global*)   
+  088:   1 (*global*)     10 (GLIBC_2.14)    2 (GLIBC_2.2.5)   1 (*global*)   
+  08c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  090:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  094:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  098:   2 (GLIBC_2.2.5)   1 (*global*)      2 (GLIBC_2.2.5)   1 (*global*)   
+
+Version needs section '.gnu.version_r' contains 4 entries:
+ Addr: 0x0000000000002610  Offset: 0x002610  Link: 7 (.dynstr)
+  000000: Version: 1  File: ld-linux-x86-64.so.2  Cnt: 1
+  0x0010:   Name: GLIBC_2.3  Flags: none  Version: 19
+  0x0020: Version: 1  File: libstdc++.so.6  Cnt: 6
+  0x0030:   Name: GLIBCXX_3.4.21  Flags: none  Version: 10
+  0x0040:   Name: GLIBCXX_3.4  Flags: none  Version: 9
+  0x0050:   Name: GLIBCXX_3.4.20  Flags: none  Version: 7
+  0x0060:   Name: CXXABI_1.3.9  Flags: none  Version: 6
+  0x0070:   Name: GLIBCXX_3.4.11  Flags: none  Version: 5
+  0x0080:   Name: CXXABI_1.3  Flags: none  Version: 4
+  0x0090: Version: 1  File: libgcc_s.so.1  Cnt: 3
+  0x00a0:   Name: GCC_3.3  Flags: none  Version: 22
+  0x00b0:   Name: GCC_4.2.0  Flags: none  Version: 17
+  0x00c0:   Name: GCC_3.0  Flags: none  Version: 3
+  0x00d0: Version: 1  File: libc.so.6  Cnt: 11
+  0x00e0:   Name: GLIBC_2.33  Flags: none  Version: 21
+  0x00f0:   Name: GLIBC_2.16  Flags: none  Version: 20
+  0x0100:   Name: GLIBC_2.28  Flags: none  Version: 18
+  0x0110:   Name: GLIBC_2.14  Flags: none  Version: 16
+  0x0120:   Name: GLIBC_2.32  Flags: none  Version: 15
+  0x0130:   Name: GLIBC_2.18  Flags: none  Version: 14
+  0x0140:   Name: GLIBC_2.3  Flags: none  Version: 13
+  0x0150:   Name: GLIBC_2.34  Flags: none  Version: 12
+  0x0160:   Name: GLIBC_2.4  Flags: none  Version: 11
+  0x0170:   Name: GLIBC_2.3.4  Flags: none  Version: 8
+  0x0180:   Name: GLIBC_2.2.5  Flags: none  Version: 2

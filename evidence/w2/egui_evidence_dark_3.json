@@ -1,0 +1,302 @@
+{
+  "exe": "E:\\gaseq-rust\\gaseq-rs\\spikes\\w2_ui\\egui_app\\target\\debug\\egui-spike.exe",
+  "bytes": 15751168,
+  "sha256": "595f109df54ac63e8c7a48e22a7ccf10a6d75976a659d801f6cded7798766d36",
+  "pid": 124836,
+  "mode": "evidence",
+  "theme": "dark",
+  "mica_requested": false,
+  "profile_preexisted": false,
+  "rss": [
+    {
+      "ms": 104.89,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 2076672
+        }
+      ]
+    },
+    {
+      "ms": 204.6,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 5812224
+        }
+      ]
+    },
+    {
+      "ms": 302.51,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 27004928
+        }
+      ]
+    },
+    {
+      "ms": 401.5,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 43581440
+        }
+      ]
+    },
+    {
+      "ms": 501.06,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 54362112
+        }
+      ]
+    },
+    {
+      "ms": 599.56,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 66011136
+        }
+      ]
+    },
+    {
+      "ms": 707.28,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 111132672
+        }
+      ]
+    },
+    {
+      "ms": 812.03,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 123695104
+        }
+      ]
+    },
+    {
+      "ms": 914.44,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 123334656
+        }
+      ]
+    },
+    {
+      "ms": 1015.94,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 124297216
+        }
+      ]
+    },
+    {
+      "ms": 1116.08,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 123682816
+        }
+      ]
+    },
+    {
+      "ms": 1221.58,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 123711488
+        }
+      ]
+    },
+    {
+      "ms": 1331.27,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 123719680
+        }
+      ]
+    },
+    {
+      "ms": 1434.02,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 123752448
+        }
+      ]
+    },
+    {
+      "ms": 1533.16,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 123785216
+        }
+      ]
+    },
+    {
+      "ms": 1632.64,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 123908096
+        }
+      ]
+    },
+    {
+      "ms": 1730.38,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 126062592
+        }
+      ]
+    },
+    {
+      "ms": 1828.38,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 126201856
+        }
+      ]
+    },
+    {
+      "ms": 1925.06,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 126201856
+        }
+      ]
+    },
+    {
+      "ms": 2021.99,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 126369792
+        }
+      ]
+    },
+    {
+      "ms": 2284.08,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 157863936
+        }
+      ]
+    },
+    {
+      "ms": 2546.48,
+      "tree": [
+        {
+          "pid": 124836,
+          "exe": "egui-spike.exe",
+          "rss_bytes": 127782912
+        }
+      ]
+    }
+  ],
+  "first_visible_window_ms": 812.03,
+  "artifact_ready_ms": 2546.48,
+  "screenshot": {
+    "size": [
+      1280,
+      800
+    ],
+    "bbox": [
+      294,
+      317,
+      1574,
+      1117
+    ],
+    "file": "egui_dark.png",
+    "dpi": 96,
+    "method": "PrintWindow client"
+  },
+  "result": {
+    "dpr": 1.0,
+    "export_errors": [
+      null,
+      null
+    ],
+    "ready_ms": 2284.7998000000002,
+    "result": {
+      "catalog_hash": "cc80e7aab574d3f5334b3ae5b19bca8d338198521b26308fdd619641431f323c",
+      "native_revision": "unknown",
+      "product_amounts": [
+        0.004880232677785484,
+        0.0024401163705523644,
+        1.9951197673371157,
+        6.999999999967924
+      ],
+      "products": [
+        1800.0000000000005,
+        101324.99999985532,
+        4.212144398286384,
+        1329.6897436510462,
+        9.002440116353377,
+        -474420.54577454017,
+        -901216.0769302987,
+        6019.505374952715,
+        35.06604830689757,
+        0.2374087650952392,
+        315.6800000000001
+      ],
+      "reactants": [
+        1800.0,
+        101325.0,
+        4.678891882467291,
+        1477.0325894572743,
+        10.0,
+        1110887.5402306132,
+        636798.820239615,
+        6452.580811323729,
+        31.567999999999998,
+        0.2137258190870348,
+        315.67999999999995
+      ],
+      "residual_kmol": 7.822031911075555e-11,
+      "version": "3.2.0"
+    },
+    "viewport": [
+      1280.0,
+      800.0
+    ]
+  },
+  "process_status_before_close": null,
+  "exit_code": 0,
+  "peak_tree_rss_bytes": 157863936
+}

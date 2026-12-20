@@ -1,0 +1,219 @@
+{
+  "max_abs_dmw": 3.552713678800501e-15,
+  "max_abs_dh_298_J_kmol": 0.0,
+  "max_abs_ds_298_J_kmolK": 2.8882146580144763e-05,
+  "max_abs_dh_2000_J_kmol": 0.0,
+  "max_abs_ds_2000_J_kmolK": 2.8882059268653393e-05,
+  "species": [
+    {
+      "species": "H2",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": -2.1849700715392828e-07,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938708687201142e-06
+    },
+    {
+      "species": "O2",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.938679583370686e-06,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938679583370686e-06
+    },
+    {
+      "species": "H",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": -2.1849700715392828e-07,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": -2.1854066289961338e-07
+    },
+    {
+      "species": "O",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.938708687201142e-06,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938708687201142e-06
+    },
+    {
+      "species": "OH",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.090826794505119e-08,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938737791031599e-06
+    },
+    {
+      "species": "H2O",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": -2.1851155906915665e-07,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938737791031599e-06
+    },
+    {
+      "species": "HO2",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.938708687201142e-06,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938737791031599e-06
+    },
+    {
+      "species": "H2O2",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.938679583370686e-06,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": -2.1851155906915665e-07
+    },
+    {
+      "species": "CO",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 3.552713678800501e-15,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.938708687201142e-06,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938708687201142e-06
+    },
+    {
+      "species": "CO2",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.938708687201142e-06,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938679583370686e-06
+    },
+    {
+      "species": "CH4",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.938708687201142e-06,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 2.8882059268653393e-05
+    },
+    {
+      "species": "CH3",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.938737791031599e-06,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938679583370686e-06
+    },
+    {
+      "species": "C",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.938737791031599e-06,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938708687201142e-06
+    },
+    {
+      "species": "C2H4",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.938679583370686e-06,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": -2.1851155906915665e-07
+    },
+    {
+      "species": "C2H2,acetylene",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 3.552713678800501e-15,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 2.8882146580144763e-05,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938737791031599e-06
+    },
+    {
+      "species": "N2",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.938708687201142e-06,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938708687201142e-06
+    },
+    {
+      "species": "NO",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.938708687201142e-06,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938737791031599e-06
+    },
+    {
+      "species": "NO2",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.938737791031599e-06,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": -2.1851155906915665e-07
+    },
+    {
+      "species": "N",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.938708687201142e-06,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938708687201142e-06
+    },
+    {
+      "species": "NH3",
+      "n_intervals_yaml": 2,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": -2.1851155906915665e-07,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938621375709772e-06
+    },
+    {
+      "species": "Ar",
+      "n_intervals_yaml": 1,
+      "n_intervals_cea_nasa21": 2,
+      "dmw": 0.0,
+      "dh_298_J_kmol": 0.0,
+      "ds_298_J_kmolK": 3.938708687201142e-06,
+      "dh_2000_J_kmol": 0.0,
+      "ds_2000_J_kmolK": 3.938679583370686e-06
+    }
+  ]
+}

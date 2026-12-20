@@ -1,0 +1,65 @@
+* {box-sizing:border-box}
+:root {
+  color-scheme:dark; font:14px "Segoe UI Variable","Microsoft YaHei",sans-serif;
+  --base:#171b23;--surface:#202631;--stripe:#242b38;--line:#40495a;--fg:#eef3fc;
+  --muted:#adbace;--accent:#9ec9ff;--primary:#285b91;--hover:#304663;
+}
+:root.light {
+  color-scheme:light;--base:#eaf0f7;--surface:#fcfdff;--stripe:#f0f4fa;--line:#b0bece;
+  --fg:#182636;--muted:#46586c;--accent:#174f89;--primary:#205990;--hover:#dae9fa;
+}
+body {background:var(--base);color:var(--fg);margin:0;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+body.mica header,body.mica nav {background:color-mix(in srgb,var(--base) 74%,transparent)}
+body.mica {background:transparent}
+header,nav,.metrics,.bar {display:flex;align-items:center;gap:8px;padding:6px 16px}
+header {min-height:46px;border-bottom:1px solid var(--line)}
+header strong {font-size:19px;margin-right:16px}
+.search {flex:1}.search input {width:min(280px,30vw)}
+nav {border-bottom:1px solid var(--line)}
+nav [aria-current=page] {color:var(--accent);border-bottom:2px solid var(--accent)}
+.metrics {background:var(--surface);min-height:44px;gap:16px;border-bottom:1px solid var(--line)}
+.metrics input {width:92px}
+#status {margin-left:auto;overflow-wrap:anywhere}
+#workspace {flex:1;min-height:0;display:flex;gap:8px;padding:10px 16px 14px;background:var(--base)}
+main {flex:1;min-width:0}
+section {height:100%;min-height:0;display:flex;flex-direction:column;gap:8px}
+[hidden] {display:none!important}
+.balance {display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr);gap:8px;flex:1;min-height:175px}
+article,aside,dialog {background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--fg)}
+article {min-height:0;overflow:auto}
+aside {width:210px;padding:12px;overflow-wrap:anywhere}
+h2 {font-size:14px;margin:0;font-weight:650}
+.balance h2 {padding:6px 12px;height:32px;border-bottom:1px solid var(--line)}
+small {color:var(--muted);margin-left:8px}
+.actions {display:flex;flex-direction:column;gap:8px;padding-top:32px}
+button,input,textarea {color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:4px;font:inherit}
+button {padding:4px 9px;min-height:27px;cursor:pointer}
+button:hover:not(:disabled) {background:var(--hover)}
+button:disabled {color:var(--muted);cursor:default}
+button.primary {background:var(--primary);color:#fff}
+input,textarea {padding:3px 6px}
+:focus-visible {outline:2px solid var(--accent);outline-offset:1px}
+.equ-row,.columns,.species-row {display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 12px;height:26px}
+.equ-row input {width:100%;height:25px;text-align:right}
+.equ-row:nth-child(even),tbody tr:nth-child(even),.species-row:nth-child(even) {background:var(--stripe)}
+.properties {flex:0 0 auto;max-height:320px}
+table {border-collapse:collapse;width:100%;table-layout:fixed}
+td,th {height:25px;text-align:center;padding:2px 8px}
+th {position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line)}
+.num,kbd,input:not(#search) {font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+.num {display:inline-grid;grid-template-columns:2ch 1ch 8ch;white-space:pre;text-align:left}
+.num .whole {text-align:right}
+.bar {padding:5px 10px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.sample {font-size:12px;color:var(--accent);border:1px solid currentColor;padding:2px 5px;margin-left:8px}
+.chart,#scroller {background:var(--surface);border:1px solid var(--line);border-radius:6px;flex:1;min-height:0}
+#cursor {min-height:21px;color:var(--muted)}
+#scroller {overflow:auto;position:relative}
+#virtual {position:relative}
+.species-row {position:absolute;left:0;right:0;grid-template-columns:1fr 1fr}
+.columns {background:var(--surface);border-radius:5px;height:27px}
+dialog {padding:16px;width:min(500px,90vw)}
+dialog::backdrop {background:#0008}
+textarea {display:block;width:100%;margin:8px 0}
+#preview {white-space:pre-wrap;margin-bottom:6px}
+@media(max-width:980px) {aside {position:absolute;right:16px;top:130px;z-index:2}.metrics{gap:8px}.metrics>span:first-child{display:none}}
+

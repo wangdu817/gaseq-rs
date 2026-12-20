@@ -1,0 +1,20 @@
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.2.0
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[DEBUG:ext\vcvars.bat] Found potential v145 version file: 'Microsoft.VCToolsVersion.VC.14.50.18.0.txt'
+[DEBUG:ext\vcvars.bat] Testing v145 version file: 'Microsoft.VCToolsVersion.VC.14.50.18.0.txt'
+[vcvarsall.bat] Environment initialized for: 'x64'
+    Blocking waiting for file lock on package cache
+    Updating crates.io index
+warning: spurious network error (1 tries remaining): [35] SSL connect error (schannel: failed to receive handshake, SSL/TLS connection failed)
+error: failed to get `eframe` as a dependency of package `egui-spike v0.1.0 (E:\gaseq-rust\gaseq-rs\spikes\w2_ui\egui_app)`
+
+Caused by:
+  download of config.json failed
+
+Caused by:
+  failed to download from `https://index.crates.io/config.json`
+
+Caused by:
+  [35] SSL connect error (schannel: failed to receive handshake, SSL/TLS connection failed)

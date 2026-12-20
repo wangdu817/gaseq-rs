@@ -1,0 +1,198 @@
+{
+  "schema": "gaseq-rs.w1-t2-ref-cards-manifest.v1",
+  "generated_at_utc": "2026-12-20T00:09:03.441640+00:00",
+  "spec_file": "E:\\gaseq-rust\\reviews\\FINAL_SPEC.md",
+  "spec_sha256": "2995c9afc046d095b8d7446967e9faa66c8d35decbefdf1e40d1049c926dbc2e",
+  "cantera_version": "3.2.0",
+  "python_executable": "C:\\Python313\\python.exe",
+  "python_version": "3.13.3",
+  "os": "Windows-11-10.0.26200-SP0",
+  "reproduce_command": "\"C:\\Python313\\python.exe\" -B \"E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\generate_w1_ref_cards.py\"",
+  "card_status": {
+    "source_sha256_verification": "PASS",
+    "catalogs_generation_and_validation": "PASS",
+    "A_core_analytical": "PASS",
+    "A_core_cantera_binding": "PASS",
+    "A_core_He": "PASS",
+    "C_subset_counterexamples": "PASS",
+    "B_CEA_input_cards_16pt": "PASS",
+    "B_CEA_external_execution": "HOLD"
+  },
+  "files": [
+    {
+      "area": "catalogs",
+      "relative_path": "CATALOG_MANIFEST.json",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\data\\catalogs\\CATALOG_MANIFEST.json",
+      "size_bytes": 24541,
+      "sha256": "25c6e7e8353afcb55d45d7e651a16bd68c0cbf3b2faaf1ffd6afc54fedcf7361"
+    },
+    {
+      "area": "catalogs",
+      "relative_path": "graphite_c.yaml",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\data\\catalogs\\graphite_c.yaml",
+      "size_bytes": 1136,
+      "sha256": "8c094f201b6ca41ce73603492eb79cbc968cc5041756c1a64a6b538cd828b32b"
+    },
+    {
+      "area": "catalogs",
+      "relative_path": "gri30_ch4_o2_co2_h2o.yaml",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\data\\catalogs\\gri30_ch4_o2_co2_h2o.yaml",
+      "size_bytes": 2969,
+      "sha256": "5e77c1bd0d986739a884dc94a99fe71c46a9ceabb4f55556f5d8868e3baeb4b2"
+    },
+    {
+      "area": "catalogs",
+      "relative_path": "nasa21_gas.yaml",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\data\\catalogs\\nasa21_gas.yaml",
+      "size_bytes": 13127,
+      "sha256": "38db1502e73452dd74dc0d2d403676623d5c39841113068fb996b0a82fbb98c3"
+    },
+    {
+      "area": "catalogs",
+      "relative_path": "nasa22_gas_he.yaml",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\data\\catalogs\\nasa22_gas_he.yaml",
+      "size_bytes": 13500,
+      "sha256": "22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "A_core_reference.json",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\A_core_reference.json",
+      "size_bytes": 53988,
+      "sha256": "0ae6036700aa80062048789043b9cf68dd7ae29b77043ec484ce9f4177f7f8d2"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B01_CH4_air_phi0p6_1bar_HP.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B01_CH4_air_phi0p6_1bar_HP.inp",
+      "size_bytes": 638,
+      "sha256": "194acad8dd52d338f4df5d16cc498ec0798e6302b15537f64ccfbd8133656073"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B02_CH4_air_phi0p6_1bar_UV.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B02_CH4_air_phi0p6_1bar_UV.inp",
+      "size_bytes": 654,
+      "sha256": "a91ffedcdb5be298ead232beca5d6a88dfdb149c13213099fd53ff8a83c5ef49"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B03_CH4_air_phi0p6_10bar_HP.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B03_CH4_air_phi0p6_10bar_HP.inp",
+      "size_bytes": 641,
+      "sha256": "7e5e1d499f7fbe39deb03817e5428c9e59379f3e1b02fb66088492da137e6073"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B04_CH4_air_phi0p6_10bar_UV.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B04_CH4_air_phi0p6_10bar_UV.inp",
+      "size_bytes": 656,
+      "sha256": "fcb5f961306678fa0fc639c0a130a1d8f45527a48ca41da15501b186d2e0e7ae"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B05_CH4_air_phi1p0_1bar_HP.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B05_CH4_air_phi1p0_1bar_HP.inp",
+      "size_bytes": 617,
+      "sha256": "bef90421510172bf792d6214cc1e791ea24e59169325fe7fb46bc5d22d76fa95"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B06_CH4_air_phi1p0_1bar_UV.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B06_CH4_air_phi1p0_1bar_UV.inp",
+      "size_bytes": 633,
+      "sha256": "571143cc750807c641e9ed57a11d789daa3343cf7aeea16f5e902d7b54f224e0"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B07_CH4_air_phi1p0_10bar_HP.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B07_CH4_air_phi1p0_10bar_HP.inp",
+      "size_bytes": 620,
+      "sha256": "0e2007d6fef1582edaab12d71e8844e5e4a056e3c65ada5f64f199ec336a8919"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B08_CH4_air_phi1p0_10bar_UV.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B08_CH4_air_phi1p0_10bar_UV.inp",
+      "size_bytes": 635,
+      "sha256": "0201413368aed425fd5e662348c51360d4a0b5829a8020c3cf540c1b499f4265"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B09_CH4_air_phi1p4_1bar_HP.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B09_CH4_air_phi1p4_1bar_HP.inp",
+      "size_bytes": 638,
+      "sha256": "1cbaf41f69e904976025b2cccda24343c770247a1a5cf65def81380e70b85255"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B10_CH4_air_phi1p4_1bar_UV.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B10_CH4_air_phi1p4_1bar_UV.inp",
+      "size_bytes": 654,
+      "sha256": "1c75a482ffc2fc33c725119c0b6337d39360a0a8c31abecac7bf8cdf1c6edaad"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B11_CH4_air_phi1p4_10bar_HP.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B11_CH4_air_phi1p4_10bar_HP.inp",
+      "size_bytes": 641,
+      "sha256": "1b5be5384fa809fb8076a1a30002983343e4c3145755130f8fdfa72535292691"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B12_CH4_air_phi1p4_10bar_UV.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B12_CH4_air_phi1p4_10bar_UV.inp",
+      "size_bytes": 656,
+      "sha256": "6c08382d247eb5ba1142c6c7a542f806c24240cae1eb16f9d890fa358d7ab176"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B13_CH4_air_phi0p6_1bar_TP2000K.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B13_CH4_air_phi0p6_1bar_TP2000K.inp",
+      "size_bytes": 663,
+      "sha256": "1e785708359f5eb1d5fcf4fad7410eab2e972b006070eb77aace107ee4a7bb54"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B14_CH4_air_phi1p0_1bar_TP2000K.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B14_CH4_air_phi1p0_1bar_TP2000K.inp",
+      "size_bytes": 642,
+      "sha256": "b9344fd10a5b265a03e31524cfae6bdfd76f0876e4bfba6d6f1630b2cf8ed001"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B15_CH4_air_phi1p4_1bar_TP2000K.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B15_CH4_air_phi1p4_1bar_TP2000K.inp",
+      "size_bytes": 663,
+      "sha256": "916dea369c2f5fb97303c7db6d354decf2cbb2e831a3a7c229f6a07f9c99399d"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B16_H2_O2_Ar_300K_1atm_HP.inp",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B16_H2_O2_Ar_300K_1atm_HP.inp",
+      "size_bytes": 585,
+      "sha256": "a2bffeeaf170ea55c022d101f3624449f72334b13b256d63966c8f4fb81fd543"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "B_cea_cards/B_cantera32_diagnostic.json",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\B_cea_cards\\B_cantera32_diagnostic.json",
+      "size_bytes": 42454,
+      "sha256": "a4ebb8cf3fa7b009f06c84534501e6a7067c6e54646d73c714e71a82e29767a3"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "C_subset_counterexamples.json",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\C_subset_counterexamples.json",
+      "size_bytes": 5962,
+      "sha256": "3daac1abf9d6e3430477b7d9c339325ff204adc79512c4a286c2bdab10519a70"
+    },
+    {
+      "area": "ref_cards",
+      "relative_path": "generate_w1_ref_cards.py",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\ref_cards\\generate_w1_ref_cards.py",
+      "size_bytes": 52325,
+      "sha256": "4a5b459540415dbae78c7d057391e6d31a05137d2232932c8da423eb09d32579"
+    }
+  ]
+}

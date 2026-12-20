@@ -1,0 +1,82 @@
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.2.0
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[DEBUG:ext\vcvars.bat] Found potential v145 version file: 'Microsoft.VCToolsVersion.VC.14.50.18.0.txt'
+[DEBUG:ext\vcvars.bat] Testing v145 version file: 'Microsoft.VCToolsVersion.VC.14.50.18.0.txt'
+[vcvarsall.bat] Environment initialized for: 'x64'
+rustc 1.85.0 (4d91de4e4 2025-02-17)
+binary: rustc
+commit-hash: 4d91de4e48198da2e33413efdcd9cd2cc0c46688
+commit-date: 2025-02-17
+host: x86_64-pc-windows-msvc
+release: 1.85.0
+LLVM version: 19.1.7
+E:\Program Files\VSC\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\cl.exe
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/include/cantera/base/config.h SHA-256 d118719b58a25bab04b1e802538fedc2dcad4b8126644d81a0cd522ea49a2872
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/lib/cantera_shared.lib SHA-256 8c7ba0afde8215bf8e941607de86b8faffd1e2b7d5797aaf0ba2c27c976f5111
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/bin/cantera_shared.dll SHA-256 011f0ba896e0ad976ae25e8f70493e95f376c6bd1aa7662712f567b332005a96
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK \\?\E:\gaseq-rust\envs\ct32-win target=x86_64-pc-windows-msvc, config=ct32-prod, compiler="E:\\Program Files\\VSC\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe"
+   Compiling egui-spike v0.1.0 (E:\gaseq-rust\gaseq-rs\spikes\w2_ui\egui_app)
+    Finished `dev` profile [unoptimized] target(s) in 6.77s
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/include/cantera/base/config.h SHA-256 d118719b58a25bab04b1e802538fedc2dcad4b8126644d81a0cd522ea49a2872
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/lib/cantera_shared.lib SHA-256 8c7ba0afde8215bf8e941607de86b8faffd1e2b7d5797aaf0ba2c27c976f5111
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/bin/cantera_shared.dll SHA-256 011f0ba896e0ad976ae25e8f70493e95f376c6bd1aa7662712f567b332005a96
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK \\?\E:\gaseq-rust\envs\ct32-win target=x86_64-pc-windows-msvc, config=ct32-prod, compiler="E:\\Program Files\\VSC\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe"
+   Compiling egui-spike v0.1.0 (E:\gaseq-rust\gaseq-rs\spikes\w2_ui\egui_app)
+    Finished `test` profile [unoptimized] target(s) in 4.61s
+     Running unittests src\main.rs (target\debug\deps\egui_spike-b80e8c4ce92c725d.exe)
+
+running 2 tests
+test model::tests::tsv_f64_bitwise_and_names ... ok
+[{"version":"3.2.0","native_revision":"unknown","catalog_hash":"cc80e7aab574d3f5334b3ae5b19bca8d338198521b26308fdd619641431f323c","reactants":[1800.0,101325.0,4.678891882467291,1477.0325894572743,10.0,1110887.5402306132,636798.820239615,6452.580811323729,31.567999999999998,0.2137258190870348,315.67999999999995],"products":[1800.0000000000005,101324.99999985532,4.212144398286384,1329.6897436510462,9.002440116353377,-474420.54577454017,-901216.0769302987,6019.505374952715,35.06604830689757,0.2374087650952392,315.6800000000001],"product_amounts":[0.004880232677785484,0.0024401163705523644,1.9951197673371157,6.999999999967924],"residual_kmol":7.822031911075555e-11},{"version":"3.2.0","native_revision":"unknown","catalog_hash":"cc80e7aab574d3f5334b3ae5b19bca8d338198521b26308fdd619641431f323c","reactants":[3600.0,230000.0,4.122510608617376,1301.3941489283332,10.0,2442310.5001900657,1494133.0602080692,6749.380630379866,31.567999999999998,0.24257063108817176,315.67999999999995],"products":[3599.999999999998,230000.0000000219,3.8731536615084035,1222.677147864973,9.395133279736466,1439677.6151402155,548852.2729931982,6527.80596158746,33.60037485374075,0.25818753589305027,315.68000000000006],"product_amounts":[0.7902665594728093,0.39513327973678714,1.2097334405271662,6.999999999999705],"residual_kmol":7.409628466348295e-13}]
+test model::tests::live_tp ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+Microsoft (R) COFF/PE Dumper Version 14.44.35221.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file target\debug\egui-spike.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Image has the following dependencies:
+
+    kernel32.dll
+    shlwapi.dll
+    user32.dll
+    gdi32.dll
+    shell32.dll
+    api-ms-win-core-synch-l1-2-0.dll
+    bcryptprimitives.dll
+    OPENGL32.dll
+    KERNEL32.dll
+    USER32.dll
+    SHELL32.dll
+    GDI32.dll
+    ADVAPI32.dll
+    ole32.dll
+    uxtheme.dll
+    imm32.dll
+    dwmapi.dll
+    ntdll.dll
+    cantera_shared.dll
+    MSVCP140.dll
+    VCRUNTIME140.dll
+    VCRUNTIME140_1.dll
+    api-ms-win-crt-math-l1-1-0.dll
+    api-ms-win-crt-string-l1-1-0.dll
+    api-ms-win-crt-runtime-l1-1-0.dll
+    api-ms-win-crt-heap-l1-1-0.dll
+    api-ms-win-crt-stdio-l1-1-0.dll
+    api-ms-win-crt-locale-l1-1-0.dll
+
+  Summary
+
+        2000 .data
+       B2000 .pdata
+      434000 .rdata
+        E000 .reloc
+      A11000 .text

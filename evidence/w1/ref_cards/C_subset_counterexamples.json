@@ -1,0 +1,234 @@
+{
+  "schema": "gaseq-rs.c-subset-counterexamples.v1",
+  "generated_at_utc": "2026-12-20T00:09:03.160337+00:00",
+  "cantera_version": "3.2.0",
+  "positive_ch4_2o2_co2_h2o": {
+    "catalog": "nasa21_gas.yaml",
+    "reactants": {
+      "CH4": 1.0,
+      "O2": 2.0
+    },
+    "allowed_products": [
+      "CO2",
+      "H2O"
+    ],
+    "product_moles_ratio": {
+      "CO2": 1.0,
+      "H2O": 2.0
+    },
+    "T_react_K": 298.15,
+    "P_Pa": 101325.0,
+    "h_react_J_kg": -932040.3107999222,
+    "T_root_K": 5166.38957861389,
+    "h_prod_at_root_J_kg": -932040.3108002377,
+    "h_residual_J_kg": 3.1548552215099335e-07,
+    "mass_rel_residual": 0.0,
+    "element_residuals_kmol": {
+      "C": 0.0,
+      "H": 0.0,
+      "O": 0.0
+    },
+    "pass": true
+  },
+  "out_of_range_gri30_3500K": {
+    "catalog": "gri30_ch4_o2_co2_h2o.yaml",
+    "catalog_sha256": "5e77c1bd0d986739a884dc94a99fe71c46a9ceabb4f55556f5d8868e3baeb4b2",
+    "reactants": {
+      "CH4": 1.0,
+      "O2": 2.0
+    },
+    "allowed_products": [
+      "CO2",
+      "H2O"
+    ],
+    "T_react_K": 298.15,
+    "P_Pa": 101325.0,
+    "upper_temp_bound_K": 3500.0,
+    "h_react_J_kg": -932040.3108770356,
+    "h_prod_at_3500K_J_kg": -4750847.92332497,
+    "delta_h_3500K_minus_react_J_kg": -3818807.612447934,
+    "expected_error_kind": "OutOfRange",
+    "pass": true
+  },
+  "infeasible_farkas_ch4_o2": {
+    "reactants": {
+      "CH4": 1.0,
+      "O2": 1.0
+    },
+    "allowed_products": [
+      "CO2",
+      "H2O"
+    ],
+    "element_order": [
+      "C",
+      "H",
+      "O"
+    ],
+    "A_columns": {
+      "CO2": [
+        "1",
+        "0",
+        "2"
+      ],
+      "H2O": [
+        "0",
+        "2",
+        "1"
+      ]
+    },
+    "b_rational": [
+      "1",
+      "4",
+      "2"
+    ],
+    "y_rational": [
+      "-2",
+      "-1/2",
+      "1"
+    ],
+    "AT_y_rational": [
+      "0",
+      "0"
+    ],
+    "bT_y_rational": "-2",
+    "expected_error_kind": "Infeasible",
+    "pass": true
+  },
+  "round_trip_b_ch4_air_phi1_1bar_HP": {
+    "upstream": {
+      "T_K": 2224.784311509495,
+      "P_Pa": 100000.0000091291,
+      "s_J_kgK": 9881.483832026155,
+      "v_m3_kg": 6.744091751147252
+    },
+    "modes": {
+      "frozen": {
+        "SP_0p5_P1": {
+          "mid": {
+            "T_K": 1934.1819084226154,
+            "P_Pa": 50000.00000456455,
+            "v_m3_kg": 11.726350447842538
+          },
+          "return_T_K": 2224.7843115094483,
+          "T_rel_err": 2.1053266556669487e-14,
+          "P_rel_err": 1.4551915227038394e-16,
+          "pass": true,
+          "return_P_Pa": 100000.00000912909
+        },
+        "SV_2_v1": {
+          "mid": {
+            "T_K": 1865.8071107728815,
+            "P_Pa": 41932.31454597233,
+            "v_m3_kg": 13.488183502294504
+          },
+          "return_T_K": 2224.7843115094956,
+          "return_P_Pa": 100000.00000912911,
+          "T_rel_err": 2.0440064618125714e-16,
+          "P_rel_err": 1.4551915227038394e-16,
+          "pass": true
+        }
+      },
+      "equilibrium": {
+        "SP_0p5_P1": {
+          "mid": {
+            "T_K": 1993.1137547831054,
+            "P_Pa": 50000.000004564834,
+            "v_m3_kg": 12.02947767034163
+          },
+          "return_T_K": 2224.7843115094574,
+          "T_rel_err": 1.6965253633044344e-14,
+          "P_rel_err": 1.4464603735676162e-13,
+          "pass": true,
+          "return_P_Pa": 100000.00000914356
+        },
+        "SV_2_v1": {
+          "mid": {
+            "T_K": 1945.9557607946322,
+            "P_Pa": 43511.833774745915,
+            "v_m3_kg": 13.48818350160745
+          },
+          "return_T_K": 2224.7843115363967,
+          "return_P_Pa": 100000.0000098887,
+          "T_rel_err": 1.209172902614463e-11,
+          "P_rel_err": 7.59595422936177e-12,
+          "pass": true
+        }
+      }
+    }
+  },
+  "parameter_cards": [
+    {
+      "id": "empty_selection",
+      "description": "Empty product selection must NOT silently mean All; must return InvalidInput.",
+      "catalog": "nasa21_gas.yaml",
+      "feed": {
+        "T_K": 300.0,
+        "P_Pa": 101325.0,
+        "moles": {
+          "CH4": 1.0,
+          "O2": 2.0
+        }
+      },
+      "product_selection": [],
+      "expected_error_kind": "InvalidInput"
+    },
+    {
+      "id": "zero_carbon_with_graphite_candidate",
+      "description": "Zero-carbon feed (H2:2/O2:1/Ar:7) with C(gr) candidate: b_C=0 strictly eliminates C(gr) prior to MultiPhase.",
+      "catalog": "nasa21_gas.yaml + graphite_c.yaml",
+      "feed": {
+        "T_K": 1200.0,
+        "P_Pa": 101325.0,
+        "moles": {
+          "H2": 2.0,
+          "O2": 1.0,
+          "Ar": 7.0
+        }
+      },
+      "condensed_candidates": [
+        "C(gr)"
+      ],
+      "expected_behavior": "Strictly eliminate C(gr) (b_C=0); solve gas-only; zero solid carbon."
+    },
+    {
+      "id": "he_no_carrier",
+      "description": "He-containing feed where product subset excludes He must return Infeasible with exact certificate y = -e_He.",
+      "catalog": "nasa22_gas_he.yaml",
+      "feed": {
+        "T_K": 300.0,
+        "P_Pa": 101325.0,
+        "moles": {
+          "H2": 2.0,
+          "O2": 1.0,
+          "He": 7.0
+        }
+      },
+      "product_selection": [
+        "H2",
+        "O2",
+        "H",
+        "O",
+        "OH",
+        "H2O",
+        "HO2",
+        "H2O2",
+        "CO",
+        "CO2",
+        "CH4",
+        "CH3",
+        "C",
+        "C2H4",
+        "C2H2,acetylene",
+        "N2",
+        "NO",
+        "NO2",
+        "N",
+        "NH3",
+        "Ar"
+      ],
+      "expected_error_kind": "Infeasible",
+      "expected_farkas_certificate": "b_He = 7 > 0, no carrier column containing He in product subset; y_He = -1 (unit negative dual on He row)."
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "candidate": "tauri",
+    "visible": true,
+    "title": "Gaseq W2 • Tauri",
+    "wall_ms": 2020.7,
+    "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\run_tauri_spike.ps1"
+  },
+  {
+    "candidate": "egui",
+    "visible": true,
+    "title": "Gaseq W2 • egui",
+    "wall_ms": 1542.9,
+    "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w2\\run_egui_spike.ps1"
+  }
+]

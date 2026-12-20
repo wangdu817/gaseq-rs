@@ -1,0 +1,820 @@
+[
+  {
+    "name": "_openmp_mutex",
+    "version": "4.5",
+    "build": "20_gnu",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda",
+    "sha256": "1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgomp >=7.5.0"
+    ]
+  },
+  {
+    "name": "c-ares",
+    "version": "1.34.9",
+    "build": "hebe6cf0_0",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda",
+    "sha256": "bd95dd25b80b5c4faf5349542377bf89b2794e23d0f7aa7f1c431e4f3b633f3c",
+    "license": "MIT",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=15"
+    ]
+  },
+  {
+    "name": "ca-certificates",
+    "version": "2026.11.20",
+    "build": "hbd8a1cb_0",
+    "subdir": "noarch",
+    "url": "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda",
+    "sha256": "8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1",
+    "license": "ISC",
+    "depends": [
+      "__unix"
+    ]
+  },
+  {
+    "name": "eigen",
+    "version": "5.0.1",
+    "build": "h19c2612_3",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/eigen-5.0.1-h19c2612_3.conda",
+    "sha256": "e134dba3ad3523573d5902ff1222a4033372089ea31efa99e6adaf0aa18f904a",
+    "license": "MPL-2.0",
+    "depends": []
+  },
+  {
+    "name": "fmt",
+    "version": "12.0.0",
+    "build": "h2b0788b_0",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/fmt-12.0.0-h2b0788b_0.conda",
+    "sha256": "b546c4eb5e11c2d8eab0685593e078fd0cd483e467d5d6e307d60d887488230f",
+    "license": "MIT",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libstdcxx >=14"
+    ]
+  },
+  {
+    "name": "gmp",
+    "version": "6.3.0",
+    "build": "hfd2156b_3",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/gmp-6.3.0-hfd2156b_3.conda",
+    "sha256": "f36c336efc874f346a53a9011f67e997f9faac505562cc18c13b6d399cfe61c7",
+    "license": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libstdcxx >=14"
+    ]
+  },
+  {
+    "name": "hdf5",
+    "version": "1.14.6",
+    "build": "nompi_h8b857d7_111",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/hdf5-1.14.6-nompi_h8b857d7_111.conda",
+    "sha256": "df6f19968c1fea9c43626afbd88e63a0cfdf5350b5d4c5d3991c750d11a9fe58",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libaec >=1.1.8,<2.0a0",
+      "libcurl >=8.24.0,<9.0a0",
+      "libgcc >=15",
+      "libgfortran",
+      "libgfortran5 >=15.3.0",
+      "libstdcxx >=15",
+      "libzlib >=1.3.2,<2.0a0",
+      "openssl >=3.5.10,<4.0a0"
+    ]
+  },
+  {
+    "name": "icu",
+    "version": "79.1",
+    "build": "py314hb486520_0",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/icu-79.1-py314hb486520_0.conda",
+    "sha256": "9a339bedff62e63bb949383edc656956abef1f23663c879f7fcb66a004a18ef9",
+    "license": "MIT",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libstdcxx >=15",
+      "libgcc >=15"
+    ]
+  },
+  {
+    "name": "keyutils",
+    "version": "1.6.3",
+    "build": "h7cc23a3_1",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/keyutils-1.6.3-h7cc23a3_1.conda",
+    "sha256": "dd053c96dcb0dcfd59422aefea9d2fe937a190167f34fba7893ec1e10a7e8963",
+    "license": "LGPL-2.1-or-later",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=15"
+    ]
+  },
+  {
+    "name": "krb5",
+    "version": "1.22.3",
+    "build": "hcdfc7bb_1",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/krb5-1.22.3-hcdfc7bb_1.conda",
+    "sha256": "371de7877c5bd7298e7aa4c541b8d401166e142de7c21baef8b631e1c53647b5",
+    "license": "MIT",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "keyutils >=1.6.3,<2.0a0",
+      "libedit >=3.1.20260512,<3.2.0a0",
+      "libgcc >=15",
+      "libstdcxx >=15",
+      "openssl >=3.5.10,<4.0a0"
+    ]
+  },
+  {
+    "name": "libaec",
+    "version": "1.1.8",
+    "build": "h659bb9a_1",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libaec-1.1.8-h659bb9a_1.conda",
+    "sha256": "6cee548d679064388e179f43e1745eca9eff788d77cc09e27ef89ef73395cc5d",
+    "license": "BSD-2-Clause",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=15",
+      "libstdcxx >=15"
+    ]
+  },
+  {
+    "name": "libamd",
+    "version": "3.3.3",
+    "build": "h456b2da_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libamd-3.3.3-h456b2da_7100101.conda",
+    "sha256": "5fc32a5497c9919ffde729a604b0acfa97c403ce5b2b27b28ca261cf0c4643aa",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgfortran5 >=13.3.0",
+      "libgfortran",
+      "libgcc >=13",
+      "libsuitesparseconfig >=7.10.1,<8.0a0"
+    ]
+  },
+  {
+    "name": "libblas",
+    "version": "3.11.0",
+    "build": "12_h4a7cf45_openblas",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libblas-3.11.0-12_h4a7cf45_openblas.conda",
+    "sha256": "6a6263c3d4a484dbac4ae7a8191be5f868c0574bbc7faa42b258bb59dc6d5fa2",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "libopenblas >=0.3.34,<0.3.35.0a0",
+      "libopenblas >=0.3.34,<1.0a0"
+    ]
+  },
+  {
+    "name": "libbtf",
+    "version": "2.3.2",
+    "build": "hf02c80a_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libbtf-2.3.2-hf02c80a_7100101.conda",
+    "sha256": "fe36f414f48ab87251f02aeef1fcbb6f3929322316842dada0f8142db2710264",
+    "license": "LGPL-2.1-or-later",
+    "depends": [
+      "libgcc >=13",
+      "__glibc >=2.17,<3.0.a0",
+      "libsuitesparseconfig >=7.10.1,<8.0a0"
+    ]
+  },
+  {
+    "name": "libcamd",
+    "version": "3.3.3",
+    "build": "hf02c80a_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libcamd-3.3.3-hf02c80a_7100101.conda",
+    "sha256": "16e9ae4e173a8606b0b8be118dbdcf4e03c9dd9777eea6bf9dff4397133d0d06",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "libgcc >=13",
+      "__glibc >=2.17,<3.0.a0",
+      "libsuitesparseconfig >=7.10.1,<8.0a0"
+    ]
+  },
+  {
+    "name": "libcantera",
+    "version": "3.2.0",
+    "build": "h5f241fa_0",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libcantera-3.2.0-h5f241fa_0.conda",
+    "sha256": "9b810bbe82eb34f44dfa9ee58c5a7d259ba5161174d997c9ba58410f9c72885e",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "_openmp_mutex >=4.5",
+      "fmt >=12.0.0,<12.1.0a0",
+      "hdf5 >=1.14",
+      "hdf5 >=1.14.6,<1.14.7.0a0",
+      "libblas >=3.9.0,<4.0a0",
+      "libgcc >=14",
+      "liblapack >=3.9.0,<4.0a0",
+      "libstdcxx >=14",
+      "sundials >=7.5.0,<7.6.0a0",
+      "yaml-cpp >=0.8.0,<0.9.0a0"
+    ]
+  },
+  {
+    "name": "libcantera-devel",
+    "version": "3.2.0",
+    "build": "h56f8a46_0",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libcantera-devel-3.2.0-h56f8a46_0.conda",
+    "sha256": "33b30c9116524bf756e2196337065debbdd59f0d0036c86da3f604fb756a5cae",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "_openmp_mutex >=4.5",
+      "eigen",
+      "fmt >=12.0.0,<12.1.0a0",
+      "libblas >=3.9.0,<4.0a0",
+      "libcantera 3.2.0 h5f241fa_0",
+      "libgcc >=14",
+      "liblapack >=3.9.0,<4.0a0",
+      "libstdcxx >=14",
+      "sundials >=7.5.0,<7.6.0a0",
+      "yaml-cpp >=0.8.0,<0.9.0a0"
+    ]
+  },
+  {
+    "name": "libcblas",
+    "version": "3.11.0",
+    "build": "12_h0358290_openblas",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libcblas-3.11.0-12_h0358290_openblas.conda",
+    "sha256": "8ea7d98b71e1200e2e4141c1813d6950e6acc917d220bbf54058390d252460f8",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "libblas 3.11.0 12_h4a7cf45_openblas"
+    ]
+  },
+  {
+    "name": "libccolamd",
+    "version": "3.3.4",
+    "build": "hf02c80a_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libccolamd-3.3.4-hf02c80a_7100101.conda",
+    "sha256": "cc90aa5e0ad1f7ae9a29d9a42aacd7f7f02aba0bf5467513bfda7e6b18a4cbc8",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "libgcc >=13",
+      "__glibc >=2.17,<3.0.a0",
+      "libsuitesparseconfig >=7.10.1,<8.0a0"
+    ]
+  },
+  {
+    "name": "libcholmod",
+    "version": "5.3.1",
+    "build": "h9cf07ce_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libcholmod-5.3.1-h9cf07ce_7100101.conda",
+    "sha256": "69540315b4b8de93b383243334151ed19e98968baaa59440ba645a3bff68d765",
+    "license": "LGPL-2.1-or-later AND GPL-2.0-or-later AND Apache-2.0",
+    "depends": [
+      "libgcc >=13",
+      "libstdcxx >=13",
+      "libgcc >=13",
+      "__glibc >=2.17,<3.0.a0",
+      "_openmp_mutex >=4.5",
+      "liblapack >=3.9.0,<4.0a0",
+      "libcolamd >=3.3.4,<4.0a0",
+      "libamd >=3.3.3,<4.0a0",
+      "libsuitesparseconfig >=7.10.1,<8.0a0",
+      "libccolamd >=3.3.4,<4.0a0",
+      "libblas >=3.9.0,<4.0a0",
+      "libcamd >=3.3.3,<4.0a0"
+    ]
+  },
+  {
+    "name": "libcolamd",
+    "version": "3.3.4",
+    "build": "hf02c80a_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libcolamd-3.3.4-hf02c80a_7100101.conda",
+    "sha256": "00d1b976b914f0c20ae6f81f4e4713fa87717542eba8757b9a3c9e8abcc29858",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "libgcc >=13",
+      "__glibc >=2.17,<3.0.a0",
+      "libsuitesparseconfig >=7.10.1,<8.0a0"
+    ]
+  },
+  {
+    "name": "libcurl",
+    "version": "8.24.0",
+    "build": "h4c5f8ca_0",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libcurl-8.24.0-h4c5f8ca_0.conda",
+    "sha256": "17b711741def9240527ec039955382e4207363a6b6a94d1169ac770ed8dffd0a",
+    "license": "curl",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "krb5 >=1.22.3,<1.23.0a0",
+      "libgcc >=15",
+      "libnghttp2 >=1.71.0,<2.0a0",
+      "libpsl >=0.23.1,<0.24.0a0",
+      "libssh2 >=1.11.1,<2.0a0",
+      "libzlib >=1.3.2,<2.0a0",
+      "openssl >=3.5.10,<4.0a0",
+      "zstd >=1.6.0,<1.7.0a0"
+    ]
+  },
+  {
+    "name": "libcxsparse",
+    "version": "4.4.1",
+    "build": "hf02c80a_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libcxsparse-4.4.1-hf02c80a_7100101.conda",
+    "sha256": "ab40fc8a4662f550d053576a56db896247bc81eb291eff3811f24c231829e3dd",
+    "license": "LGPL-2.1-or-later",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=13",
+      "_openmp_mutex >=4.5",
+      "libsuitesparseconfig >=7.10.1,<8.0a0"
+    ]
+  },
+  {
+    "name": "libedit",
+    "version": "3.1.20260512",
+    "build": "pl5321h373387f_0",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libedit-3.1.20260512-pl5321h373387f_0.conda",
+    "sha256": "45301f14f4eb66da57cfaf2d265f3eeee73f8b07e99614ee3afc5b26eea91126",
+    "license": "BSD-2-Clause",
+    "depends": [
+      "ncurses",
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "ncurses >=6.6,<7.0a0"
+    ]
+  },
+  {
+    "name": "libev",
+    "version": "4.33",
+    "build": "h280c20c_3",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libev-4.33-h280c20c_3.conda",
+    "sha256": "e4418f68d01a6307c4431b585c71b584f40189877364e542ee87deb777f5e85b",
+    "license": "BSD-2-Clause OR GPL-2.0-or-later",
+    "depends": [
+      "libgcc >=14",
+      "__glibc >=2.17,<3.0.a0"
+    ]
+  },
+  {
+    "name": "libgcc",
+    "version": "16.2.0",
+    "build": "ha9f2e26_8",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_8.conda",
+    "sha256": "95d27d2942f5fc6e381bfd5e3113476aa67e92a79f74c482685fb423cc114618",
+    "license": "GPL-3.0-only WITH GCC-exception-3.1",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "_openmp_mutex >=4.5"
+    ]
+  },
+  {
+    "name": "libgfortran",
+    "version": "16.2.0",
+    "build": "h69a702a_8",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libgfortran-16.2.0-h69a702a_8.conda",
+    "sha256": "9c0ced9f3957d7ca8da2990e8245ec3ef2284f52e8ee8390736f0a5a838c4617",
+    "license": "GPL-3.0-only WITH GCC-exception-3.1",
+    "depends": [
+      "libgfortran5 16.2.0 h6b99dfc_8"
+    ]
+  },
+  {
+    "name": "libgfortran5",
+    "version": "16.2.0",
+    "build": "h6b99dfc_8",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libgfortran5-16.2.0-h6b99dfc_8.conda",
+    "sha256": "e9a8cc72a0e8db37333c02db10a883b050d92e02b008b2902c1dcca2276048c1",
+    "license": "GPL-3.0-only WITH GCC-exception-3.1",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=16.2.0"
+    ]
+  },
+  {
+    "name": "libgomp",
+    "version": "16.2.0",
+    "build": "he0feb66_8",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_8.conda",
+    "sha256": "66aa3729152f1bad108959d3000dd2bdb21115cf0a126a74c8b063acc8af5edd",
+    "license": "GPL-3.0-only WITH GCC-exception-3.1",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0"
+    ]
+  },
+  {
+    "name": "libklu",
+    "version": "2.3.5",
+    "build": "h95ff59c_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libklu-2.3.5-h95ff59c_7100101.conda",
+    "sha256": "6b4d462642c240dc3671af74f7705b23f34eea0f71e0d9dbcf14b4ed008311ff",
+    "license": "LGPL-2.1-or-later",
+    "depends": [
+      "libgcc >=13",
+      "__glibc >=2.17,<3.0.a0",
+      "_openmp_mutex >=4.5",
+      "metis >=5.1.0,<5.1.1.0a0",
+      "libcamd >=3.3.3,<4.0a0",
+      "liblapack >=3.9.0,<4.0a0",
+      "libcblas >=3.9.0,<4.0a0",
+      "libsuitesparseconfig >=7.10.1,<8.0a0",
+      "libcolamd >=3.3.4,<4.0a0",
+      "libamd >=3.3.3,<4.0a0",
+      "libcholmod >=5.3.1,<6.0a0",
+      "libblas >=3.9.0,<4.0a0",
+      "libbtf >=2.3.2,<3.0a0",
+      "libccolamd >=3.3.4,<4.0a0"
+    ]
+  },
+  {
+    "name": "liblapack",
+    "version": "3.11.0",
+    "build": "12_h47877c9_openblas",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/liblapack-3.11.0-12_h47877c9_openblas.conda",
+    "sha256": "f048e68a22fbdd927b8a7e007c3da19c6f1d2c08a9e4f6065af68f463c369f19",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "libblas 3.11.0 12_h4a7cf45_openblas"
+    ]
+  },
+  {
+    "name": "libldl",
+    "version": "3.3.2",
+    "build": "hf02c80a_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libldl-3.3.2-hf02c80a_7100101.conda",
+    "sha256": "590232cd302047023ab31b80458833a71b10aeabee7474304dc65db322b5cd70",
+    "license": "LGPL-2.1-or-later",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=13",
+      "libsuitesparseconfig >=7.10.1,<8.0a0"
+    ]
+  },
+  {
+    "name": "libnghttp2",
+    "version": "1.71.0",
+    "build": "hc5e5977_1",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libnghttp2-1.71.0-hc5e5977_1.conda",
+    "sha256": "cbb356cce0fad6599de5aca00f1830c0a695e905c32ee6ae5c76af0df0eee152",
+    "license": "MIT",
+    "depends": [
+      "libev >=4.33,<5.0a0",
+      "libstdcxx >=15",
+      "libgcc >=15",
+      "__glibc >=2.17,<3.0.a0",
+      "c-ares >=1.34.9,<2.0a0",
+      "openssl >=3.5.10,<4.0a0",
+      "libzlib >=1.3.2,<2.0a0",
+      "libev >=4.33,<4.34.0a0"
+    ]
+  },
+  {
+    "name": "libopenblas",
+    "version": "0.3.34",
+    "build": "pthreads_hf13c14d_2",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libopenblas-0.3.34-pthreads_hf13c14d_2.conda",
+    "sha256": "69a722751e14eab2eb3bfdcb9acb1187afbd962b0c49b48d829341e0f6787f60",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "libgfortran5 >=15.3.0",
+      "libgfortran",
+      "libgcc >=15",
+      "__glibc >=2.17,<3.0.a0"
+    ]
+  },
+  {
+    "name": "libparu",
+    "version": "1.0.0",
+    "build": "hc6afc67_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libparu-1.0.0-hc6afc67_7100101.conda",
+    "sha256": "50144e87b95d1309d2043aa5bf02035b948b1ae9ec6ec44ee97b7aec1cccd70a",
+    "license": "GPL-3.0-or-later",
+    "depends": [
+      "libgcc >=13",
+      "libstdcxx >=13",
+      "libgcc >=13",
+      "__glibc >=2.17,<3.0.a0",
+      "_openmp_mutex >=4.5",
+      "libsuitesparseconfig >=7.10.1,<8.0a0",
+      "libblas >=3.9.0,<4.0a0",
+      "libumfpack >=6.3.5,<7.0a0"
+    ]
+  },
+  {
+    "name": "libpsl",
+    "version": "0.23.1",
+    "build": "h7fe8442_4",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libpsl-0.23.1-h7fe8442_4.conda",
+    "sha256": "7bf9adce5f01cd2dec9d48c8bf48d8d00912b01491973bb1e084fb347f60f299",
+    "license": "MIT",
+    "depends": [
+      "libgcc >=15",
+      "libstdcxx >=15",
+      "__glibc >=2.17,<3.0.a0",
+      "icu >=79.1,<80.0a0"
+    ]
+  },
+  {
+    "name": "librbio",
+    "version": "4.3.4",
+    "build": "hf02c80a_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/librbio-4.3.4-hf02c80a_7100101.conda",
+    "sha256": "c502b4203cc0d38f49005994b5c80c89660bcd40ff170c529cda90827ec6b1f4",
+    "license": "GPL-2.0-or-later",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=13",
+      "libsuitesparseconfig >=7.10.1,<8.0a0"
+    ]
+  },
+  {
+    "name": "libspex",
+    "version": "3.2.3",
+    "build": "h9226d62_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libspex-3.2.3-h9226d62_7100101.conda",
+    "sha256": "24dffff614943c547ba094f8eb03b412a18cc4654663202f1aab9158bfa875ba",
+    "license": "LGPL-2.0-or-later",
+    "depends": [
+      "libgcc >=13",
+      "__glibc >=2.17,<3.0.a0",
+      "_openmp_mutex >=4.5",
+      "libamd >=3.3.3,<4.0a0",
+      "libcolamd >=3.3.4,<4.0a0",
+      "libsuitesparseconfig >=7.10.1,<8.0a0",
+      "gmp >=6.3.0,<7.0a0",
+      "mpfr >=4.2.1,<5.0a0"
+    ]
+  },
+  {
+    "name": "libspqr",
+    "version": "4.3.4",
+    "build": "h23b7119_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libspqr-4.3.4-h23b7119_7100101.conda",
+    "sha256": "52851575496122f9088c9f5a4283da7fbb277d9a877b5ce60a939554df542f3c",
+    "license": "GPL-2.0-or-later",
+    "depends": [
+      "libgcc >=13",
+      "libstdcxx >=13",
+      "libgcc >=13",
+      "__glibc >=2.17,<3.0.a0",
+      "libcholmod >=5.3.1,<6.0a0",
+      "libblas >=3.9.0,<4.0a0",
+      "liblapack >=3.9.0,<4.0a0",
+      "libsuitesparseconfig >=7.10.1,<8.0a0"
+    ]
+  },
+  {
+    "name": "libssh2",
+    "version": "1.11.1",
+    "build": "h1814cea_3",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libssh2-1.11.1-h1814cea_3.conda",
+    "sha256": "b797f345ab2f93a79650d3ff867564aec7ee1b2b68fe694e07d893aa15f330f1",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=15",
+      "libzlib >=1.3.2,<2.0a0",
+      "openssl >=3.5.10,<4.0a0"
+    ]
+  },
+  {
+    "name": "libstdcxx",
+    "version": "16.2.0",
+    "build": "h934c35e_8",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_8.conda",
+    "sha256": "c5b1574a8f1a09ef5bd949726861969e096cd6196e28bb423776156c4dc2a399",
+    "license": "GPL-3.0-only WITH GCC-exception-3.1",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc 16.2.0 ha9f2e26_8"
+    ]
+  },
+  {
+    "name": "libsuitesparseconfig",
+    "version": "7.10.1",
+    "build": "h901830b_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libsuitesparseconfig-7.10.1-h901830b_7100101.conda",
+    "sha256": "d8f32a0b0ee17fbace7af4bd34ad554cc855b9c18e0aeccf8395e1478c161f37",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "libgcc >=13",
+      "__glibc >=2.17,<3.0.a0",
+      "libgfortran5 >=13.3.0",
+      "libgfortran",
+      "libgcc >=13",
+      "_openmp_mutex >=4.5"
+    ]
+  },
+  {
+    "name": "libumfpack",
+    "version": "6.3.5",
+    "build": "h873dde6_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libumfpack-6.3.5-h873dde6_7100101.conda",
+    "sha256": "9a2c0049210c0223084c29b39404ad6da6538e7a4d1ed74ee8423212998fd686",
+    "license": "GPL-2.0-or-later",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=13",
+      "libsuitesparseconfig >=7.10.1,<8.0a0",
+      "libcholmod >=5.3.1,<6.0a0",
+      "libblas >=3.9.0,<4.0a0",
+      "libamd >=3.3.3,<4.0a0"
+    ]
+  },
+  {
+    "name": "libzlib",
+    "version": "1.3.2",
+    "build": "hc0fcb76_4",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.3.2-hc0fcb76_4.conda",
+    "sha256": "0b0ff174da9faea7d76cbb844cc6bc566a1bb2ab7a03d1d4d2959ea984d247c3",
+    "license": "Zlib",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0"
+    ]
+  },
+  {
+    "name": "metis",
+    "version": "5.1.0",
+    "build": "h86e3903_1008",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/metis-5.1.0-h86e3903_1008.conda",
+    "sha256": "c845827efbac5eaf722260493dbf06a520c89bf0d59c46605af72cb47c3f75e9",
+    "license": "Apache-2.0",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=15",
+      "libstdcxx >=15"
+    ]
+  },
+  {
+    "name": "mpfr",
+    "version": "4.2.2",
+    "build": "ha2cb11d_1",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/mpfr-4.2.2-ha2cb11d_1.conda",
+    "sha256": "0be79ef2ee536e0c5d3ddb4a52bbae9f26d08560623299f33db2f4c4a17c525a",
+    "license": "LGPL-3.0-only",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "gmp >=6.3.0,<7.0a0",
+      "libgcc >=15"
+    ]
+  },
+  {
+    "name": "ncurses",
+    "version": "6.6",
+    "build": "hdb14827_1",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda",
+    "sha256": "5d46557214ed184381dafe835b7c94a474a1c3b307a08a250b1ea4779b44ffb3",
+    "license": "X11 AND BSD-3-Clause",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "openssl",
+    "version": "3.6.5",
+    "build": "h781a0a9_0",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.5-h781a0a9_0.conda",
+    "sha256": "9c1533f1cf784f0e250919c0c9762d0b0e6bc727a79290ffb7cea1ceca1d038c",
+    "license": "Apache-2.0",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "ca-certificates",
+      "libgcc >=15"
+    ]
+  },
+  {
+    "name": "suitesparse",
+    "version": "7.10.1",
+    "build": "h5b2951e_7100101",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/suitesparse-7.10.1-h5b2951e_7100101.conda",
+    "sha256": "7c1c5bd2ba8385202ac3cb4c9c7f9bb87a2e677e977afd72c910314c014b28be",
+    "license": "LGPL-2.1-or-later AND BSD-3-Clause AND GPL-2.0-or-later AND Apache-2.0",
+    "depends": [
+      "libsuitesparseconfig ==7.10.1 h901830b_7100101",
+      "libamd ==3.3.3 h456b2da_7100101",
+      "libbtf ==2.3.2 hf02c80a_7100101",
+      "libcamd ==3.3.3 hf02c80a_7100101",
+      "libccolamd ==3.3.4 hf02c80a_7100101",
+      "libcolamd ==3.3.4 hf02c80a_7100101",
+      "libcholmod ==5.3.1 h9cf07ce_7100101",
+      "libcxsparse ==4.4.1 hf02c80a_7100101",
+      "libldl ==3.3.2 hf02c80a_7100101",
+      "libklu ==2.3.5 h95ff59c_7100101",
+      "libumfpack ==6.3.5 h873dde6_7100101",
+      "libparu ==1.0.0 hc6afc67_7100101",
+      "librbio ==4.3.4 hf02c80a_7100101",
+      "libspex ==3.2.3 h9226d62_7100101",
+      "libspqr ==4.3.4 h23b7119_7100101"
+    ]
+  },
+  {
+    "name": "sundials",
+    "version": "7.5.0",
+    "build": "h8bc8c85_1",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/sundials-7.5.0-h8bc8c85_1.conda",
+    "sha256": "bca849e2ad775b9b0216cdc2cf0bbd5a734023dcc40fd00a8588072eb36cfa21",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libamd >=3.3.3,<4.0a0",
+      "libblas >=3.9.0,<4.0a0",
+      "libbtf >=2.3.2,<3.0a0",
+      "libcamd >=3.3.3,<4.0a0",
+      "libccolamd >=3.3.4,<4.0a0",
+      "libcholmod >=5.3.1,<6.0a0",
+      "libcolamd >=3.3.4,<4.0a0",
+      "libcxsparse >=4.4.1,<5.0a0",
+      "libgcc >=14",
+      "libgfortran",
+      "libgfortran5 >=14.3.0",
+      "libklu >=2.3.5,<3.0a0",
+      "liblapack >=3.9.0,<4.0a0",
+      "libldl >=3.3.2,<4.0a0",
+      "libparu >=1.0.0,<2.0a0",
+      "librbio >=4.3.4,<5.0a0",
+      "libspex >=3.2.3,<4.0a0",
+      "libspqr >=4.3.4,<5.0a0",
+      "libstdcxx >=14",
+      "libsuitesparseconfig >=7.10.1,<8.0a0",
+      "libumfpack >=6.3.5,<7.0a0",
+      "suitesparse >=7.10.1,<8.0a0"
+    ]
+  },
+  {
+    "name": "yaml-cpp",
+    "version": "0.8.0",
+    "build": "h54a6638_1",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/yaml-cpp-0.8.0-h54a6638_1.conda",
+    "sha256": "425808ebd2a20bfc460995293995e1fa0510e93c300535e2ec3622bd3d84288c",
+    "license": "MIT",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libstdcxx >=14"
+    ]
+  },
+  {
+    "name": "zstd",
+    "version": "1.6.0",
+    "build": "h5c3369b_0",
+    "subdir": "linux-64",
+    "url": "https://conda.anaconda.org/conda-forge/linux-64/zstd-1.6.0-h5c3369b_0.conda",
+    "sha256": "9be09472e95d66a2785b4cea74e7705b3da1e31202d5fcf6127aaa4d8557eb61",
+    "license": "BSD-3-Clause",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libzlib >=1.3.2,<2.0a0"
+    ]
+  }
+]

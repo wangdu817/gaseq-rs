@@ -5,3 +5,16 @@
 /evidence/w1/staging_pre_final/
 /evidence/w1/recheck_final/staging_smoke/
 /evidence/w1/ct32_cxx20/staging_smoke/
+
+/spikes/**/target/
+/spikes/**/node_modules/
+/spikes/**/dist/
+/spikes/**/cache/
+/spikes/**/*.exe
+/spikes/**/*.dll
+/spikes/**/*.pdb
+/spikes/**/*.so
+/spikes/**/*.lib
+**/__pycache__/
+/spikes/**/*.crate
+/spikes/**/gen/schemas/

@@ -1,0 +1,107 @@
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.2.0
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[DEBUG:ext\vcvars.bat] Found potential v145 version file: 'Microsoft.VCToolsVersion.VC.14.50.18.0.txt'
+[DEBUG:ext\vcvars.bat] Testing v145 version file: 'Microsoft.VCToolsVersion.VC.14.50.18.0.txt'
+[vcvarsall.bat] Environment initialized for: 'x64'
+    Updating crates.io index
+     Locking 8 packages to latest Rust 1.85 compatible versions
+ Downgrading ctor v0.8.0 -> v0.2.9
+ Downgrading ico v0.5.0 -> v0.4.0
+ Downgrading phf_macros v0.13.1 -> v0.11.3
+ Downgrading tauri-codegen v2.6.3 -> v2.4.0 (available: v2.6.3)
+ Downgrading tauri-macros v2.6.3 -> v2.4.0 (available: v2.6.3)
+ Downgrading tauri-runtime v2.11.3 -> v2.8.0 (available: v2.11.3)
+ Downgrading tauri-runtime-wry v2.9.3 -> v2.8.1 (available: v2.11.4)
+ Downgrading tauri-utils v2.9.3 -> v2.7.0 (available: v2.9.3)
+ Downloading crates ...
+  Downloaded ctor v0.2.9
+  Downloaded ico v0.4.0
+  Downloaded tauri-runtime v2.8.0
+  Downloaded tauri-codegen v2.4.0
+  Downloaded tauri-macros v2.4.0
+  Downloaded tauri-runtime-wry v2.8.1
+  Downloaded tauri-utils v2.7.0
+   Compiling serde_core v1.0.230
+   Compiling syn v2.0.119
+   Compiling serde_json v1.0.157
+   Compiling proc-macro2 v1.0.107
+   Compiling schemars v0.8.22
+   Compiling time v0.3.45
+   Compiling ico v0.4.0
+   Compiling darling_core v0.21.3
+   Compiling serde_derive_internals v0.29.1
+   Compiling serde v1.0.230
+   Compiling uuid v1.26.1
+   Compiling phf_macros v0.11.3
+   Compiling match_token v0.1.0
+   Compiling cssparser-macros v0.6.1
+   Compiling thiserror-impl v1.0.69
+   Compiling derive_more v0.99.20
+   Compiling cssparser v0.29.6
+   Compiling phf v0.11.3
+   Compiling darling_macro v0.21.3
+   Compiling schemars_derive v0.8.22
+   Compiling ctor v0.2.9
+   Compiling darling v0.21.3
+   Compiling serde_with_macros v3.17.0
+   Compiling thiserror v1.0.69
+   Compiling windows-interface v0.59.3
+   Compiling windows-implement v0.60.2
+   Compiling markup5ever v0.14.1
+   Compiling serde_with v3.17.0
+   Compiling selectors v0.24.0
+   Compiling windows-core v0.61.2
+   Compiling html5ever v0.29.1
+   Compiling json-patch v3.0.1
+   Compiling windows-collections v0.2.0
+   Compiling kuchikiki v0.8.8-speedreader
+   Compiling windows-numerics v0.2.0
+   Compiling windows-future v0.2.1
+   Compiling string_cache v0.8.9
+   Compiling url v2.5.9
+   Compiling jsonptr v0.6.3
+   Compiling windows v0.61.3
+   Compiling tauri-utils v2.7.0
+   Compiling cfb v0.7.3
+   Compiling cargo-platform v0.1.9
+   Compiling dpi v0.1.2
+   Compiling toml_datetime v0.7.5+spec-1.1.0
+   Compiling erased-serde v0.4.12
+   Compiling semver v1.0.28
+   Compiling camino v1.2.6
+   Compiling serde_spanned v1.1.3
+   Compiling quote v1.0.47
+   Compiling cargo_metadata v0.19.2
+   Compiling toml v0.9.12+spec-1.1.0
+   Compiling serde-untagged v0.1.9
+   Compiling infer v0.19.0
+   Compiling urlpattern v0.3.0
+   Compiling tauri-build v2.4.1
+   Compiling webview2-com-macros v0.8.1
+   Compiling bitflags v2.13.2
+   Compiling cookie v0.18.4
+   Compiling cxx-build v1.0.194
+   Compiling tauri-runtime v2.8.0
+   Compiling tauri-runtime-wry v2.8.1
+   Compiling tauri-codegen v2.4.0
+   Compiling keyboard-types v0.7.0
+   Compiling gaseq-backend-cantera v0.1.0 (E:\gaseq-rust\gaseq-rs\crates\gaseq-backend-cantera)
+   Compiling cxxbridge-macro v1.0.194
+   Compiling tauri v2.8.5
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/include/cantera/base/config.h SHA-256 d118719b58a25bab04b1e802538fedc2dcad4b8126644d81a0cd522ea49a2872
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/lib/cantera_shared.lib SHA-256 8c7ba0afde8215bf8e941607de86b8faffd1e2b7d5797aaf0ba2c27c976f5111
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/bin/cantera_shared.dll SHA-256 011f0ba896e0ad976ae25e8f70493e95f376c6bd1aa7662712f567b332005a96
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK \\?\E:\gaseq-rust\envs\ct32-win target=x86_64-pc-windows-msvc, config=ct32-prod, compiler="E:\\Program Files\\VSC\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe"
+   Compiling serialize-to-javascript-impl v0.1.2
+   Compiling serialize-to-javascript v0.1.2
+   Compiling tauri-macros v2.4.0
+   Compiling tauri-spike v0.1.0 (E:\gaseq-rust\gaseq-rs\spikes\w2_ui\tauri_v2)
+   Compiling cxx v1.0.194
+   Compiling muda v0.17.2
+   Compiling webview2-com-sys v0.38.2
+   Compiling tao v0.34.8
+   Compiling webview2-com v0.38.2
+   Compiling wry v0.53.5
+    Finished `dev` profile [unoptimized] target(s) in 2m 49s

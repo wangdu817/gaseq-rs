@@ -1,0 +1,601 @@
+{
+  "R_GAS_J_kmolK": 8314.46261815324,
+  "ds_shift_1atm_to_1bar_J_kmolK": 109.44315941601701,
+  "source_yaml": "E:\\gaseq-rust\\gaseq-rs\\data\\catalogs\\nasa21_gas.yaml",
+  "source_cea_thermo": "E:\\gaseq-rust\\tools\\cea\\CEA_Wrap\\CEA_Wrap\\assets\\thermo_spg.inp",
+  "max_abs_dmw": 0.0008400000000001739,
+  "max_abs_dh_298_J_mol": 2068.8882233920617,
+  "max_abs_ds_298_J_kmolK": 110.06618336046813,
+  "max_abs_dh_2000_J_mol": 2090.258565029666,
+  "max_abs_ds_2000_J_kmolK": 412.4929273056914,
+  "species": [
+    {
+      "yaml_name": "H2",
+      "cea_name": "H2",
+      "found": true,
+      "cea_ref_code": "tpis78",
+      "yaml_note": "TPIS78",
+      "mw_yaml_ref": 2.016,
+      "mw_cea": 2.01588,
+      "dmw": -0.00011999999999989797,
+      "T_298p15": {
+        "h_yaml_J_kmol": 0.013281769137764726,
+        "h_cea_J_kmol": -0.002716768915075714,
+        "dh_cea_minus_yaml_J_kmol": -0.01599853805284044,
+        "s_yaml_1atm_J_kmolK": 130680.26977882248,
+        "s_yaml_1bar_J_kmolK": 130789.71293823849,
+        "s_cea_1bar_J_kmolK": 130680.2695668478,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.44337139069103
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 52985638.165184915,
+        "h_cea_J_kmol": 52949841.63926041,
+        "dh_cea_minus_yaml_J_kmol": -35796.5259245038,
+        "s_yaml_1atm_J_kmolK": 188462.65539578264,
+        "s_yaml_1bar_J_kmolK": 188572.09855519867,
+        "s_cea_1bar_J_kmolK": 188417.29246983718,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -154.80608536148793
+      }
+    },
+    {
+      "yaml_name": "O2",
+      "cea_name": "O2",
+      "found": true,
+      "cea_ref_code": "tpis89",
+      "yaml_note": "TPIS89",
+      "mw_yaml_ref": 31.998,
+      "mw_cea": 31.9988,
+      "dmw": 0.0007999999999981355,
+      "T_298p15": {
+        "h_yaml_J_kmol": 0.01942936950950572,
+        "h_cea_J_kmol": -0.012807210326129989,
+        "dh_cea_minus_yaml_J_kmol": -0.03223657983563571,
+        "s_yaml_1atm_J_kmolK": 205148.2980844675,
+        "s_yaml_1bar_J_kmolK": 205257.74124388353,
+        "s_cea_1bar_J_kmolK": 205148.29828331206,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.44296057146857
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 59168056.0518942,
+        "h_cea_J_kmol": 59201184.50579204,
+        "dh_cea_minus_yaml_J_kmol": 33128.453897833824,
+        "s_yaml_1atm_J_kmolK": 268740.75033367943,
+        "s_yaml_1bar_J_kmolK": 268850.19349309546,
+        "s_cea_1bar_J_kmolK": 268770.55852310994,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -79.63496998552
+      }
+    },
+    {
+      "yaml_name": "H",
+      "cea_name": "H",
+      "found": true,
+      "cea_ref_code": "g 6/97",
+      "yaml_note": "L 5/93",
+      "mw_yaml_ref": 1.008,
+      "mw_cea": 1.00794,
+      "dmw": -5.999999999994898e-05,
+      "T_298p15": {
+        "h_yaml_J_kmol": 217997185.56010517,
+        "h_cea_J_kmol": 217997585.56890175,
+        "dh_cea_minus_yaml_J_kmol": 400.00879657268524,
+        "s_yaml_1atm_J_kmolK": 114717.20937884168,
+        "s_yaml_1bar_J_kmolK": 114826.6525382577,
+        "s_cea_1bar_J_kmolK": 114717.20937884168,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.44315941601235
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 253372105.48817092,
+        "h_cea_J_kmol": 253372506.1599495,
+        "dh_cea_minus_yaml_J_kmol": 400.6717785894871,
+        "s_yaml_1atm_J_kmolK": 154279.61986858665,
+        "s_yaml_1bar_J_kmolK": 154389.06302800268,
+        "s_cea_1bar_J_kmolK": 154279.62050457735,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.44252342532855
+      }
+    },
+    {
+      "yaml_name": "O",
+      "cea_name": "O",
+      "found": true,
+      "cea_ref_code": "g 5/97",
+      "yaml_note": "L 1/90",
+      "mw_yaml_ref": 15.999,
+      "mw_cea": 15.9994,
+      "dmw": 0.00039999999999906777,
+      "T_298p15": {
+        "h_yaml_J_kmol": 249173642.81542018,
+        "h_cea_J_kmol": 249173582.6383149,
+        "dh_cea_minus_yaml_J_kmol": -60.17710527777672,
+        "s_yaml_1atm_J_kmolK": 161059.53972644504,
+        "s_yaml_1bar_J_kmolK": 161168.98288586107,
+        "s_cea_1bar_J_kmolK": 161059.53975573674,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.44313012433122
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 284888654.92201346,
+        "h_cea_J_kmol": 284886873.50791365,
+        "dh_cea_minus_yaml_J_kmol": -1781.4140998125076,
+        "s_yaml_1atm_J_kmolK": 201247.51535530054,
+        "s_yaml_1bar_J_kmolK": 201356.95851471656,
+        "s_cea_1bar_J_kmolK": 201248.7069491461,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -108.2515655704774
+      }
+    },
+    {
+      "yaml_name": "OH",
+      "cea_name": "OH",
+      "found": true,
+      "cea_ref_code": "g 4/02",
+      "yaml_note": "TPIS78",
+      "mw_yaml_ref": 17.007,
+      "mw_cea": 17.00734,
+      "dmw": 0.0003399999999977865,
+      "T_298p15": {
+        "h_yaml_J_kmol": 39346881.781783015,
+        "h_cea_J_kmol": 37277993.55839095,
+        "dh_cea_minus_yaml_J_kmol": -2068888.223392062,
+        "s_yaml_1atm_J_kmolK": 183738.60516409366,
+        "s_yaml_1bar_J_kmolK": 183848.0483235097,
+        "s_cea_1bar_J_kmolK": 183738.60536551377,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.4429579959251
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 93161059.15000111,
+        "h_cea_J_kmol": 91070800.58497144,
+        "dh_cea_minus_yaml_J_kmol": -2090258.5650296658,
+        "s_yaml_1atm_J_kmolK": 242366.03086716912,
+        "s_yaml_1bar_J_kmolK": 242475.47402658514,
+        "s_cea_1bar_J_kmolK": 242350.07196773068,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -125.4020588544663
+      }
+    },
+    {
+      "yaml_name": "H2O",
+      "cea_name": "H2O",
+      "found": true,
+      "cea_ref_code": "g 8/89",
+      "yaml_note": "L 8/89",
+      "mw_yaml_ref": 18.015,
+      "mw_cea": 18.01528,
+      "dmw": 0.000280000000000058,
+      "T_298p15": {
+        "h_yaml_J_kmol": -241824621.62536496,
+        "h_cea_J_kmol": -241824622.2472776,
+        "dh_cea_minus_yaml_J_kmol": -0.6219126284122467,
+        "s_yaml_1atm_J_kmolK": 188828.0394985764,
+        "s_yaml_1bar_J_kmolK": 188937.48265799243,
+        "s_cea_1bar_J_kmolK": 188828.03943802798,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.44321996445069
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": -168770490.09778774,
+        "h_cea_J_kmol": -168781750.9159668,
+        "dh_cea_minus_yaml_J_kmol": -11260.81817907095,
+        "s_yaml_1atm_J_kmolK": 264932.3172208398,
+        "s_yaml_1bar_J_kmolK": 265041.7603802558,
+        "s_cea_1bar_J_kmolK": 264916.88471027394,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -124.87566998187685
+      }
+    },
+    {
+      "yaml_name": "HO2",
+      "cea_name": "HO2",
+      "found": true,
+      "cea_ref_code": "g 4/02",
+      "yaml_note": "L 5/89",
+      "mw_yaml_ref": 33.006,
+      "mw_cea": 33.00674,
+      "dmw": 0.000740000000000407,
+      "T_298p15": {
+        "h_yaml_J_kmol": 12551928.475923764,
+        "h_cea_J_kmol": 12019931.50984399,
+        "dh_cea_minus_yaml_J_kmol": -531996.9660797734,
+        "s_yaml_1atm_J_kmolK": 229104.3965621997,
+        "s_yaml_1bar_J_kmolK": 229213.83972161572,
+        "s_cea_1bar_J_kmolK": 229104.39662099068,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.44310062503791
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 94155656.465905,
+        "h_cea_J_kmol": 93611860.26982671,
+        "dh_cea_minus_yaml_J_kmol": -543796.1960782856,
+        "s_yaml_1atm_J_kmolK": 314230.4646568061,
+        "s_yaml_1bar_J_kmolK": 314339.9078162221,
+        "s_cea_1bar_J_kmolK": 314243.9545001782,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -95.95331604388775
+      }
+    },
+    {
+      "yaml_name": "H2O2",
+      "cea_name": "H2O2",
+      "found": true,
+      "cea_ref_code": "g 6/99",
+      "yaml_note": "L 2/93",
+      "mw_yaml_ref": 34.014,
+      "mw_cea": 34.01468,
+      "dmw": 0.000679999999995573,
+      "T_298p15": {
+        "h_yaml_J_kmol": -136309223.33634043,
+        "h_cea_J_kmol": -135879225.64248687,
+        "dh_cea_minus_yaml_J_kmol": 429997.6938535571,
+        "s_yaml_1atm_J_kmolK": 234525.55343848103,
+        "s_yaml_1bar_J_kmolK": 234634.99659789706,
+        "s_cea_1bar_J_kmolK": 234525.55394697725,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.44265091980924
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": -29472251.099161018,
+        "h_cea_J_kmol": -28981349.516383175,
+        "dh_cea_minus_yaml_J_kmol": 490901.5827778429,
+        "s_yaml_1atm_J_kmolK": 344689.0998103147,
+        "s_yaml_1bar_J_kmolK": 344798.54296973074,
+        "s_cea_1bar_J_kmolK": 344749.334649135,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -49.20832059573149
+      }
+    },
+    {
+      "yaml_name": "CO",
+      "cea_name": "CO",
+      "found": true,
+      "cea_ref_code": "tpis79",
+      "yaml_note": "TPIS79",
+      "mw_yaml_ref": 28.009999999999998,
+      "mw_cea": 28.0101,
+      "dmw": 0.00010000000000331966,
+      "T_298p15": {
+        "h_yaml_J_kmol": -110529369.76271477,
+        "h_cea_J_kmol": -110534565.81239817,
+        "dh_cea_minus_yaml_J_kmol": -5196.049683392048,
+        "s_yaml_1atm_J_kmolK": 197656.31747034352,
+        "s_yaml_1bar_J_kmolK": 197765.76062975955,
+        "s_cea_1bar_J_kmolK": 197658.69339546838,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -107.06723429117119
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": -53842739.08382502,
+        "h_cea_J_kmol": -53798678.2704145,
+        "dh_cea_minus_yaml_J_kmol": 44060.81341052055,
+        "s_yaml_1atm_J_kmolK": 258677.01383897083,
+        "s_yaml_1bar_J_kmolK": 258786.45699838686,
+        "s_cea_1bar_J_kmolK": 258712.25335136603,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -74.20364702082588
+      }
+    },
+    {
+      "yaml_name": "CO2",
+      "cea_name": "CO2",
+      "found": true,
+      "cea_ref_code": "g 9/99",
+      "yaml_note": "L 7/88",
+      "mw_yaml_ref": 44.009,
+      "mw_cea": 44.0095,
+      "dmw": 0.0005000000000023874,
+      "T_298p15": {
+        "h_yaml_J_kmol": -393507757.6704113,
+        "h_cea_J_kmol": -393507757.5390614,
+        "dh_cea_minus_yaml_J_kmol": 0.1313498616218567,
+        "s_yaml_1atm_J_kmolK": 213786.2667398273,
+        "s_yaml_1bar_J_kmolK": 213895.70989924332,
+        "s_cea_1bar_J_kmolK": 213786.18243488664,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.52746435668087
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": -302162419.0727381,
+        "h_cea_J_kmol": -302070608.7080277,
+        "dh_cea_minus_yaml_J_kmol": 91810.36471039057,
+        "s_yaml_1atm_J_kmolK": 309206.19477412634,
+        "s_yaml_1bar_J_kmolK": 309315.63793354237,
+        "s_cea_1bar_J_kmolK": 309288.0597310417,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -27.57820250064833
+      }
+    },
+    {
+      "yaml_name": "CH4",
+      "cea_name": "CH4",
+      "found": true,
+      "cea_ref_code": "g 8/99",
+      "yaml_note": "L 8/88",
+      "mw_yaml_ref": 16.043,
+      "mw_cea": 16.04246,
+      "dmw": -0.0005400000000008731,
+      "T_298p15": {
+        "h_yaml_J_kmol": -74599574.47497371,
+        "h_cea_J_kmol": -74599574.86357324,
+        "dh_cea_minus_yaml_J_kmol": -0.38859952986240387,
+        "s_yaml_1atm_J_kmolK": 186370.22853403699,
+        "s_yaml_1bar_J_kmolK": 186479.671693453,
+        "s_cea_1bar_J_kmolK": 186370.01010327728,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.66159017573227
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 53108093.980623394,
+        "h_cea_J_kmol": 53853587.21648297,
+        "dh_cea_minus_yaml_J_kmol": 745493.2358595729,
+        "s_yaml_1atm_J_kmolK": 308925.46290764207,
+        "s_yaml_1bar_J_kmolK": 309034.9060670581,
+        "s_cea_1bar_J_kmolK": 309447.3989943638,
+        "ds_cea_minus_yaml_1bar_J_kmolK": 412.4929273056914
+      }
+    },
+    {
+      "yaml_name": "CH3",
+      "cea_name": "CH3",
+      "found": true,
+      "cea_ref_code": "g 4/02",
+      "yaml_note": "L11/89",
+      "mw_yaml_ref": 15.035,
+      "mw_cea": 15.03452,
+      "dmw": -0.00047999999999959186,
+      "T_298p15": {
+        "h_yaml_J_kmol": 146899163.22099105,
+        "h_cea_J_kmol": 146657204.26006415,
+        "dh_cea_minus_yaml_J_kmol": -241958.96092689037,
+        "s_yaml_1atm_J_kmolK": 194007.82009177338,
+        "s_yaml_1bar_J_kmolK": 194117.2632511894,
+        "s_cea_1bar_J_kmolK": 194007.5717263296,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.69152485980885
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 248861118.11219755,
+        "h_cea_J_kmol": 248732260.1617645,
+        "dh_cea_minus_yaml_J_kmol": -128857.95043304563,
+        "s_yaml_1atm_J_kmolK": 297246.95511013444,
+        "s_yaml_1bar_J_kmolK": 297356.39826955047,
+        "s_cea_1bar_J_kmolK": 297335.90927276196,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -20.48899678851012
+      }
+    },
+    {
+      "yaml_name": "C",
+      "cea_name": "C",
+      "found": true,
+      "cea_ref_code": "g 7/97",
+      "yaml_note": "L11/88",
+      "mw_yaml_ref": 12.011,
+      "mw_cea": 12.0107,
+      "dmw": -0.0002999999999993008,
+      "T_298p15": {
+        "h_yaml_J_kmol": 716675915.6716466,
+        "h_cea_J_kmol": 716675915.678934,
+        "dh_cea_minus_yaml_J_kmol": 0.007287383079528809,
+        "s_yaml_1atm_J_kmolK": 158100.67984760695,
+        "s_yaml_1bar_J_kmolK": 158210.12300702298,
+        "s_cea_1bar_J_kmolK": 158100.0568236625,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -110.06618336046813
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 752096507.15394,
+        "h_cea_J_kmol": 752108516.4482406,
+        "dh_cea_minus_yaml_J_kmol": 12009.294300675392,
+        "s_yaml_1atm_J_kmolK": 197703.3899695174,
+        "s_yaml_1bar_J_kmolK": 197812.83312893342,
+        "s_cea_1bar_J_kmolK": 197713.56009582008,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -99.27303311333526
+      }
+    },
+    {
+      "yaml_name": "C2H4",
+      "cea_name": "C2H4",
+      "found": true,
+      "cea_ref_code": "g 1/00",
+      "yaml_note": "L 1/91",
+      "mw_yaml_ref": 28.054,
+      "mw_cea": 28.05316,
+      "dmw": -0.0008400000000001739,
+      "T_298p15": {
+        "h_yaml_J_kmol": 52499700.86349108,
+        "h_cea_J_kmol": 52499700.77632809,
+        "dh_cea_minus_yaml_J_kmol": -0.08716299384832382,
+        "s_yaml_1atm_J_kmolK": 219321.44948961947,
+        "s_yaml_1bar_J_kmolK": 219430.8926490355,
+        "s_cea_1bar_J_kmolK": 219321.18273046953,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.70991856596083
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 211675539.68365613,
+        "h_cea_J_kmol": 211922160.54670414,
+        "dh_cea_minus_yaml_J_kmol": 246620.86304801702,
+        "s_yaml_1atm_J_kmolK": 374558.3784307453,
+        "s_yaml_1bar_J_kmolK": 374667.8215901613,
+        "s_cea_1bar_J_kmolK": 374812.9694194963,
+        "ds_cea_minus_yaml_1bar_J_kmolK": 145.14782933500828
+      }
+    },
+    {
+      "yaml_name": "C2H2,acetylene",
+      "cea_name": "C2H2,acetylene",
+      "found": true,
+      "cea_ref_code": "g 1/91",
+      "yaml_note": "L 1/91",
+      "mw_yaml_ref": 26.037999999999997,
+      "mw_cea": 26.03728,
+      "dmw": -0.0007199999999976114,
+      "T_298p15": {
+        "h_yaml_J_kmol": 228198699.93659833,
+        "h_cea_J_kmol": 228198699.9437321,
+        "dh_cea_minus_yaml_J_kmol": 0.007133781909942627,
+        "s_yaml_1atm_J_kmolK": 200915.49706135615,
+        "s_yaml_1bar_J_kmolK": 201024.94022077217,
+        "s_cea_1bar_J_kmolK": 200915.2101618433,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.73005892886431
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 344678769.620333,
+        "h_cea_J_kmol": 344754785.9477465,
+        "dh_cea_minus_yaml_J_kmol": 76016.32741349936,
+        "s_yaml_1atm_J_kmolK": 320664.9943730886,
+        "s_yaml_1bar_J_kmolK": 320774.4375325046,
+        "s_cea_1bar_J_kmolK": 320730.4741628371,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -43.96336966753006
+      }
+    },
+    {
+      "yaml_name": "N2",
+      "cea_name": "N2",
+      "found": true,
+      "cea_ref_code": "tpis78",
+      "yaml_note": "TPIS78",
+      "mw_yaml_ref": 28.014,
+      "mw_cea": 28.0134,
+      "dmw": -0.0005999999999986017,
+      "T_298p15": {
+        "h_yaml_J_kmol": 0.004560021907360075,
+        "h_cea_J_kmol": 0.006114503573488756,
+        "dh_cea_minus_yaml_J_kmol": 0.0015544816661286808,
+        "s_yaml_1atm_J_kmolK": 191608.65531091398,
+        "s_yaml_1bar_J_kmolK": 191718.09847033,
+        "s_cea_1bar_J_kmolK": 191608.6196475557,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.478822774312
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 56091329.628709,
+        "h_cea_J_kmol": 56135783.665156566,
+        "dh_cea_minus_yaml_J_kmol": 44454.03644756228,
+        "s_yaml_1atm_J_kmolK": 252043.34758011583,
+        "s_yaml_1bar_J_kmolK": 252152.79073953186,
+        "s_cea_1bar_J_kmolK": 252073.21078568304,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -79.57995384882088
+      }
+    },
+    {
+      "yaml_name": "NO",
+      "cea_name": "NO",
+      "found": true,
+      "cea_ref_code": "tpis89",
+      "yaml_note": "TPIS89",
+      "mw_yaml_ref": 30.006,
+      "mw_cea": 30.0061,
+      "dmw": 9.999999999976694e-05,
+      "T_298p15": {
+        "h_yaml_J_kmol": 91268589.92390616,
+        "h_cea_J_kmol": 91270789.88518718,
+        "dh_cea_minus_yaml_J_kmol": 2199.961281016469,
+        "s_yaml_1atm_J_kmolK": 210746.77589052622,
+        "s_yaml_1bar_J_kmolK": 210856.21904994224,
+        "s_cea_1bar_J_kmolK": 210746.75918656617,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.4598633760761
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 149099377.81833217,
+        "h_cea_J_kmol": 149146719.4368804,
+        "dh_cea_minus_yaml_J_kmol": 47341.61854824424,
+        "s_yaml_1atm_J_kmolK": 273098.52086006635,
+        "s_yaml_1bar_J_kmolK": 273207.9640194824,
+        "s_cea_1bar_J_kmolK": 273133.3321331913,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -74.63188629108481
+      }
+    },
+    {
+      "yaml_name": "NO2",
+      "cea_name": "NO2",
+      "found": true,
+      "cea_ref_code": "g 4/99",
+      "yaml_note": "L 7/88",
+      "mw_yaml_ref": 46.005,
+      "mw_cea": 46.0055,
+      "dmw": 0.000499999999995282,
+      "T_298p15": {
+        "h_yaml_J_kmol": 34192826.6786744,
+        "h_cea_J_kmol": 34192824.15855238,
+        "dh_cea_minus_yaml_J_kmol": -2.5201220214366913,
+        "s_yaml_1atm_J_kmolK": 240169.68176385204,
+        "s_yaml_1bar_J_kmolK": 240279.12492326807,
+        "s_cea_1bar_J_kmolK": 240169.65118627003,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.47373699804302
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 122931272.73834154,
+        "h_cea_J_kmol": 123046052.52086148,
+        "dh_cea_minus_yaml_J_kmol": 114779.78251993656,
+        "s_yaml_1atm_J_kmolK": 333224.35373663204,
+        "s_yaml_1bar_J_kmolK": 333333.79689604806,
+        "s_cea_1bar_J_kmolK": 333325.74285221857,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -8.054043829499278
+      }
+    },
+    {
+      "yaml_name": "N",
+      "cea_name": "N",
+      "found": true,
+      "cea_ref_code": "g 5/97",
+      "yaml_note": "L 6/88",
+      "mw_yaml_ref": 14.007,
+      "mw_cea": 14.0067,
+      "dmw": -0.0002999999999993008,
+      "T_298p15": {
+        "h_yaml_J_kmol": 472677306.2671332,
+        "h_cea_J_kmol": 472677306.2671332,
+        "dh_cea_minus_yaml_J_kmol": 0.0,
+        "s_yaml_1atm_J_kmolK": 153301.2395273447,
+        "s_yaml_1bar_J_kmolK": 153410.68268676073,
+        "s_cea_1bar_J_kmolK": 153301.20390818684,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.47877857388812
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 508062882.12448454,
+        "h_cea_J_kmol": 508053465.6477204,
+        "dh_cea_minus_yaml_J_kmol": -9416.476764142513,
+        "s_yaml_1atm_J_kmolK": 192871.82984077808,
+        "s_yaml_1bar_J_kmolK": 192981.2730001941,
+        "s_cea_1bar_J_kmolK": 192863.90877308277,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -117.36422711133491
+      }
+    },
+    {
+      "yaml_name": "NH3",
+      "cea_name": "NH3",
+      "found": true,
+      "cea_ref_code": "tpis89",
+      "yaml_note": "TPIS89",
+      "mw_yaml_ref": 17.031,
+      "mw_cea": 17.03052,
+      "dmw": -0.00047999999999959186,
+      "T_298p15": {
+        "h_yaml_J_kmol": -45939738.174058676,
+        "h_cea_J_kmol": -45939738.1767669,
+        "dh_cea_minus_yaml_J_kmol": -0.002708226442337036,
+        "s_yaml_1atm_J_kmolK": 192769.21973736165,
+        "s_yaml_1bar_J_kmolK": 192878.66289677768,
+        "s_cea_1bar_J_kmolK": 192769.19071550603,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.47218127164524
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 51896806.04177625,
+        "h_cea_J_kmol": 51976111.22816192,
+        "dh_cea_minus_yaml_J_kmol": 79305.18638567626,
+        "s_yaml_1atm_J_kmolK": 290978.8037770041,
+        "s_yaml_1bar_J_kmolK": 291088.24693642015,
+        "s_cea_1bar_J_kmolK": 291046.1830160521,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -42.063920368032996
+      }
+    },
+    {
+      "yaml_name": "Ar",
+      "cea_name": "Ar",
+      "found": true,
+      "cea_ref_code": "g 3/98",
+      "yaml_note": "L 6/88",
+      "mw_yaml_ref": 39.948,
+      "mw_cea": 39.948,
+      "dmw": 0.0,
+      "T_298p15": {
+        "h_yaml_J_kmol": 0.0,
+        "h_cea_J_kmol": 0.0,
+        "dh_cea_minus_yaml_J_kmol": 0.0,
+        "s_yaml_1atm_J_kmolK": 154845.78058113888,
+        "s_yaml_1bar_J_kmolK": 154955.2237405549,
+        "s_cea_1bar_J_kmolK": 154845.78058113888,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.4431594160269
+      },
+      "T_2000": {
+        "h_yaml_J_kmol": 35374920.51676023,
+        "h_cea_J_kmol": 35374920.5498427,
+        "dh_cea_minus_yaml_J_kmol": 0.033082470297813416,
+        "s_yaml_1atm_J_kmolK": 194408.19172908785,
+        "s_yaml_1bar_J_kmolK": 194517.63488850388,
+        "s_cea_1bar_J_kmolK": 194408.19175990042,
+        "ds_cea_minus_yaml_1bar_J_kmolK": -109.44312860345235
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.2.0
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[DEBUG:ext\vcvars.bat] Found potential v145 version file: 'Microsoft.VCToolsVersion.VC.14.50.18.0.txt'
+[DEBUG:ext\vcvars.bat] Testing v145 version file: 'Microsoft.VCToolsVersion.VC.14.50.18.0.txt'
+[vcvarsall.bat] Environment initialized for: 'x64'
+rustc 1.85.0 (4d91de4e4 2025-02-17)
+binary: rustc
+commit-hash: 4d91de4e48198da2e33413efdcd9cd2cc0c46688
+commit-date: 2025-02-17
+host: x86_64-pc-windows-msvc
+release: 1.85.0
+LLVM version: 19.1.7
+E:\Program Files\VSC\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\cl.exe
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/include/cantera/base/config.h SHA-256 d118719b58a25bab04b1e802538fedc2dcad4b8126644d81a0cd522ea49a2872
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/lib/cantera_shared.lib SHA-256 8c7ba0afde8215bf8e941607de86b8faffd1e2b7d5797aaf0ba2c27c976f5111
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/bin/cantera_shared.dll SHA-256 011f0ba896e0ad976ae25e8f70493e95f376c6bd1aa7662712f567b332005a96
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK \\?\E:\gaseq-rust\envs\ct32-win target=x86_64-pc-windows-msvc, config=ct32-prod, compiler="E:\\Program Files\\VSC\\VC\\Tools\\MSVC\\14.50.35717\\bin\\HostX64\\x64\\cl.exe"
+   Compiling tauri-runtime-wry v2.9.3
+   Compiling tauri-spike v0.1.0 (E:\gaseq-rust\gaseq-rs\spikes\w2_ui\tauri_v2)
+error[E0046]: not all trait items implemented, missing: `eval_script_with_callback`
+    --> E:\gaseq-rust\gaseq-rs\spikes\w2_ui\cache\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tauri-runtime-wry-2.9.3\src\lib.rs:1501:1
+     |
+1501 | impl<T: UserEvent> WebviewDispatch<T> for WryWebviewDispatcher<T> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `eval_script_with_callback` in implementation
+     |
+     = help: implement the missing item: `fn eval_script_with_callback<S, impl Fn(String) + Send + 'static>(&self, _: S, _: impl Fn(String) + Send + 'static) -> Result<(), tauri_runtime::Error> where S: Into, impl Fn(String) + Send + 'static: std::ops::Fn, impl Fn(String) + Send + 'static: std::marker::Send { todo!() }`
+
+error[E0277]: `dyn Fn(Url, NewWindowFeatures) -> NewWindowResponse + Send` cannot be shared between threads safely
+    --> E:\gaseq-rust\gaseq-rs\spikes\w2_ui\cache\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tauri-runtime-wry-2.9.3\src\lib.rs:4680:67
+     |
+4680 |       webview_builder = webview_builder.with_new_window_req_handler(move |url, features| {
+     |  _______________________________________---------------------------_^
+     | |                                       |
+     | |                                       required by a bound introduced by this call
+4681 | |       url
+4682 | |         .parse()
+4683 | |         .map(|url| {
+...    |
+4737 | |         .unwrap_or(wry::NewWindowResponse::Deny)
+4738 | |     });
+     | |_____^ `dyn Fn(Url, NewWindowFeatures) -> NewWindowResponse + Send` cannot be shared between threads safely
+     |
+     = note: the full name for the type has been written to 'E:\gaseq-rust\gaseq-rs\spikes\w2_ui\tauri_v2\target\debug\deps\tauri_runtime_wry-6fe2d9173bb7942d.long-type-17327118594157178046.txt'
+     = note: consider using `--verbose` to print the full type name to the console
+     = help: the trait `Sync` is not implemented for `dyn Fn(Url, NewWindowFeatures) -> NewWindowResponse + Send`
+     = note: required for `Unique<dyn Fn(Url, NewWindowFeatures) -> NewWindowResponse + Send>` to implement `Sync`
+note: required because it appears within the type `Box<dyn Fn(Url, NewWindowFeatures) -> NewWindowResponse + Send>`
+    --> /rustc/4d91de4e48198da2e33413efdcd9cd2cc0c46688\library\alloc\src\boxed.rs:231:12
+note: required because it's used within this closure
+    --> E:\gaseq-rust\gaseq-rs\spikes\w2_ui\cache\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tauri-runtime-wry-2.9.3\src\lib.rs:4680:67
+     |
+4680 |     webview_builder = webview_builder.with_new_window_req_handler(move |url, features| {
+     |                                                                   ^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `WebViewBuilder::<'a>::with_new_window_req_handler`
+    --> E:\gaseq-rust\gaseq-rs\spikes\w2_ui\cache\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\wry-0.53.5\src\lib.rs:1308:80
+     |
+1306 |   pub fn with_new_window_req_handler(
+     |          --------------------------- required by a bound in this associated function
+1307 |     mut self,
+1308 |     callback: impl Fn(String, NewWindowFeatures) -> NewWindowResponse + Send + Sync + 'static,
+     |                                                                                ^^^^ required by this bound in `WebViewBuilder::<'a>::with_new_window_req_handler`
+     = note: the full name for the type has been written to 'E:\gaseq-rust\gaseq-rs\spikes\w2_ui\tauri_v2\target\debug\deps\tauri_runtime_wry-6fe2d9173bb7942d.long-type-7515808620322865562.txt'
+     = note: consider using `--verbose` to print the full type name to the console
+help: use parentheses to call this trait object
+     |
+4738 |     }(/* url::Url */, /* tauri_runtime::webview::NewWindowFeatures */));
+     |      +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Some errors have detailed explanations: E0046, E0277.
+For more information about an error, try `rustc --explain E0046`.
+error: could not compile `tauri-runtime-wry` (lib) due to 2 previous errors

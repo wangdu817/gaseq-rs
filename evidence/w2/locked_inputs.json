@@ -1,0 +1,22 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "DAE7DC730EB7BB70A14CE209C2521B4423605541DFE2918E482358246553E102",
+    "Path": "E:\\gaseq-rust\\gaseq-rs\\spikes\\w2_ui\\tauri_v2\\Cargo.lock"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "6561A84430842AD497E50C78A938392DB1ED98EAAB29FAC2C5B548CAFE0D11A4",
+    "Path": "E:\\gaseq-rust\\gaseq-rs\\spikes\\w2_ui\\tauri_v2\\package-lock.json"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "CA30582FD1205FBD5058AAB98BE03F151F9A306AA0C74A1AA5FCC3C43D784612",
+    "Path": "E:\\gaseq-rust\\gaseq-rs\\spikes\\w2_ui\\egui_app\\Cargo.lock"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "011F0BA896E0AD976AE25E8F70493E95F376C6BD1AA7662712F567B332005A96",
+    "Path": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\cantera_shared.dll"
+  }
+]

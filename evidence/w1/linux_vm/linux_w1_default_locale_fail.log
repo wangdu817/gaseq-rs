@@ -1,0 +1,954 @@
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v conda
+/home/wd/anaconda3/bin/conda
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v cargo
+/home/wd/gaseq-rs-w1/.cargo/bin/cargo
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v rustc
+/home/wd/gaseq-rs-w1/.cargo/bin/rustc
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v gcc
+/usr/bin/gcc
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v g++
+/usr/bin/g++
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v readelf
+/usr/bin/readelf
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v ldd
+/usr/bin/ldd
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v patchelf
+/home/wd/gaseq-rs-w1/tools/bin/patchelf
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v sha256sum
+/usr/bin/sha256sum
++ for tool in conda cargo rustc gcc g++ readelf ldd patchelf sha256sum python3
++ command -v python3
+/home/wd/anaconda3/bin/python3
++ unset CONDA_PREFIX CANTERA_PREFIX CANTERA_DATA LD_LIBRARY_PATH LD_PRELOAD CARGO_ENCODED_RUSTFLAGS RUSTFLAGS
++ export CONDA_SUBDIR=linux-64 CONDA_REGISTER_ENVS=false CONDA_NUMBER_CHANNEL_NOTICES=0
++ CONDA_SUBDIR=linux-64
++ CONDA_REGISTER_ENVS=false
++ CONDA_NUMBER_CHANNEL_NOTICES=0
++ export CONDA_PKGS_DIRS=/home/wd/gaseq-rs-w1/envs/ct32-linux.w1-package-cache
++ CONDA_PKGS_DIRS=/home/wd/gaseq-rs-w1/envs/ct32-linux.w1-package-cache
++ export CARGO_TARGET_DIR=/home/wd/gaseq-rs-w1/evidence-linux/target
++ CARGO_TARGET_DIR=/home/wd/gaseq-rs-w1/evidence-linux/target
++ export CC=gcc CXX=g++
++ CC=gcc
++ CXX=g++
++ uname -a
+Linux wd-virtual-machine 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC  x86_64 x86_64 x86_64 GNU/Linux
++ cat /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
++ rustc -Vv
+info: syncing channel updates for 1.85.0-x86_64-unknown-linux-gnu
+info: latest update on 2025-02-20 for version 1.85.0 (4d91de4e4 2025-02-17)
+info: downloading component rustfmt
+rustc 1.85.0 (4d91de4e4 2025-02-17)
+binary: rustc
+commit-hash: 4d91de4e48198da2e33413efdcd9cd2cc0c46688
+commit-date: 2025-02-17
+host: x86_64-unknown-linux-gnu
+release: 1.85.0
+LLVM version: 19.1.7
++ cargo -V
+cargo 1.85.0 (d73d2caf9 2024-12-31)
++ gcc --version
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
++ ldd --version
+ldd (Ubuntu GLIBC 2.35-0ubuntu3.19) 2.35
+Copyright (C) 2022 自由软件基金会。
+这是自由软件；复制本软件需满足的条件请参见源代码。本软件不提供任何
+品质保证；甚至不保证适销性或是适用于某种特定用途。
+由 Roland McGrath 和 Ulrich Drepper 编写。
++ cargo fetch --locked
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded zmij v1.0.23
+  Downloaded block-buffer v0.10.4
+  Downloaded link-cplusplus v1.0.12
+  Downloaded cfg-if v1.0.5
+  Downloaded scratch v1.0.9
+  Downloaded winapi-util v0.1.11
+  Downloaded windows-link v0.2.1
+  Downloaded cxxbridge-flags v1.0.194
+  Downloaded version_check v0.9.5
+  Downloaded equivalent v1.0.3
+  Downloaded crypto-common v0.1.7
+  Downloaded cpufeatures v0.2.17
+  Downloaded itoa v1.0.19
+  Downloaded clap_lex v1.1.2
+  Downloaded generic-array v0.14.7
+  Downloaded quote v1.0.47
+  Downloaded anstyle v1.0.15
+  Downloaded shlex v1.3.0
+  Downloaded foldhash v0.2.0
+  Downloaded digest v0.10.7
+  Downloaded strsim v0.11.1
+  Downloaded sha2 v0.10.9
+  Downloaded termcolor v1.4.1
+  Downloaded unicode-ident v1.0.27
+  Downloaded find-msvc-tools v0.1.18
+  Downloaded proc-macro2 v1.0.107
+  Downloaded serde_core v1.0.230
+  Downloaded codespan-reporting v0.13.1
+  Downloaded clap v4.6.10
+  Downloaded cxxbridge-cmd v1.0.194
+  Downloaded cc v1.2.57
+  Downloaded indexmap v2.15.0
+  Downloaded cxx-build v1.0.194
+  Downloaded typenum v1.20.1
+  Downloaded memchr v2.8.4
+  Downloaded hashbrown v0.17.2
+  Downloaded clap_builder v4.6.10
+  Downloaded serde_json v1.0.157
+  Downloaded unicode-width v0.2.3
+  Downloaded cxx v1.0.194
+  Downloaded serde v1.0.230
+  Downloaded cxxbridge-macro v1.0.194
+  Downloaded serde_derive v1.0.230
+  Downloaded syn v2.0.119
+  Downloaded syn v3.0.10
+  Downloaded libc v0.2.191
+  Downloaded windows-sys v0.61.2
++ cargo test --locked --offline -p gaseq-domain -p gaseq-app -p gaseq-view-model
+   Compiling gaseq-domain v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-domain)
+   Compiling gaseq-app v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-app)
+   Compiling gaseq-view-model v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-view-model)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.93s
+     Running unittests src/lib.rs (/home/wd/gaseq-rs-w1/evidence-linux/target/debug/deps/gaseq_app-66ac3a955d25255c)
+
+running 1 test
+test tests::injected_backend_preserves_typed_error_and_stops_before_prepare ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/wd/gaseq-rs-w1/evidence-linux/target/debug/deps/gaseq_domain-73c82a12d2949044)
+
+running 2 tests
+test tests::si_conversion_rejects_overflow_and_non_finite_inputs ... ok
+test tests::element_whitelist_is_case_sensitive ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/wd/gaseq-rs-w1/evidence-linux/target/debug/deps/gaseq_view_model-1b3267ec5539c2d4)
+
+running 2 tests
+test tests::temperature_format_and_invalid_input ... ok
+test tests::pressure_round_trip_preserves_value ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests gaseq_app
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests gaseq_domain
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests gaseq_view_model
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
++ [[ ! -e /home/wd/gaseq-rs-w1/envs/ct32-linux ]]
++ conda create --yes --prefix /home/wd/gaseq-rs-w1/envs/ct32-linux --override-channels -c conda-forge --no-default-packages libcantera=3.2.0=h5f241fa_0 libcantera-devel=3.2.0=h56f8a46_0
+Collecting package metadata (current_repodata.json): ...working... done
+Solving environment: ...working... done
+
+## Package Plan ##
+
+  environment location: /home/wd/gaseq-rs-w1/envs/ct32-linux
+
+  added / updated specs:
+    - libcantera-devel==3.2.0=h56f8a46_0
+    - libcantera==3.2.0=h5f241fa_0
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    _openmp_mutex-4.5          |           20_gnu          28 KB  conda-forge
+    c-ares-1.34.9              |       hebe6cf0_0         228 KB  conda-forge
+    ca-certificates-2026.11.20 |       hbd8a1cb_0         121 KB  conda-forge
+    eigen-5.0.1                |       h19c2612_3         1.3 MB  conda-forge
+    fmt-12.0.0                 |       h2b0788b_0         193 KB  conda-forge
+    gmp-6.3.0                  |       hfd2156b_3         482 KB  conda-forge
+    hdf5-1.14.6                |nompi_h8b857d7_111         3.7 MB  conda-forge
+    icu-79.1                   |  py314hb486520_0        13.9 MB  conda-forge
+    keyutils-1.6.3             |       h7cc23a3_1         132 KB  conda-forge
+    krb5-1.22.3                |       hcdfc7bb_1         1.3 MB  conda-forge
+    libaec-1.1.8               |       h659bb9a_1          37 KB  conda-forge
+    libamd-3.3.3               | h456b2da_7100101          47 KB  conda-forge
+    libblas-3.11.0             |12_h4a7cf45_openblas          18 KB  conda-forge
+    libbtf-2.3.2               | hf02c80a_7100101          26 KB  conda-forge
+    libcamd-3.3.3              | hf02c80a_7100101          43 KB  conda-forge
+    libcantera-3.2.0           |       h5f241fa_0         2.3 MB  conda-forge
+    libcantera-devel-3.2.0     |       h56f8a46_0         3.9 MB  conda-forge
+    libcblas-3.11.0            |12_h0358290_openblas          18 KB  conda-forge
+    libccolamd-3.3.4           | hf02c80a_7100101          41 KB  conda-forge
+    libcholmod-5.3.1           | h9cf07ce_7100101         968 KB  conda-forge
+    libcolamd-3.3.4            | hf02c80a_7100101          32 KB  conda-forge
+    libcurl-8.24.0             |       h4c5f8ca_0         507 KB  conda-forge
+    libcxsparse-4.4.1          | hf02c80a_7100101         111 KB  conda-forge
+    libedit-3.1.20260512       | pl5321h373387f_0         133 KB  conda-forge
+    libev-4.33                 |       h280c20c_3          42 KB  conda-forge
+    libgcc-16.2.0              |       ha9f2e26_8         1.0 MB  conda-forge
+    libgfortran-16.2.0         |       h69a702a_8          29 KB  conda-forge
+    libgfortran5-16.2.0        |       h6b99dfc_8         2.4 MB  conda-forge
+    libgomp-16.2.0             |       he0feb66_8         627 KB  conda-forge
+    libklu-2.3.5               | h95ff59c_7100101         129 KB  conda-forge
+    liblapack-3.11.0           |12_h47877c9_openblas          18 KB  conda-forge
+    libldl-3.3.2               | hf02c80a_7100101          23 KB  conda-forge
+    libnghttp2-1.71.0          |       hc5e5977_1         804 KB  conda-forge
+    libopenblas-0.3.34         |pthreads_hf13c14d_2         6.5 MB  conda-forge
+    libparu-1.0.0              | hc6afc67_7100101          88 KB  conda-forge
+    libpsl-0.23.1              |       h7fe8442_4          71 KB  conda-forge
+    librbio-4.3.4              | hf02c80a_7100101          46 KB  conda-forge
+    libspex-3.2.3              | h9226d62_7100101          77 KB  conda-forge
+    libspqr-4.3.4              | h23b7119_7100101         199 KB  conda-forge
+    libssh2-1.11.1             |       h1814cea_3         304 KB  conda-forge
+    libstdcxx-16.2.0           |       h934c35e_8         6.3 MB  conda-forge
+    libsuitesparseconfig-7.10.1| h901830b_7100101          42 KB  conda-forge
+    libumfpack-6.3.5           | h873dde6_7100101         395 KB  conda-forge
+    libzlib-1.3.2              |       hc0fcb76_4          63 KB  conda-forge
+    metis-5.1.0                |    h86e3903_1008         3.8 MB  conda-forge
+    mpfr-4.2.2                 |       ha2cb11d_1         713 KB  conda-forge
+    ncurses-6.6                |       hdb14827_1         890 KB  conda-forge
+    openssl-3.6.5              |       h781a0a9_0         3.0 MB  conda-forge
+    suitesparse-7.10.1         | h5b2951e_7100101          12 KB  conda-forge
+    sundials-7.5.0             |       h8bc8c85_1        1006 KB  conda-forge
+    yaml-cpp-0.8.0             |       h54a6638_1         237 KB  conda-forge
+    zstd-1.6.0                 |       h5c3369b_0         495 KB  conda-forge
+    ------------------------------------------------------------
+                                           Total:        58.7 MB
+
+The following NEW packages will be INSTALLED:
+
+  _openmp_mutex      conda-forge/linux-64::_openmp_mutex-4.5-20_gnu None
+  c-ares             conda-forge/linux-64::c-ares-1.34.9-hebe6cf0_0 None
+  ca-certificates    conda-forge/noarch::ca-certificates-2026.11.20-hbd8a1cb_0 None
+  eigen              conda-forge/linux-64::eigen-5.0.1-h19c2612_3 None
+  fmt                conda-forge/linux-64::fmt-12.0.0-h2b0788b_0 None
+  gmp                conda-forge/linux-64::gmp-6.3.0-hfd2156b_3 None
+  hdf5               conda-forge/linux-64::hdf5-1.14.6-nompi_h8b857d7_111 None
+  icu                conda-forge/linux-64::icu-79.1-py314hb486520_0 None
+  keyutils           conda-forge/linux-64::keyutils-1.6.3-h7cc23a3_1 None
+  krb5               conda-forge/linux-64::krb5-1.22.3-hcdfc7bb_1 None
+  libaec             conda-forge/linux-64::libaec-1.1.8-h659bb9a_1 None
+  libamd             conda-forge/linux-64::libamd-3.3.3-h456b2da_7100101 None
+  libblas            conda-forge/linux-64::libblas-3.11.0-12_h4a7cf45_openblas None
+  libbtf             conda-forge/linux-64::libbtf-2.3.2-hf02c80a_7100101 None
+  libcamd            conda-forge/linux-64::libcamd-3.3.3-hf02c80a_7100101 None
+  libcantera         conda-forge/linux-64::libcantera-3.2.0-h5f241fa_0 None
+  libcantera-devel   conda-forge/linux-64::libcantera-devel-3.2.0-h56f8a46_0 None
+  libcblas           conda-forge/linux-64::libcblas-3.11.0-12_h0358290_openblas None
+  libccolamd         conda-forge/linux-64::libccolamd-3.3.4-hf02c80a_7100101 None
+  libcholmod         conda-forge/linux-64::libcholmod-5.3.1-h9cf07ce_7100101 None
+  libcolamd          conda-forge/linux-64::libcolamd-3.3.4-hf02c80a_7100101 None
+  libcurl            conda-forge/linux-64::libcurl-8.24.0-h4c5f8ca_0 None
+  libcxsparse        conda-forge/linux-64::libcxsparse-4.4.1-hf02c80a_7100101 None
+  libedit            conda-forge/linux-64::libedit-3.1.20260512-pl5321h373387f_0 None
+  libev              conda-forge/linux-64::libev-4.33-h280c20c_3 None
+  libgcc             conda-forge/linux-64::libgcc-16.2.0-ha9f2e26_8 None
+  libgfortran        conda-forge/linux-64::libgfortran-16.2.0-h69a702a_8 None
+  libgfortran5       conda-forge/linux-64::libgfortran5-16.2.0-h6b99dfc_8 None
+  libgomp            conda-forge/linux-64::libgomp-16.2.0-he0feb66_8 None
+  libklu             conda-forge/linux-64::libklu-2.3.5-h95ff59c_7100101 None
+  liblapack          conda-forge/linux-64::liblapack-3.11.0-12_h47877c9_openblas None
+  libldl             conda-forge/linux-64::libldl-3.3.2-hf02c80a_7100101 None
+  libnghttp2         conda-forge/linux-64::libnghttp2-1.71.0-hc5e5977_1 None
+  libopenblas        conda-forge/linux-64::libopenblas-0.3.34-pthreads_hf13c14d_2 None
+  libparu            conda-forge/linux-64::libparu-1.0.0-hc6afc67_7100101 None
+  libpsl             conda-forge/linux-64::libpsl-0.23.1-h7fe8442_4 None
+  librbio            conda-forge/linux-64::librbio-4.3.4-hf02c80a_7100101 None
+  libspex            conda-forge/linux-64::libspex-3.2.3-h9226d62_7100101 None
+  libspqr            conda-forge/linux-64::libspqr-4.3.4-h23b7119_7100101 None
+  libssh2            conda-forge/linux-64::libssh2-1.11.1-h1814cea_3 None
+  libstdcxx          conda-forge/linux-64::libstdcxx-16.2.0-h934c35e_8 None
+  libsuitesparsecon~ conda-forge/linux-64::libsuitesparseconfig-7.10.1-h901830b_7100101 None
+  libumfpack         conda-forge/linux-64::libumfpack-6.3.5-h873dde6_7100101 None
+  libzlib            conda-forge/linux-64::libzlib-1.3.2-hc0fcb76_4 None
+  metis              conda-forge/linux-64::metis-5.1.0-h86e3903_1008 None
+  mpfr               conda-forge/linux-64::mpfr-4.2.2-ha2cb11d_1 None
+  ncurses            conda-forge/linux-64::ncurses-6.6-hdb14827_1 None
+  openssl            conda-forge/linux-64::openssl-3.6.5-h781a0a9_0 None
+  suitesparse        conda-forge/linux-64::suitesparse-7.10.1-h5b2951e_7100101 None
+  sundials           conda-forge/linux-64::sundials-7.5.0-h8bc8c85_1 None
+  yaml-cpp           conda-forge/linux-64::yaml-cpp-0.8.0-h54a6638_1 None
+  zstd               conda-forge/linux-64::zstd-1.6.0-h5c3369b_0 None
+
+
+
+Downloading and Extracting Packages
+libgfortran5-16.2.0  | 2.4 MB    |            |   0% libgfortran5-16.2.0  | 2.4 MB    |            |   1% libgfortran5-16.2.0  | 2.4 MB    | 1          |   2% libgfortran5-16.2.0  | 2.4 MB    | 3          |   3% libgfortran5-16.2.0  | 2.4 MB    | 5          |   5% libgfortran5-16.2.0  | 2.4 MB    | 8          |   8% libgfortran5-16.2.0  | 2.4 MB    | #1         |  11% libgfortran5-16.2.0  | 2.4 MB    | #6         |  16% libgfortran5-16.2.0  | 2.4 MB    | ##         |  21% libgfortran5-16.2.0  | 2.4 MB    | ##4        |  25% libgfortran5-16.2.0  | 2.4 MB    | ####2      |  42% libgfortran5-16.2.0  | 2.4 MB    | ####9      |  50% libgfortran5-16.2.0  | 2.4 MB    | ######9    |  69% libgfortran5-16.2.0  | 2.4 MB    | ########5  |  86% libgfortran5-16.2.0  | 2.4 MB    | ########## | 100% libgfortran5-16.2.0  | 2.4 MB    | ########## | 100% 
+sundials-7.5.0       | 1006 KB   |            |   0% sundials-7.5.0       | 1006 KB   | 1          |   2% sundials-7.5.0       | 1006 KB   | #######6   |  76% sundials-7.5.0       | 1006 KB   | ########## | 100% 
+libgcc-16.2.0        | 1.0 MB    |            |   0% libgcc-16.2.0        | 1.0 MB    | 1          |   2% libgcc-16.2.0        | 1.0 MB    | #####4     |  54% libgcc-16.2.0        | 1.0 MB    | ########## | 100% libgcc-16.2.0        | 1.0 MB    | ########## | 100% 
+libaec-1.1.8         | 37 KB     |            |   0% libaec-1.1.8         | 37 KB     | ####2      |  43% libaec-1.1.8         | 37 KB     | ########## | 100% libaec-1.1.8         | 37 KB     | ########## | 100% 
+libedit-3.1.20260512 | 133 KB    |            |   0% libedit-3.1.20260512 | 133 KB    | #2         |  12% libedit-3.1.20260512 | 133 KB    | ########## | 100% libedit-3.1.20260512 | 133 KB    | ########## | 100% 
+libnghttp2-1.71.0    | 804 KB    |            |   0% libnghttp2-1.71.0    | 804 KB    | 1          |   2% libnghttp2-1.71.0    | 804 KB    | #########1 |  92% libnghttp2-1.71.0    | 804 KB    | ########## | 100% 
+libgfortran-16.2.0   | 29 KB     |            |   0% libgfortran-16.2.0   | 29 KB     | #####4     |  55% libgfortran-16.2.0   | 29 KB     | ########## | 100% libgfortran-16.2.0   | 29 KB     | ########## | 100% 
+c-ares-1.34.9        | 228 KB    |            |   0% c-ares-1.34.9        | 228 KB    | 7          |   7% c-ares-1.34.9        | 228 KB    | ########## | 100% c-ares-1.34.9        | 228 KB    | ########## | 100% 
+libcantera-devel-3.2 | 3.9 MB    |            |   0% libcantera-devel-3.2 | 3.9 MB    |            |   0% libcantera-devel-3.2 | 3.9 MB    | #1         |  12% libcantera-devel-3.2 | 3.9 MB    | ##7        |  27% libcantera-devel-3.2 | 3.9 MB    | ####       |  41% libcantera-devel-3.2 | 3.9 MB    | #####6     |  56% libcantera-devel-3.2 | 3.9 MB    | #######    |  70% libcantera-devel-3.2 | 3.9 MB    | ########3  |  83% libcantera-devel-3.2 | 3.9 MB    | #########7 |  98% libcantera-devel-3.2 | 3.9 MB    | ########## | 100% 
+suitesparse-7.10.1   | 12 KB     |            |   0% suitesparse-7.10.1   | 12 KB     | ########## | 100% suitesparse-7.10.1   | 12 KB     | ########## | 100% 
+libstdcxx-16.2.0     | 6.3 MB    |            |   0% libstdcxx-16.2.0     | 6.3 MB    |            |   0% libstdcxx-16.2.0     | 6.3 MB    | #1         |  11% libstdcxx-16.2.0     | 6.3 MB    | ##1        |  22% libstdcxx-16.2.0     | 6.3 MB    | ###1       |  32% libstdcxx-16.2.0     | 6.3 MB    | ####2      |  42% libstdcxx-16.2.0     | 6.3 MB    | #####1     |  51% libstdcxx-16.2.0     | 6.3 MB    | ######     |  60% libstdcxx-16.2.0     | 6.3 MB    | ######9    |  69% libstdcxx-16.2.0     | 6.3 MB    | #######9   |  79% libstdcxx-16.2.0     | 6.3 MB    | ########8  |  88% libstdcxx-16.2.0     | 6.3 MB    | #########6 |  97% libstdcxx-16.2.0     | 6.3 MB    | ########## | 100% 
+krb5-1.22.3          | 1.3 MB    |            |   0% krb5-1.22.3          | 1.3 MB    | 1          |   1% krb5-1.22.3          | 1.3 MB    | ###7       |  38% krb5-1.22.3          | 1.3 MB    | #######3   |  74% krb5-1.22.3          | 1.3 MB    | ########## | 100% 
+libamd-3.3.3         | 47 KB     |            |   0% libamd-3.3.3         | 47 KB     | ###3       |  34% libamd-3.3.3         | 47 KB     | ########## | 100% libamd-3.3.3         | 47 KB     | ########## | 100% 
+libssh2-1.11.1       | 304 KB    |            |   0% libssh2-1.11.1       | 304 KB    | 5          |   5% libssh2-1.11.1       | 304 KB    | ########## | 100% libssh2-1.11.1       | 304 KB    | ########## | 100% 
+gmp-6.3.0            | 482 KB    |            |   0% gmp-6.3.0            | 482 KB    | 3          |   3% gmp-6.3.0            | 482 KB    | ########## | 100% gmp-6.3.0            | 482 KB    | ########## | 100% 
+keyutils-1.6.3       | 132 KB    |            |   0% keyutils-1.6.3       | 132 KB    | #2         |  12% keyutils-1.6.3       | 132 KB    | ########## | 100% keyutils-1.6.3       | 132 KB    | ########## | 100% 
+libzlib-1.3.2        | 63 KB     |            |   0% libzlib-1.3.2        | 63 KB     | ##5        |  26% libzlib-1.3.2        | 63 KB     | ########## | 100% libzlib-1.3.2        | 63 KB     | ########## | 100% 
+libcantera-3.2.0     | 2.3 MB    |            |   0% libcantera-3.2.0     | 2.3 MB    |            |   1% libcantera-3.2.0     | 2.3 MB    | ###        |  30% libcantera-3.2.0     | 2.3 MB    | #####9     |  60% libcantera-3.2.0     | 2.3 MB    | ########6  |  87% libcantera-3.2.0     | 2.3 MB    | ########## | 100% 
+libcamd-3.3.3        | 43 KB     |            |   0% libcamd-3.3.3        | 43 KB     | ###7       |  37% libcamd-3.3.3        | 43 KB     | ########## | 100% libcamd-3.3.3        | 43 KB     | ########## | 100% 
+liblapack-3.11.0     | 18 KB     |            |   0% liblapack-3.11.0     | 18 KB     | #########  |  91% liblapack-3.11.0     | 18 KB     | ########## | 100% 
+libopenblas-0.3.34   | 6.5 MB    |            |   0% libopenblas-0.3.34   | 6.5 MB    |            |   0% libopenblas-0.3.34   | 6.5 MB    | 9          |   9% libopenblas-0.3.34   | 6.5 MB    | #8         |  18% libopenblas-0.3.34   | 6.5 MB    | ##8        |  28% libopenblas-0.3.34   | 6.5 MB    | ###9       |  39% libopenblas-0.3.34   | 6.5 MB    | #####1     |  51% libopenblas-0.3.34   | 6.5 MB    | ######1    |  61% libopenblas-0.3.34   | 6.5 MB    | #######    |  70% libopenblas-0.3.34   | 6.5 MB    | #######9   |  79% libopenblas-0.3.34   | 6.5 MB    | ########7  |  88% libopenblas-0.3.34   | 6.5 MB    | #########6 |  96% libopenblas-0.3.34   | 6.5 MB    | ########## | 100% 
+libcblas-3.11.0      | 18 KB     |            |   0% libcblas-3.11.0      | 18 KB     | #########  |  91% libcblas-3.11.0      | 18 KB     | ########## | 100% 
+libgomp-16.2.0       | 627 KB    |            |   0% libgomp-16.2.0       | 627 KB    | 2          |   3% libgomp-16.2.0       | 627 KB    | ########## | 100% libgomp-16.2.0       | 627 KB    | ########## | 100% 
+mpfr-4.2.2           | 713 KB    |            |   0% mpfr-4.2.2           | 713 KB    | 2          |   2% mpfr-4.2.2           | 713 KB    | ########## | 100% mpfr-4.2.2           | 713 KB    | ########## | 100% 
+librbio-4.3.4        | 46 KB     |            |   0% librbio-4.3.4        | 46 KB     | ###5       |  35% librbio-4.3.4        | 46 KB     | ########## | 100% librbio-4.3.4        | 46 KB     | ########## | 100% 
+libcxsparse-4.4.1    | 111 KB    |            |   0% libcxsparse-4.4.1    | 111 KB    | #4         |  14% libcxsparse-4.4.1    | 111 KB    | ########## | 100% libcxsparse-4.4.1    | 111 KB    | ########## | 100% 
+libumfpack-6.3.5     | 395 KB    |            |   0% libumfpack-6.3.5     | 395 KB    | 4          |   4% libumfpack-6.3.5     | 395 KB    | ########## | 100% libumfpack-6.3.5     | 395 KB    | ########## | 100% 
+icu-79.1             | 13.9 MB   |            |   0% icu-79.1             | 13.9 MB   |            |   0% icu-79.1             | 13.9 MB   | 5          |   5% icu-79.1             | 13.9 MB   | 9          |  10% icu-79.1             | 13.9 MB   | #3         |  14% icu-79.1             | 13.9 MB   | #7         |  18% icu-79.1             | 13.9 MB   | ##1        |  22% icu-79.1             | 13.9 MB   | ##5        |  26% icu-79.1             | 13.9 MB   | ##9        |  30% icu-79.1             | 13.9 MB   | ###3       |  34% icu-79.1             | 13.9 MB   | ###7       |  38% icu-79.1             | 13.9 MB   | ####1      |  41% icu-79.1             | 13.9 MB   | ####4      |  45% icu-79.1             | 13.9 MB   | ####8      |  49% icu-79.1             | 13.9 MB   | #####2     |  52% icu-79.1             | 13.9 MB   | #####5     |  56% icu-79.1             | 13.9 MB   | #####9     |  59% icu-79.1             | 13.9 MB   | ######2    |  63% icu-79.1             | 13.9 MB   | ######7    |  67% icu-79.1             | 13.9 MB   | #######    |  71% icu-79.1             | 13.9 MB   | #######5   |  75% icu-79.1             | 13.9 MB   | #######9   |  79% icu-79.1             | 13.9 MB   | ########3  |  83% icu-79.1             | 13.9 MB   | ########6  |  87% icu-79.1             | 13.9 MB   | #########  |  91% icu-79.1             | 13.9 MB   | #########4 |  95% icu-79.1             | 13.9 MB   | #########8 |  99% icu-79.1             | 13.9 MB   | ########## | 100% 
+yaml-cpp-0.8.0       | 237 KB    |            |   0% yaml-cpp-0.8.0       | 237 KB    | 6          |   7% yaml-cpp-0.8.0       | 237 KB    | ########## | 100% yaml-cpp-0.8.0       | 237 KB    | ########## | 100% 
+libcurl-8.24.0       | 507 KB    |            |   0% libcurl-8.24.0       | 507 KB    | 3          |   3% libcurl-8.24.0       | 507 KB    | ########## | 100% libcurl-8.24.0       | 507 KB    | ########## | 100% 
+hdf5-1.14.6          | 3.7 MB    |            |   0% hdf5-1.14.6          | 3.7 MB    |            |   0% hdf5-1.14.6          | 3.7 MB    | #3         |  13% hdf5-1.14.6          | 3.7 MB    | ##9        |  30% hdf5-1.14.6          | 3.7 MB    | ####5      |  46% hdf5-1.14.6          | 3.7 MB    | ######1    |  62% hdf5-1.14.6          | 3.7 MB    | ########3  |  84% hdf5-1.14.6          | 3.7 MB    | ########## | 100% 
+ncurses-6.6          | 890 KB    |            |   0% ncurses-6.6          | 890 KB    | 1          |   2% ncurses-6.6          | 890 KB    | ######1    |  61% ncurses-6.6          | 890 KB    | ########## | 100% ncurses-6.6          | 890 KB    | ########## | 100% 
+libev-4.33           | 42 KB     |            |   0% libev-4.33           | 42 KB     | ###7       |  38% libev-4.33           | 42 KB     | ########## | 100% libev-4.33           | 42 KB     | ########## | 100% 
+libbtf-2.3.2         | 26 KB     |            |   0% libbtf-2.3.2         | 26 KB     | ######     |  61% libbtf-2.3.2         | 26 KB     | ########## | 100% libbtf-2.3.2         | 26 KB     | ########## | 100% 
+libspex-3.2.3        | 77 KB     |            |   0% libspex-3.2.3        | 77 KB     | ##         |  21% libspex-3.2.3        | 77 KB     | ########## | 100% libspex-3.2.3        | 77 KB     | ########## | 100% 
+openssl-3.6.5        | 3.0 MB    |            |   0% openssl-3.6.5        | 3.0 MB    |            |   1% openssl-3.6.5        | 3.0 MB    | #4         |  14% openssl-3.6.5        | 3.0 MB    | ##7        |  28% openssl-3.6.5        | 3.0 MB    | ####4      |  45% openssl-3.6.5        | 3.0 MB    | ######2    |  63% openssl-3.6.5        | 3.0 MB    | ########3  |  84% openssl-3.6.5        | 3.0 MB    | ########## | 100% openssl-3.6.5        | 3.0 MB    | ########## | 100% 
+metis-5.1.0          | 3.8 MB    |            |   0% metis-5.1.0          | 3.8 MB    |            |   0% metis-5.1.0          | 3.8 MB    | #7         |  17% metis-5.1.0          | 3.8 MB    | ###6       |  36% metis-5.1.0          | 3.8 MB    | #####3     |  53% metis-5.1.0          | 3.8 MB    | ######7    |  68% metis-5.1.0          | 3.8 MB    | ########1  |  82% metis-5.1.0          | 3.8 MB    | #########4 |  95% metis-5.1.0          | 3.8 MB    | ########## | 100% 
+libblas-3.11.0       | 18 KB     |            |   0% libblas-3.11.0       | 18 KB     | #########  |  91% libblas-3.11.0       | 18 KB     | ########## | 100% 
+libcolamd-3.3.4      | 32 KB     |            |   0% libcolamd-3.3.4      | 32 KB     | ####9      |  49% libcolamd-3.3.4      | 32 KB     | ########## | 100% libcolamd-3.3.4      | 32 KB     | ########## | 100% 
+eigen-5.0.1          | 1.3 MB    |            |   0% eigen-5.0.1          | 1.3 MB    | 1          |   1% eigen-5.0.1          | 1.3 MB    | ####1      |  41% eigen-5.0.1          | 1.3 MB    | ######9    |  70% eigen-5.0.1          | 1.3 MB    | ########## | 100% eigen-5.0.1          | 1.3 MB    | ########## | 100% 
+libcholmod-5.3.1     | 968 KB    |            |   0% libcholmod-5.3.1     | 968 KB    | 1          |   2% libcholmod-5.3.1     | 968 KB    | #####4     |  55% libcholmod-5.3.1     | 968 KB    | ########## | 100% libcholmod-5.3.1     | 968 KB    | ########## | 100% 
+ca-certificates-2026 | 121 KB    |            |   0% ca-certificates-2026 | 121 KB    | #3         |  13% ca-certificates-2026 | 121 KB    | ########## | 100% ca-certificates-2026 | 121 KB    | ########## | 100% 
+libpsl-0.23.1        | 71 KB     |            |   0% libpsl-0.23.1        | 71 KB     | ##2        |  23% libpsl-0.23.1        | 71 KB     | ########## | 100% libpsl-0.23.1        | 71 KB     | ########## | 100% 
+libspqr-4.3.4        | 199 KB    |            |   0% libspqr-4.3.4        | 199 KB    | 8          |   8% libspqr-4.3.4        | 199 KB    | ########## | 100% libspqr-4.3.4        | 199 KB    | ########## | 100% 
+libldl-3.3.2         | 23 KB     |            |   0% libldl-3.3.2         | 23 KB     | #######    |  70% libldl-3.3.2         | 23 KB     | ########## | 100% libldl-3.3.2         | 23 KB     | ########## | 100% 
+libklu-2.3.5         | 129 KB    |            |   0% libklu-2.3.5         | 129 KB    | #2         |  12% libklu-2.3.5         | 129 KB    | ########## | 100% libklu-2.3.5         | 129 KB    | ########## | 100% 
+libccolamd-3.3.4     | 41 KB     |            |   0% libccolamd-3.3.4     | 41 KB     | ###9       |  39% libccolamd-3.3.4     | 41 KB     | ########## | 100% libccolamd-3.3.4     | 41 KB     | ########## | 100% 
+zstd-1.6.0           | 495 KB    |            |   0% zstd-1.6.0           | 495 KB    | 3          |   3% zstd-1.6.0           | 495 KB    | ########## | 100% zstd-1.6.0           | 495 KB    | ########## | 100% 
+libparu-1.0.0        | 88 KB     |            |   0% libparu-1.0.0        | 88 KB     | #8         |  18% libparu-1.0.0        | 88 KB     | ########## | 100% libparu-1.0.0        | 88 KB     | ########## | 100% 
+_openmp_mutex-4.5    | 28 KB     |            |   0% _openmp_mutex-4.5    | 28 KB     | #####6     |  57% _openmp_mutex-4.5    | 28 KB     | ########## | 100% _openmp_mutex-4.5    | 28 KB     | ########## | 100% 
+fmt-12.0.0           | 193 KB    |            |   0% fmt-12.0.0           | 193 KB    | 8          |   8% fmt-12.0.0           | 193 KB    | ########## | 100% fmt-12.0.0           | 193 KB    | ########## | 100% 
+libsuitesparseconfig | 42 KB     |            |   0% libsuitesparseconfig | 42 KB     | ###8       |  38% libsuitesparseconfig | 42 KB     | ########## | 100% libsuitesparseconfig | 42 KB     | ########## | 100% 
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... done
+#
+# To activate this environment, use
+#
+#     $ conda activate /home/wd/gaseq-rs-w1/envs/ct32-linux
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+
++ python3 -B - /home/wd/gaseq-rs-w1/envs/ct32-linux /home/wd/gaseq-rs-w1/envs/ct32-linux.w1-package-cache /home/wd/gaseq-rs-w1/evidence-linux
++ export CANTERA_PREFIX
+++ realpath -- /home/wd/gaseq-rs-w1/envs/ct32-linux
++ CANTERA_PREFIX=/home/wd/gaseq-rs-w1/envs/ct32-linux
++ sdk_so=/home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libcantera.so
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libcantera.so
++ sha256sum /home/wd/gaseq-rs-w1/repo/Cargo.lock /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/base/config.h /home/wd/gaseq-rs-w1/envs/ct32-linux/lib/libcantera.so
++ cargo build --locked --offline -p gaseq-shell --bin gaseq-smoke
+   Compiling find-msvc-tools v0.1.18
+   Compiling shlex v1.3.0
+   Compiling proc-macro2 v1.0.107
+   Compiling version_check v0.9.5
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling typenum v1.20.1
+   Compiling hashbrown v0.17.2
+   Compiling equivalent v1.0.3
+   Compiling serde_core v1.0.230
+   Compiling cc v1.2.57
+   Compiling zmij v1.0.23
+   Compiling scratch v1.0.9
+   Compiling generic-array v0.14.7
+   Compiling termcolor v1.4.1
+   Compiling serde_json v1.0.157
+   Compiling cxxbridge-flags v1.0.194
+   Compiling unicode-width v0.2.3
+   Compiling indexmap v2.15.0
+   Compiling codespan-reporting v0.13.1
+   Compiling cfg-if v1.0.5
+   Compiling itoa v1.0.19
+   Compiling syn v2.0.119
+   Compiling cpufeatures v0.2.17
+   Compiling memchr v2.8.4
+   Compiling foldhash v0.2.0
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling link-cplusplus v1.0.12
+   Compiling cxx v1.0.194
+   Compiling sha2 v0.10.9
+   Compiling cxx-build v1.0.194
+   Compiling cxxbridge-macro v1.0.194
+   Compiling gaseq-backend-cantera v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-backend-cantera)
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK include/cantera/base/config.h SHA-256 81a4e67de6ce3abbaabac747e7ab16b17b93e899dc0992e88102a4c45c4d7d21
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK lib/libcantera.so.3.2.0 SHA-256 c2e23ccb87e7579d64d8f1c91a21984fdfb1526a6228662ecf308dadde7f32cf
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK /home/wd/gaseq-rs-w1/envs/ct32-linux target=x86_64-unknown-linux-gnu, config=ct32-prod, compiler="g++"
+warning: gaseq-backend-cantera@0.1.0: In file included from /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:14,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/ct_compat.hpp:5,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/smoke.cpp:2:
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h: In member function 'virtual void Cantera::Phase::setPressure(double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h:683:37: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   683 |     virtual void setPressure(double p) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h: In member function 'virtual void Cantera::Phase::setElectronTemperature(double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h:701:48: warning: unused parameter 'etemp' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   701 |     virtual void setElectronTemperature(double etemp) {
+warning: gaseq-backend-cantera@0.1.0:       |                                         ~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: In file included from /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/MultiSpeciesThermo.h:13,
+warning: gaseq-backend-cantera@0.1.0:                  from /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:15,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/ct_compat.hpp:5,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/smoke.cpp:2:
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/SpeciesThermoInterpType.h: In member function 'virtual void Cantera::SpeciesThermoInterpType::validate(const string&)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/SpeciesThermoInterpType.h:159:41: warning: unused parameter 'name' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   159 |     virtual void validate(const string& name) {}
+warning: gaseq-backend-cantera@0.1.0:       |                           ~~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: In file included from cpp/ct_compat.hpp:5,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/smoke.cpp:2:
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getActivityConcentrations(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:740:52: warning: unused parameter 'c' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   740 |     virtual void getActivityConcentrations(double* c) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                            ~~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual double Cantera::ThermoPhase::standardConcentration(size_t) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:762:49: warning: unused parameter 'k' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   762 |     virtual double standardConcentration(size_t k=0) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getChemPotentials(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:821:44: warning: unused parameter 'mu' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   821 |     virtual void getChemPotentials(double* mu) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                    ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarEnthalpies(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:848:52: warning: unused parameter 'hbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   848 |     virtual void getPartialMolarEnthalpies(double* hbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                            ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarEntropies(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:859:51: warning: unused parameter 'sbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   859 |     virtual void getPartialMolarEntropies(double* sbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                           ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarIntEnergies(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:870:53: warning: unused parameter 'ubar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   870 |     virtual void getPartialMolarIntEnergies(double* ubar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                             ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarCp(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:882:44: warning: unused parameter 'cpbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   882 |     virtual void getPartialMolarCp(double* cpbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                    ~~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarVolumes(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:893:49: warning: unused parameter 'vbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   893 |     virtual void getPartialMolarVolumes(double* vbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                         ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getStandardChemPotentials(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:912:52: warning: unused parameter 'mu' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   912 |     virtual void getStandardChemPotentials(double* mu) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                            ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEnthalpy_RT(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:923:41: warning: unused parameter 'hrt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   923 |     virtual void getEnthalpy_RT(double* hrt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                 ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEntropy_R(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:934:39: warning: unused parameter 'sr' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   934 |     virtual void getEntropy_R(double* sr) const {
+warning: gaseq-backend-cantera@0.1.0:       |                               ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getGibbs_RT(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:945:38: warning: unused parameter 'grt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   945 |     virtual void getGibbs_RT(double* grt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPureGibbs(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:959:39: warning: unused parameter 'gpure' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   959 |     virtual void getPureGibbs(double* gpure) const {
+warning: gaseq-backend-cantera@0.1.0:       |                               ~~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getIntEnergy_RT(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:970:42: warning: unused parameter 'urt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   970 |     virtual void getIntEnergy_RT(double* urt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                  ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getCp_R(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:982:34: warning: unused parameter 'cpr' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   982 |     virtual void getCp_R(double* cpr) const {
+warning: gaseq-backend-cantera@0.1.0:       |                          ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getStandardVolumes(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:995:45: warning: unused parameter 'vol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   995 |     virtual void getStandardVolumes(double* vol) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                     ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEnthalpy_RT_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1011:45: warning: unused parameter 'hrt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1011 |     virtual void getEnthalpy_RT_ref(double* hrt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                     ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getGibbs_RT_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1023:42: warning: unused parameter 'grt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1023 |     virtual void getGibbs_RT_ref(double* grt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                  ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getGibbs_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1035:39: warning: unused parameter 'g' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1035 |     virtual void getGibbs_ref(double* g) const {
+warning: gaseq-backend-cantera@0.1.0:       |                               ~~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEntropy_R_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1047:43: warning: unused parameter 'er' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1047 |     virtual void getEntropy_R_ref(double* er) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getIntEnergy_RT_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1059:46: warning: unused parameter 'urt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1059 |     virtual void getIntEnergy_RT_ref(double* urt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                      ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getCp_R_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1072:38: warning: unused parameter 'cprt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1072 |     virtual void getCp_R_ref(double* cprt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getStandardVolumes_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1085:49: warning: unused parameter 'vol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1085 |     virtual void getStandardVolumes_ref(double* vol) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                         ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_ST(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1290:37: warning: unused parameter 's' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1290 |     virtual void setState_ST(double s, double t, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1290:47: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1290 |     virtual void setState_ST(double s, double t, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1290:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1290 |     virtual void setState_ST(double s, double t, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_TV(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1307:37: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1307 |     virtual void setState_TV(double t, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1307:47: warning: unused parameter 'v' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1307 |     virtual void setState_TV(double t, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1307:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1307 |     virtual void setState_TV(double t, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_PV(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1324:37: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1324 |     virtual void setState_PV(double p, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1324:47: warning: unused parameter 'v' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1324 |     virtual void setState_PV(double p, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1324:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1324 |     virtual void setState_PV(double p, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_UP(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1341:37: warning: unused parameter 'u' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1341 |     virtual void setState_UP(double u, double p, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1341:47: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1341 |     virtual void setState_UP(double u, double p, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1341:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1341 |     virtual void setState_UP(double u, double p, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_VH(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1358:37: warning: unused parameter 'v' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1358 |     virtual void setState_VH(double v, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1358:47: warning: unused parameter 'h' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1358 |     virtual void setState_VH(double v, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1358:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1358 |     virtual void setState_VH(double v, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_TH(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1375:37: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1375 |     virtual void setState_TH(double t, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1375:47: warning: unused parameter 'h' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1375 |     virtual void setState_TH(double t, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1375:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1375 |     virtual void setState_TH(double t, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_SH(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1392:37: warning: unused parameter 's' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1392 |     virtual void setState_SH(double s, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1392:47: warning: unused parameter 'h' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1392 |     virtual void setState_SH(double s, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1392:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1392 |     virtual void setState_SH(double s, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_DP(double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1411:37: warning: unused parameter 'rho' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1411 |     virtual void setState_DP(double rho, double p) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1411:49: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1411 |     virtual void setState_DP(double rho, double p) {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setToEquilState(const double*)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1739:48: warning: unused parameter 'mu_RT' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1739 |     virtual void setToEquilState(const double* mu_RT) {
+warning: gaseq-backend-cantera@0.1.0:       |                                  ~~~~~~~~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual double Cantera::ThermoPhase::satTemperature(double) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1793:42: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1793 |     virtual double satTemperature(double p) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual double Cantera::ThermoPhase::satPressure(double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1801:39: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1801 |     virtual double satPressure(double t) {
+warning: gaseq-backend-cantera@0.1.0:       |                                ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_Tsat(double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1815:39: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1815 |     virtual void setState_Tsat(double t, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1815:49: warning: unused parameter 'x' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1815 |     virtual void setState_Tsat(double t, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_Psat(double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1824:39: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1824 |     virtual void setState_Psat(double p, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1824:49: warning: unused parameter 'x' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1824 |     virtual void setState_Psat(double p, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getSpeciesParameters(const string&, Cantera::AnyMap&) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1916:53: warning: unused parameter 'name' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1916 |     virtual void getSpeciesParameters(const string& name, AnyMap& speciesNode) const {}
+warning: gaseq-backend-cantera@0.1.0:       |                                       ~~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1916:67: warning: unused parameter 'speciesNode' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1916 |     virtual void getSpeciesParameters(const string& name, AnyMap& speciesNode) const {}
+warning: gaseq-backend-cantera@0.1.0:       |                                                           ~~~~~~~~^~~~~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getdlnActCoeffds(double, const double*, double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1946:48: warning: unused parameter 'dTds' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1946 |     virtual void getdlnActCoeffds(const double dTds, const double* const dXds,
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1946:74: warning: unused parameter 'dXds' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1946 |     virtual void getdlnActCoeffds(const double dTds, const double* const dXds,
+warning: gaseq-backend-cantera@0.1.0:       |                                                      ~~~~~~~~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1947:43: warning: unused parameter 'dlnActCoeffds' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1947 |                                   double* dlnActCoeffds) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~~^~~~~~~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getdlnActCoeffdlnX_diag(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1966:50: warning: unused parameter 'dlnActCoeffdlnX_diag' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1966 |     virtual void getdlnActCoeffdlnX_diag(double* dlnActCoeffdlnX_diag) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getdlnActCoeffdlnN_diag(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1986:50: warning: unused parameter 'dlnActCoeffdlnN_diag' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1986 |     virtual void getdlnActCoeffdlnN_diag(double* dlnActCoeffdlnN_diag) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+   Compiling gaseq-shell v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-shell)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 16.00s
++ cargo build --locked --offline -p gaseq-shell --bin gaseq-smoke --release
+   Compiling shlex v1.3.0
+   Compiling find-msvc-tools v0.1.18
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling zmij v1.0.23
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling typenum v1.20.1
+   Compiling cc v1.2.57
+   Compiling hashbrown v0.17.2
+   Compiling equivalent v1.0.3
+   Compiling serde_json v1.0.157
+   Compiling scratch v1.0.9
+   Compiling generic-array v0.14.7
+   Compiling cxxbridge-flags v1.0.194
+   Compiling termcolor v1.4.1
+   Compiling unicode-width v0.2.3
+   Compiling cfg-if v1.0.5
+   Compiling codespan-reporting v0.13.1
+   Compiling cpufeatures v0.2.17
+   Compiling itoa v1.0.19
+   Compiling indexmap v2.15.0
+   Compiling memchr v2.8.4
+   Compiling syn v2.0.119
+   Compiling gaseq-domain v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-domain)
+   Compiling foldhash v0.2.0
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling link-cplusplus v1.0.12
+   Compiling cxx v1.0.194
+   Compiling sha2 v0.10.9
+   Compiling gaseq-view-model v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-view-model)
+   Compiling gaseq-app v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-app)
+   Compiling cxx-build v1.0.194
+   Compiling cxxbridge-macro v1.0.194
+   Compiling gaseq-backend-cantera v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-backend-cantera)
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK include/cantera/base/config.h SHA-256 81a4e67de6ce3abbaabac747e7ab16b17b93e899dc0992e88102a4c45c4d7d21
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK lib/libcantera.so.3.2.0 SHA-256 c2e23ccb87e7579d64d8f1c91a21984fdfb1526a6228662ecf308dadde7f32cf
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK /home/wd/gaseq-rs-w1/envs/ct32-linux target=x86_64-unknown-linux-gnu, config=ct32-prod, compiler="g++"
+warning: gaseq-backend-cantera@0.1.0: In file included from /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:14,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/ct_compat.hpp:5,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/smoke.cpp:2:
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h: In member function 'virtual void Cantera::Phase::setPressure(double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h:683:37: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   683 |     virtual void setPressure(double p) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h: In member function 'virtual void Cantera::Phase::setElectronTemperature(double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/Phase.h:701:48: warning: unused parameter 'etemp' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   701 |     virtual void setElectronTemperature(double etemp) {
+warning: gaseq-backend-cantera@0.1.0:       |                                         ~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: In file included from /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/MultiSpeciesThermo.h:13,
+warning: gaseq-backend-cantera@0.1.0:                  from /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:15,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/ct_compat.hpp:5,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/smoke.cpp:2:
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/SpeciesThermoInterpType.h: In member function 'virtual void Cantera::SpeciesThermoInterpType::validate(const string&)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/SpeciesThermoInterpType.h:159:41: warning: unused parameter 'name' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   159 |     virtual void validate(const string& name) {}
+warning: gaseq-backend-cantera@0.1.0:       |                           ~~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: In file included from cpp/ct_compat.hpp:5,
+warning: gaseq-backend-cantera@0.1.0:                  from cpp/smoke.cpp:2:
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getActivityConcentrations(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:740:52: warning: unused parameter 'c' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   740 |     virtual void getActivityConcentrations(double* c) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                            ~~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual double Cantera::ThermoPhase::standardConcentration(size_t) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:762:49: warning: unused parameter 'k' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   762 |     virtual double standardConcentration(size_t k=0) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getChemPotentials(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:821:44: warning: unused parameter 'mu' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   821 |     virtual void getChemPotentials(double* mu) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                    ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarEnthalpies(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:848:52: warning: unused parameter 'hbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   848 |     virtual void getPartialMolarEnthalpies(double* hbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                            ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarEntropies(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:859:51: warning: unused parameter 'sbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   859 |     virtual void getPartialMolarEntropies(double* sbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                           ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarIntEnergies(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:870:53: warning: unused parameter 'ubar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   870 |     virtual void getPartialMolarIntEnergies(double* ubar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                             ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarCp(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:882:44: warning: unused parameter 'cpbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   882 |     virtual void getPartialMolarCp(double* cpbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                    ~~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPartialMolarVolumes(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:893:49: warning: unused parameter 'vbar' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   893 |     virtual void getPartialMolarVolumes(double* vbar) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                         ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getStandardChemPotentials(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:912:52: warning: unused parameter 'mu' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   912 |     virtual void getStandardChemPotentials(double* mu) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                            ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEnthalpy_RT(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:923:41: warning: unused parameter 'hrt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   923 |     virtual void getEnthalpy_RT(double* hrt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                 ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEntropy_R(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:934:39: warning: unused parameter 'sr' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   934 |     virtual void getEntropy_R(double* sr) const {
+warning: gaseq-backend-cantera@0.1.0:       |                               ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getGibbs_RT(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:945:38: warning: unused parameter 'grt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   945 |     virtual void getGibbs_RT(double* grt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getPureGibbs(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:959:39: warning: unused parameter 'gpure' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   959 |     virtual void getPureGibbs(double* gpure) const {
+warning: gaseq-backend-cantera@0.1.0:       |                               ~~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getIntEnergy_RT(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:970:42: warning: unused parameter 'urt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   970 |     virtual void getIntEnergy_RT(double* urt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                  ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getCp_R(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:982:34: warning: unused parameter 'cpr' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   982 |     virtual void getCp_R(double* cpr) const {
+warning: gaseq-backend-cantera@0.1.0:       |                          ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getStandardVolumes(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:995:45: warning: unused parameter 'vol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:   995 |     virtual void getStandardVolumes(double* vol) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                     ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEnthalpy_RT_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1011:45: warning: unused parameter 'hrt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1011 |     virtual void getEnthalpy_RT_ref(double* hrt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                     ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getGibbs_RT_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1023:42: warning: unused parameter 'grt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1023 |     virtual void getGibbs_RT_ref(double* grt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                  ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getGibbs_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1035:39: warning: unused parameter 'g' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1035 |     virtual void getGibbs_ref(double* g) const {
+warning: gaseq-backend-cantera@0.1.0:       |                               ~~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getEntropy_R_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1047:43: warning: unused parameter 'er' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1047 |     virtual void getEntropy_R_ref(double* er) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~~^~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getIntEnergy_RT_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1059:46: warning: unused parameter 'urt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1059 |     virtual void getIntEnergy_RT_ref(double* urt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                      ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getCp_R_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1072:38: warning: unused parameter 'cprt' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1072 |     virtual void getCp_R_ref(double* cprt) const {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getStandardVolumes_ref(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1085:49: warning: unused parameter 'vol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1085 |     virtual void getStandardVolumes_ref(double* vol) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                         ~~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_ST(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1290:37: warning: unused parameter 's' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1290 |     virtual void setState_ST(double s, double t, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1290:47: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1290 |     virtual void setState_ST(double s, double t, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1290:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1290 |     virtual void setState_ST(double s, double t, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_TV(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1307:37: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1307 |     virtual void setState_TV(double t, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1307:47: warning: unused parameter 'v' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1307 |     virtual void setState_TV(double t, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1307:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1307 |     virtual void setState_TV(double t, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_PV(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1324:37: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1324 |     virtual void setState_PV(double p, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1324:47: warning: unused parameter 'v' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1324 |     virtual void setState_PV(double p, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1324:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1324 |     virtual void setState_PV(double p, double v, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_UP(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1341:37: warning: unused parameter 'u' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1341 |     virtual void setState_UP(double u, double p, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1341:47: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1341 |     virtual void setState_UP(double u, double p, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1341:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1341 |     virtual void setState_UP(double u, double p, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_VH(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1358:37: warning: unused parameter 'v' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1358 |     virtual void setState_VH(double v, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1358:47: warning: unused parameter 'h' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1358 |     virtual void setState_VH(double v, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1358:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1358 |     virtual void setState_VH(double v, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_TH(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1375:37: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1375 |     virtual void setState_TH(double t, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1375:47: warning: unused parameter 'h' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1375 |     virtual void setState_TH(double t, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1375:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1375 |     virtual void setState_TH(double t, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_SH(double, double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1392:37: warning: unused parameter 's' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1392 |     virtual void setState_SH(double s, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1392:47: warning: unused parameter 'h' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1392 |     virtual void setState_SH(double s, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                        ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1392:57: warning: unused parameter 'tol' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1392 |     virtual void setState_SH(double s, double h, double tol=1e-9) {
+warning: gaseq-backend-cantera@0.1.0:       |                                                  ~~~~~~~^~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_DP(double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1411:37: warning: unused parameter 'rho' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1411 |     virtual void setState_DP(double rho, double p) {
+warning: gaseq-backend-cantera@0.1.0:       |                              ~~~~~~~^~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1411:49: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1411 |     virtual void setState_DP(double rho, double p) {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setToEquilState(const double*)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1739:48: warning: unused parameter 'mu_RT' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1739 |     virtual void setToEquilState(const double* mu_RT) {
+warning: gaseq-backend-cantera@0.1.0:       |                                  ~~~~~~~~~~~~~~^~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual double Cantera::ThermoPhase::satTemperature(double) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1793:42: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1793 |     virtual double satTemperature(double p) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual double Cantera::ThermoPhase::satPressure(double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1801:39: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1801 |     virtual double satPressure(double t) {
+warning: gaseq-backend-cantera@0.1.0:       |                                ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_Tsat(double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1815:39: warning: unused parameter 't' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1815 |     virtual void setState_Tsat(double t, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1815:49: warning: unused parameter 'x' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1815 |     virtual void setState_Tsat(double t, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::setState_Psat(double, double)':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1824:39: warning: unused parameter 'p' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1824 |     virtual void setState_Psat(double p, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1824:49: warning: unused parameter 'x' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1824 |     virtual void setState_Psat(double p, double x) {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~^
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getSpeciesParameters(const string&, Cantera::AnyMap&) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1916:53: warning: unused parameter 'name' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1916 |     virtual void getSpeciesParameters(const string& name, AnyMap& speciesNode) const {}
+warning: gaseq-backend-cantera@0.1.0:       |                                       ~~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1916:67: warning: unused parameter 'speciesNode' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1916 |     virtual void getSpeciesParameters(const string& name, AnyMap& speciesNode) const {}
+warning: gaseq-backend-cantera@0.1.0:       |                                                           ~~~~~~~~^~~~~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getdlnActCoeffds(double, const double*, double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1946:48: warning: unused parameter 'dTds' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1946 |     virtual void getdlnActCoeffds(const double dTds, const double* const dXds,
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1946:74: warning: unused parameter 'dXds' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1946 |     virtual void getdlnActCoeffds(const double dTds, const double* const dXds,
+warning: gaseq-backend-cantera@0.1.0:       |                                                      ~~~~~~~~~~~~~~~~~~~~^~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1947:43: warning: unused parameter 'dlnActCoeffds' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1947 |                                   double* dlnActCoeffds) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                   ~~~~~~~~^~~~~~~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getdlnActCoeffdlnX_diag(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1966:50: warning: unused parameter 'dlnActCoeffdlnX_diag' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1966 |     virtual void getdlnActCoeffdlnX_diag(double* dlnActCoeffdlnX_diag) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h: In member function 'virtual void Cantera::ThermoPhase::getdlnActCoeffdlnN_diag(double*) const':
+warning: gaseq-backend-cantera@0.1.0: /home/wd/gaseq-rs-w1/envs/ct32-linux/include/cantera/thermo/ThermoPhase.h:1986:50: warning: unused parameter 'dlnActCoeffdlnN_diag' [-Wunused-parameter]
+warning: gaseq-backend-cantera@0.1.0:  1986 |     virtual void getdlnActCoeffdlnN_diag(double* dlnActCoeffdlnN_diag) const {
+warning: gaseq-backend-cantera@0.1.0:       |                                          ~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+   Compiling gaseq-shell v0.1.0 (/home/wd/gaseq-rs-w1/repo/crates/gaseq-shell)
+    Finished `release` profile [optimized] target(s) in 18.89s
++ exe=/home/wd/gaseq-rs-w1/evidence-linux/target/release/gaseq-smoke
++ readelf -h -d --version-info /home/wd/gaseq-rs-w1/evidence-linux/target/release/gaseq-smoke
++ grep -E 'Machine:.*X86-64' /home/wd/gaseq-rs-w1/evidence-linux/release_readelf.txt
++ status=1
++ echo exit_code=1
+exit_code=1
++ exit 1
