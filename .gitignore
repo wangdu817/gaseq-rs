@@ -30,3 +30,4 @@
 **/*.so
 **/*.pdb
 **/*.lib
+/evidence/w4/.scratch/

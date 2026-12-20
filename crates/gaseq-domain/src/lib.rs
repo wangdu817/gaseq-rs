@@ -231,6 +231,7 @@ pub enum UnavailableReason {
     Disabled,
     Unsupported,
     MissingParameters,
+    Derivative(Error),
 }
 
 #[derive(Clone, Debug)]

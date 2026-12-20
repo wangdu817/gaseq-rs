@@ -1,4 +1,5 @@
 mod defects;
+mod w4;
 use gaseq_backend_cantera::{CanteraFactory, enable_qualification_warnings};
 use gaseq_domain::{
     catalog::ThermoCatalog,
@@ -798,6 +799,7 @@ fn run(inputs: &Path) -> Card {
     let gri = ThermoCatalog::load(inputs.join("gri30_ch4_o2_co2_h2o.yaml"))?;
     let he = ThermoCatalog::load(inputs.join("nasa22_gas_he.yaml"))?;
     let locks = [
+        ("A_core_reference.json", "0ae6036700aa80062048789043b9cf68dd7ae29b77043ec484ce9f4177f7f8d2"),
         (
             "nasa21_gas.yaml",
             "38db1502e73452dd74dc0d2d403676623d5c39841113068fb996b0a82fbb98c3",
@@ -840,6 +842,7 @@ fn run(inputs: &Path) -> Card {
     }
     let cea_path = inputs.join("B_cea_reference.json");
     let mut cards = Vec::new();
+    w4::cards(&mut cards, inputs, &nasa)?;
     let b05 = b_cards(
         &mut cards,
         &nasa,
@@ -864,7 +867,7 @@ fn run(inputs: &Path) -> Card {
         "PASS"
     };
     Ok(
-        json!({"schema": "gaseq.w3-t2.qual.v1", "status": status, "version": identity.version, "git_commit": identity.git_commit,
+        json!({"schema": "gaseq.w4-t1.qual.v1", "status": status, "version": identity.version, "git_commit": identity.git_commit,
         "platform": std::env::consts::OS, "CEA_sha256": gaseq_domain::sha256::hex_digest(&fs::read(cea_path)?),
         "catalogs": [nasa.catalog.hash, gri.catalog.hash, he.catalog.hash], "input_sha256": input_hashes,
         "numeric_locale_env": std::env::var("LC_NUMERIC").ok(), "lang_env": std::env::var("LANG").ok(),

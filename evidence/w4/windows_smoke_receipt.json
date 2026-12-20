@@ -1,0 +1,51 @@
+{
+  "os": {
+    "Caption": "Microsoft Windows 11 专业版",
+    "Version": "10.0.26200",
+    "BuildNumber": "26200"
+  },
+  "binary_sha256": "0B51E5FCDECCB5E0735A3385619C08C505DBD639528DBA6031906645130D4CB1",
+  "environment": [
+    "SystemRoot",
+    "WINDIR",
+    "PATH",
+    "OPENBLAS_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "BLIS_NUM_THREADS",
+    "GOTO_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "modules": [
+    "E:\\gaseq-rust\\gaseq-rs\\evidence\\w4\\.scratch\\stage\\gaseq-smoke.exe",
+    "C:\\WINDOWS\\SYSTEM32\\ntdll.dll",
+    "C:\\WINDOWS\\System32\\KERNEL32.DLL",
+    "C:\\WINDOWS\\System32\\KERNELBASE.dll",
+    "C:\\WINDOWS\\System32\\ucrtbase.dll",
+    "E:\\gaseq-rust\\gaseq-rs\\evidence\\w4\\.scratch\\stage\\cantera_shared.dll",
+    "C:\\WINDOWS\\System32\\ADVAPI32.dll",
+    "C:\\WINDOWS\\System32\\msvcrt.dll",
+    "C:\\WINDOWS\\System32\\sechost.dll",
+    "C:\\WINDOWS\\System32\\RPCRT4.dll",
+    "C:\\WINDOWS\\SYSTEM32\\VCRUNTIME140_1.dll",
+    "C:\\WINDOWS\\SYSTEM32\\VCRUNTIME140.dll",
+    "C:\\WINDOWS\\SYSTEM32\\MSVCP140.dll",
+    "E:\\gaseq-rust\\gaseq-rs\\evidence\\w4\\.scratch\\stage\\sundials_cvodes.dll",
+    "E:\\gaseq-rust\\gaseq-rs\\evidence\\w4\\.scratch\\stage\\sundials_idas.dll",
+    "E:\\gaseq-rust\\gaseq-rs\\evidence\\w4\\.scratch\\stage\\sundials_core.dll",
+    "E:\\gaseq-rust\\gaseq-rs\\evidence\\w4\\.scratch\\stage\\sundials_sunlinsollapackdense.dll",
+    "E:\\gaseq-rust\\gaseq-rs\\evidence\\w4\\.scratch\\stage\\sundials_sunlinsollapackband.dll",
+    "E:\\gaseq-rust\\gaseq-rs\\evidence\\w4\\.scratch\\stage\\fmt.dll",
+    "E:\\gaseq-rust\\gaseq-rs\\evidence\\w4\\.scratch\\stage\\yaml-cpp.dll",
+    "E:\\gaseq-rust\\gaseq-rs\\evidence\\w4\\.scratch\\stage\\hdf5.dll",
+    "C:\\WINDOWS\\System32\\SHLWAPI.dll",
+    "E:\\gaseq-rust\\gaseq-rs\\evidence\\w4\\.scratch\\stage\\openblas.dll",
+    "C:\\WINDOWS\\SYSTEM32\\dbgeng.dll",
+    "C:\\WINDOWS\\System32\\OLEAUT32.dll",
+    "C:\\WINDOWS\\System32\\msvcp_win.dll",
+    "C:\\WINDOWS\\System32\\combase.dll",
+    "E:\\gaseq-rust\\gaseq-rs\\evidence\\w4\\.scratch\\stage\\sundials_sunmatrixdense.dll"
+  ],
+  "cantera_sha256": "011F0BA896E0AD976AE25E8F70493E95F376C6BD1AA7662712F567B332005A96",
+  "exit_code": 0
+}
