@@ -272,6 +272,52 @@ impl ThermoCatalog {
     }
 
     pub fn parse(id: &str, bytes: &[u8]) -> Result<Self, Error> {
+        let root = Self::catalog_document(bytes)?;
+        let [phase] = root.field("phases")?.seq()? else {
+            return Err(invalid("expected exactly one self-contained bulk phase"));
+        };
+        Self::parse_phase(
+            id,
+            bytes,
+            &root,
+            phase,
+            root.field("species")?.seq()?.iter(),
+        )
+    }
+
+    /// Parse a self-contained catalog comprising an ideal gas and a pure graphite phase.
+    pub fn parse_graphite_catalog(id: &str, bytes: &[u8]) -> Result<(Self, Self), Error> {
+        let root = Self::catalog_document(bytes)?;
+        let [gas, solid] = root.field("phases")?.seq()? else {
+            return Err(invalid("expected one gas phase and one graphite phase"));
+        };
+        let solid_ids = solid.field("species")?.seq()?;
+        if !matches!(solid_ids, [Node::Scalar("C(gr)")]) {
+            return Err(invalid("expected pure C(gr)"));
+        }
+        let mut partitions = [Vec::new(), Vec::new()];
+        for entry in root.field("species")?.seq()? {
+            let is_solid = entry.field("name")?.scalar()? == "C(gr)";
+            partitions[usize::from(is_solid)].push(entry);
+        }
+        let mut gas = Self::parse_phase(id, bytes, &root, gas, partitions[0].iter().copied())?;
+        let solid = Self::parse_phase(id, bytes, &root, solid, partitions[1].iter().copied())?;
+        if gas.catalog.eos != Eos::IdealGas
+            || solid.catalog.eos != Eos::Catalog
+            || gas.phase_id == solid.phase_id
+            || solid.catalog.species[0].atoms != BTreeMap::from([(Element::C, 1)])
+        {
+            return Err(invalid(
+                "expected distinct ideal-gas and pure graphite phases",
+            ));
+        }
+        gas.catalog
+            .species
+            .extend_from_slice(&solid.catalog.species);
+        Ok((gas, solid))
+    }
+
+    fn catalog_document(bytes: &[u8]) -> Result<Node<'_>, Error> {
         if bytes.len() > MAX_CATALOG_BYTES {
             return Err(Error::new(
                 ErrorKind::ResourceLimit,
@@ -296,13 +342,23 @@ impl ThermoCatalog {
             "phases",
             "species",
         ])?;
+        Ok(root)
+    }
+
+    fn parse_phase<'a, 'node>(
+        id: &str,
+        bytes: &[u8],
+        root: &Node<'a>,
+        phase: &Node<'a>,
+        records: impl Iterator<Item = &'node Node<'a>>,
+    ) -> Result<Self, Error>
+    where
+        'a: 'node,
+    {
         let source_hash = root.field("source-sha256")?.scalar()?;
         if source_hash.len() != 64 || !source_hash.bytes().all(|ch| ch.is_ascii_hexdigit()) {
             return Err(invalid("invalid source SHA-256"));
         }
-        let [phase] = root.field("phases")?.seq()? else {
-            return Err(invalid("expected exactly one self-contained bulk phase"));
-        };
         phase.keys(&["name", "thermo", "elements", "species", "state"])?;
         let phase_id = phase.field("name")?.scalar()?;
         let eos = match phase.field("thermo")?.scalar()? {
@@ -319,7 +375,7 @@ impl ThermoCatalog {
         let mut definitions = BTreeMap::new();
         let mut names = BTreeSet::new();
         let mut condensed_density = None;
-        for record in root.field("species")?.seq()? {
+        for record in records {
             record.keys(&["name", "composition", "thermo", "equation-of-state", "note"])?;
             let name = record.field("name")?.scalar()?;
             if name.is_empty() || !names.insert(name.to_ascii_uppercase()) {
@@ -487,5 +543,36 @@ impl ThermoCatalog {
             condensed_density,
             source_hash: source_hash.into(),
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parsed_graphite_catalog_preserves_standalone_thermo_coefficients() {
+        let gas = ThermoCatalog::parse(
+            "gas",
+            include_bytes!("../../../data/catalogs/nasa21_gas.yaml"),
+        )
+        .unwrap();
+        let (combined, graphite) = ThermoCatalog::parse_graphite_catalog(
+            "w9",
+            include_bytes!("../../../data/catalogs/nasa_gas_graphite_23.yaml"),
+        )
+        .unwrap();
+        assert_eq!(combined.catalog.species.len(), 23);
+        for (original, copy) in gas.catalog.species.iter().zip(&combined.catalog.species) {
+            assert_eq!(original.id, copy.id);
+            assert_eq!(original.coefficients, copy.coefficients);
+            assert_eq!(
+                original.reference_pressure.si(),
+                copy.reference_pressure.si()
+            );
+        }
+        assert_eq!(combined.catalog.species[21].id, "C3H8");
+        assert_eq!(graphite.condensed_density, Some(2160.0));
+        assert_eq!(graphite.catalog.species[0].id, "C(gr)");
     }
 }

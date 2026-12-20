@@ -1,0 +1,94 @@
+{
+  "cea_exe_sha256": "e6c230ed1834a1ff6ca7d617022201ebc5d80ecf253a7e257c50c05e663179fd",
+  "thermo_lib_sha256": "461026d5a3ab7ee5dbc3c885a7062a7aa655b76e147de1cb444d72c62e7badde",
+  "cases": [
+    {
+      "case_id": "E05b_H2_O2_Ar_M5p5",
+      "initial": {
+        "T1_K": 298.15,
+        "P1_bar": 0.1,
+        "spec": "mach1=5.5",
+        "reactants": {
+          "H2": 2,
+          "O2": 1,
+          "Ar": 7
+        }
+      },
+      "cj": {
+        "mach": 4.6578,
+        "velocity_m_s": 1628.5,
+        "out_file": "E05b_H2_O2_Ar_M5p5_cj.out",
+        "out_sha256": "b64d1a1ecbba035697d086ee2244c91233d8a106585d55edf10af20d42c2ae15",
+        "in_sha256": "e7fc86275f6c30ea7320e016b19f86315ce72ead372d27f37079262b441f882a"
+      },
+      "reference": {
+        "incident": {
+          "u1_m_s": 1922.9,
+          "mach1": 5.5,
+          "P2_bar": 3.3696,
+          "T2_K": 3194.17,
+          "rho2_kg_m3": 0.41668,
+          "u2_m_s": 587.64,
+          "v2_m_s": 1335.26,
+          "gamma_s2": 1.1766,
+          "a2_m_s": 975.5,
+          "M2_shock_frame": 0.6023987698616095
+        },
+        "reflected": {
+          "P5_bar": 14.154,
+          "T5_K": 3887.44,
+          "rho5_kg_m3": 1.3396,
+          "gamma_s5": 1.1929,
+          "a5_m_s": 1122.6
+        },
+        "out_file": "E05b_H2_O2_Ar_M5p5_eq.out",
+        "out_sha256": "7f9d30d63d04ea4724eb295204ce1707a919355bdbbb6f409104c414c660da41",
+        "in_sha256": "90bf548a9458d7919dbcf8a973bf794b58efbdc23eef4e7a8a986453d75ac2e2"
+      }
+    },
+    {
+      "case_id": "E06b_CH4_air_M6p0",
+      "initial": {
+        "T1_K": 298.15,
+        "P1_bar": 0.1,
+        "spec": "mach1=6.0",
+        "reactants": {
+          "CH4": 1,
+          "O2": 2,
+          "N2": 7.52
+        }
+      },
+      "cj": {
+        "mach": 4.9951,
+        "velocity_m_s": 1762.0,
+        "out_file": "E06b_CH4_air_M6p0_cj.out",
+        "out_sha256": "de48f036595cc7e9978cf5dccf0853d367b59c8c0bbf9a8dba2a22e48cbd259e",
+        "in_sha256": "0d562fdabc3c9f58f3b704cdba6f5f820f4be3324f7478e742c1e1360e1cafaa"
+      },
+      "reference": {
+        "incident": {
+          "u1_m_s": 2116.49,
+          "mach1": 6.0,
+          "P2_bar": 3.672,
+          "T2_K": 2958.2,
+          "rho2_kg_m3": 0.3916,
+          "u2_m_s": 602.46,
+          "v2_m_s": 1514.03,
+          "gamma_s2": 1.1461,
+          "a2_m_s": 1036.6,
+          "M2_shock_frame": 0.5811885008682232
+        },
+        "reflected": {
+          "P5_bar": 16.275,
+          "T5_K": 3582.97,
+          "rho5_kg_m3": 1.361,
+          "gamma_s5": 1.1562,
+          "a5_m_s": 1175.8
+        },
+        "out_file": "E06b_CH4_air_M6p0_eq.out",
+        "out_sha256": "50250886e7ce1b8eeb113aba5a3614ba9bfff1754dda8866cb54e20efa6496c4",
+        "in_sha256": "9283f80b9ad818e19ee1a32f865e46b939fedd82d6677d5f97d026ca730b3ca1"
+      }
+    }
+  ]
+}

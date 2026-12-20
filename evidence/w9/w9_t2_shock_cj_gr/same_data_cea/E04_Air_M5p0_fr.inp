@@ -1,0 +1,7 @@
+prob case=E04_Air_M5p0_fr shock froz incd refl
+  t,k=298.15 p,bar=0.1 mach1=5.0
+react
+  name=O2 moles=1.0 t,k=298.15
+  name=N2 moles=3.76 t,k=298.15
+output trace=1e-12 siunits
+end

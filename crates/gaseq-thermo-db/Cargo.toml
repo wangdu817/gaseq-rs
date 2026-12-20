@@ -1,0 +1,13 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "gaseq-thermo-db"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "BSD-3-Clause"
+description = "Pure-Rust multi-catalog NASA-7 thermodynamic database engine, conflict arbiter, Cantera YAML emitter, and schema 2.0 provenance layer."
+
+[dependencies]
+gaseq-domain = { path = "../gaseq-domain" }

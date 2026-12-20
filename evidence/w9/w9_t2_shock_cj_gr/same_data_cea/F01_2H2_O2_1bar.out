@@ -1,0 +1,131 @@
+
+ *******************************************************************************
+
+         NASA-GLENN CHEMICAL EQUILIBRIUM PROGRAM CEA2, MAY 21, 2004
+                   BY  BONNIE MCBRIDE AND SANFORD GORDON
+      REFS: NASA RP-1311, PART I, 1994 AND NASA RP-1311, PART II, 1996
+
+ *******************************************************************************
+
+
+
+ prob case=F01_2H2_O2_1bar det
+   t,k=298.15 p,bar=1.0
+ react
+   name=H2 moles=2.0 t,k=298.15
+   name=O2 moles=1.0 t,k=298.15
+ output trace=1e-12 siunits
+ end
+
+ OPTIONS: TP=F  HP=F  SP=F  TV=F  UV=F  SV=F  DETN=T  SHOCK=F  REFL=F  INCD=F
+ RKT=F  FROZ=F  EQL=F  IONS=F  SIUNIT=T  DEBUGF=F  SHKDBG=F  DETDBG=F  TRNSPT=F
+
+ T,K =   298.1500
+
+ TRACE= 1.00E-12  S/R= 0.000000E+00  H/R= 0.000000E+00  U/R= 0.000000E+00
+
+ P,BAR =     1.000000
+
+    REACTANT           MOLES    (ENERGY/R),K   TEMP,K  DENSITY
+        EXPLODED FORMULA
+ N: H2               2.000000   0.159743E-05   298.15  0.0000
+          H  2.00000
+ N: O2               1.000000   0.233682E-05   298.15  0.0000
+          O  2.00000
+
+  SPECIES BEING CONSIDERED IN THIS SYSTEM
+ (CONDENSED PHASE MAY HAVE NAME LISTED SEVERAL TIMES)
+  LAST thermo.inp UPDATE:    12/20/2
+
+  TPIS78  H2               TPIS89  O2               L 5/93  H              
+  L 1/90  O                TPIS78  OH               L 8/89  H2O            
+  L 5/89  HO2              L 2/93  H2O2           
+
+ O/F =   0.000000
+
+                       EFFECTIVE FUEL     EFFECTIVE OXIDANT        MIXTURE
+ ENTHALPY                  h(2)/R              h(1)/R               h0/R
+ (KG-MOL)(K)/KG        0.15352733E-06      0.00000000E+00      0.15352733E-06
+
+ KG-FORM.WT./KG             bi(2)               bi(1)               b0i
+  H                    0.11101687E+00      0.00000000E+00      0.11101687E+00
+  O                    0.55508435E-01      0.00000000E+00      0.55508435E-01
+
+ POINT ITN      T            H           O 
+   1    8    3606.921     -10.330     -15.681
+
+ POINT ITN      T            H           O 
+   1    4    3634.675     -10.248     -15.604
+
+ POINT ITN      T            H           O 
+   1    3    3678.325     -10.243     -15.606
+
+ POINT ITN      T            H           O 
+   1    2    3677.003     -10.244     -15.606
+
+
+                     DETONATION PROPERTIES OF AN IDEAL REACTING GAS
+ CASE = F01_2H2_O2_1bar
+
+             REACTANT                       MOLES         ENERGY      TEMP
+                                                         KJ/KG-MOL      K
+ NAME        H2                           2.0000000         0.000    298.150
+ NAME        O2                           1.0000000         0.000    298.150
+
+ O/F=    0.00000  %FUEL=  0.000000  R,EQ.RATIO= 1.000000  PHI,EQ.RATIO= 0.000000
+
+ UNBURNED GAS
+
+ P1, BAR           1.0000
+ T1, K             298.15
+ H1, KJ/KG           0.00
+ M1, (1/n)         12.010
+ GAMMA1            1.4016
+ SON VEL1,M/SEC     537.9
+
+ BURNED GAS
+
+ P, BAR            18.779
+ T, K             3677.00
+ RHO, KG/CU M    8.9090-1
+ H, KJ/KG         2832.67
+ U, KJ/KG          724.80
+ G, KJ/KG        -61250.5
+ S, KJ/(KG)(K)    17.4281
+
+ M, (1/n)          14.504
+ (dLV/dLP)t      -1.08263
+ (dLV/dLT)p        2.3685
+ Cp, KJ/(KG)(K)   16.3621
+ GAMMAs            1.1286
+ SON VEL,M/SEC     1542.4
+
+ DETONATION PARAMETERS
+
+ P/P1              18.779
+ T/T1              12.333
+ M/M1              1.2076
+ RHO/RHO1          1.8389
+ DET MACH NUMBER   5.2730
+ DET VEL,M/SEC     2836.2
+
+ MOLE FRACTIONS
+
+ H2              1.6251-1
+ O2              4.8423-2
+ H               8.1023-2
+ O               3.8560-2
+ OH              1.3464-1
+ H2O             5.3464-1
+ HO2             1.8568-4
+ H2O2            2.0628-5
+
+  * THERMODYNAMIC PROPERTIES FITTED TO 20000.K
+
+    PRODUCTS WHICH WERE CONSIDERED BUT WHOSE MOLE FRACTIONS
+    WERE LESS THAN 1.000000E-12 FOR ALL ASSIGNED CONDITIONS
+
+
+
+
+

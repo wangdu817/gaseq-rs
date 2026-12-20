@@ -1,0 +1,2441 @@
+{
+  "count": 26,
+  "maximum_by_group_and_field": {
+    "D:P_bar": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "D:T_K": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "D:X:CH4": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "D:X:CO": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "D:X:CO2": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "D:X:H": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "D:X:H2": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "D:X:H2O": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "D:X_C(gr)": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "D:Y_C(gr)": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "D:rho_kg_m3": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "D:X:C2H4": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "D:X:C2H6": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "D:X:OH": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "D:X:C2H2,acetylene": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "D:X:N2": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "E:M2_shock_frame": {
+      "abs": 6.242673045164793e-12,
+      "relative_to_cea": 1.614345240539124e-11
+    },
+    "E:P2_bar": {
+      "abs": 2.5757174171303632e-14,
+      "relative_to_cea": 7.014480983470488e-15
+    },
+    "E:P5_bar": {
+      "abs": 2.2737367544323206e-13,
+      "relative_to_cea": 9.41265811466856e-15
+    },
+    "E:T2_K": {
+      "abs": 1.8189894035458565e-12,
+      "relative_to_cea": 8.550172760306364e-16
+    },
+    "E:T5_K": {
+      "abs": 7.275957614183426e-12,
+      "relative_to_cea": 1.7774894681873524e-15
+    },
+    "E:a2_m_s": {
+      "abs": 1.4605006981582846e-08,
+      "relative_to_cea": 1.6129218091201378e-11
+    },
+    "E:a5_m_s": {
+      "abs": 1.4423903849092312e-08,
+      "relative_to_cea": 1.2848658336978722e-11
+    },
+    "E:gamma_s2": {
+      "abs": 4.1867398437034353e-11,
+      "relative_to_cea": 3.2242894445155454e-11
+    },
+    "E:gamma_s5": {
+      "abs": 3.065392384371535e-11,
+      "relative_to_cea": 2.5696976983582315e-11
+    },
+    "E:mach1": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "E:rho2_kg_m3": {
+      "abs": 3.0531133177191805e-15,
+      "relative_to_cea": 7.796510004390144e-15
+    },
+    "E:rho5_kg_m3": {
+      "abs": 2.398081733190338e-14,
+      "relative_to_cea": 8.930072738475973e-15
+    },
+    "E:u1_m_s": {
+      "abs": 0.0,
+      "relative_to_cea": 0.0
+    },
+    "E:u2_m_s": {
+      "abs": 5.9117155615240335e-12,
+      "relative_to_cea": 1.0060097273031165e-14
+    },
+    "E:v2_m_s": {
+      "abs": 5.9117155615240335e-12,
+      "relative_to_cea": 4.427389093902336e-15
+    },
+    "F:D_CJ_m_s": {
+      "abs": 1.0459189070388675e-11,
+      "relative_to_cea": 5.4235691152487815e-15
+    },
+    "F:M_CJ": {
+      "abs": 2.7533531010703882e-14,
+      "relative_to_cea": 5.387744797022519e-15
+    },
+    "F:P_CJ_bar": {
+      "abs": 3.1484330840214625e-06,
+      "relative_to_cea": 1.074183924947616e-07
+    },
+    "F:T_CJ_K": {
+      "abs": 3.411158104427159e-05,
+      "relative_to_cea": 1.0698860272422239e-08
+    },
+    "F:a_eq_CJ_m_s": {
+      "abs": 8.595764484198298e-06,
+      "relative_to_cea": 6.669587588608239e-09
+    },
+    "F:gamma_s_CJ": {
+      "abs": 1.9277268670236936e-09,
+      "relative_to_cea": 1.5739115504765622e-09
+    },
+    "F:rho_CJ_kg_m3": {
+      "abs": 1.8950749569590641e-07,
+      "relative_to_cea": 9.49674245531979e-08
+    },
+    "F:X:H": {
+      "abs": 9.52344633708968e-10,
+      "relative_to_cea": 8.514178475493555e-08
+    },
+    "F:X:H2": {
+      "abs": 1.1029309930632447e-09,
+      "relative_to_cea": 4.184743485594341e-08
+    },
+    "F:X:H2O": {
+      "abs": 3.8844216176947555e-09,
+      "relative_to_cea": 1.3840601889271612e-08
+    },
+    "F:X:H2O2": {
+      "abs": 3.015437292225309e-19,
+      "relative_to_cea": 1.50470922765734e-14
+    },
+    "F:X:HO2": {
+      "abs": 1.136718294836368e-12,
+      "relative_to_cea": 9.4411818508004e-08
+    },
+    "F:X:O": {
+      "abs": 1.484525474770848e-09,
+      "relative_to_cea": 9.51023494501136e-08
+    },
+    "F:X:O2": {
+      "abs": 4.828373950660492e-10,
+      "relative_to_cea": 3.664343678677173e-08
+    },
+    "F:X:OH": {
+      "abs": 1.9025326175592383e-09,
+      "relative_to_cea": 5.0297471290222146e-08
+    },
+    "F:X:Ar": {
+      "abs": 1.1272515143545547e-09,
+      "relative_to_cea": 1.4873157952191617e-09
+    },
+    "F:X:CO": {
+      "abs": 9.95193177866227e-10,
+      "relative_to_cea": 3.863551265855541e-08
+    },
+    "F:X:CO2": {
+      "abs": 1.8497016418539403e-09,
+      "relative_to_cea": 1.9493525438980062e-08
+    },
+    "F:X:N2": {
+      "abs": 8.044916954830228e-10,
+      "relative_to_cea": 1.1547009451321536e-09
+    },
+    "F:X:NO": {
+      "abs": 3.5516963588916317e-10,
+      "relative_to_cea": 4.9585306847763886e-08
+    }
+  },
+  "cards": [
+    {
+      "id": "D01_CH4_O2_phi3p8_1bar_TP1200",
+      "group": "D",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "P_bar": {
+          "win": 1.0,
+          "linux": 1.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T_K": {
+          "win": 1200.0,
+          "linux": 1200.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CH4": {
+          "win": 0.0024453326003697567,
+          "linux": 0.0024453326003697567,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CO": {
+          "win": 0.32713553492981234,
+          "linux": 0.32713553492981234,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CO2": {
+          "win": 0.005382571012086953,
+          "linux": 0.005382571012086953,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:H": {
+          "win": 1.601946523355886e-07,
+          "linux": 1.601946523355886e-07,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:H2": {
+          "win": 0.6503437098609013,
+          "linux": 0.6503437098609013,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:H2O": {
+          "win": 0.014692598870441116,
+          "linux": 0.014692598870441116,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X_C(gr)": {
+          "win": 0.0,
+          "linux": 0.0,
+          "abs": 0.0,
+          "relative_to_cea": null
+        },
+        "Y_C(gr)": {
+          "win": 0.0,
+          "linux": 0.0,
+          "abs": 0.0,
+          "relative_to_cea": null
+        },
+        "rho_kg_m3": {
+          "win": 0.11039960883558671,
+          "linux": 0.11039960883558671,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        }
+      }
+    },
+    {
+      "id": "D02_CH4_O2_phi4p5_1bar_TP1200",
+      "group": "D",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "P_bar": {
+          "win": 1.0,
+          "linux": 1.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T_K": {
+          "win": 1200.0,
+          "linux": 1200.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:C2H4": {
+          "win": 5.535484201441807e-07,
+          "linux": 5.535484201441807e-07,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CH4": {
+          "win": 0.00698841608370742,
+          "linux": 0.00698841608370742,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CO": {
+          "win": 0.2920298578923067,
+          "linux": 0.2920298578923067,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CO2": {
+          "win": 0.001652353633516212,
+          "linux": 0.001652353633516212,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:H2": {
+          "win": 0.6569040598308566,
+          "linux": 0.6569040598308566,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:H2O": {
+          "win": 0.0051035375932056235,
+          "linux": 0.0051035375932056235,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X_C(gr)": {
+          "win": 0.037320963931791955,
+          "linux": 0.037320963931791955,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "Y_C(gr)": {
+          "win": 0.04382211904673735,
+          "linux": 0.04382211904673735,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho_kg_m3": {
+          "win": 0.10649783056839632,
+          "linux": 0.10649783056839632,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        }
+      }
+    },
+    {
+      "id": "D03_CH4_O2_phi4p5_1bar_HP",
+      "group": "D",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "P_bar": {
+          "win": 1.0,
+          "linux": 1.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T_K": {
+          "win": 1007.2738656961095,
+          "linux": 1007.2738656961095,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:C2H6": {
+          "win": 0.0,
+          "linux": 0.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CH4": {
+          "win": 0.033597865825442705,
+          "linux": 0.033597865825442705,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CO": {
+          "win": 0.2176815902471943,
+          "linux": 0.2176815902471943,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CO2": {
+          "win": 0.02485425959679035,
+          "linux": 0.02485425959679035,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:H2": {
+          "win": 0.5954518460614958,
+          "linux": 0.5954518460614958,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:H2O": {
+          "win": 0.04881624094941843,
+          "linux": 0.04881624094941843,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X_C(gr)": {
+          "win": 0.0795979600222928,
+          "linux": 0.0795979600222928,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "Y_C(gr)": {
+          "win": 0.08880284564776941,
+          "linux": 0.08880284564776941,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho_kg_m3": {
+          "win": 0.13966654962541253,
+          "linux": 0.13966654962541253,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        }
+      }
+    },
+    {
+      "id": "D04_C2H2_O2_phi2p4_1bar_TP1800",
+      "group": "D",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "P_bar": {
+          "win": 1.0,
+          "linux": 1.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T_K": {
+          "win": 1800.0,
+          "linux": 1800.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CO": {
+          "win": 0.6567965001510996,
+          "linux": 0.6567965001510996,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CO2": {
+          "win": 0.009802541677598762,
+          "linux": 0.009802541677598762,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:H": {
+          "win": 0.00020235532437372082,
+          "linux": 0.00020235532437372082,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:H2": {
+          "win": 0.3152256767824826,
+          "linux": 0.3152256767824826,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:H2O": {
+          "win": 0.017971915468335507,
+          "linux": 0.017971915468335507,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:OH": {
+          "win": 7.618490237560633e-07,
+          "linux": 7.618490237560633e-07,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X_C(gr)": {
+          "win": 0.0,
+          "linux": 0.0,
+          "abs": 0.0,
+          "relative_to_cea": null
+        },
+        "Y_C(gr)": {
+          "win": 0.0,
+          "linux": 0.0,
+          "abs": 0.0,
+          "relative_to_cea": null
+        },
+        "rho_kg_m3": {
+          "win": 0.13221773833951672,
+          "linux": 0.13221773833951672,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        }
+      }
+    },
+    {
+      "id": "D05_C2H2_O2_phi3p2_1bar_TP1800",
+      "group": "D",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "P_bar": {
+          "win": 1.0,
+          "linux": 1.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T_K": {
+          "win": 1800.0,
+          "linux": 1800.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:C2H2,acetylene": {
+          "win": 5.839988668710559e-05,
+          "linux": 5.839988668710559e-05,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CH4": {
+          "win": 9.856938461898103e-05,
+          "linux": 9.856938461898103e-05,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CO": {
+          "win": 0.5208445923390502,
+          "linux": 0.5208445923390502,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:H": {
+          "win": 0.00019222991201220141,
+          "linux": 0.00019222991201220141,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:H2": {
+          "win": 0.33299548268733664,
+          "linux": 0.33299548268733664,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:H2O": {
+          "win": 5.712686165756935e-05,
+          "linux": 5.712686165756935e-05,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X_C(gr)": {
+          "win": 0.14572852935695504,
+          "linux": 0.14572852935695504,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "Y_C(gr)": {
+          "win": 0.10286523654148347,
+          "linux": 0.10286523654148347,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho_kg_m3": {
+          "win": 0.133091332859814,
+          "linux": 0.133091332859814,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        }
+      }
+    },
+    {
+      "id": "D06_C3H8_air_phi5p5_1bar_TP1200",
+      "group": "D",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "P_bar": {
+          "win": 1.0,
+          "linux": 1.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T_K": {
+          "win": 1200.0,
+          "linux": 1200.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CH4": {
+          "win": 0.0025263874072736494,
+          "linux": 0.0025263874072736494,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CO": {
+          "win": 0.1722705759739741,
+          "linux": 0.1722705759739741,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:CO2": {
+          "win": 0.0006247670755294745,
+          "linux": 0.0006247670755294745,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:H2": {
+          "win": 0.378912404920874,
+          "linux": 0.378912404920874,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:H2O": {
+          "win": 0.0018868591499370568,
+          "linux": 0.0018868591499370568,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X:N2": {
+          "win": 0.32975084394982423,
+          "linux": 0.32975084394982423,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "X_C(gr)": {
+          "win": 0.11399927616998826,
+          "linux": 0.11399927616998826,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "Y_C(gr)": {
+          "win": 0.0840100863598424,
+          "linux": 0.0840100863598424,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho_kg_m3": {
+          "win": 0.18437295127839912,
+          "linux": 0.18437295127839912,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        }
+      }
+    },
+    {
+      "id": "E01_N2_M3p0/frozen",
+      "group": "E",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "M2_shock_frame": {
+          "win": 0.4747778246158676,
+          "linux": 0.4747778246158676,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P2_bar": {
+          "win": 1.0403591474651237,
+          "linux": 1.0403591474651237,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P5_bar": {
+          "win": 5.2052467481669575,
+          "linux": 5.2052467481669575,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T2_K": {
+          "win": 786.1331781483057,
+          "linux": 786.1331781483057,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T5_K": {
+          "win": 1317.3181185663134,
+          "linux": 1317.3181185663134,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a2_m_s": {
+          "win": 563.57216750944,
+          "linux": 563.57216750944,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a5_m_s": {
+          "win": 718.9908485790297,
+          "linux": 718.9908485790297,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s2": {
+          "win": 1.3612687898450706,
+          "linux": 1.3612687898450706,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s5": {
+          "win": 1.322199532752221,
+          "linux": 1.322199532752221,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "mach1": {
+          "win": 3.0,
+          "linux": 3.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho2_kg_m3": {
+          "win": 0.44589038102266043,
+          "linux": 0.44589038102266043,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho5_kg_m3": {
+          "win": 1.3313480164177782,
+          "linux": 1.3313480164177782,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u1_m_s": {
+          "win": 1055.752069100423,
+          "linux": 1055.752069100423,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u2_m_s": {
+          "win": 267.57156770418123,
+          "linux": 267.57156770418123,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "v2_m_s": {
+          "win": 788.1805013962417,
+          "linux": 788.1805013962417,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        }
+      }
+    },
+    {
+      "id": "E01_N2_M3p0/equilibrium",
+      "group": "E",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "M2_shock_frame": {
+          "win": 0.4747778251247358,
+          "linux": 0.4747778251247358,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P2_bar": {
+          "win": 1.040359147465134,
+          "linux": 1.040359147465134,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P5_bar": {
+          "win": 5.205246748166997,
+          "linux": 5.205246748166997,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T2_K": {
+          "win": 786.1331781483059,
+          "linux": 786.1331781483059,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T5_K": {
+          "win": 1317.3181185663118,
+          "linux": 1317.3181185663118,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a2_m_s": {
+          "win": 563.5721669054008,
+          "linux": 563.5721669054008,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a5_m_s": {
+          "win": 718.9908478680419,
+          "linux": 718.9908478680419,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s2": {
+          "win": 1.361268786927042,
+          "linux": 1.361268786927042,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s5": {
+          "win": 1.3221995301372582,
+          "linux": 1.3221995301372582,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "mach1": {
+          "win": 3.0,
+          "linux": 3.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho2_kg_m3": {
+          "win": 0.4458903810226647,
+          "linux": 0.4458903810226647,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho5_kg_m3": {
+          "win": 1.3313480164177898,
+          "linux": 1.3313480164177898,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u1_m_s": {
+          "win": 1055.752069100423,
+          "linux": 1055.752069100423,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u2_m_s": {
+          "win": 267.5715677041808,
+          "linux": 267.5715677041808,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "v2_m_s": {
+          "win": 788.1805013962421,
+          "linux": 788.1805013962421,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        }
+      }
+    },
+    {
+      "id": "E02_N2_M6p0/frozen",
+      "group": "E",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "M2_shock_frame": {
+          "win": 0.38693316020144847,
+          "linux": 0.38693316020144847,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P2_bar": {
+          "win": 4.302372284186193,
+          "linux": 4.302372284186193,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P5_bar": {
+          "win": 32.620702009692565,
+          "linux": 32.620702009692565,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T2_K": {
+          "win": 2128.4210370079377,
+          "linux": 2128.4210370079377,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T5_K": {
+          "win": 4099.601476087553,
+          "linux": 4099.601476087553,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a2_m_s": {
+          "win": 905.4630417846556,
+          "linux": 905.4630417846556,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a5_m_s": {
+          "win": 1250.202677690235,
+          "linux": 1250.202677690235,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s2": {
+          "win": 1.297851051674766,
+          "linux": 1.297851051674766,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s5": {
+          "win": 1.2845770179870388,
+          "linux": 1.2845770179870388,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "mach1": {
+          "win": 6.0,
+          "linux": 6.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho2_kg_m3": {
+          "win": 0.6810694242875931,
+          "linux": 0.6810694242875931,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho5_kg_m3": {
+          "win": 2.680973994914294,
+          "linux": 2.680973994914294,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u1_m_s": {
+          "win": 2111.504138200846,
+          "linux": 2111.504138200846,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u2_m_s": {
+          "win": 350.35367620335296,
+          "linux": 350.35367620335296,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "v2_m_s": {
+          "win": 1761.1504619974928,
+          "linux": 1761.1504619974928,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        }
+      }
+    },
+    {
+      "id": "E02_N2_M6p0/equilibrium",
+      "group": "E",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "M2_shock_frame": {
+          "win": 0.3869331771298501,
+          "linux": 0.38693317713609277,
+          "abs": 6.242673045164793e-12,
+          "relative_to_cea": 1.614345240539124e-11
+        },
+        "P2_bar": {
+          "win": 4.3023722982709085,
+          "linux": 4.302372298270924,
+          "abs": 1.509903313490213e-14,
+          "relative_to_cea": 3.509036495131685e-15
+        },
+        "P5_bar": {
+          "win": 32.60995262895086,
+          "linux": 32.609952628951085,
+          "abs": 2.2737367544323206e-13,
+          "relative_to_cea": 6.9675995294098626e-15
+        },
+        "T2_K": {
+          "win": 2128.421005455666,
+          "linux": 2128.4210054556643,
+          "abs": 1.8189894035458565e-12,
+          "relative_to_cea": 8.550172760306364e-16
+        },
+        "T5_K": {
+          "win": 4092.7890914036498,
+          "linux": 4092.7890914036425,
+          "abs": 7.275957614183426e-12,
+          "relative_to_cea": 1.7774894681873524e-15
+        },
+        "a2_m_s": {
+          "win": 905.4629869153747,
+          "linux": 905.4629869007697,
+          "abs": 1.4605006981582846e-08,
+          "relative_to_cea": 1.6129218091201378e-11
+        },
+        "a5_m_s": {
+          "win": 1246.9249549743238,
+          "linux": 1246.924954974988,
+          "abs": 6.641585059696808e-10,
+          "relative_to_cea": 5.326904924363819e-13
+        },
+        "gamma_s2": {
+          "win": 1.2978509119975095,
+          "linux": 1.297850911955642,
+          "abs": 4.1867398437034353e-11,
+          "relative_to_cea": 3.2242894445155454e-11
+        },
+        "gamma_s5": {
+          "win": 1.2796984378712217,
+          "linux": 1.2796984378725877,
+          "abs": 1.3660184094987926e-12,
+          "relative_to_cea": 1.0678693007338905e-12
+        },
+        "mach1": {
+          "win": 6.0,
+          "linux": 6.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho2_kg_m3": {
+          "win": 0.6810694357621351,
+          "linux": 0.6810694357621381,
+          "abs": 2.9976021664879227e-15,
+          "relative_to_cea": 4.398858561138635e-15
+        },
+        "rho5_kg_m3": {
+          "win": 2.683967016358586,
+          "linux": 2.68396701635861,
+          "abs": 2.398081733190338e-14,
+          "relative_to_cea": 8.930072738475973e-15
+        },
+        "u1_m_s": {
+          "win": 2111.504138200846,
+          "linux": 2111.504138200846,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u2_m_s": {
+          "win": 350.3536703006498,
+          "linux": 350.3536703006512,
+          "abs": 1.3642420526593924e-12,
+          "relative_to_cea": 3.8960533831945175e-15
+        },
+        "v2_m_s": {
+          "win": 1761.150467900196,
+          "linux": 1761.1504679001946,
+          "abs": 1.3642420526593924e-12,
+          "relative_to_cea": 7.745302278096676e-16
+        }
+      }
+    },
+    {
+      "id": "E03_Air_M2p5/frozen",
+      "group": "E",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "M2_shock_frame": {
+          "win": 0.5124856876331683,
+          "linux": 0.5124856876331683,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P2_bar": {
+          "win": 0.7161562400107369,
+          "linux": 0.7161562400107369,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P5_bar": {
+          "win": 3.0555720192462497,
+          "linux": 3.0555720192462497,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T2_K": {
+          "win": 630.0581284085711,
+          "linux": 630.0581284085711,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T5_K": {
+          "win": 996.8039108589019,
+          "linux": 996.8039108589019,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a2_m_s": {
+          "win": 498.9829201261,
+          "linux": 498.9829201261,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a5_m_s": {
+          "win": 619.2848610607905,
+          "linux": 619.2848610607905,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s2": {
+          "win": 1.371251286138869,
+          "linux": 1.371251286138869,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s5": {
+          "win": 1.3350499039965633,
+          "linux": 1.3350499039965633,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "mach1": {
+          "win": 2.5,
+          "linux": 2.5,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho2_kg_m3": {
+          "win": 0.3944150404620359,
+          "linux": 0.3944150404620359,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho5_kg_m3": {
+          "win": 1.06367535622235,
+          "linux": 1.06367535622235,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u1_m_s": {
+          "win": 866.6213752334387,
+          "linux": 866.6213752334387,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u2_m_s": {
+          "win": 255.72160493803062,
+          "linux": 255.72160493803062,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "v2_m_s": {
+          "win": 610.8997702954081,
+          "linux": 610.8997702954081,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        }
+      }
+    },
+    {
+      "id": "E03_Air_M2p5/equilibrium",
+      "group": "E",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "M2_shock_frame": {
+          "win": 0.5124860576315692,
+          "linux": 0.5124860576315692,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P2_bar": {
+          "win": 0.7161564268859602,
+          "linux": 0.7161564268859602,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P5_bar": {
+          "win": 3.0554693256058187,
+          "linux": 3.0554693256058187,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T2_K": {
+          "win": 630.0578791859311,
+          "linux": 630.0578791859311,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T5_K": {
+          "win": 996.6944959226786,
+          "linux": 996.6944959226786,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a2_m_s": {
+          "win": 498.98219834283293,
+          "linux": 498.98219834283293,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a5_m_s": {
+          "win": 619.1535369545478,
+          "linux": 619.1535369545478,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s2": {
+          "win": 1.3712479547976753,
+          "linux": 1.3712479547976753,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s5": {
+          "win": 1.3346321795901337,
+          "linux": 1.3346321795901337,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "mach1": {
+          "win": 2.5,
+          "linux": 2.5,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho2_kg_m3": {
+          "win": 0.3944153262324036,
+          "linux": 0.3944153262324036,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho5_kg_m3": {
+          "win": 1.063757913043557,
+          "linux": 1.063757913043557,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u1_m_s": {
+          "win": 866.6213752334387,
+          "linux": 866.6213752334387,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u2_m_s": {
+          "win": 255.72141965705214,
+          "linux": 255.72141965705214,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "v2_m_s": {
+          "win": 610.8999555763866,
+          "linux": 610.8999555763866,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        }
+      }
+    },
+    {
+      "id": "E04_Air_M5p0/frozen",
+      "group": "E",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "M2_shock_frame": {
+          "win": 0.40206170774131655,
+          "linux": 0.40206170774131655,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P2_bar": {
+          "win": 2.969028288756659,
+          "linux": 2.969028288756659,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P5_bar": {
+          "win": 20.828443530131782,
+          "linux": 20.828443530131782,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T2_K": {
+          "win": 1588.193521576774,
+          "linux": 1588.193521576774,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T5_K": {
+          "win": 2955.330464166904,
+          "linux": 2955.330464166904,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a2_m_s": {
+          "win": 773.4298873284496,
+          "linux": 773.4298873284496,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a5_m_s": {
+          "win": 1045.5126259543542,
+          "linux": 1045.5126259543542,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s2": {
+          "win": 1.3069674954033321,
+          "linux": 1.3069674954033321,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s5": {
+          "win": 1.2834496011264762,
+          "linux": 1.2834496011264762,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "mach1": {
+          "win": 5.0,
+          "linux": 5.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho2_kg_m3": {
+          "win": 0.6486900277520639,
+          "linux": 0.6486900277520639,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho5_kg_m3": {
+          "win": 2.4455529632850417,
+          "linux": 2.4455529632850417,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u1_m_s": {
+          "win": 1733.2427504668774,
+          "linux": 1733.2427504668774,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u2_m_s": {
+          "win": 310.9665413174505,
+          "linux": 310.9665413174505,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "v2_m_s": {
+          "win": 1422.276209149427,
+          "linux": 1422.276209149427,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        }
+      }
+    },
+    {
+      "id": "E04_Air_M5p0/equilibrium",
+      "group": "E",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "M2_shock_frame": {
+          "win": 0.4024260986553497,
+          "linux": 0.4024260986553497,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P2_bar": {
+          "win": 2.9712410587079265,
+          "linux": 2.9712410587079265,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P5_bar": {
+          "win": 20.682853391389376,
+          "linux": 20.682853391389376,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T2_K": {
+          "win": 1583.7783629880437,
+          "linux": 1583.7783629880437,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T5_K": {
+          "win": 2807.7141463133894,
+          "linux": 2807.7141463133894,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a2_m_s": {
+          "win": 770.0037249590802,
+          "linux": 770.0037249590802,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a5_m_s": {
+          "win": 998.8078106102311,
+          "linux": 998.8078106102311,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s2": {
+          "win": 1.29903150740824,
+          "linux": 1.29903150740824,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s5": {
+          "win": 1.2296656603736391,
+          "linux": 1.2296656603736391,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "mach1": {
+          "win": 5.0,
+          "linux": 5.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho2_kg_m3": {
+          "win": 0.6509864071262051,
+          "linux": 0.6509864071262051,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho5_kg_m3": {
+          "win": 2.5493745084067285,
+          "linux": 2.5493745084067285,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u1_m_s": {
+          "win": 1733.2427504668774,
+          "linux": 1733.2427504668774,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u2_m_s": {
+          "win": 309.86959498536953,
+          "linux": 309.86959498536953,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "v2_m_s": {
+          "win": 1423.3731554815079,
+          "linux": 1423.3731554815079,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        }
+      }
+    },
+    {
+      "id": "E05_H2_O2_Ar_M3p5/frozen",
+      "group": "E",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "M2_shock_frame": {
+          "win": 0.48276954228591684,
+          "linux": 0.48276954228591684,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P2_bar": {
+          "win": 1.4821045425398203,
+          "linux": 1.4821045425398203,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P5_bar": {
+          "win": 7.4013916944135785,
+          "linux": 7.4013916944135785,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T2_K": {
+          "win": 1215.7827094836218,
+          "linux": 1215.7827094836218,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T5_K": {
+          "win": 2336.5303505873667,
+          "linux": 2336.5303505873667,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a2_m_s": {
+          "win": 697.3561338620627,
+          "linux": 697.3561338620627,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a5_m_s": {
+          "win": 955.8805941385882,
+          "linux": 955.8805941385882,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s2": {
+          "win": 1.5186796400513238,
+          "linux": 1.5186796400513238,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s5": {
+          "win": 1.4847343143718885,
+          "linux": 1.4847343143718885,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "mach1": {
+          "win": 3.4999999999999996,
+          "linux": 3.4999999999999996,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho2_kg_m3": {
+          "win": 0.4628451939734242,
+          "linux": 0.4628451939734242,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho5_kg_m3": {
+          "win": 1.2026931697651209,
+          "linux": 1.2026931697651209,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u1_m_s": {
+          "win": 1223.6358078341073,
+          "linux": 1223.6358078341073,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u2_m_s": {
+          "win": 336.6623015548646,
+          "linux": 336.6623015548646,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "v2_m_s": {
+          "win": 886.9735062792427,
+          "linux": 886.9735062792427,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        }
+      }
+    },
+    {
+      "id": "E05_H2_O2_Ar_M3p5/equilibrium",
+      "group": "E",
+      "windows_status": "HOLD",
+      "linux_status": "HOLD",
+      "negative_branch": {
+        "mass_rel": 0.0,
+        "momentum_rel": 0.0
+      },
+      "differences": {}
+    },
+    {
+      "id": "E06_CH4_air_M4p0/frozen",
+      "group": "E",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "M2_shock_frame": {
+          "win": 0.41904388630405487,
+          "linux": 0.41904388630405487,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P2_bar": {
+          "win": 1.8927469505884946,
+          "linux": 1.8927469505884946,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "P5_bar": {
+          "win": 12.166263521320122,
+          "linux": 12.166263521320122,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T2_K": {
+          "win": 1084.5599823242887,
+          "linux": 1084.5599823242887,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T5_K": {
+          "win": 1858.0606414418123,
+          "linux": 1858.0606414418123,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a2_m_s": {
+          "win": 647.1242781336288,
+          "linux": 647.1242781336288,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a5_m_s": {
+          "win": 834.9232114772476,
+          "linux": 834.9232114772476,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s2": {
+          "win": 1.2832855737353839,
+          "linux": 1.2832855737353839,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "gamma_s5": {
+          "win": 1.2469087912378072,
+          "linux": 1.2469087912378072,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "mach1": {
+          "win": 4.0,
+          "linux": 4.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho2_kg_m3": {
+          "win": 0.5800166761277437,
+          "linux": 0.5800166761277437,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho5_kg_m3": {
+          "win": 2.1762001510393505,
+          "linux": 2.1762001510393505,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u1_m_s": {
+          "win": 1410.9804463518958,
+          "linux": 1410.9804463518958,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u2_m_s": {
+          "win": 271.1734724308219,
+          "linux": 271.1734724308219,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "v2_m_s": {
+          "win": 1139.806973921074,
+          "linux": 1139.806973921074,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        }
+      }
+    },
+    {
+      "id": "E06_CH4_air_M4p0/equilibrium",
+      "group": "E",
+      "windows_status": "HOLD",
+      "linux_status": "HOLD",
+      "negative_branch": {
+        "mass_rel": 0.0,
+        "momentum_rel": 0.0
+      },
+      "differences": {}
+    },
+    {
+      "id": "F01_2H2_O2_1bar",
+      "group": "F",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "D_CJ_m_s": {
+          "win": 2836.2495242584896,
+          "linux": 2836.2495242585,
+          "abs": 1.0459189070388675e-11,
+          "relative_to_cea": 3.68865775714642e-15
+        },
+        "M_CJ": {
+          "win": 5.273106276744077,
+          "linux": 5.273106276744096,
+          "abs": 1.9539925233402755e-14,
+          "relative_to_cea": 3.7064997218033225e-15
+        },
+        "P_CJ_bar": {
+          "win": 18.779329617982985,
+          "linux": 18.779329617983116,
+          "abs": 1.3145040611561853e-13,
+          "relative_to_cea": 7.0039645202269035e-15
+        },
+        "T_CJ_K": {
+          "win": 3677.007511299917,
+          "linux": 3677.0075112999234,
+          "abs": 6.366462912410498e-12,
+          "relative_to_cea": 1.7327103302988606e-15
+        },
+        "a_eq_CJ_m_s": {
+          "win": 1542.360782655833,
+          "linux": 1542.360782657194,
+          "abs": 1.3610588212031871e-09,
+          "relative_to_cea": 8.82543652705996e-13
+        },
+        "gamma_s_CJ": {
+          "win": 1.1285591760407938,
+          "linux": 1.1285591760427813,
+          "abs": 1.9875212586839552e-12,
+          "relative_to_cea": 1.7607381809744465e-12
+        },
+        "rho_CJ_kg_m3": {
+          "win": 0.8909072089790732,
+          "linux": 0.8909072089790763,
+          "abs": 3.1086244689504383e-15,
+          "relative_to_cea": 3.489660498816177e-15
+        },
+        "X:H": {
+          "win": 0.08102328823594107,
+          "linux": 0.0810232882359421,
+          "abs": 1.0269562977782698e-15,
+          "relative_to_cea": 1.282428973611396e-14
+        },
+        "X:H2": {
+          "win": 0.16251108089502164,
+          "linux": 0.16251108089502225,
+          "abs": 6.106226635438361e-16,
+          "relative_to_cea": 3.7667180528273155e-15
+        },
+        "X:H2O": {
+          "win": 0.5346399855442898,
+          "linux": 0.5346399855442862,
+          "abs": 3.6637359812630166e-15,
+          "relative_to_cea": 6.88814601000774e-15
+        },
+        "X:H2O2": {
+          "win": 2.0628697586648754e-05,
+          "linux": 2.0628697586649056e-05,
+          "abs": 3.015437292225309e-19,
+          "relative_to_cea": 1.50470922765734e-14
+        },
+        "X:HO2": {
+          "win": 0.00018567865204125578,
+          "linux": 0.0001856786520412572,
+          "abs": 1.4094628242311558e-18,
+          "relative_to_cea": 7.659291513048342e-15
+        },
+        "X:O": {
+          "win": 0.03856033249993462,
+          "linux": 0.03856033249993517,
+          "abs": 5.551115123125783e-16,
+          "relative_to_cea": 1.4828280593882313e-14
+        },
+        "X:O2": {
+          "win": 0.0484224953998771,
+          "linux": 0.04842249539987729,
+          "abs": 1.8735013540549517e-16,
+          "relative_to_cea": 3.998850300004166e-15
+        },
+        "X:OH": {
+          "win": 0.13463651007530766,
+          "linux": 0.13463651007530916,
+          "abs": 1.4988010832439613e-15,
+          "relative_to_cea": 1.0597476371660619e-14
+        }
+      }
+    },
+    {
+      "id": "F02_2H2_O2_7Ar_1bar",
+      "group": "F",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "D_CJ_m_s": {
+          "win": 1692.236180865488,
+          "linux": 1692.2361808654905,
+          "abs": 2.5011104298755527e-12,
+          "relative_to_cea": 1.4787220231024905e-15
+        },
+        "M_CJ": {
+          "win": 4.840350858571954,
+          "linux": 4.840350858571961,
+          "abs": 7.105427357601002e-15,
+          "relative_to_cea": 1.4687311086859734e-15
+        },
+        "P_CJ_bar": {
+          "win": 16.841794018929633,
+          "linux": 16.841792901165213,
+          "abs": 1.1177644196891379e-06,
+          "relative_to_cea": 6.643868400434723e-08
+        },
+        "T_CJ_K": {
+          "win": 3075.2478990072523,
+          "linux": 3075.2478661414234,
+          "abs": 3.2865828870853875e-05,
+          "relative_to_cea": 1.0698860272422239e-08
+        },
+        "a_eq_CJ_m_s": {
+          "win": 957.1042552664832,
+          "linux": 957.1042501936952,
+          "abs": 5.072787985227478e-06,
+          "relative_to_cea": 5.302381086262651e-09
+        },
+        "gamma_s_CJ": {
+          "win": 1.224644302282424,
+          "linux": 1.224644304210151,
+          "abs": 1.9277268670236936e-09,
+          "relative_to_cea": 1.5739115504765622e-09
+        },
+        "rho_CJ_kg_m3": {
+          "win": 2.2515408121987868,
+          "linux": 2.25154069017857,
+          "abs": 1.2202021659746265e-07,
+          "relative_to_cea": 5.419989188356178e-08
+        },
+        "X:Ar": {
+          "win": 0.7579782776803997,
+          "linux": 0.7579782788076512,
+          "abs": 1.1272515143545547e-09,
+          "relative_to_cea": 1.4873157952191617e-09
+        },
+        "X:H": {
+          "win": 0.00789126270636216,
+          "linux": 0.00789126204509146,
+          "abs": 6.612706996561579e-10,
+          "relative_to_cea": 8.514178475493555e-08
+        },
+        "X:H2": {
+          "win": 0.02644304151035223,
+          "linux": 0.026443040407421237,
+          "abs": 1.1029309930632447e-09,
+          "relative_to_cea": 4.184743485594341e-08
+        },
+        "X:H2O": {
+          "win": 0.17689212284926153,
+          "linux": 0.17689212510123842,
+          "abs": 2.2519768827500286e-09,
+          "relative_to_cea": 1.2763414660791366e-08
+        },
+        "X:HO2": {
+          "win": 1.2141914771436749e-05,
+          "linux": 1.2141913634718454e-05,
+          "abs": 1.136718294836368e-12,
+          "relative_to_cea": 9.4411818508004e-08
+        },
+        "X:O": {
+          "win": 0.0033634641604447105,
+          "linux": 0.003363463851609341,
+          "abs": 3.088353696042989e-10,
+          "relative_to_cea": 9.51023494501136e-08
+        },
+        "X:O2": {
+          "win": 0.008864320153351958,
+          "linux": 0.008864319839724447,
+          "abs": 3.1362751111430054e-10,
+          "relative_to_cea": 3.664343678677173e-08
+        },
+        "X:OH": {
+          "win": 0.01855402700164143,
+          "linux": 0.01855402601032857,
+          "abs": 9.913128616589884e-10,
+          "relative_to_cea": 5.0297471290222146e-08
+        }
+      }
+    },
+    {
+      "id": "F03_CH4_2O2_1bar",
+      "group": "F",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "D_CJ_m_s": {
+          "win": 2389.999980444732,
+          "linux": 2389.999980444729,
+          "abs": 3.183231456205249e-12,
+          "relative_to_cea": 1.332118955559612e-15
+        },
+        "M_CJ": {
+          "win": 6.7261026016364065,
+          "linux": 6.726102601636398,
+          "abs": 8.881784197001252e-15,
+          "relative_to_cea": 1.3207310438818797e-15
+        },
+        "P_CJ_bar": {
+          "win": 29.321663032712223,
+          "linux": 29.32165988427914,
+          "abs": 3.1484330840214625e-06,
+          "relative_to_cea": 1.074183924947616e-07
+        },
+        "T_CJ_K": {
+          "win": 3721.624431460678,
+          "linux": 3721.624397349097,
+          "abs": 3.411158104427159e-05,
+          "relative_to_cea": 9.17116045541038e-09
+        },
+        "a_eq_CJ_m_s": {
+          "win": 1288.9439632652882,
+          "linux": 1288.9439546695237,
+          "abs": 8.595764484198298e-06,
+          "relative_to_cea": 6.669587588608239e-09
+        },
+        "gamma_s_CJ": {
+          "win": 1.1307192069440126,
+          "linux": 1.1307192058988993,
+          "abs": 1.0451133292121995e-09,
+          "relative_to_cea": 9.24143009295428e-10
+        },
+        "rho_CJ_kg_m3": {
+          "win": 1.9956082660157584,
+          "linux": 1.9956080765082627,
+          "abs": 1.8950749569590641e-07,
+          "relative_to_cea": 9.49674245531979e-08
+        },
+        "X:CO": {
+          "win": 0.16836355188762106,
+          "linux": 0.16836355089242788,
+          "abs": 9.95193177866227e-10,
+          "relative_to_cea": 5.918484554660881e-09
+        },
+        "X:CO2": {
+          "win": 0.0947551803663927,
+          "linux": 0.09475518221609434,
+          "abs": 1.8497016418539403e-09,
+          "relative_to_cea": 1.9493525438980062e-08
+        },
+        "X:H": {
+          "win": 0.04844687236786756,
+          "linux": 0.048446871415522924,
+          "abs": 9.52344633708968e-10,
+          "relative_to_cea": 1.992686294168413e-08
+        },
+        "X:H2": {
+          "win": 0.07567994624903306,
+          "linux": 0.07567994551136567,
+          "abs": 7.376673855086224e-10,
+          "relative_to_cea": 9.830584310730862e-09
+        },
+        "X:H2O": {
+          "win": 0.36574315887028674,
+          "linux": 0.36574316275470836,
+          "abs": 3.8844216176947555e-09,
+          "relative_to_cea": 1.0689695684117881e-08
+        },
+        "X:O": {
+          "win": 0.04429852464966778,
+          "linux": 0.044298523624961,
+          "abs": 1.0247067777635621e-09,
+          "relative_to_cea": 2.365326572557966e-08
+        },
+        "X:O2": {
+          "win": 0.08155483692327259,
+          "linux": 0.08155483682033651,
+          "abs": 1.0293607632938517e-10,
+          "relative_to_cea": 1.2889404882155892e-09
+        },
+        "X:OH": {
+          "win": 0.12086618788205467,
+          "linux": 0.12086618597952205,
+          "abs": 1.9025326175592383e-09,
+          "relative_to_cea": 1.494996556309318e-08
+        }
+      }
+    },
+    {
+      "id": "F04_CH4_air_1bar",
+      "group": "F",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "D_CJ_m_s": {
+          "win": 1803.0346127387375,
+          "linux": 1803.0346127387277,
+          "abs": 9.777068044058979e-12,
+          "relative_to_cea": 5.4235691152487815e-15
+        },
+        "M_CJ": {
+          "win": 5.111437560741544,
+          "linux": 5.111437560741517,
+          "abs": 2.7533531010703882e-14,
+          "relative_to_cea": 5.387744797022519e-15
+        },
+        "P_CJ_bar": {
+          "win": 17.175239595060262,
+          "linux": 17.175238467807347,
+          "abs": 1.1272529150119226e-06,
+          "relative_to_cea": 6.566011853517723e-08
+        },
+        "T_CJ_K": {
+          "win": 2777.773958763686,
+          "linux": 2777.7739350031675,
+          "abs": 2.376051861574524e-05,
+          "relative_to_cea": 8.557846544068794e-09
+        },
+        "a_eq_CJ_m_s": {
+          "win": 998.2495025314946,
+          "linux": 998.2494980765459,
+          "abs": 4.45494868017704e-06,
+          "relative_to_cea": 4.463429195648772e-09
+        },
+        "gamma_s_CJ": {
+          "win": 1.168172774943284,
+          "linux": 1.1681727755543247,
+          "abs": 6.110407735349099e-10,
+          "relative_to_cea": 5.230617818309451e-10
+        },
+        "rho_CJ_kg_m3": {
+          "win": 2.013407489668641,
+          "linux": 2.013407376547663,
+          "abs": 1.1312097791815745e-07,
+          "relative_to_cea": 5.618684643031711e-08
+        },
+        "X:CO": {
+          "win": 0.02356045811077856,
+          "linux": 0.023560457203307638,
+          "abs": 9.074709213241494e-10,
+          "relative_to_cea": 3.863551265855541e-08
+        },
+        "X:CO2": {
+          "win": 0.06957360217807143,
+          "linux": 0.06957360316887887,
+          "abs": 9.908074360964747e-10,
+          "relative_to_cea": 1.4228379517727535e-08
+        },
+        "X:H2": {
+          "win": 0.008435430845574585,
+          "linux": 0.00843543050818477,
+          "abs": 3.37389815738276e-10,
+          "relative_to_cea": 4.019655873452981e-08
+        },
+        "X:H2O": {
+          "win": 0.17223949798027194,
+          "linux": 0.17223949877897654,
+          "abs": 7.987046024560129e-10,
+          "relative_to_cea": 4.646603074384856e-09
+        },
+        "X:N2": {
+          "win": 0.6967416515271487,
+          "linux": 0.6967416523316404,
+          "abs": 8.044916954830228e-10,
+          "relative_to_cea": 1.1547009451321536e-09
+        },
+        "X:NO": {
+          "win": 0.007247826454150454,
+          "linux": 0.007247826098980818,
+          "abs": 3.5516963588916317e-10,
+          "relative_to_cea": 4.9585306847763886e-08
+        },
+        "X:O2": {
+          "win": 0.009814677113018234,
+          "linux": 0.009814676802002929,
+          "abs": 3.110153055235765e-10,
+          "relative_to_cea": 3.233477902434621e-08
+        },
+        "X:OH": {
+          "win": 0.00949008140243737,
+          "linux": 0.009490080935607152,
+          "abs": 4.668302185789619e-10,
+          "relative_to_cea": 4.55710873271146e-08
+        }
+      }
+    },
+    {
+      "id": "F05_C2H2_2p5O2_1bar",
+      "group": "F",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "D_CJ_m_s": {
+          "win": 2424.2454139450374,
+          "linux": 2424.2454139450347,
+          "abs": 2.7284841053187847e-12,
+          "relative_to_cea": 1.1251944844400944e-15
+        },
+        "M_CJ": {
+          "win": 7.350235322097592,
+          "linux": 7.350235322097584,
+          "abs": 7.993605777301127e-15,
+          "relative_to_cea": 1.087225191749674e-15
+        },
+        "P_CJ_bar": {
+          "win": 33.831028816491525,
+          "linux": 33.831026556256184,
+          "abs": 2.2602353411116383e-06,
+          "relative_to_cea": 6.678195719047535e-08
+        },
+        "T_CJ_K": {
+          "win": 4209.457208729992,
+          "linux": 4209.4571818707145,
+          "abs": 2.6859277568291873e-05,
+          "relative_to_cea": 6.376952505927656e-09
+        },
+        "a_eq_CJ_m_s": {
+          "win": 1316.0818204940438,
+          "linux": 1316.0818141029513,
+          "abs": 6.3910924836818594e-06,
+          "relative_to_cea": 4.8542400757115755e-09
+        },
+        "gamma_s_CJ": {
+          "win": 1.1525195345160908,
+          "linux": 1.1525195335122276,
+          "abs": 1.0038632147768567e-09,
+          "relative_to_cea": 8.708043153858923e-10
+        },
+        "rho_CJ_kg_m3": {
+          "win": 2.251115197904856,
+          "linux": 2.251115067411647,
+          "abs": 1.3049320912728035e-07,
+          "relative_to_cea": 5.797379231741985e-08
+        },
+        "X:CO": {
+          "win": 0.347191820970725,
+          "linux": 0.34719182056364584,
+          "abs": 4.070791481680658e-10,
+          "relative_to_cea": 1.1721928938264969e-09
+        },
+        "X:CO2": {
+          "win": 0.09207832528602392,
+          "linux": 0.09207832677397158,
+          "abs": 1.487947667855316e-09,
+          "relative_to_cea": 1.617774034091129e-08
+        },
+        "X:H": {
+          "win": 0.07461321208899045,
+          "linux": 0.0746132113877991,
+          "abs": 7.011913549792581e-10,
+          "relative_to_cea": 9.49467651053145e-09
+        },
+        "X:H2": {
+          "win": 0.036578305430774234,
+          "linux": 0.03657830539062059,
+          "abs": 4.0153644298435154e-11,
+          "relative_to_cea": 1.1170545901751282e-09
+        },
+        "X:H2O": {
+          "win": 0.08840939273171962,
+          "linux": 0.08840939393235031,
+          "abs": 1.2006306920886445e-09,
+          "relative_to_cea": 1.3840601889271612e-08
+        },
+        "X:O": {
+          "win": 0.12948043924379937,
+          "linux": 0.1294804377592739,
+          "abs": 1.484525474770848e-09,
+          "relative_to_cea": 1.15617248813929e-08
+        },
+        "X:O2": {
+          "win": 0.11697824485619661,
+          "linux": 0.116978245339034,
+          "abs": 4.828373950660492e-10,
+          "relative_to_cea": 4.171741792518137e-09
+        },
+        "X:OH": {
+          "win": 0.114359687203797,
+          "linux": 0.11435968667531658,
+          "abs": 5.284804122096531e-10,
+          "relative_to_cea": 4.415041037674629e-09
+        }
+      }
+    },
+    {
+      "id": "F06_2H2_O2_7Ar_0p2bar",
+      "group": "F",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "D_CJ_m_s": {
+          "win": 1647.9923657369382,
+          "linux": 1647.9923657369409,
+          "abs": 2.7284841053187847e-12,
+          "relative_to_cea": 1.6564376550016905e-15
+        },
+        "M_CJ": {
+          "win": 4.713799026761783,
+          "linux": 4.713799026761791,
+          "abs": 7.993605777301127e-15,
+          "relative_to_cea": 1.6966158924548715e-15
+        },
+        "P_CJ_bar": {
+          "win": 3.2373626210448223,
+          "linux": 3.237362621044832,
+          "abs": 9.769962616701378e-15,
+          "relative_to_cea": 3.0210150329936234e-15
+        },
+        "T_CJ_K": {
+          "win": 2913.1956937191753,
+          "linux": 2913.1956937191753,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a_eq_CJ_m_s": {
+          "win": 924.3343307693914,
+          "linux": 924.334330763976,
+          "abs": 5.415358828031458e-09,
+          "relative_to_cea": 5.860777952414998e-12
+        },
+        "gamma_s_CJ": {
+          "win": 1.1983977695393908,
+          "linux": 1.1983977695253492,
+          "abs": 1.404165672624913e-11,
+          "relative_to_cea": 1.1715048161395903e-11
+        },
+        "rho_CJ_kg_m3": {
+          "win": 0.45408188124103466,
+          "linux": 0.4540818812410362,
+          "abs": 1.5543122344752192e-15,
+          "relative_to_cea": 3.4235198221960287e-15
+        },
+        "X:Ar": {
+          "win": 0.7533514725821333,
+          "linux": 0.7533514725821338,
+          "abs": 4.440892098500626e-16,
+          "relative_to_cea": 5.895250363069994e-16
+        },
+        "X:H": {
+          "win": 0.01169973447824298,
+          "linux": 0.011699734478242923,
+          "abs": 5.724587470723463e-17,
+          "relative_to_cea": 4.970554372426382e-15
+        },
+        "X:H2": {
+          "win": 0.03036799784918089,
+          "linux": 0.03036799784918069,
+          "abs": 2.0122792321330962e-16,
+          "relative_to_cea": 6.650843575268033e-15
+        },
+        "X:H2O": {
+          "win": 0.16893692229505414,
+          "linux": 0.1689369222950536,
+          "abs": 5.273559366969494e-16,
+          "relative_to_cea": 3.1306377957669897e-15
+        },
+        "X:HO2": {
+          "win": 6.7111693163431325e-06,
+          "linux": 6.711169316343206e-06,
+          "abs": 7.369186641112413e-20,
+          "relative_to_cea": 1.1053724693045154e-14
+        },
+        "X:O": {
+          "win": 0.0048120851825552025,
+          "linux": 0.00481208518255524,
+          "abs": 3.729655473350135e-17,
+          "relative_to_cea": 8.022144612729363e-15
+        },
+        "X:O2": {
+          "win": 0.010655289119563507,
+          "linux": 0.010655289119563701,
+          "abs": 1.942890293094024e-16,
+          "relative_to_cea": 1.887034084201655e-14
+        },
+        "X:OH": {
+          "win": 0.020169304822525134,
+          "linux": 0.020169304822525217,
+          "abs": 8.326672684688674e-17,
+          "relative_to_cea": 3.868193201100378e-15
+        }
+      }
+    },
+    {
+      "id": "E05b_H2_O2_Ar_M5p5/equilibrium",
+      "group": "E",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "M2_shock_frame": {
+          "win": 0.6024434024079998,
+          "linux": 0.602443402407298,
+          "abs": 7.017719738655614e-13,
+          "relative_to_cea": 1.1649624949047974e-12
+        },
+        "P2_bar": {
+          "win": 3.3694609042624255,
+          "linux": 3.369460904262421,
+          "abs": 4.440892098500626e-15,
+          "relative_to_cea": 1.3179285667440129e-15
+        },
+        "P5_bar": {
+          "win": 14.152610973878899,
+          "linux": 14.152610973878765,
+          "abs": 1.3322676295501878e-13,
+          "relative_to_cea": 9.41265811466856e-15
+        },
+        "T2_K": {
+          "win": 3194.1592338157607,
+          "linux": 3194.1592338157607,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T5_K": {
+          "win": 3887.5548532860303,
+          "linux": 3887.5548532860303,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a2_m_s": {
+          "win": 975.4295603046351,
+          "linux": 975.4295603057811,
+          "abs": 1.1460770110716112e-09,
+          "relative_to_cea": 1.1748611082230765e-12
+        },
+        "a5_m_s": {
+          "win": 1122.6438485206297,
+          "linux": 1122.6438485350536,
+          "abs": 1.4423903849092312e-08,
+          "relative_to_cea": 1.2848658336978722e-11
+        },
+        "gamma_s2": {
+          "win": 1.1766414143842867,
+          "linux": 1.1766414143870525,
+          "abs": 2.76578759894619e-12,
+          "relative_to_cea": 2.3506608864067565e-12
+        },
+        "gamma_s5": {
+          "win": 1.192860988724144,
+          "linux": 1.1928609887547978,
+          "abs": 3.065392384371535e-11,
+          "relative_to_cea": 2.5696976983582315e-11
+        },
+        "mach1": {
+          "win": 5.5,
+          "linux": 5.5,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho2_kg_m3": {
+          "win": 0.41668966260309265,
+          "linux": 0.4166896626030924,
+          "abs": 2.220446049250313e-16,
+          "relative_to_cea": 5.328899993400962e-16
+        },
+        "rho5_kg_m3": {
+          "win": 1.3394990274809424,
+          "linux": 1.339499027480932,
+          "abs": 1.0436096431476471e-14,
+          "relative_to_cea": 7.790457174885392e-15
+        },
+        "u1_m_s": {
+          "win": 1922.8562694535972,
+          "linux": 1922.8562694535972,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u2_m_s": {
+          "win": 587.6411031192636,
+          "linux": 587.6411031192695,
+          "abs": 5.9117155615240335e-12,
+          "relative_to_cea": 1.0060097273031165e-14
+        },
+        "v2_m_s": {
+          "win": 1335.2151663343336,
+          "linux": 1335.2151663343277,
+          "abs": 5.9117155615240335e-12,
+          "relative_to_cea": 4.427389093902336e-15
+        }
+      }
+    },
+    {
+      "id": "E06b_CH4_air_M6p0/equilibrium",
+      "group": "E",
+      "windows_status": "PASS",
+      "linux_status": "PASS",
+      "differences": {
+        "M2_shock_frame": {
+          "win": 0.5811652375531955,
+          "linux": 0.5811652375549694,
+          "abs": 1.7739143487460751e-12,
+          "relative_to_cea": 3.0522185936164744e-12
+        },
+        "P2_bar": {
+          "win": 3.671978849016926,
+          "linux": 3.6719788490169,
+          "abs": 2.5757174171303632e-14,
+          "relative_to_cea": 7.014480983470488e-15
+        },
+        "P5_bar": {
+          "win": 16.274805395674544,
+          "linux": 16.274805395674488,
+          "abs": 5.684341886080802e-14,
+          "relative_to_cea": 3.492683186531983e-15
+        },
+        "T2_K": {
+          "win": 2958.203166477977,
+          "linux": 2958.203166477977,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "T5_K": {
+          "win": 3582.9711089170955,
+          "linux": 3582.9711089170955,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "a2_m_s": {
+          "win": 1036.6354877588674,
+          "linux": 1036.6354877557062,
+          "abs": 3.1611762096872553e-09,
+          "relative_to_cea": 3.049562231996195e-12
+        },
+        "a5_m_s": {
+          "win": 1175.7997713696416,
+          "linux": 1175.7997713710258,
+          "abs": 1.3842509360983968e-09,
+          "relative_to_cea": 1.1772843477618616e-12
+        },
+        "gamma_s2": {
+          "win": 1.14605434982847,
+          "linux": 1.1460543498214795,
+          "abs": 6.990630296854761e-12,
+          "relative_to_cea": 6.09949419496969e-12
+        },
+        "gamma_s5": {
+          "win": 1.1561662222996556,
+          "linux": 1.1561662223023763,
+          "abs": 2.7207125441464086e-12,
+          "relative_to_cea": 2.3531504446863943e-12
+        },
+        "mach1": {
+          "win": 6.0,
+          "linux": 6.0,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "rho2_kg_m3": {
+          "win": 0.3916095194970966,
+          "linux": 0.39160951949709355,
+          "abs": 3.0531133177191805e-15,
+          "relative_to_cea": 7.796510004390144e-15
+        },
+        "rho5_kg_m3": {
+          "win": 1.361035141277618,
+          "linux": 1.3610351412776114,
+          "abs": 6.661338147750939e-15,
+          "relative_to_cea": 4.894443899890477e-15
+        },
+        "u1_m_s": {
+          "win": 2116.4706695278437,
+          "linux": 2116.4706695278437,
+          "abs": 0.0,
+          "relative_to_cea": 0.0
+        },
+        "u2_m_s": {
+          "win": 602.4565094994548,
+          "linux": 602.4565094994566,
+          "abs": 1.8189894035458565e-12,
+          "relative_to_cea": 3.0192699989142125e-15
+        },
+        "v2_m_s": {
+          "win": 1514.014160028389,
+          "linux": 1514.014160028387,
+          "abs": 1.8189894035458565e-12,
+          "relative_to_cea": 1.2014222991260785e-15
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+CanteraWarning: ChemEquil::equilibrate: Temperature (6002.373097520048 K) outside valid range of 200 K to 6000 K
+CanteraWarning: ChemEquil::equilibrate: Temperature (6016.85403685462 K) outside valid range of 200 K to 6000 K
+CanteraWarning: ChemEquil::equilibrate: Temperature (6016.85403685462 K) outside valid range of 200 K to 6000 K

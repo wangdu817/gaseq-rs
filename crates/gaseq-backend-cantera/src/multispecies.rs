@@ -52,6 +52,16 @@ mod ffi {
         element_kmol: Vec<f64>,
         rejection: String,
     }
+    struct GasPoint {
+        t: f64,
+        p: f64,
+        rho: f64,
+        h: f64,
+        s: f64,
+        sound: f64,
+        x: Vec<f64>,
+        in_range: bool,
+    }
     struct RawResult {
         initial_volume: f64,
         volume: f64,
@@ -60,10 +70,22 @@ mod ffi {
     }
     unsafe extern "C++" {
         include!("gaseq-backend-cantera/cpp/multispecies.hpp");
+        type WaveGas;
+        fn make_wave_gas(yaml: &str, phase_name: &str) -> Result<UniquePtr<WaveGas>>;
+        fn names(self: &WaveGas) -> Result<Vec<String>>;
+        fn evaluate(
+            self: Pin<&mut WaveGas>,
+            seed: &[f64],
+            value: f64,
+            pressure: f64,
+            pair: u8,
+            frozen: bool,
+        ) -> Result<GasPoint>;
         type Model;
         fn make_model(yaml: &str) -> Result<UniquePtr<Model>>;
         fn run(self: &Model, amounts: &[f64], trial: &Trial) -> Result<Point>;
         fn fatal_deprecations() -> Result<()>;
+        fn qualification_stderr() -> Result<()>;
         fn raw_diagnostic(
             gri: &str,
             graphite: &str,
@@ -73,6 +95,10 @@ mod ffi {
             gibbs: bool,
         ) -> Result<RawResult>;
     }
+}
+
+pub fn route_qualification_logs_to_stderr() -> Result<(), Error> {
+    ffi::qualification_stderr().map_err(super::failure)
 }
 
 pub fn enable_qualification_warnings() -> Result<(), Error> {
@@ -582,6 +608,10 @@ impl Session {
 }
 
 impl ThermoBackend for Session {
+    fn native_graphite_hp(&self) -> bool {
+        true
+    }
+
     fn verified_native_pair(&self, target: &Target) -> bool {
         matches!(
             target,
@@ -795,7 +825,10 @@ impl ThermoBackend for Session {
             .ok_or_else(|| invalid("product model is not prepared"))?;
         if matches!(chemistry, Chemistry::Equilibrium)
             && audit_target(seed, target).is_ok()
-            && prepared.model.groups.len() == 1
+            && (prepared.model.groups.len() == 1
+                || (matches!(target, Target::Hp(..))
+                    && matches!(prepared.model.groups.as_slice(), [_, (_, members)]
+                        if matches!(members.as_slice(), [i] if self.catalog.species[*i].id == "C(gr)"))))
             && inventory_matches(&prepared.inventory, &seed.element_kmol)
         {
             let amounts: BTreeMap<_, _> = seed
@@ -1047,4 +1080,103 @@ fn assemble(
         provenance: String::new(),
         validity: Validity::Candidate,
     })
+}
+
+/// Independent, reusable Cantera session for single-gas wave-state evaluations.
+pub struct CanteraWaveGas {
+    native: cxx::UniquePtr<ffi::WaveGas>,
+    phase_id: String,
+    species: Vec<String>,
+    _single_thread: PhantomData<Rc<()>>,
+}
+
+impl CanteraWaveGas {
+    pub fn new(yaml: &str, phase_id: &str) -> Result<Self, Error> {
+        let native = ffi::make_wave_gas(yaml, phase_id).map_err(super::failure)?;
+        let species = native.names().map_err(super::failure)?;
+        Ok(Self {
+            native,
+            species,
+            phase_id: phase_id.into(),
+            _single_thread: PhantomData,
+        })
+    }
+}
+
+impl WaveThermo for CanteraWaveGas {
+    fn gas_phase(&self) -> &str {
+        &self.phase_id
+    }
+
+    fn evaluate_wave_gas(
+        &mut self,
+        seed: &BTreeMap<String, f64>,
+        point: WaveThermoPoint,
+        frozen: bool,
+    ) -> Result<GasWaveState, Error> {
+        let (pair, value, pressure) = match point {
+            WaveThermoPoint::Tp(t, p) => (0, t, p),
+            WaveThermoPoint::Hp(h, p) => (1, h, p),
+            WaveThermoPoint::Sp(s, p) => (2, s, p),
+        };
+        let total = seed.values().sum::<f64>();
+        if !value.is_finite()
+            || !pressure.is_finite()
+            || pressure <= 0.0
+            || (pair == 0 && value <= 0.0)
+            || !total.is_finite()
+            || total <= 0.0
+            || seed
+                .iter()
+                .any(|(id, x)| !x.is_finite() || *x < 0.0 || !self.species.contains(id))
+        {
+            return Err(invalid("invalid gas composition or state pair"));
+        }
+        let amounts = self
+            .species
+            .iter()
+            .map(|id| seed.get(id).copied().unwrap_or(0.0))
+            .collect::<Vec<_>>();
+        let raw = self
+            .native
+            .pin_mut()
+            .evaluate(&amounts, value, pressure, pair, frozen)
+            .map_err(|error| convergence(error.to_string()))?;
+        if !raw.in_range {
+            return Err(Error::new(
+                ErrorKind::OutOfRange,
+                "wave state outside gas thermo range",
+            ));
+        }
+        if raw.x.len() != self.species.len()
+            || raw.x.iter().any(|x| !(0.0..=1.0 + 1e-12).contains(x))
+            || (raw.x.iter().sum::<f64>() - 1.0).abs() > 1e-10
+            || [raw.t, raw.p, raw.rho, raw.sound]
+                .iter()
+                .any(|x| !x.is_finite() || *x <= 0.0)
+            || !raw.h.is_finite()
+            || !raw.s.is_finite()
+        {
+            return Err(super::failure(
+                "invalid gas state from native wave evaluator",
+            ));
+        }
+        let actual = [raw.t, raw.h, raw.s][usize::from(pair)];
+        if (raw.p / pressure - 1.0).abs() > 1e-8
+            || (actual - value).abs() > 1e-8 * actual.abs().max(value.abs()).max(1e3)
+        {
+            return Err(convergence(
+                "wave state did not reproduce enforced state pair",
+            ));
+        }
+        Ok(GasWaveState {
+            t_k: raw.t,
+            p_pa: raw.p,
+            rho_kg_m3: raw.rho,
+            h_j_kg: raw.h,
+            s_j_kg_k: raw.s,
+            a_frozen_m_s: raw.sound,
+            mole_fractions: self.species.iter().cloned().zip(raw.x).collect(),
+        })
+    }
 }

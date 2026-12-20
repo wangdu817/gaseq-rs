@@ -1,0 +1,6 @@
+prob case=E01_N2_M3p0_fr shock froz incd refl
+  t,k=298.15 p,bar=0.1 mach1=3.0
+react
+  name=N2 moles=1.0 t,k=298.15
+output trace=1e-12 siunits
+end

@@ -1,3 +1,5 @@
+pub mod advanced;
+pub use advanced::*;
 pub mod audit;
 pub mod catalog;
 pub mod feasibility;
@@ -457,6 +459,11 @@ pub trait ThermoBackend {
     fn evaluate(&mut self, feed: &FeedState) -> Result<MixtureState, Error>;
     /// Opt in only for independently qualified target pairs and exact fixed-composition presets.
     fn verified_native_pair(&self, _target: &Target) -> bool {
+        false
+    }
+
+    /// Opt in to independently audited native HP with a pure graphite candidate.
+    fn native_graphite_hp(&self) -> bool {
         false
     }
 

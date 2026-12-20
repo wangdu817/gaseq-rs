@@ -3,6 +3,7 @@
 
 #include "cantera/base/ctexceptions.h"
 #include "cantera/base/global.h"
+#include "cantera/base/logger.h"
 #include "cantera/thermo/ThermoFactory.h"
 
 #include <algorithm>
@@ -71,6 +72,81 @@ PhasePoint read_phase(const Cantera::ThermoPhase& phase, double n)
 
 }
 
+WaveGas::WaveGas(Phase phase) : phase_(std::move(phase)) {}
+
+std::unique_ptr<WaveGas> make_wave_gas(rust::Str yaml, rust::Str phase_name)
+{
+    return guarded([&] {
+        const auto document = Cantera::AnyMap::fromYamlString(std::string(yaml));
+        for (const auto& definition : document["phases"].asVector<Cantera::AnyMap>()) {
+            if (definition["name"].asString() == std::string(phase_name)) {
+                auto gas = make_phase(definition, document);
+                if (gas->type() != "ideal-gas") {
+                    throw std::invalid_argument("wave solver requires an ideal gas");
+                }
+                return std::make_unique<WaveGas>(std::move(gas));
+            }
+        }
+        throw std::invalid_argument("unknown gas phase ID");
+    });
+}
+
+rust::Vec<rust::String> WaveGas::names() const
+{
+    return guarded([&] {
+        rust::Vec<rust::String> names;
+        for (std::size_t i = 0; i < phase_->nSpecies(); ++i) {
+            names.emplace_back(phase_->speciesName(i));
+        }
+        return names;
+    });
+}
+
+GasPoint WaveGas::evaluate(rust::Slice<const double> seed, double value, double pressure,
+                           unsigned char pair, bool frozen)
+{
+    return guarded([&] {
+        auto& gas = *phase_;
+        compat::set_mole_fractions(gas, seed.data(), seed.size());
+        std::vector<double> elements(gas.nElements());
+        for (std::size_t m = 0; m < elements.size(); ++m) {
+            elements[m] = gas.elementalMassFraction(m);
+        }
+        // Reset temperature on every evaluation, including after a failed native call.
+        gas.setState_TP(pair == 0 ? value : 300.0, pressure);
+        const char* constraint = "TP";
+        switch (pair) {
+            case 0: break;
+            case 1: gas.setState_HP(value, pressure, 1e-11); constraint = "HP"; break;
+            case 2: gas.setState_SP(value, pressure, 1e-11); constraint = "SP"; break;
+            default: throw std::invalid_argument("invalid wave state pair");
+        }
+        if (!frozen) {
+            gas.equilibrate(constraint, "auto", 1e-11, 2000, 150);
+        }
+        for (std::size_t m = 0; m < elements.size(); ++m) {
+            if (std::abs(gas.elementalMassFraction(m) - elements[m])
+                > 1e-8 * std::max(elements[m], 1e-8)) {
+                throw std::runtime_error("wave gas lost element inventory");
+            }
+        }
+        GasPoint result;
+        result.t = gas.temperature();
+        result.p = gas.pressure();
+        result.rho = gas.density();
+        result.h = gas.enthalpy_mass();
+        result.s = gas.entropy_mass();
+        result.sound = gas.soundSpeed();
+        result.in_range = result.t >= gas.minTemp() && result.t <= gas.maxTemp();
+        std::vector<double> x(gas.nSpecies());
+        compat::mole_fractions(gas, x.data(), x.size());
+        for (const double fraction : x) {
+            result.x.push_back(fraction);
+        }
+        return result;
+    });
+}
+
 Model::Model(Cantera::AnyMap document) : document_(std::move(document)) {}
 
 std::unique_ptr<Model> make_model(rust::Str yaml)
@@ -78,6 +154,17 @@ std::unique_ptr<Model> make_model(rust::Str yaml)
     return guarded([&] {
         return std::make_unique<Model>(Cantera::AnyMap::fromYamlString(std::string(yaml)));
     });
+}
+
+void qualification_stderr()
+{
+    class StderrLogger final : public Cantera::Logger {
+    public:
+        void write(const std::string& msg) override { std::cerr << msg; }
+        void writeendl() override { std::cerr << std::endl; }
+        void error(const std::string& msg) override { throw std::runtime_error(msg); }
+    };
+    guarded([] { Cantera::setLogger(std::make_unique<StderrLogger>()); });
 }
 
 void fatal_deprecations()

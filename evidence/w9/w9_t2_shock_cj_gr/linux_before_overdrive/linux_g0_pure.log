@@ -1,0 +1,98 @@
+warning: failed to save last-use data
+This may prevent cargo from accurately tracking what is being used in its global cache. This information is used for automatically removing unused data in the cache.
+
+database or disk is full
+
+Caused by:
+  Error code 13: Insertion failed because database is full
+   Compiling gaseq-domain v0.1.0 (/home/wd/gaseq-rs-w1/tmp/source/crates/gaseq-domain)
+   Compiling gaseq-app v0.1.0 (/home/wd/gaseq-rs-w1/tmp/source/crates/gaseq-app)
+   Compiling gaseq-view-model v0.1.0 (/home/wd/gaseq-rs-w1/tmp/source/crates/gaseq-view-model)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.33s
+     Running unittests src/lib.rs (/home/wd/gaseq-rs-w1/tmp/target/debug/deps/gaseq_app-bdc4ad021fd35dd6)
+
+running 5 tests
+test tests::injected_backend_preserves_typed_error_and_stops_before_prepare ... ok
+test waves::tests::sp_difference_recovers_analytic_sound_speed ... ok
+test transfer::tests::transfer_round_trip_preserves_trace_and_rejects_invalid_snapshots ... ok
+test waves::tests::a_wave_constant_gamma_and_stationary_wall ... ok
+test waves::tests::upstream_velocity_and_mach_agree_and_sonic_input_is_rejected ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/wd/gaseq-rs-w1/tmp/target/debug/deps/gaseq_domain-cc6636c725333289)
+
+running 5 tests
+test sha256::tests::fips_vectors ... ok
+test tests::element_whitelist_is_case_sensitive ... ok
+test tests::si_conversion_rejects_overflow_and_non_finite_inputs ... ok
+test rational::tests::exact_decimal_fraction_and_large_integer ... ok
+test catalog::tests::parsed_graphite_catalog_preserves_standalone_thermo_coefficients ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/catalog_phi.rs (/home/wd/gaseq-rs-w1/tmp/target/debug/deps/catalog_phi-013b50da2fb36139)
+
+running 7 tests
+test additional_units_and_ideal_gas_reference_entropy ... ok
+test nasa_boundary_and_separate_feed_product_domains ... ok
+test nox_and_graphite_require_confirmation_and_fuel_scales_as_a_group ... ok
+test automatic_phi_stoichiometries_and_helium ... ok
+test explicit_self_reacting_and_whole_egr_streams ... ok
+test verify_four_original_catalog_hashes_and_identities ... ok
+test reject_catalog_size_kinetics_aliases_bad_pressure_and_case ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/feasibility.rs (/home/wd/gaseq-rs-w1/tmp/target/debug/deps/feasibility-e2e2c32d698f102f)
+
+running 7 tests
+test feasible_stoichiometric_point ... ok
+test carbon_hydrogen_oxygen_exact_farkas ... ok
+test helium_missing_carrier_lifts_zero_row_multiplier ... ok
+test duplicate_columns_and_related_rows_verify_augmented_system ... ok
+test near_boundary_uses_exact_fallback ... ok
+test scale_invariance_and_one_kg_normalization ... ok
+test zero_inventory_trace_and_unreachable_condensed_phase ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/solve.rs (/home/wd/gaseq-rs-w1/tmp/target/debug/deps/solve-d345b3dc8f569c72)
+
+running 7 tests
+test bounded_brent_distinguishes_range_multiple_branches_and_failed_inner_state ... ok
+test audit_rejects_nonstationary_gas_and_missing_reachable_species ... ok
+test audit_rejects_independent_inventory_mass_fractions_energy_target_and_domain ... ok
+test cancellation_budget_invalid_products_and_audited_native_fallback ... ok
+test nasa21_fixed_product_hp_matches_c_card ... ok
+test a_core_sp_and_sv_and_tv_fallback ... ok
+test gri_limit_and_oxygen_deficit_report_expected_errors ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src/lib.rs (/home/wd/gaseq-rs-w1/tmp/target/debug/deps/gaseq_view_model-e7d8b27ba10ab807)
+
+running 2 tests
+test tests::pressure_round_trip_preserves_value ... ok
+test tests::temperature_format_and_invalid_input ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests gaseq_app
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests gaseq_domain
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests gaseq_view_model
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,139 @@
+
+ *******************************************************************************
+
+         NASA-GLENN CHEMICAL EQUILIBRIUM PROGRAM CEA2, MAY 21, 2004
+                   BY  BONNIE MCBRIDE AND SANFORD GORDON
+      REFS: NASA RP-1311, PART I, 1994 AND NASA RP-1311, PART II, 1996
+
+ *******************************************************************************
+
+
+
+ prob case=E02_N2_M6p0_fr shock froz incd refl
+   t,k=298.15 p,bar=0.1 mach1=6.0
+ react
+   name=N2 moles=1.0 t,k=298.15
+ output trace=1e-12 siunits
+ end
+
+ OPTIONS: TP=F  HP=F  SP=F  TV=F  UV=F  SV=F  DETN=F  SHOCK=T  REFL=T  INCD=T
+ RKT=F  FROZ=T  EQL=F  IONS=F  SIUNIT=T  DEBUGF=F  SHKDBG=F  DETDBG=F  TRNSPT=F
+
+ T,K =   298.1500
+
+ TRACE= 1.00E-12  S/R= 0.000000E+00  H/R= 0.000000E+00  U/R= 0.000000E+00
+
+ P,BAR =     0.100000
+
+    REACTANT           MOLES    (ENERGY/R),K   TEMP,K  DENSITY
+        EXPLODED FORMULA
+ N: N2               1.000000   0.548445E-06   298.15  0.0000
+          N  2.00000
+
+  SPECIES BEING CONSIDERED IN THIS SYSTEM
+ (CONDENSED PHASE MAY HAVE NAME LISTED SEVERAL TIMES)
+  LAST thermo.inp UPDATE:    12/20/2
+
+  TPIS78  N2               L 6/88  N              
+
+   *** INPUT FOR SHOCK PROBLEMS ***
+
+ INCDEQ = F   REFLEQ = F   INCDFZ = T    REFLFZ = T
+
+ U1 =    0.000000E+00
+
+ MACH1 = 6.000000E+00
+
+ O/F =   0.000000
+
+                       EFFECTIVE FUEL     EFFECTIVE OXIDANT        MIXTURE
+ ENTHALPY                  h(2)/R              h(1)/R               h0/R
+ (KG-MOL)(K)/KG        0.19577939E-07      0.00000000E+00      0.19577939E-07
+
+ KG-FORM.WT./KG             bi(2)               bi(1)               b0i
+  N                    0.71394404E-01      0.00000000E+00      0.71394404E-01
+
+
+
+
+                         SHOCK WAVE PARAMETERS ASSUMING
+
+                  FROZEN COMPOSITION FOR INCIDENT SHOCKED CONDITI1ONS
+
+
+ CASE = E02_N2_M6p0_fr 
+
+             REACTANT                       MOLES         ENERGY      TEMP
+                                                         KJ/KG-MOL      K
+ NAME        N2                           1.0000000         0.000    298.150
+
+ O/F=    0.00000  %FUEL=  0.000000  R,EQ.RATIO= 0.000000  PHI,EQ.RATIO= 0.000000
+
+ INITIAL GAS (1)
+ MACH NUMBER1      6.0000
+ U1, M/SEC        2111.53
+ P, BAR           0.10000
+ T, K              298.15
+ RHO, KG/CU M    1.1300-1
+ H, KJ/KG         0.00000
+ U, KJ/KG         -88.492
+ G, KJ/KG        -2244.25
+ S, KJ/(KG)(K)     7.5273
+
+ M, (1/n)          28.013
+ Cp, KJ/(KG)(K)    1.0397
+ GAMMAs            1.3995
+ SON VEL,M/SEC      351.9
+
+ SHOCKED GAS (2)--INCIDENT--FROZEN
+ U2, M/SEC         350.37
+ P, BAR            4.3024
+ T, K             2128.47
+ RHO, KG/CU M    6.8103-1
+ H, KJ/KG         2167.97
+ U, KJ/KG         1536.23
+ G, KJ/KG        -16239.8
+ S, KJ/(KG)(K)     8.6484
+
+ M, (1/n)          28.013
+ Cp, KJ/(KG)(K)    1.2933
+ GAMMAs            1.2979
+ SON VEL,M/SEC      905.5
+
+ P2/P1             43.024
+ T2/T1              7.139
+ M2/M1             1.0000
+ RHO2/RHO1         6.0266
+ V2, M/SEC        1761.17
+
+ MOLE FRACTIONS
+
+  N2              1.00000
+
+ SHOCKED GAS (5)--REFLECTED--FROZEN
+ U5, M/SEC         447.41
+ P, BAR            32.620
+ T, K             4099.64
+ RHO, KG/CU M    2.6808 0
+ H, KJ/KG         4775.13
+ U, KJ/KG         3558.34
+ G, KJ/KG        -31763.3
+ S, KJ/(KG)(K)     8.9126
+
+ M, (1/n)          28.013
+ Cp, KJ/(KG)(K)    1.3398
+ GAMMAs            1.2846
+ SON VEL,M/SEC     1250.2
+
+ P5/P2              7.582
+ T5/T2              1.926
+ M5/M2             1.0000
+ RHO5/RHO2         3.9364
+ U5+V2,M/SEC      1313.76
+
+ MOLE FRACTIONS
+
+  N2              1.00000
+
+
+

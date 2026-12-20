@@ -1,3 +1,4 @@
+mod def;
 mod defects;
 mod w4;
 use gaseq_backend_cantera::{CanteraFactory, enable_qualification_warnings};
@@ -799,7 +800,10 @@ fn run(inputs: &Path) -> Card {
     let gri = ThermoCatalog::load(inputs.join("gri30_ch4_o2_co2_h2o.yaml"))?;
     let he = ThermoCatalog::load(inputs.join("nasa22_gas_he.yaml"))?;
     let locks = [
-        ("A_core_reference.json", "0ae6036700aa80062048789043b9cf68dd7ae29b77043ec484ce9f4177f7f8d2"),
+        (
+            "A_core_reference.json",
+            "0ae6036700aa80062048789043b9cf68dd7ae29b77043ec484ce9f4177f7f8d2",
+        ),
         (
             "nasa21_gas.yaml",
             "38db1502e73452dd74dc0d2d403676623d5c39841113068fb996b0a82fbb98c3",
@@ -877,6 +881,35 @@ fn run(inputs: &Path) -> Card {
 
 pub(super) fn main() -> Result<std::process::ExitCode, Failed> {
     let args = std::env::args_os().skip(1).collect::<Vec<_>>();
+    let overdrive = args
+        .first()
+        .is_some_and(|arg| arg == "--def-qual-overdrive");
+    if overdrive || args.first().is_some_and(|arg| arg == "--def-qual") {
+        let (references, catalog) = match args.as_slice() {
+            [_] if !overdrive => (
+                Path::new("cea_ref_def"),
+                Path::new("inputs/nasa_gas_graphite_23.yaml"),
+            ),
+            [_, references, catalog] => (Path::new(references), Path::new(catalog)),
+            _ => {
+                return Err(io::Error::other(
+                    "usage: gaseq-qual --def-qual [REFERENCE_DIRECTORY CATALOG_YAML] or --def-qual-overdrive REFERENCE_DIRECTORY CATALOG_YAML",
+                )
+                .into());
+            }
+        };
+        let receipt = if overdrive {
+            def::run_overdrive(references, catalog)?
+        } else {
+            def::run(references, catalog)?
+        };
+        println!("{}", serde_json::to_string_pretty(&receipt)?);
+        return Ok(if receipt["status"] == "PASS" {
+            std::process::ExitCode::SUCCESS
+        } else {
+            std::process::ExitCode::FAILURE
+        });
+    }
     if let [action, inputs, key, pair, estimate, solver] = args.as_slice() {
         ensure(action == "--raw-defect", "invalid diagnostic command")?;
         let result = defects::raw(
@@ -893,7 +926,9 @@ pub(super) fn main() -> Result<std::process::ExitCode, Failed> {
         [] => Path::new("inputs"),
         [inputs] | [inputs, _] => Path::new(inputs),
         _ => {
-            return Err(io::Error::other("usage: gaseq-qual [INPUT_DIRECTORY [CHECKPOINT]]").into());
+            return Err(
+                io::Error::other("usage: gaseq-qual [INPUT_DIRECTORY [CHECKPOINT]]").into(),
+            );
         }
     };
     let receipt = run(inputs)?;

@@ -2,7 +2,8 @@
 mod multispecies;
 #[cfg(not(feature = "ct40-probe"))]
 pub use multispecies::{
-    FixedDefect, diagnose_raw, enable_qualification_warnings, protected_diagnostic,
+    CanteraWaveGas, FixedDefect, diagnose_raw, enable_qualification_warnings, protected_diagnostic,
+    route_qualification_logs_to_stderr,
 };
 
 use gaseq_domain::{

@@ -1,0 +1,143 @@
+
+ *******************************************************************************
+
+         NASA-GLENN CHEMICAL EQUILIBRIUM PROGRAM CEA2, MAY 21, 2004
+                   BY  BONNIE MCBRIDE AND SANFORD GORDON
+      REFS: NASA RP-1311, PART I, 1994 AND NASA RP-1311, PART II, 1996
+
+ *******************************************************************************
+
+
+
+ prob case=F05_C2H2_2p5O2_1bar det
+   t,k=298.15 p,bar=1.0
+ react
+   name=C2H2,acetylene moles=1.0 t,k=298.15
+   name=O2 moles=2.5 t,k=298.15
+ output trace=1e-12 siunits
+ end
+
+ OPTIONS: TP=F  HP=F  SP=F  TV=F  UV=F  SV=F  DETN=T  SHOCK=F  REFL=F  INCD=F
+ RKT=F  FROZ=F  EQL=F  IONS=F  SIUNIT=T  DEBUGF=F  SHKDBG=F  DETDBG=F  TRNSPT=F
+
+ T,K =   298.1500
+
+ TRACE= 1.00E-12  S/R= 0.000000E+00  H/R= 0.000000E+00  U/R= 0.000000E+00
+
+ P,BAR =     1.000000
+
+    REACTANT           MOLES    (ENERGY/R),K   TEMP,K  DENSITY
+        EXPLODED FORMULA
+ N: C2H2,acetylene   1.000000   0.274460E+05   298.15  0.0000
+          C  2.00000  H  2.00000
+ N: O2               2.500000   0.233682E-05   298.15  0.0000
+          O  2.00000
+
+  SPECIES BEING CONSIDERED IN THIS SYSTEM
+ (CONDENSED PHASE MAY HAVE NAME LISTED SEVERAL TIMES)
+  LAST thermo.inp UPDATE:    12/20/2
+
+  TPIS78  H2               TPIS89  O2               L 5/93  H              
+  L 1/90  O                TPIS78  OH               L 8/89  H2O            
+  L 5/89  HO2              L 2/93  H2O2             TPIS79  CO             
+  L 7/88  CO2              L 8/88  CH4              L11/89  CH3            
+  L11/88  C                L 1/91  C2H4             L 1/91  C2H2,acetylene 
+
+ O/F =   0.000000
+
+                       EFFECTIVE FUEL     EFFECTIVE OXIDANT        MIXTURE
+ ENTHALPY                  h(2)/R              h(1)/R               h0/R
+ (KG-MOL)(K)/KG        0.25884077E+03      0.00000000E+00      0.25884077E+03
+
+ KG-FORM.WT./KG             bi(2)               bi(1)               b0i
+  C                    0.18861825E-01      0.00000000E+00      0.18861825E-01
+  H                    0.18861825E-01      0.00000000E+00      0.18861825E-01
+  O                    0.47154562E-01      0.00000000E+00      0.47154562E-01
+
+ POINT ITN      T            C           H           O 
+   1   12    3907.802     -16.573     -11.225     -15.382
+
+ POINT ITN      T            C           H           O 
+   1    4    4011.014     -16.184     -10.929     -15.060
+
+ POINT ITN      T            C           H           O 
+   1    5    4221.584     -16.011     -10.952     -15.156
+
+ POINT ITN      T            C           H           O 
+   1    3    4209.346     -16.022     -10.952     -15.152
+
+ POINT ITN      T            C           H           O 
+   1    2    4209.458     -16.022     -10.952     -15.152
+
+
+                     DETONATION PROPERTIES OF AN IDEAL REACTING GAS
+ CASE = F05_C2H2_2p5O2_
+
+             REACTANT                       MOLES         ENERGY      TEMP
+                                                         KJ/KG-MOL      K
+ NAME        C2H2,acetylene               1.0000000    228200.000    298.150
+ NAME        O2                           2.5000000         0.000    298.150
+
+ O/F=    0.00000  %FUEL=  0.000000  R,EQ.RATIO= 1.000000  PHI,EQ.RATIO= 0.000000
+
+ UNBURNED GAS
+
+ P1, BAR           1.0000
+ T1, K             298.15
+ H1, KJ/KG        2152.13
+ M1, (1/n)         30.296
+ GAMMA1            1.3294
+ SON VEL1,M/SEC     329.8
+
+ BURNED GAS
+
+ P, BAR            33.831
+ T, K             4209.46
+ RHO, KG/CU M    2.2511 0
+ H, KJ/KG         4224.57
+ U, KJ/KG         2721.72
+ G, KJ/KG        -42813.5
+ S, KJ/(KG)(K)    11.1744
+
+ M, (1/n)          23.289
+ (dLV/dLP)t      -1.09595
+ (dLV/dLT)p        2.3903
+ Cp, KJ/(KG)(K)    8.9353
+ GAMMAs            1.1525
+ SON VEL,M/SEC     1316.1
+
+ DETONATION PARAMETERS
+
+ P/P1              33.831
+ T/T1              14.119
+ M/M1              0.7687
+ RHO/RHO1          1.8420
+ DET MACH NUMBER   7.3502
+ DET VEL,M/SEC     2424.2
+
+ MOLE FRACTIONS
+
+ H2              3.6578-2
+ O2              1.1698-1
+ H               7.4613-2
+ O               1.2948-1
+ OH              1.1436-1
+ H2O             8.8409-2
+ HO2             2.9912-4
+ H2O2            1.1392-5
+ CO              3.4719-1
+ CO2             9.2078-2
+ CH4             1.615-11
+ CH3             3.695-10
+ C               5.7203-8
+ C2H2,acetylene  3.078-12
+
+  * THERMODYNAMIC PROPERTIES FITTED TO 20000.K
+
+    PRODUCTS WHICH WERE CONSIDERED BUT WHOSE MOLE FRACTIONS
+    WERE LESS THAN 1.000000E-12 FOR ALL ASSIGNED CONDITIONS
+
+ C2H4           
+
+
+

@@ -1,0 +1,629 @@
+description: Gaseq-RS merged thermo-only catalog (Cantera 3.2.0 YAML)
+generator: gaseq-thermo-db
+cantera-version: 3.2.0
+source-sha256: c83b1d5b8a87eafe6bf5778441ecba943c17c509f2a11db1ae388002cf13de71
+phases:
+  - name: gas
+    thermo: ideal-gas
+    elements:
+      - Ar
+      - 'C'
+      - 'H'
+      - He
+      - 'N'
+      - 'O'
+    species:
+      - H2
+      - O2
+      - 'H'
+      - 'O'
+      - OH
+      - H2O
+      - HO2
+      - H2O2
+      - CO
+      - CO2
+      - CH4
+      - CH3
+      - 'C'
+      - C2H4
+      - C2H2
+      - N2
+      - 'NO'
+      - NO2
+      - 'N'
+      - NH3
+      - Ar
+      - He
+    state:
+      T: 300.0
+      P: 101325.0
+      X:
+        H2: 1.0
+species:
+  # source_id: import:burcat_local | entry_id: import:burcat_local:H2:d1775450 | record_sha256: d1775450959b42f0c8a1912b839d8a347ff1c150dd03c8d94a161c8179aa0d81
+  - name: H2
+    composition:
+      'H': 2
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 3.50207268
+            - 0.0000865475654
+            - -0.000000263683344
+            - 0.000000000337306621
+            - -0.0000000000000292359706
+            - -1046.31279
+            - -4.25875759
+        -   - 2.98711895
+            - 0.000736069465
+            - -0.0000000900982609
+            - -0.00000000000074122472
+            - 0.000000000000000658618037
+            - -835.448659
+            - -1.33268877
+      reference-pressure: 101325.0
+      note: 'REF ELEMENT'
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:O2:e1892d19 | record_sha256: e1892d19e539c854df31c0f58f1dae239b89ad730681252b23ad0e61ec0566fa
+  - name: O2
+    composition:
+      'O': 2
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 3.78245636
+            - -0.00299673415
+            - 0.000009847302
+            - -0.00000000968129508
+            - 0.00000000000324372836
+            - -1063.94356
+            - 3.65767573
+        -   - 3.66096083
+            - 0.000656365523
+            - -0.000000141149485
+            - 0.0000000000205797658
+            - -0.00000000000000129913248
+            - -1215.97725
+            - 3.41536184
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:H:ff98e589 | record_sha256: ff98e5891fb5a2d6fc965d54010fcef7184f5090a1455173c891d0ae0f57b949
+  - name: 'H'
+    composition:
+      'H': 1
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 2.5
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 25473.6599
+            - -0.446682853
+        -   - 2.50000286
+            - -0.00000000565334214
+            - 0.00000000000363251723
+            - -0.00000000000000091994972
+            - 0.0000000000000000000795260746
+            - 25473.6589
+            - -0.446698494
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:O:f8df3f75 | record_sha256: f8df3f75e54459fec12e934f6a2397f45bba0639d5184f0f210e27ff5c03dc8f
+  - name: 'O'
+    composition:
+      'O': 1
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 3.1682671
+            - -0.00327931884
+            - 0.00000664306396
+            - -0.00000000612806624
+            - 0.00000000000211265971
+            - 29122.2592
+            - 2.05193346
+        -   - 2.54363697
+            - -0.0000273162486
+            - -0.0000000041902952
+            - 0.00000000000495481845
+            - -0.000000000000000479553694
+            - 29226.012
+            - 4.92229457
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:OH:7e17e287 | record_sha256: 7e17e28744ef69cc3c0bcab6e344f41007ec35f9d3612af4c836b74dbf21c0b5
+  - name: OH
+    composition:
+      'H': 1
+      'O': 1
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 3.99201543
+            - -0.00240131752
+            - 0.00000461793841
+            - -0.00000000388113333
+            - 0.0000000000013641147
+            - 3615.08056
+            - -0.103925458
+        -   - 2.83864607
+            - 0.00110725586
+            - -0.000000293914978
+            - 0.0000000000420524247
+            - -0.00000000000000242169092
+            - 3943.95852
+            - 5.84452662
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:H2O:359f8c5a | record_sha256: 359f8c5a030f63ad87edd36efea4b172951e11404e2f3d9145c75b887fb4b274
+  - name: H2O
+    composition:
+      'H': 2
+      'O': 1
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 4.19864056
+            - -0.0020364341
+            - 0.00000652040211
+            - -0.00000000548797062
+            - 0.00000000000177197817
+            - -30293.7267
+            - -0.849032208
+        -   - 2.67703787
+            - 0.00297318329
+            - -0.00000077376969
+            - 0.0000000000944336689
+            - -0.00000000000000426900959
+            - -29885.8938
+            - 6.88255571
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:HO2:9a13f5a8 | record_sha256: 9a13f5a8ee315d454d79fcda021514a96d0282bedc67cb1a7f9eb187c89d31f5
+  - name: HO2
+    composition:
+      'H': 1
+      'O': 2
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 4.30179801
+            - -0.00474912051
+            - 0.0000211582891
+            - -0.0000000242763894
+            - 0.00000000000929225124
+            - 294.80804
+            - 3.71666245
+        -   - 4.17228728
+            - 0.00188117647
+            - -0.000000346277408
+            - 0.0000000000194657853
+            - 0.000000000000000176254294
+            - 61.8102964
+            - 2.95767746
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:H2O2:8d6be1cb | record_sha256: 8d6be1cb48cffa6cd47d1a6036aa7e0b13ab555aaf3ef988e4c05a22e0b8676b
+  - name: H2O2
+    composition:
+      'H': 2
+      'O': 2
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 4.27611269
+            - -0.000542822417
+            - 0.0000167335701
+            - -0.0000000215770813
+            - 0.00000000000862454363
+            - -17754.2989
+            - 3.43505074
+        -   - 4.57333537
+            - 0.0040498407
+            - -0.00000129479479
+            - 0.00000000019728171
+            - -0.0000000000000113402846
+            - -18054.8121
+            - 0.704278488
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:CO:828f7465 | record_sha256: 828f7465298f9738dce5c2627d6867da6edb64b1697cb608ac324071037ce066
+  - name: CO
+    composition:
+      'C': 1
+      'O': 1
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 3.57953347
+            - -0.00061035368
+            - 0.00000101681433
+            - 0.000000000907005884
+            - -0.000000000000904424499
+            - -14344.086
+            - 3.50840928
+        -   - 3.04848583
+            - 0.00135172818
+            - -0.000000485794075
+            - 0.0000000000788536486
+            - -0.00000000000000469807489
+            - -14266.1171
+            - 6.0170979
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:CO2:e4d1e5a2 | record_sha256: e4d1e5a21e1cf13a89b55cb4c7a17a5a24803457df8d26fdbf337d8653155dd0
+  - name: CO2
+    composition:
+      'C': 1
+      'O': 2
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 2.35677352
+            - 0.00898459677
+            - -0.00000712356269
+            - 0.00000000245919022
+            - -0.000000000000143699548
+            - -48371.9697
+            - 9.90105222
+        -   - 4.63659493
+            - 0.00274131991
+            - -0.000000995828531
+            - 0.000000000160373011
+            - -0.00000000000000916103468
+            - -49024.9341
+            - -1.93534855
+      reference-pressure: 101325.0
+  # source_id: builtin:c3mech_v4.2.0 | entry_id: builtin:c3mech_v4.2.0:CH4:fad274d2 | record_sha256: fad274d2c950e8291efe8cded2ecc0c219b393319d54d5235b4b5320116f25ed
+  - name: CH4
+    composition:
+      'C': 1
+      'H': 4
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 5.14911468
+            - -0.0136622009
+            - 0.0000491453921
+            - -0.0000000484246767
+            - 0.0000000000166603441
+            - -10246.5983
+            - -4.63848842
+        -   - 1.65326226
+            - 0.0100263099
+            - -0.00000331661238
+            - 0.000000000536483138
+            - -0.0000000000000314696758
+            - -10009.5936
+            - 9.90506283
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:CH3:bc8428ac | record_sha256: bc8428ac6863221bf79598af5399aaeef7c2478d4cabfeb3396e26e0245c706e
+  - name: CH3
+    composition:
+      'C': 1
+      'H': 3
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 3.6735904
+            - 0.00201095175
+            - 0.00000573021856
+            - -0.00000000687117425
+            - 0.00000000000254385734
+            - 16444.9988
+            - 1.60456433
+        -   - 2.96866033
+            - 0.00580717546
+            - -0.00000197778534
+            - 0.000000000307278752
+            - -0.0000000000000178853897
+            - 16538.8869
+            - 4.77944503
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:C:d18c2030 | record_sha256: d18c2030bcce12b76d0ac800e489b142fcbc60ac8509a212f7462b39fc75a098
+  - name: 'C'
+    composition:
+      'C': 1
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 2.55423955
+            - -0.000321537724
+            - 0.000000733792245
+            - -0.000000000732234889
+            - 0.000000000000266521446
+            - 85443.8832
+            - 4.53130848
+        -   - 2.60558298
+            - -0.000195934335
+            - 0.000000106737219
+            - -0.000000000016423939
+            - 0.000000000000000818705752
+            - 85412.9443
+            - 4.19238681
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:C2H4:2dd0705c | record_sha256: 2dd0705ce8d3d26e755e087c43aedcabc7b8bf9f54bd9c06e344de9588f27655
+  - name: C2H4
+    composition:
+      'C': 2
+      'H': 4
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 3.95920148
+            - -0.00757052247
+            - 0.0000570990292
+            - -0.0000000691588753
+            - 0.0000000000269884373
+            - 5089.77593
+            - 4.09733096
+        -   - 3.99182761
+            - 0.010483391
+            - -0.00000371721385
+            - 0.000000000594628514
+            - -0.0000000000000353630526
+            - 4268.65819
+            - -0.269052151
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:C2H2,acetylene:fa5f8d72 | record_sha256: fa5f8d721961b0033cc42f5f651d8dac7102c5b0e242e193d032d787fc0daf67
+  - name: C2H2
+    composition:
+      'C': 2
+      'H': 2
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 0.808681094
+            - 0.0233615629
+            - -0.0000355171815
+            - 0.0000000280152437
+            - -0.00000000000850072974
+            - 26428.9807
+            - 13.9397051
+        -   - 4.65878504
+            - 0.00488396547
+            - -0.00000160828775
+            - 0.000000000246974226
+            - -0.000000000000013860568
+            - 25759.4044
+            - -3.99834772
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:N2:ad19c74c | record_sha256: ad19c74cf22ee1203426b8addbff47a457a51db9b284786691018d48214c12f9
+  - name: N2
+    composition:
+      'N': 2
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 3.53100528
+            - -0.000123660987
+            - -0.000000502999437
+            - 0.00000000243530612
+            - -0.00000000000140881235
+            - -1046.97628
+            - 2.96747468
+        -   - 2.95257626
+            - 0.00139690057
+            - -0.000000492631691
+            - 0.0000000000786010367
+            - -0.00000000000000460755321
+            - -923.948645
+            - 5.87189252
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:NO:f449a80c | record_sha256: f449a80c9d1ab70c15a6c9bd946625fad78dbb36eee352cabbebdf174cc4f136
+  - name: 'NO'
+    composition:
+      'N': 1
+      'O': 1
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 4.21859896
+            - -0.00463988124
+            - 0.0000110443049
+            - -0.00000000934055507
+            - 0.00000000000280554874
+            - 9845.09964
+            - 2.28061001
+        -   - 3.26071234
+            - 0.00119101135
+            - -0.000000429122646
+            - 0.0000000000694481463
+            - -0.00000000000000403295681
+            - 9921.43132
+            - 6.36900518
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:NO2:4e3e341d | record_sha256: 4e3e341d5f1f08c8ba603c86f4dd6359635cde164a97aa9248e17768b67244a8
+  - name: NO2
+    composition:
+      'N': 1
+      'O': 2
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 3.94403907
+            - -0.00158547444
+            - 0.0000166578984
+            - -0.0000000204754478
+            - 0.00000000000783503265
+            - 2896.59865
+            - 6.31196225
+        -   - 4.88474429
+            - 0.00217241639
+            - -0.00000082807902
+            - 0.000000000157477293
+            - -0.0000000000000105110549
+            - 2316.48462
+            - -0.117357075
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:N:9ce74ce7 | record_sha256: 9ce74ce7b0bef8627b9c3cefa1f6579cf0c58ac3ae7e1227d2c7e92c91ae3751
+  - name: 'N'
+    composition:
+      'N': 1
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 2.5
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 56104.6378
+            - 4.19390932
+        -   - 2.41594293
+            - 0.0001748906
+            - -0.000000119023667
+            - 0.0000000000302262387
+            - -0.0000000000000020360979
+            - 56133.7748
+            - 4.64960986
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:NH3:72d48709 | record_sha256: 72d48709088c93b107259effcfeff071e3977f71126523e2d59918778ded0923
+  - name: NH3
+    composition:
+      'H': 3
+      'N': 1
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 4.30177808
+            - -0.0047712733
+            - 0.0000219341619
+            - -0.0000000229856489
+            - 0.00000000000828992268
+            - -6748.06394
+            - -0.690644393
+        -   - 2.71709692
+            - 0.00556856338
+            - -0.00000176886396
+            - 0.00000000026741726
+            - -0.0000000000000152731419
+            - -6584.51989
+            - 6.09289837
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:Ar:8a394662 | record_sha256: 8a394662016268b94903e87aaf69ded1cb4ecd076a3348af90028c9a9bf7f4d2
+  - name: Ar
+    composition:
+      Ar: 1
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 2.5
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - -745.375
+            - 4.37967491
+        -   - 2.5
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - -745.375
+            - 4.37967491
+      reference-pressure: 101325.0
+  # source_id: builtin:nasa22 | entry_id: builtin:nasa22:He:c227ae1e | record_sha256: c227ae1edc25aa453ce19f855f9324ee8f14c74e5266e71b6e9b03291eead137
+  - name: He
+    composition:
+      He: 1
+    thermo:
+      model: NASA7
+      temperature-ranges:
+        - 200.0
+        - 1000.0
+        - 6000.0
+      data:
+        -   - 2.5
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - -745.375
+            - 0.928724724
+        -   - 2.5
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - -745.375
+            - 0.928724724
+      reference-pressure: 101325.0

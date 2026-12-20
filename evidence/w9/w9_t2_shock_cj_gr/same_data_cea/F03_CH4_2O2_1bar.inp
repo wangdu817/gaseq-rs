@@ -1,0 +1,7 @@
+prob case=F03_CH4_2O2_1bar det
+  t,k=298.15 p,bar=1.0
+react
+  name=CH4 moles=1.0 t,k=298.15
+  name=O2 moles=2.0 t,k=298.15
+output trace=1e-12 siunits
+end

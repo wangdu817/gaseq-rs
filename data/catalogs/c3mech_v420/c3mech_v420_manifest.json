@@ -1,0 +1,30 @@
+{
+  "attribution_files_sha256": {
+    "CITATION.cff": "639da8bde71d67be98b1909cd6535e9b0eb5e8e8a641d38d72856260ecdf7480",
+    "LICENSE": "7e7170e3cebf88a9f60c7b8421418323c09304da1af4d5e90f4da1dc1c8a2661",
+    "USAGE_TERMS.md": "3b866e85c5f79f8bf64855115b5b1e9756bda5795a18ec43390dada48243b4ad"
+  },
+  "catalog_id": "builtin:c3mech_v4.2.0",
+  "clean_bytes": 1694009,
+  "clean_duplicate_exact_names": 45,
+  "clean_file": "c3mech_v420_clean.dat",
+  "clean_record_count": 5115,
+  "clean_sha256": "65ffbc0bcefee55ae8465fadecafba5b5141c735a6bc62263eb29f1433e35901",
+  "clean_unique_exact_names": 5070,
+  "contains_burcat_data": false,
+  "license": "CC-BY-4.0",
+  "parse_error_count": 0,
+  "quarantine_file": "c3mech_v420_quarantine.json",
+  "quarantine_sha256": "624bd5197d025a9cce22d58fe1beba45311aa69cf039714fa17953eb6521b90e",
+  "quarantined_count": 219,
+  "raw_duplicate_exact_names": 49,
+  "raw_record_count": 5334,
+  "raw_unique_exact_names": 5285,
+  "redistributable": true,
+  "reference_pressure_pa": 101325,
+  "schema": "gaseq-rs.catalog-package.v2",
+  "source_commit": "c44ea80f437a9d93a0081145f54883c6e7ffb000",
+  "source_file": "SUBMODULES/SOURCE-C3Mech.THERM",
+  "source_sha256": "aac26dc8cc3543d36705ac86971e0ea3e799b864922c93b50c635b7aa5672f31",
+  "version": "V4.2.0-rc.3"
+}

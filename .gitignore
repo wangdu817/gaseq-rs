@@ -45,3 +45,10 @@
 /evidence/w9/prep/raw_sources/burcat*
 /evidence/w9/prep/cea_ref_def/*.lib
 /crates/gaseq-thermo-db/target/
+/evidence/w9/w9_t2_shock_cj_gr/_win_stage/
+/evidence/w9/w9_t2_shock_cj_gr/_win_target/
+/evidence/w9/w9_t2_shock_cj_gr/_win_tmp/
+/evidence/w9/w9_t2_shock_cj_gr/_linux_*.tar.gz
+/evidence/w9/w9_t2_shock_cj_gr/same_data_cea/*.lib
+/evidence/w10/portable_stage/
+/release_dist/

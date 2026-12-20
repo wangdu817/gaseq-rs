@@ -1,0 +1,6 @@
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/include/cantera/base/config.h SHA-256 d118719b58a25bab04b1e802538fedc2dcad4b8126644d81a0cd522ea49a2872
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/lib/cantera_shared.lib SHA-256 8c7ba0afde8215bf8e941607de86b8faffd1e2b7d5797aaf0ba2c27c976f5111
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK Library/bin/cantera_shared.dll SHA-256 011f0ba896e0ad976ae25e8f70493e95f376c6bd1aa7662712f567b332005a96
+warning: gaseq-backend-cantera@0.1.0: Cantera SDK \\?\E:\gaseq-rust\envs\ct32-win target=x86_64-pc-windows-msvc, config=ct32-prod, compiler="E:\\Program Files\\VSC\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe"
+   Compiling gaseq-shell v0.1.0 (E:\gaseq-rust\gaseq-rs\crates\gaseq-shell)
+    Finished `release` profile [optimized] target(s) in 4.19s

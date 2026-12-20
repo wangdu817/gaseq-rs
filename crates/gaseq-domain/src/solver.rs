@@ -27,7 +27,7 @@ fn opposite(a: f64, b: f64) -> bool {
     a != 0.0 && b != 0.0 && a.is_sign_positive() != b.is_sign_positive()
 }
 
-/// Safeguarded Brent–Dekker interpolation. The residual gate also applies at the bracket limit.
+/// Safeguarded Brent鈥揇ekker interpolation. The residual gate also applies at the bracket limit.
 fn brent(
     mut a: f64,
     mut b: f64,
@@ -706,6 +706,39 @@ pub fn solve_problem_with_densities(
         frozen,
         equilibrium: frozen.is_none(),
     };
+    if frozen.is_none()
+        && matches!(target, Target::Hp(..))
+        && backend.native_graphite_hp()
+        && matches!(restricted.condensed_candidates.as_slice(), [phase] if matches!(
+            reachable.iter().filter(|species| species.phase == *phase).collect::<Vec<_>>().as_slice(),
+            [species] if species.id == "C(gr)" && species.atoms.len() == 1
+                && species.atoms.get(&crate::Element::C) == Some(&1)
+        ))
+        && native_target_eligible(&target, &initial.state)
+    {
+        let result = (|| {
+            backend.prepare(&restricted, &inventory)?;
+            let state = backend.solve_pair(&target, &seed, &spec.chemistry, &guard.next()?)?;
+            guard.check()?;
+            audit_state(state, &context)
+        })();
+        match result {
+            Ok(mut state) => {
+                state
+                    .attempts
+                    .push("native graphite HP independently audited".into());
+                return Ok(SolvedProblem {
+                    initial,
+                    final_state: state,
+                    normalization,
+                });
+            }
+            Err(error) if fallback_error(&error) => {
+                attempts.push(format!("native graphite HP discarded: {error}"));
+            }
+            Err(error) => return Err(error),
+        }
+    }
     // Opt-in is required because legacy state-pair capability lists do not attest native qualification.
     if frozen.is_none()
         && restricted.condensed_candidates.is_empty()

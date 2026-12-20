@@ -219,3 +219,8 @@ fn solve_in_session(
     }
     gaseq_domain::solver::solve_problem(catalog, spec, backend, control)
 }
+
+pub use graphite::solve_graphite;
+pub use waves::{solve_detonation, solve_shock};
+mod graphite;
+mod waves;
