@@ -1,0 +1,10 @@
+{
+  "tag": "desktop_zh_sweep_live_dark",
+  "sweep": {
+    "requested": 25,
+    "succeeded": 25,
+    "failed": 0,
+    "wall_ms": 295.77540000000005,
+    "backend_version": "3.2.0"
+  }
+}

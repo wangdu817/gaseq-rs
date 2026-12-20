@@ -1,0 +1,133 @@
+
+ *******************************************************************************
+
+         NASA-GLENN CHEMICAL EQUILIBRIUM PROGRAM CEA2, MAY 21, 2004
+                   BY  BONNIE MCBRIDE AND SANFORD GORDON
+      REFS: NASA RP-1311, PART I, 1994 AND NASA RP-1311, PART II, 1996
+
+ *******************************************************************************
+
+
+
+ prob case=F01_2H2_O2_1bar det
+   t,k=298.15 p,bar=1.0
+ react
+   name=H2 moles=2.0 t,k=298.15
+   name=O2 moles=1.0 t,k=298.15
+ output trace=1e-12 siunits
+ end
+
+ OPTIONS: TP=F  HP=F  SP=F  TV=F  UV=F  SV=F  DETN=T  SHOCK=F  REFL=F  INCD=F
+ RKT=F  FROZ=F  EQL=F  IONS=F  SIUNIT=T  DEBUGF=F  SHKDBG=F  DETDBG=F  TRNSPT=F
+
+ T,K =   298.1500
+
+ TRACE= 1.00E-12  S/R= 0.000000E+00  H/R= 0.000000E+00  U/R= 0.000000E+00
+
+ P,BAR =     1.000000
+
+    REACTANT           MOLES    (ENERGY/R),K   TEMP,K  DENSITY
+        EXPLODED FORMULA
+ N: H2               2.000000  -0.326752E-06   298.15  0.0000
+          H  2.00000
+ N: O2               1.000000  -0.154035E-05   298.15  0.0000
+          O  2.00000
+
+  SPECIES BEING CONSIDERED IN THIS SYSTEM
+ (CONDENSED PHASE MAY HAVE NAME LISTED SEVERAL TIMES)
+  LAST thermo.inp UPDATE:    9/09/04
+
+  g 6/97  *H               g 4/02  HO2              tpis78  *H2            
+  g 8/89  H2O              g 6/99  H2O2             g 5/97  *O             
+  g 4/02  *OH              tpis89  *O2              g 8/01  O3             
+  g11/99  H2O(cr)          g 8/01  H2O(L)           g 8/01  H2O(L)         
+
+ O/F =   0.000000
+
+                       EFFECTIVE FUEL     EFFECTIVE OXIDANT        MIXTURE
+ ENTHALPY                  h(2)/R              h(1)/R               h0/R
+ (KG-MOL)(K)/KG       -0.60888815E-07      0.00000000E+00     -0.60888815E-07
+
+ KG-FORM.WT./KG             bi(2)               bi(1)               b0i
+  *H                   0.11101687E+00      0.00000000E+00      0.11101687E+00
+  *O                   0.55508435E-01      0.00000000E+00      0.55508435E-01
+
+ POINT ITN      T            H           O 
+   1    9    3604.287     -10.322     -15.691
+
+ POINT ITN      T            H           O 
+   1    4    3632.117     -10.240     -15.613
+
+ POINT ITN      T            H           O 
+   1    3    3675.574     -10.235     -15.615
+
+ POINT ITN      T            H           O 
+   1    2    3674.277     -10.236     -15.615
+
+
+                     DETONATION PROPERTIES OF AN IDEAL REACTING GAS
+ CASE = F01_2H2_O2_1bar
+
+             REACTANT                       MOLES         ENERGY      TEMP
+                                                         KJ/KG-MOL      K
+ NAME        H2                           2.0000000         0.000    298.150
+ NAME        O2                           1.0000000         0.000    298.150
+
+ O/F=    0.00000  %FUEL=  0.000000  R,EQ.RATIO= 1.000000  PHI,EQ.RATIO= 0.000000
+
+ UNBURNED GAS
+
+ P1, BAR           1.0000
+ T1, K             298.15
+ H1, KJ/KG           0.00
+ M1, (1/n)         12.010
+ GAMMA1            1.4016
+ SON VEL1,M/SEC     537.9
+
+ BURNED GAS
+
+ P, BAR            18.768
+ T, K             3674.28
+ RHO, KG/CU M    8.9081-1
+ H, KJ/KG         2831.09
+ U, KJ/KG          724.19
+ G, KJ/KG        -61194.3
+ S, KJ/(KG)(K)    17.4253
+
+ M, (1/n)          14.500
+ (dLV/dLP)t      -1.08194
+ (dLV/dLT)p        2.3581
+ Cp, KJ/(KG)(K)   16.2648
+ GAMMAs            1.1288
+ SON VEL,M/SEC     1542.2
+
+ DETONATION PARAMETERS
+
+ P/P1              18.768
+ T/T1              12.324
+ M/M1              1.2073
+ RHO/RHO1          1.8387
+ DET MACH NUMBER   5.2718
+ DET VEL,M/SEC     2835.5
+
+ MOLE FRACTIONS
+
+ *H              8.0079-2
+ HO2             1.8402-4
+ *H2             1.6211-1
+ H2O             5.3189-1
+ H2O2            2.0040-5
+ *O              3.7436-2
+ *OH             1.4143-1
+ *O2             4.6851-2
+ O3              2.2343-7
+
+  * THERMODYNAMIC PROPERTIES FITTED TO 20000.K
+
+    PRODUCTS WHICH WERE CONSIDERED BUT WHOSE MOLE FRACTIONS
+    WERE LESS THAN 1.000000E-12 FOR ALL ASSIGNED CONDITIONS
+
+ H2O(cr)         H2O(L)         
+
+
+

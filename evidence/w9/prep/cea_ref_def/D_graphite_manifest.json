@@ -1,0 +1,171 @@
+{
+  "group": "D_graphite_multiphase",
+  "generator": "run_cea_def.py",
+  "cea_exe_sha256": "e6c230ed1834a1ff6ca7d617022201ebc5d80ecf253a7e257c50c05e663179fd",
+  "thermo_lib_sha256": "bd29483abff95844872c16c656334a9767ca871726577614135b3f183cf61111",
+  "graphite_source_note": "NASA Glenn thermo.lib native C(gr) record (standard solid graphite, 200-5000 K / 200-6000 K range; compare with Cantera 3.2.0 graphite_c.yaml in manifest notes).",
+  "cases": [
+    {
+      "case_id": "D01_CH4_O2_phi3p8_1bar_TP1200",
+      "description": "Near-boundary CH4/O2 (O/C=1.053 > 1, pure gas)",
+      "problem": "tp",
+      "fuel": "CH4",
+      "moles": {
+        "fuel": 1.9,
+        "O2": 1.0,
+        "N2": 0.0
+      },
+      "T_K": 1200.0,
+      "P_bar": 1.0,
+      "rho_kg_m3": 0.11041,
+      "M_g_mol": 11.017,
+      "C_gr_mole_fraction": 0.0,
+      "C_gr_mass_fraction_approx": 0.0,
+      "top_gas_mole_fractions": {
+        "*H2": 0.65024,
+        "*CO": 0.32709,
+        "H2O": 0.014751,
+        "*CO2": 0.0053999,
+        "CH4": 0.0025189,
+        "*H": 1.5926e-07
+      },
+      "out_file": "D01_CH4_O2_phi3p8_1bar_TP1200.out",
+      "out_sha256": "1396f0b863c4cc52587e277186e0daebe69b8d5eca7c4efb02a454b1b0354398"
+    },
+    {
+      "case_id": "D02_CH4_O2_phi4p5_1bar_TP1200",
+      "description": "Rich CH4/O2 (O/C=0.889 < 1, C(gr) precipitation TP)",
+      "problem": "tp",
+      "fuel": "CH4",
+      "moles": {
+        "fuel": 2.25,
+        "O2": 1.0,
+        "N2": 0.0
+      },
+      "T_K": 1200.0,
+      "P_bar": 1.0,
+      "rho_kg_m3": 0.10652,
+      "M_g_mol": 10.628,
+      "C_gr_mole_fraction": 0.03729,
+      "C_gr_mass_fraction_approx": 0.042142,
+      "top_gas_mole_fractions": {
+        "*H2": 0.65674,
+        "*CO": 0.29199,
+        "CH4": 0.0071242,
+        "H2O": 0.0051759,
+        "*CO2": 0.0016746,
+        "C2H4": 5.6674e-07
+      },
+      "out_file": "D02_CH4_O2_phi4p5_1bar_TP1200.out",
+      "out_sha256": "2d025e755986c1f8d43581c166b98d20213405175d92733251cb205783a8382f"
+    },
+    {
+      "case_id": "D03_CH4_O2_phi4p5_1bar_HP",
+      "description": "Rich CH4/O2 (O/C=0.889 < 1, adiabatic HP with C(gr))",
+      "problem": "hp",
+      "fuel": "CH4",
+      "moles": {
+        "fuel": 2.25,
+        "O2": 1.0,
+        "N2": 0.0
+      },
+      "T_K": 1008.08,
+      "P_bar": 1.0,
+      "rho_kg_m3": 0.1396,
+      "M_g_mol": 11.7,
+      "C_gr_mole_fraction": 0.079357,
+      "C_gr_mass_fraction_approx": 0.081466,
+      "top_gas_mole_fractions": {
+        "*H2": 0.59519,
+        "*CO": 0.21786,
+        "H2O": 0.048887,
+        "CH4": 0.033892,
+        "*CO2": 0.024816,
+        "C2H6": 3.652e-07
+      },
+      "out_file": "D03_CH4_O2_phi4p5_1bar_HP.out",
+      "out_sha256": "aaae96fd297c47df2419223e8e2fd97b080126341d9496256cf7859e3578e62d"
+    },
+    {
+      "case_id": "D04_C2H2_O2_phi2p4_1bar_TP1800",
+      "description": "Near-boundary C2H2/O2 (O/C=1.042 > 1, pure gas)",
+      "problem": "tp",
+      "fuel": "C2H2,acetylene",
+      "moles": {
+        "fuel": 0.96,
+        "O2": 1.0,
+        "N2": 0.0
+      },
+      "T_K": 1800.0,
+      "P_bar": 1.0,
+      "rho_kg_m3": 0.13222,
+      "M_g_mol": 19.788,
+      "C_gr_mole_fraction": 0.0,
+      "C_gr_mass_fraction_approx": 0.0,
+      "top_gas_mole_fractions": {
+        "*CO": 0.65679,
+        "*H2": 0.31523,
+        "H2O": 0.017969,
+        "*CO2": 0.009805,
+        "*H": 0.00020133,
+        "*OH": 8.6813e-07
+      },
+      "out_file": "D04_C2H2_O2_phi2p4_1bar_TP1800.out",
+      "out_sha256": "0050cfd9faec28555ae035605874a347ef80827c109aa556d73330230e11bef2"
+    },
+    {
+      "case_id": "D05_C2H2_O2_phi3p2_1bar_TP1800",
+      "description": "Rich C2H2/O2 (O/C=0.781 < 1, C(gr) precipitation TP)",
+      "problem": "tp",
+      "fuel": "C2H2,acetylene",
+      "moles": {
+        "fuel": 1.28,
+        "O2": 1.0,
+        "N2": 0.0
+      },
+      "T_K": 1800.0,
+      "P_bar": 1.0,
+      "rho_kg_m3": 0.13309,
+      "M_g_mol": 19.919,
+      "C_gr_mole_fraction": 0.14573,
+      "C_gr_mass_fraction_approx": 0.087874,
+      "top_gas_mole_fractions": {
+        "*CO": 0.52085,
+        "*H2": 0.33299,
+        "*H": 0.00019125,
+        "CH4": 0.00010173,
+        "C2H2,acetylene": 5.8606e-05,
+        "H2O": 5.7988e-05
+      },
+      "out_file": "D05_C2H2_O2_phi3p2_1bar_TP1800.out",
+      "out_sha256": "054602c732bb502fd76f6244107345160d0b949385d093065359102505718cfb"
+    },
+    {
+      "case_id": "D06_C3H8_air_phi5p5_1bar_TP1200",
+      "description": "Rich C3H8/air (O/C=0.606 < 1, C(gr) precipitation TP)",
+      "problem": "tp",
+      "fuel": "C3H8",
+      "moles": {
+        "fuel": 1.1,
+        "O2": 1.0,
+        "N2": 3.76
+      },
+      "T_K": 1200.0,
+      "P_bar": 1.0,
+      "rho_kg_m3": 0.18439,
+      "M_g_mol": 18.397,
+      "C_gr_mole_fraction": 0.11397,
+      "C_gr_mass_fraction_approx": 0.074409,
+      "top_gas_mole_fractions": {
+        "*H2": 0.37882,
+        "*N2": 0.32978,
+        "*CO": 0.17225,
+        "CH4": 0.0025755,
+        "H2O": 0.0019136,
+        "*CO2": 0.00063319
+      },
+      "out_file": "D06_C3H8_air_phi5p5_1bar_TP1200.out",
+      "out_sha256": "3dae179478f72b33deb379e33d64dff029e842feea59276c317b98542402c38a"
+    }
+  ]
+}

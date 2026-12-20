@@ -1,0 +1,157 @@
+
+ *******************************************************************************
+
+         NASA-GLENN CHEMICAL EQUILIBRIUM PROGRAM CEA2, MAY 21, 2004
+                   BY  BONNIE MCBRIDE AND SANFORD GORDON
+      REFS: NASA RP-1311, PART I, 1994 AND NASA RP-1311, PART II, 1996
+
+ *******************************************************************************
+
+
+
+ prob case=E05_H2_O2_Ar_M3p5_fr shock froz incd refl
+   t,k=298.15 p,bar=0.1 mach1=3.5
+ react
+   name=H2 moles=2.0 t,k=298.15
+   name=O2 moles=1.0 t,k=298.15
+   name=Ar moles=7.0 t,k=298.15
+ output trace=1e-12 siunits
+ end
+
+ OPTIONS: TP=F  HP=F  SP=F  TV=F  UV=F  SV=F  DETN=F  SHOCK=T  REFL=T  INCD=T
+ RKT=F  FROZ=T  EQL=F  IONS=F  SIUNIT=T  DEBUGF=F  SHKDBG=F  DETDBG=F  TRNSPT=F
+
+ T,K =   298.1500
+
+ TRACE= 1.00E-12  S/R= 0.000000E+00  H/R= 0.000000E+00  U/R= 0.000000E+00
+
+ P,BAR =     0.100000
+
+    REACTANT           MOLES    (ENERGY/R),K   TEMP,K  DENSITY
+        EXPLODED FORMULA
+ N: H2               2.000000  -0.326752E-06   298.15  0.0000
+          H  2.00000
+ N: O2               1.000000  -0.154035E-05   298.15  0.0000
+          O  2.00000
+ N: Ar               7.000000   0.000000E+00   298.15  0.0000
+          AR 1.00000
+
+  SPECIES BEING CONSIDERED IN THIS SYSTEM
+ (CONDENSED PHASE MAY HAVE NAME LISTED SEVERAL TIMES)
+  LAST thermo.inp UPDATE:    9/09/04
+
+  g 3/98  *Ar              g 6/97  *H               g 4/02  HO2            
+  tpis78  *H2              g 8/89  H2O              g 6/99  H2O2           
+  g 5/97  *O               g 4/02  *OH              tpis89  *O2            
+  g 8/01  O3               g11/99  H2O(cr)          g 8/01  H2O(L)         
+  g 8/01  H2O(L)         
+
+   *** INPUT FOR SHOCK PROBLEMS ***
+
+ INCDEQ = F   REFLEQ = F   INCDFZ = T    REFLFZ = T
+
+ U1 =    0.000000E+00
+
+ MACH1 = 3.500000E+00
+
+ O/F =   0.000000
+
+                       EFFECTIVE FUEL     EFFECTIVE OXIDANT        MIXTURE
+ ENTHALPY                  h(2)/R              h(1)/R               h0/R
+ (KG-MOL)(K)/KG       -0.69499224E-08      0.00000000E+00     -0.69499224E-08
+
+ KG-FORM.WT./KG             bi(2)               bi(1)               b0i
+  *H                   0.12671599E-01      0.00000000E+00      0.12671599E-01
+  *O                   0.63357994E-02      0.00000000E+00      0.63357994E-02
+  *Ar                  0.22175298E-01      0.00000000E+00      0.22175298E-01
+
+
+
+
+                         SHOCK WAVE PARAMETERS ASSUMING
+
+                  FROZEN COMPOSITION FOR INCIDENT SHOCKED CONDITI1ONS
+
+
+ CASE = E05_H2_O2_Ar_M3
+
+             REACTANT                       MOLES         ENERGY      TEMP
+                                                         KJ/KG-MOL      K
+ NAME        H2                           2.0000000         0.000    298.150
+ NAME        O2                           1.0000000         0.000    298.150
+ NAME        Ar                           7.0000000         0.000    298.150
+
+ O/F=    0.00000  %FUEL=  0.000000  R,EQ.RATIO= 1.000000  PHI,EQ.RATIO= 0.000000
+
+ INITIAL GAS (1)
+ MACH NUMBER1      3.5000
+ U1, M/SEC        1223.67
+ P, BAR           0.10000
+ T, K              298.15
+ RHO, KG/CU M    1.2734-1
+ H, KJ/KG         0.00000
+ U, KJ/KG         -78.531
+ G, KJ/KG        -1708.20
+ S, KJ/(KG)(K)     5.7293
+
+ M, (1/n)          31.567
+ Cp, KJ/(KG)(K)    0.7367
+ GAMMAs            1.5565
+ SON VEL,M/SEC      349.6
+
+ SHOCKED GAS (2)--INCIDENT--FROZEN
+ U2, M/SEC         336.70
+ P, BAR            1.4821
+ T, K             1215.86
+ RHO, KG/CU M    4.6278-1
+ H, KJ/KG          691.99
+ U, KJ/KG          371.74
+ G, KJ/KG        -6692.85
+ S, KJ/(KG)(K)     6.0738
+
+ M, (1/n)          31.567
+ Cp, KJ/(KG)(K)    0.7709
+ GAMMAs            1.5190
+ SON VEL,M/SEC      697.5
+
+ P2/P1             14.821
+ T2/T1              4.078
+ M2/M1             1.0000
+ RHO2/RHO1         3.6343
+ V2, M/SEC         886.96
+
+ MOLE FRACTIONS
+
+  *H2             0.20000
+  *O2             0.10000
+  *Ar             0.70000
+
+ SHOCKED GAS (5)--REFLECTED--FROZEN
+ U5, M/SEC         341.34
+ P, BAR            7.4004
+ T, K             2336.45
+ RHO, KG/CU M    1.2025 0
+ H, KJ/KG         1577.51
+ U, KJ/KG          962.10
+ G, KJ/KG        -12826.9
+ S, KJ/(KG)(K)     6.1651
+
+ M, (1/n)          31.567
+ Cp, KJ/(KG)(K)    0.8072
+ GAMMAs            1.4844
+ SON VEL,M/SEC      955.8
+
+ P5/P2              4.993
+ T5/T2              1.922
+ M5/M2             1.0000
+ RHO5/RHO2         2.5985
+ U5+V2,M/SEC       545.62
+
+ MOLE FRACTIONS
+
+  *H2             0.20000
+  *O2             0.10000
+  *Ar             0.70000
+
+
+

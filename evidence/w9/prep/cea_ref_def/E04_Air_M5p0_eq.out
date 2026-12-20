@@ -1,0 +1,183 @@
+
+ *******************************************************************************
+
+         NASA-GLENN CHEMICAL EQUILIBRIUM PROGRAM CEA2, MAY 21, 2004
+                   BY  BONNIE MCBRIDE AND SANFORD GORDON
+      REFS: NASA RP-1311, PART I, 1994 AND NASA RP-1311, PART II, 1996
+
+ *******************************************************************************
+
+
+
+ prob case=E04_Air_M5p0_eq shock eql incd refl
+   t,k=298.15 p,bar=0.1 mach1=5.0
+ react
+   name=O2 moles=1.0 t,k=298.15
+   name=N2 moles=3.76 t,k=298.15
+ output trace=1e-12 siunits
+ end
+
+ OPTIONS: TP=F  HP=F  SP=F  TV=F  UV=F  SV=F  DETN=F  SHOCK=T  REFL=T  INCD=T
+ RKT=F  FROZ=F  EQL=T  IONS=F  SIUNIT=T  DEBUGF=F  SHKDBG=F  DETDBG=F  TRNSPT=F
+
+ T,K =   298.1500
+
+ TRACE= 1.00E-12  S/R= 0.000000E+00  H/R= 0.000000E+00  U/R= 0.000000E+00
+
+ P,BAR =     0.100000
+
+    REACTANT           MOLES    (ENERGY/R),K   TEMP,K  DENSITY
+        EXPLODED FORMULA
+ N: O2               1.000000  -0.154035E-05   298.15  0.0000
+          O  2.00000
+ N: N2               3.760000   0.735406E-06   298.15  0.0000
+          N  2.00000
+
+  SPECIES BEING CONSIDERED IN THIS SYSTEM
+ (CONDENSED PHASE MAY HAVE NAME LISTED SEVERAL TIMES)
+  LAST thermo.inp UPDATE:    9/09/04
+
+  g 5/97  *N               tpis89  *NO              g 4/99  NO2            
+  j12/64  NO3              tpis78  *N2              g 4/99  N2O            
+  g 4/99  N2O3             tpis89  N2O4             g 4/99  N2O5           
+  tpis89  N3               g 5/97  *O               tpis89  *O2            
+  g 8/01  O3             
+
+   *** INPUT FOR SHOCK PROBLEMS ***
+
+ INCDEQ = T   REFLEQ = T   INCDFZ = F    REFLFZ = F
+
+ U1 =    0.000000E+00
+
+ MACH1 = 5.000000E+00
+
+ O/F =   0.000000
+
+                       EFFECTIVE FUEL     EFFECTIVE OXIDANT        MIXTURE
+ ENTHALPY                  h(2)/R              h(1)/R               h0/R
+ (KG-MOL)(K)/KG        0.89185217E-08      0.00000000E+00      0.89185217E-08
+
+ KG-FORM.WT./KG             bi(2)               bi(1)               b0i
+  *O                   0.14563547E-01      0.00000000E+00      0.14563547E-01
+  *N                   0.54758936E-01      0.00000000E+00      0.54758936E-01
+
+
+
+
+                         SHOCK WAVE PARAMETERS ASSUMING
+
+                 EQUILIBRIUM COMPOSITION FOR INCIDENT SHOCKED CONDITIONS
+
+
+ CASE = E04_Air_M5p0_eq
+
+             REACTANT                       MOLES         ENERGY      TEMP
+                                                         KJ/KG-MOL      K
+ NAME        O2                           1.0000000         0.000    298.150
+ NAME        N2                           3.7600000         0.000    298.150
+
+ O/F=    0.00000  %FUEL=  0.000000  R,EQ.RATIO= 0.000000  PHI,EQ.RATIO= 0.000000
+
+ INITIAL GAS (1)
+ MACH NUMBER1      5.0000
+ U1, M/SEC        1733.26
+ P, BAR           0.10000
+ T, K              298.15
+ RHO, KG/CU M    1.1638-1
+ H, KJ/KG         0.00000
+ U, KJ/KG         -85.924
+ G, KJ/KG        -2251.56
+ S, KJ/(KG)(K)     7.5518
+
+ M, (1/n)          28.851
+ Cp, KJ/(KG)(K)    1.0113
+ GAMMAs            1.3985
+ SON VEL,M/SEC      346.7
+
+ SHOCKED GAS (2)--INCIDENT--EQUILIBRIUM
+ U2, M/SEC         309.60
+ P, BAR            2.9718
+ T, K             1582.67
+ RHO, KG/CU M    6.5156-1
+ H, KJ/KG         1454.16
+ U, KJ/KG          998.06
+ G, KJ/KG        -11849.7
+ S, KJ/(KG)(K)     8.4060
+
+ M, (1/n)          28.851
+ (dLV/dLP)t      -1.00000
+ (dLV/dLT)p        1.0000
+ Cp, KJ/(KG)(K)    1.2535
+ GAMMAs            1.2986
+ SON VEL,M/SEC      769.6
+
+ P2/P1             29.718
+ T2/T1              5.308
+ M2/M1             1.0000
+ RHO2/RHO1         5.5984
+ V2, M/SEC        1423.66
+
+ MOLE FRACTIONS
+
+ *NO             1.7926-3
+ NO2             1.3095-5
+ NO3             1.616-11
+ *N2             7.8902-1
+ N2O             1.8583-7
+ *O              3.1202-6
+ *O2             2.0917-1
+ O3              9.587-10
+
+  * THERMODYNAMIC PROPERTIES FITTED TO 20000.K
+
+    PRODUCTS WHICH WERE CONSIDERED BUT WHOSE MOLE FRACTIONS
+    WERE LESS THAN 1.000000E-12 FOR ALL ASSIGNED CONDITIONS
+
+ *N              N2O3            N2O4            N2O5            N3             
+
+ SHOCKED GAS (5)--REFLECTED--EQUILIBRIUM
+ U5, M/SEC         363.57
+ P, BAR            20.707
+ T, K             2808.78
+ RHO, KG/CU M    2.5513 0
+ H, KJ/KG         3162.69
+ U, KJ/KG         2351.09
+ G, KJ/KG        -21096.1
+ S, KJ/(KG)(K)     8.6368
+
+ M, (1/n)          28.775
+ (dLV/dLP)t      -1.00136
+ (dLV/dLT)p        1.0288
+ Cp, KJ/(KG)(K)    1.6234
+ GAMMAs            1.2301
+ SON VEL,M/SEC      999.2
+
+ P5/P2              6.968
+ T5/T2              1.775
+ M5/M2             0.9974
+ RHO5/RHO2         3.9158
+ U5+V2,M/SEC      1060.09
+
+ MOLE FRACTIONS
+
+ *N              7.1940-7
+ *NO             3.4961-2
+ NO2             1.0185-4
+ NO3             1.4130-9
+ *N2             7.7030-1
+ N2O             8.8479-6
+ N2O3            9.639-11
+ N3              1.311-11
+ *O              5.3703-3
+ *O2             1.8926-1
+ O3              3.1940-7
+
+  * THERMODYNAMIC PROPERTIES FITTED TO 20000.K
+
+    PRODUCTS WHICH WERE CONSIDERED BUT WHOSE MOLE FRACTIONS
+    WERE LESS THAN 1.000000E-12 FOR ALL ASSIGNED CONDITIONS
+
+ N2O4            N2O5           
+
+
+

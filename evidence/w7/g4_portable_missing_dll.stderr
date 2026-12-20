@@ -1,0 +1,5 @@
+Exception: E:\gaseq-rust\gaseq-rs\scripts\verify_g4_portable.ps1:280
+Line |
+ 280 |  … ceipt.status -ne 'PASS') { throw "G4 portable failed. See $OutJson" }
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | G4 portable failed. See E:\gaseq-rust\gaseq-rs\evidence\w7\g4_portable_missing_dll.json

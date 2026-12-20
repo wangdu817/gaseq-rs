@@ -1,0 +1,16 @@
+{
+  "schema": "gaseq.g4.portable.v1",
+  "status": "FAIL",
+  "run_id": "0f9e6eb4aaba430db1cf0bf36b56e383",
+  "installation": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w7\\_tmp_stage\\测试 目录\\Gaseq RS 便携版",
+  "input": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w7\\_negative_missing_dll",
+  "artifacts": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w7\\portable_run_0f9e6eb4aaba430db1cf0bf36b56e383",
+  "webview2": null,
+  "tests": {},
+  "write_delta": null,
+  "errors": [
+    "Portable payload missing cantera_shared.dll 位于 <ScriptBlock>，E:\\gaseq-rust\\gaseq-rs\\scripts\\verify_g4_portable.ps1: 行 119"
+  ],
+  "network_disconnected_operator_attestation": false,
+  "webview_network_mode": "Loopback dead proxy and Chromium background networking disabled"
+}

@@ -1,0 +1,98 @@
+{
+  "budget": {
+    "max_evaluations": "100000",
+    "max_milliseconds": "120000"
+  },
+  "catalog_hash": "22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214",
+  "catalog_id": "nasa22_gas_he.yaml",
+  "chemistry": {
+    "kind": "Equilibrium"
+  },
+  "display_units": {
+    "pressure": "bar",
+    "temperature": "K"
+  },
+  "feed": {
+    "initial_velocity": null,
+    "phases": [
+      {
+        "amounts": {
+          "CH4": 0.001,
+          "N2": 0.00752,
+          "O2": 0.002
+        },
+        "phase_id": "gas"
+      }
+    ],
+    "pressure": 100000.0,
+    "streams": [],
+    "temperature": 298.15
+  },
+  "id": "desktop-main",
+  "mode_ui": "HP",
+  "origin_of_targets": {
+    "kind": "Feed"
+  },
+  "page": "main",
+  "products": {
+    "condensed_candidates": [],
+    "eos": "IdealGas",
+    "gas_phase": "gas",
+    "selection": {
+      "kind": "All"
+    },
+    "transport_policy": "Disabled"
+  },
+  "result_snapshot": {
+    "catalog_hash": "22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214",
+    "input_hash": "fbbc7e97e945af89872a143251605ce0a6de41bbaddfd983164fd34ade612ba8",
+    "phases": [
+      {
+        "amounts": {
+          "C": 2.3325952845857044e-19,
+          "C2H2,acetylene": 9.477654224608873e-24,
+          "C2H4": 7.359468105188777e-29,
+          "CH3": 6.45468544952845e-19,
+          "CH4": 3.122368275908017e-19,
+          "CO": 0.00009540350016601148,
+          "CO2": 0.0009045964998339849,
+          "H": 4.145631867956413e-6,
+          "H2": 0.00003823516094397681,
+          "H2O": 0.0019444244233929873,
+          "H2O2": 4.911831650755379e-10,
+          "HO2": 5.269200687078595e-9,
+          "N": 1.4997971313574576e-10,
+          "N2": 0.007510033710344549,
+          "NH3": 2.7392532368016092e-11,
+          "NO": 0.000019928761035797657,
+          "NO2": 3.6409028520387374e-9,
+          "O": 2.294758522422541e-6,
+          "O2": 0.00004910394446394741,
+          "OH": 0.000030528865713507
+        },
+        "phase_id": "gas"
+      }
+    ],
+    "pressure": 100000.0,
+    "revision": "2",
+    "temperature": 2224.784311520392
+  },
+  "revision": "2",
+  "schema_version": "1.0",
+  "solver_policy": {
+    "max_iterations": "100",
+    "max_steps": "50000",
+    "relative_tolerance": 1e-9
+  },
+  "target": {
+    "enthalpy": -256616.70478956698,
+    "kind": "HP",
+    "pressure": 100000.0
+  },
+  "target_cr": 10.0,
+  "target_v_ratio": 1.0,
+  "tolerances": {
+    "inventory": 1e-8,
+    "targets": 1e-7
+  }
+}

@@ -5,6 +5,8 @@ const all = (s, ctx = document) => [...ctx.querySelectorAll(s)];
 const boot = globalThis.__GASEQ_BOOT__ || {};
 const tauriApi = globalThis.__TAURI__?.core;
 const tauriEvent = globalThis.__TAURI__?.event;
+const i18n = window.GASEQ_I18N;
+const t = (k, p) => i18n.t(k, p);
 const invoke = (cmd, args = {}) => {
   if (!tauriApi) return Promise.reject(new Error("Tauri IPC unavailable"));
   return tauriApi.invoke(cmd, args);
@@ -73,7 +75,7 @@ function hydrateIcons() {
 // App State
 const units = { bar: 1e5, atm: 101325, Pa: 1, MPa: 1e6 };
 const R_GAS = 8.31446261815324;
-const ROW_H = 26;
+const getRowH = () => (window.innerHeight <= 640 ? 22 : 26);
 
 let catalog = null;
 let b05Ref = null;
@@ -93,6 +95,8 @@ let lastError = null;
 let lastResult = null;
 let selectedFeed = "CH4";
 let selectedSpecies = "CH4";
+let figureManualCollapsed = false;
+let figureManualExpanded = false;
 let rev = 1;
 let reqSeq = 0;
 let latestAppliedReq = 0;
@@ -211,11 +215,12 @@ function docLabel() {
   return names.slice(0, 3).map(n => escapeHtml(n.split(",")[0])).join(" + ") + (names.length > 3 ? ` +${names.length - 3}` : "");
 }
 
-function markStale(reason = "") {
+function markStale(reasonKey = "", reasonParams = null) {
   rev += 1;
   stale = true;
   if (lastResult) lastResult.can_transfer_r_from_p = false;
-  renderStatus(reason);
+  const reasonText = reasonKey ? t(reasonKey, reasonParams) : "";
+  renderStatus(reasonText);
   renderTransferButtons();
   if (drawerOpen) renderDrawer();
 }
@@ -224,40 +229,44 @@ function renderTransferButtons() {
   const canRfromP = Boolean(lastResult && lastResult.ok && !stale && lastResult.can_transfer_r_from_p);
   const toR = $("toR");
   toR.setAttribute("aria-disabled", String(!canRfromP));
-  toR.title = canRfromP
-    ? "Transfer exact checked product composition & T/P into reactants (gaseq_app::transfer)"
-    : "Solve a valid equilibrium/frozen state first (no stale snapshot)";
+  toR.title = canRfromP ? t("rail.toRReady") : t("rail.toRDisabled");
 }
 
 function renderStatus(extraReason = "") {
   const st = $("status");
   const src = $("source");
   const r = lastResult;
+  const isCompact = window.innerWidth <= 1020;
   st.classList.remove("ok", "warn", "bad");
   if (busy) {
     st.classList.add("warn");
-    st.innerHTML = `<span class="dot"></span>Running · Cantera ${escapeHtml(backendVersion)}`;
+    st.innerHTML = `<span class="dot"></span>${escapeHtml(t("status.running", { ver: backendVersion }))}`;
     return;
   }
   if (lastError) {
+    const eLabel = i18n.localizeStatus(lastError.label, backendVersion);
     st.classList.add("bad");
-    st.innerHTML = `<span class="dot"></span>${escapeHtml(lastError.label || "Error")}`;
-    src.textContent = `${lastError.kind || "Error"} · ${model.mode}`;
+    st.innerHTML = `<span class="dot"></span>${escapeHtml(eLabel)}`;
+    src.textContent = `${lastError.kind || t("status.error")} · ${model.mode}`;
     return;
   }
   if (r && r.ok) {
     if (stale) {
       st.classList.add("warn");
-      st.innerHTML = `<span class="dot"></span>Stale${extraReason ? " · " + escapeHtml(extraReason) : ""}`;
-      src.textContent = `Stale · ${r.source_label}`;
+      const lbl = extraReason ? t("status.staleReason", { reason: extraReason }) : t("status.stale");
+      st.innerHTML = `<span class="dot"></span>${escapeHtml(lbl)}`;
+      src.textContent = `${t("status.stale")} · ${i18n.localizeSource(r.source_label)}`;
     } else {
       st.classList.add("ok");
-      st.innerHTML = `<span class="dot"></span>${escapeHtml(r.status_label)}`;
-      src.textContent = r.source_label;
+      const statusTxt = isCompact && String(r.status_label || "").startsWith("Solved")
+        ? t("status.solvedShort", { ver: backendVersion })
+        : i18n.localizeStatus(r.status_label, backendVersion);
+      st.innerHTML = `<span class="dot"></span>${escapeHtml(statusTxt)}`;
+      src.textContent = i18n.localizeSource(r.source_label);
     }
   } else {
     st.classList.add("warn");
-    st.innerHTML = `<span class="dot"></span>Idle · Ready`;
+    st.innerHTML = `<span class="dot"></span>${escapeHtml(t("status.idle"))}`;
     src.textContent = `Cantera ${backendVersion} · ${model.mode}`;
   }
 }
@@ -281,9 +290,9 @@ function renderTargetChips() {
     const cr = model.target_cr;
     const v2 = lastResult?.final_state?.v_m3_kg;
     const v2Text = Number.isFinite(v2) ? v2.toFixed(6) : "—";
-    html = `<label class="chip">CR (V₁/V₂) <input class="val" id="cr" inputmode="decimal" value="${cr.toFixed(2)}"></label>`
+    html = `<label class="chip" title="${escapeHtml(t("strip.crTitle"))}">${escapeHtml(t("strip.cr"))} <input class="val" id="cr" inputmode="decimal" value="${cr.toFixed(2)}"></label>`
       + `<span class="chip ro">V₂/V₁ <b class="mono ro-val">${(1 / cr).toFixed(4)}</b></span>`
-      + `<span class="chip ro">v₂ <b class="mono ro-val">${v2Text}</b><span>m³/kg</span></span>`;
+      + `<span class="chip ro ro-secondary">v₂ <b class="mono ro-val">${v2Text}</b><span>m³/kg</span></span>`;
   }
   host.innerHTML = html;
 
@@ -292,10 +301,10 @@ function renderTargetChips() {
     if (!inp) return;
     inp.addEventListener("change", () => {
       const v = Number(inp.value);
-      if (!Number.isFinite(v)) { toast("Invalid numeric value"); return; }
+      if (!Number.isFinite(v)) { toast(t("toast.invalidNum")); return; }
       remember();
       applyFn(v);
-      markStale("Target changed");
+      markStale("reason.target");
     });
     inp.addEventListener("keydown", e => {
       if (e.key === "Enter" && !composing && !e.isComposing && e.keyCode !== 229) {
@@ -315,14 +324,15 @@ function renderPhi() {
   const p = lastResult?.phi;
   if (p && Number.isFinite(p.value)) {
     phiBtn.textContent = `Φ ${p.value.toFixed(3)}`;
-    phiBtn.title = `Equivalence ratio (${p.status})`;
+    phiBtn.title = t("strip.phiTitle", { status: p.status });
   } else {
     phiBtn.textContent = `Φ —`;
-    phiBtn.title = p?.suggestions?.[0] || "Equivalence ratio undefined or requires stream confirmation";
+    phiBtn.title = p?.suggestions?.[0] || t("strip.phiUndefined");
   }
   $("ratio").textContent = phiBtn.textContent;
 }
 
+// Three-state figure card: full (availH >= 132) / compact (72 <= availH < 132) / collapsed (rowCount >= 6 || availH < 72 || manual)
 function renderSelectedCard() {
   const container = $("react");
   let fig = $("figure");
@@ -336,16 +346,28 @@ function renderSelectedCard() {
   fig.hidden = false;
 
   const rowCount = model.feed.length;
-  const availH = container.clientHeight - rowCount * ROW_H;
-  const shouldCollapse = rowCount >= 6 || availH < 145;
+  const rowH = getRowH();
+  const availH = Math.max(0, container.clientHeight - rowCount * rowH);
+  fig.dataset.availH = String(Math.round(availH));
+
+  const autoCollapse = rowCount >= 6 || availH < 72;
+  const isCollapsed = figureManualCollapsed || (autoCollapse && !figureManualExpanded);
   const feedItem = model.feed.find(f => f.raw_name === sp.raw_name);
   const tot = totalMol();
   const frac = feedItem && tot > 0 ? (feedItem.mol / tot) * 100 : 0;
+  const roleTxt = i18n.roleLabel(sp.role_default);
 
-  if (shouldCollapse) {
+  if (isCollapsed) {
     fig.className = "collapsed";
-    fig.innerHTML = `<span class="meta">Selected Reactant</span>${chem(sp.raw_name)}<span class="tag r">${escapeHtml(sp.role_default)}</span><span class="meta">Auto-collapsed (${rowCount} rows)</span><button id="goSp">Species data →</button>`;
+    fig.dataset.mode = "collapsed";
+    const note = rowCount >= 6 ? ` · ${t("fig.autoCollapsed", { n: rowCount })}` : "";
+    fig.innerHTML = `<div class="fig-col-main"><span class="meta">${escapeHtml(t("fig.heading"))}</span>${chem(sp.raw_name)}<span class="tag r">${escapeHtml(roleTxt)}</span><span class="meta">${escapeHtml(note)}</span></div><div class="fig-col-actions"><button class="fig-link-btn" id="goSp">${escapeHtml(t("fig.speciesData"))}</button><button class="fig-toggle-btn" id="figExpand">${escapeHtml(t("fig.expand"))}</button></div>`;
     $("goSp").onclick = () => openSpecies(sp.raw_name);
+    $("figExpand").onclick = () => {
+      figureManualCollapsed = false;
+      figureManualExpanded = true;
+      renderSelectedCard();
+    };
     return;
   }
 
@@ -353,29 +375,49 @@ function renderSelectedCard() {
   const svg = structs && structs.has(sp.raw_name) ? structs.svgFor(sp.raw_name) : null;
   if (!svg) {
     fig.className = "no-struct";
-    fig.innerHTML = `<div id="info"><span class="cap">Selected Reactant</span><div class="flex"><h2>${escapeHtml(sp.raw_name.split(",")[0])}</h2><span class="tag r">${escapeHtml(sp.role_default)}</span></div><span class="no-struct-note">No reviewed structure · 无已审结构 (illustration hidden)</span><p><span>Molar mass</span><span class="mono">${sp.molecular_weight.toFixed(3)} g/mol</span></p><p><span>Feed share</span><span class="mono">${frac.toFixed(3)} %</span></p><button id="goSp">Species data →</button></div>`;
+    fig.dataset.mode = "no-struct";
+    fig.innerHTML = `<div id="info"><span class="cap">${escapeHtml(t("fig.heading"))}</span><div class="flex"><h2>${escapeHtml(sp.raw_name.split(",")[0])}</h2><span class="tag r">${escapeHtml(roleTxt)}</span></div><span class="no-struct-note">${escapeHtml(t("fig.noStruct"))}</span><p><span>${escapeHtml(t("fig.molarMass"))}</span><span class="mono">${sp.molecular_weight.toFixed(3)} g/mol</span></p><p><span>${escapeHtml(t("fig.feedShare"))}</span><span class="mono">${frac.toFixed(3)} %</span></p><div class="fig-actions"><button class="fig-link-btn" id="goSp">${escapeHtml(t("fig.speciesData"))}</button><button class="fig-toggle-btn" id="figCollapse">${escapeHtml(t("fig.collapse"))}</button></div></div>`;
     $("goSp").onclick = () => openSpecies(sp.raw_name);
+    $("figCollapse").onclick = () => {
+      figureManualCollapsed = true;
+      figureManualExpanded = false;
+      renderSelectedCard();
+    };
     return;
   }
 
-  const meta = structs.META[sp.raw_name];
-  fig.className = "";
-  fig.innerHTML = `${svg}<div id="info"><span class="cap">Selected Reactant</span><div class="flex"><h2>${escapeHtml(meta.name)}</h2>${chem(sp.raw_name)}</div><div class="flex"><span class="tag r">${escapeHtml(sp.role_default)}</span><span class="meta">${escapeHtml(meta.kind)}</span></div><p><span>Molar mass</span><span class="mono">${sp.molecular_weight.toFixed(3)} g/mol</span></p><p><span>Feed share</span><span class="mono">${frac.toFixed(3)} %</span></p><button id="goSp">Species data →</button></div>`;
+  const meta = i18n.structureText(structs.META[sp.raw_name]);
+  const isCompact = availH < 132;
+
+  if (isCompact) {
+    fig.className = "compact";
+    fig.dataset.mode = "compact";
+    fig.innerHTML = `${svg}<div id="info"><div class="flex fig-title-row"><h2>${escapeHtml(meta.name)}</h2>${chem(sp.raw_name)}<span class="tag r">${escapeHtml(roleTxt)}</span></div><div class="fig-meta-line"><span>${escapeHtml(meta.kind)}</span><span class="mono">${sp.molecular_weight.toFixed(3)} g/mol</span><span class="mono">${frac.toFixed(2)} %</span></div><div class="fig-actions"><button class="fig-link-btn" id="goSp">${escapeHtml(t("fig.speciesData"))}</button><button class="fig-toggle-btn" id="figCollapse">${escapeHtml(t("fig.collapse"))}</button></div></div>`;
+  } else {
+    fig.className = "";
+    fig.dataset.mode = "full";
+    fig.innerHTML = `${svg}<div id="info"><span class="cap">${escapeHtml(t("fig.heading"))}</span><div class="flex"><h2>${escapeHtml(meta.name)}</h2>${chem(sp.raw_name)}</div><div class="flex"><span class="tag r">${escapeHtml(roleTxt)}</span><span class="meta">${escapeHtml(meta.kind)}</span></div><p><span>${escapeHtml(t("fig.molarMass"))}</span><span class="mono">${sp.molecular_weight.toFixed(3)} g/mol</span></p><p><span>${escapeHtml(t("fig.feedShare"))}</span><span class="mono">${frac.toFixed(3)} %</span></p><div class="fig-actions"><button class="fig-link-btn" id="goSp">${escapeHtml(t("fig.speciesData"))}</button><button class="fig-toggle-btn" id="figCollapse">${escapeHtml(t("fig.collapse"))}</button></div></div>`;
+  }
   $("goSp").onclick = () => openSpecies(sp.raw_name);
+  $("figCollapse").onclick = () => {
+    figureManualCollapsed = true;
+    figureManualExpanded = false;
+    renderSelectedCard();
+  };
 }
 
 function renderFeed() {
   const host = $("react");
   const tot = totalMol();
   $("feedCount").textContent = String(model.feed.length);
-  $("feedTag").textContent = `${catalog ? catalog.file_name.replace(".yaml", "") : "nasa22"} · Read only`;
+  $("feedTag").textContent = `${catalog ? catalog.file_name.replace(".yaml", "") : "nasa22"} · ${t("react.readOnly")}`;
   $("docTitle").innerHTML = docLabel();
 
   const rowsHtml = model.feed.map((item, idx) => {
     const x = tot > 0 ? item.mol / tot : 0;
     const selCls = item.raw_name === selectedFeed ? " selected-row" : "";
     const delBtn = model.feed.length > 1
-      ? `<button class="feed-del" data-del="${idx}" title="Remove species">×</button>`
+      ? `<button class="feed-del" data-del="${idx}" title="${escapeHtml(t("react.delTitle"))}">×</button>`
       : "";
     return `<div class="row feed${selCls}" data-feed="${escapeHtml(item.raw_name)}">
       <div class="feed-spec">${chem(item.raw_name)}${delBtn}</div>
@@ -410,13 +452,13 @@ function renderFeed() {
       const i = Number(inp.dataset.qty);
       const val = Number(inp.value);
       if (!Number.isFinite(val) || val < 0) {
-        toast("Amount must be finite and >= 0 mol");
+        toast(t("toast.amountRange"));
         inp.value = String(model.feed[i].mol);
         return;
       }
       remember();
       model.feed[i].mol = val;
-      markStale("Feed edited");
+      markStale("reason.feed");
       renderFeed();
       renderElements();
     });
@@ -436,7 +478,7 @@ function renderFeed() {
       if (!model.feed.some(f => f.raw_name === selectedFeed)) {
         selectedFeed = model.feed[0]?.raw_name || "CH4";
       }
-      markStale("Feed removed");
+      markStale("reason.feedRemoved");
       renderFeed();
       renderElements();
     });
@@ -468,8 +510,10 @@ function renderElements() {
     .map(e => {
       const res = residMap.get(e);
       const ok = res !== undefined && Math.abs(res) < 1e-8;
-      const tip = res !== undefined ? `${e}: residual ${res.toExponential(2)} kmol` : `${e}: ${elems.get(e).toFixed(3)} mol atoms`;
-      return `<span class="elem${ok ? " ok" : ""}" title="${tip}">${e}${ok ? " ✓" : ""}</span>`;
+      const tip = res !== undefined
+        ? t("react.elemResidTip", { el: e, res: res.toExponential(2) })
+        : t("react.elemAtomTip", { el: e, n: elems.get(e).toFixed(3) });
+      return `<span class="elem${ok ? " ok" : ""}" title="${escapeHtml(tip)}">${e}${ok ? " ✓" : ""}</span>`;
     })
     .join("");
 }
@@ -500,7 +544,7 @@ function renderProductsWindow() {
   const useVirtual = list.length > 60;
   if (!useVirtual) {
     scroller.innerHTML = list.map(renderProductRowHtml).join("")
-      || `<div class="row meta">No product state yet — press Compute (F10)</div>`;
+      || `<div class="row meta">${escapeHtml(t("prod.empty"))}</div>`;
     wireProductCheckboxes(scroller);
     return;
   }
@@ -512,13 +556,14 @@ function renderProductsWindow() {
     spacer = scroller.querySelector(".vspacer");
     inner = scroller.querySelector(".vinner");
   }
-  const totalH = list.length * ROW_H;
+  const rowH = getRowH();
+  const totalH = list.length * rowH;
   spacer.style.height = totalH + "px";
   const scrollTop = scroller.scrollTop;
   const viewH = scroller.clientHeight || 312;
-  const startIdx = Math.max(0, Math.floor(scrollTop / ROW_H) - 6);
-  const endIdx = Math.min(list.length, Math.ceil((scrollTop + viewH) / ROW_H) + 6);
-  inner.style.transform = `translateY(${startIdx * ROW_H}px)`;
+  const startIdx = Math.max(0, Math.floor(scrollTop / rowH) - 6);
+  const endIdx = Math.min(list.length, Math.ceil((scrollTop + viewH) / rowH) + 6);
+  inner.style.transform = `translateY(${startIdx * rowH}px)`;
   inner.innerHTML = list.slice(startIdx, endIdx).map(renderProductRowHtml).join("");
   wireProductCheckboxes(inner);
 }
@@ -532,7 +577,7 @@ function wireProductCheckboxes(scope) {
       } else if (!model.disabled_products.includes(name)) {
         model.disabled_products.push(name);
       }
-      markStale("Product set changed");
+      markStale("reason.productSet");
     });
   });
 }
@@ -545,8 +590,8 @@ function renderProducts() {
     : (lastResult?.products?.filter(p => p.mole_fraction < 1e-6).length || 0);
   $("count").textContent = String(allCount);
   $("traceNote").textContent = traces
-    ? `${traceCount} trace (< 1 ppm)`
-    : `${traceCount} trace hidden`;
+    ? t("prod.traceShown", { n: traceCount })
+    : t("prod.traceHidden", { n: traceCount });
   press("traces", traces);
   renderProductsWindow();
 }
@@ -555,13 +600,13 @@ function propRow(sym, name, unit, leftVal, rightVal, opts = {}) {
   const d = opts.digits ?? 4;
   const heroCls = opts.hero ? " hero" : "";
   const leftCell = opts.editableLeft
-    ? `<button data-edit="${opts.editableLeft}" title="Edit ${name}">${num(leftVal, d)}${icon("pen", 13)}</button>`
+    ? `<button data-edit="${opts.editableLeft}" title="${escapeHtml(t("prop.editTitle", { name }))}">${num(leftVal, d)}${icon("pen", 13)}</button>`
     : num(leftVal, d, opts.forceExp);
   const rightNote = opts.rightNote ? `<span class="prop-note">${escapeHtml(opts.rightNote)}</span>` : "";
   const rightCell = num(rightVal, d, opts.forceExp) + rightNote;
   return `<div class="row prop${heroCls}">
     <div>${leftCell}</div>
-    <div class="desc"><b>${sym}</b><span>${name}</span><small class="mono">${unit}</small></div>
+    <div class="desc"><b>${sym}</b><span title="${escapeHtml(name)}">${escapeHtml(name)}</span><small class="mono">${unit}</small></div>
     <div>${rightCell}</div>
   </div>`;
 }
@@ -575,33 +620,34 @@ function renderProps() {
   const rP = s2 ? dispP(s2.p_pa) : NaN;
   const isEq = !model.frozen;
   const rightDotCls = lastError ? "bad" : (stale ? "warn" : (s2 ? "ok" : "mute"));
+  const phaseTxt = model.frozen ? t("status.phaseFrz") : t("status.phaseEq");
   const rightHeader = lastError
-    ? escapeHtml(lastError.label)
-    : (s2 ? `Products · ${model.mode}${model.frozen ? " Frz" : " Eq"}` : "Products · Idle");
+    ? escapeHtml(i18n.localizeStatus(lastError.label, backendVersion))
+    : (s2 ? escapeHtml(t("prop.rightPrefix", { mode: model.mode, phase: phaseTxt })) : escapeHtml(t("prop.rightIdle")));
   const aRight = s2 ? (isEq && Number.isFinite(s2.a_eq_m_s) ? s2.a_eq_m_s : s2.a_frz_m_s) : NaN;
   const aRightNote = s2 ? (isEq && Number.isFinite(s2.a_eq_m_s) ? "a_eq" : "a_frz") : "";
 
   const rows = [
-    `<div class="row prop cap"><div><span class="dot r"></span>Reactants · Feed</div><div class="desc"><b></b><span>Property</span><small>Unit</small></div><div><span class="dot ${rightDotCls}"></span>${rightHeader}</div></div>`,
-    propRow("T", "Temperature", tu(), lT, rT, { digits: 2, hero: true, editableLeft: "temp" }),
-    propRow("P", "Pressure", pu(), lP, rP, { digits: pu() === "Pa" ? 0 : 4, editableLeft: "press" }),
-    propRow("ρ", "Density", "kg/m³", s1?.rho_kg_m3, s2?.rho_kg_m3, { digits: 5 }),
-    propRow("h", "Enthalpy", "kJ/kg", s1?.h_kj_kg, s2?.h_kj_kg, { digits: 2 }),
-    propRow("u", "Internal energy", "kJ/kg", s1?.u_kj_kg, s2?.u_kj_kg, { digits: 2 }),
-    propRow("s", "Entropy", "kJ/(kg·K)", s1?.s_kj_kg_k, s2?.s_kj_kg_k, { digits: 5 }),
-    propRow("M", "Molar mass", "kg/kmol", s1?.mw_kg_kmol, s2?.mw_kg_kmol, { digits: 4 }),
-    propRow("c<sub>p</sub>", "Heat capacity", "kJ/(kg·K)", s1?.cp_kj_kg_k, s2?.cp_kj_kg_k, { digits: 5 }),
-    propRow("Γ<sub>s</sub>", "Isentropic exp.", "−", s1?.gamma_s, s2?.gamma_s, { digits: 5 }),
-    propRow("a", "Sound speed", "m/s", s1?.a_frz_m_s, aRight, { digits: 2, rightNote: aRightNote }),
+    `<div class="row prop cap"><div><span class="dot r"></span>${escapeHtml(t("prop.leftHead"))}</div><div class="desc"><b></b><span>${escapeHtml(t("prop.colProp"))}</span><small>${escapeHtml(t("prop.colUnit"))}</small></div><div><span class="dot ${rightDotCls}"></span>${rightHeader}</div></div>`,
+    propRow("T", t("prop.T"), tu(), lT, rT, { digits: 2, hero: true, editableLeft: "temp" }),
+    propRow("P", t("prop.P"), pu(), lP, rP, { digits: pu() === "Pa" ? 0 : 4, editableLeft: "press" }),
+    propRow("ρ", t("prop.rho"), "kg/m³", s1?.rho_kg_m3, s2?.rho_kg_m3, { digits: 5 }),
+    propRow("h", t("prop.h"), "kJ/kg", s1?.h_kj_kg, s2?.h_kj_kg, { digits: 2 }),
+    propRow("u", t("prop.u"), "kJ/kg", s1?.u_kj_kg, s2?.u_kj_kg, { digits: 2 }),
+    propRow("s", t("prop.s"), "kJ/(kg·K)", s1?.s_kj_kg_k, s2?.s_kj_kg_k, { digits: 5 }),
+    propRow("MW", t("prop.M"), "kg/kmol", s1?.mw_kg_kmol, s2?.mw_kg_kmol, { digits: 4 }),
+    propRow("c<sub>p</sub>", t("prop.cp"), "kJ/(kg·K)", s1?.cp_kj_kg_k, s2?.cp_kj_kg_k, { digits: 5 }),
+    propRow("Γ<sub>s</sub>", t("prop.gamma_s"), "−", s1?.gamma_s, s2?.gamma_s, { digits: 5 }),
+    propRow("a", t("prop.a"), "m/s", s1?.a_frz_m_s, aRight, { digits: 2, rightNote: aRightNote }),
     // Scroll continuation rows
-    propRow("c<sub>v</sub>", "Const-vol heat cap.", "kJ/(kg·K)", s1?.cv_kj_kg_k, s2?.cv_kj_kg_k, { digits: 5 }),
-    propRow("γ", "Ratio c<sub>p</sub>/c<sub>v</sub>", "−", s1?.cp_cv, s2?.cp_cv, { digits: 5 }),
-    propRow("v", "Specific volume", "m³/kg", s1?.v_m3_kg, s2?.v_m3_kg, { digits: 6 }),
-    propRow("a<sub>frz</sub>", "Frozen sound speed", "m/s", s1?.a_frz_m_s, s2?.a_frz_m_s, { digits: 2 }),
-    propRow("a<sub>eq</sub>", "Equil. sound speed", "m/s", NaN, s2?.a_eq_m_s, { digits: 2 }),
-    propRow("V<sub>p</sub>/V<sub>r</sub>", "Volume ratio", "−", 1.0, lastResult?.vp_vr, { digits: 5 }),
-    propRow("N<sub>p</sub>/N<sub>r</sub>", "Mole ratio", "−", 1.0, lastResult?.np_nr, { digits: 5 }),
-    propRow("ΔT", "Temperature Δ", "K", 0.0, lastResult?.delta_t_k, { digits: 2 }),
+    propRow("c<sub>v</sub>", t("prop.cv"), "kJ/(kg·K)", s1?.cv_kj_kg_k, s2?.cv_kj_kg_k, { digits: 5 }),
+    propRow("γ", t("prop.gamma"), "−", s1?.cp_cv, s2?.cp_cv, { digits: 5 }),
+    propRow("v", t("prop.v"), "m³/kg", s1?.v_m3_kg, s2?.v_m3_kg, { digits: 6 }),
+    propRow("a<sub>frz</sub>", t("prop.a_frz"), "m/s", s1?.a_frz_m_s, s2?.a_frz_m_s, { digits: 2 }),
+    propRow("a<sub>eq</sub>", t("prop.a_eq"), "m/s", NaN, s2?.a_eq_m_s, { digits: 2 }),
+    propRow("V<sub>p</sub>/V<sub>r</sub>", t("prop.vp_vr"), "−", 1.0, lastResult?.vp_vr, { digits: 5 }),
+    propRow("N<sub>p</sub>/N<sub>r</sub>", t("prop.np_nr"), "−", 1.0, lastResult?.np_nr, { digits: 5 }),
+    propRow("ΔT", t("prop.dT"), "K", 0.0, lastResult?.delta_t_k, { digits: 2 }),
   ];
 
   const host = $("thermal");
@@ -623,17 +669,17 @@ function renderDrawer() {
         const cls = Math.abs(b.residual_kmol) < 1e-8 ? "ok" : "warn";
         return `<div class="resid-row"><b>${escapeHtml(b.element)}</b><span class="${cls}">${b.residual_kmol.toExponential(3)} kmol</span></div>`;
       }).join("")
-    : `<div class="diag-note">No solved element balances yet.</div>`;
+    : `<div class="diag-note">${escapeHtml(t("drawer.elemEmpty"))}</div>`;
 
   const tgtHtml = r && r.target_residuals && r.target_residuals.length
-    ? r.target_residuals.map(t => `<div class="resid-row"><b>${escapeHtml(t.name)}</b><span>${t.value.toExponential(3)}</span></div>`).join("")
+    ? r.target_residuals.map(tr => `<div class="resid-row"><b>${escapeHtml(tr.name)}</b><span>${tr.value.toExponential(3)}</span></div>`).join("")
     : "";
 
   const farkasHtml = r && r.farkas
-    ? `<article><span class="cap bad">Farkas certificate</span>
+    ? `<article><span class="cap bad">${escapeHtml(t("drawer.farkas"))}</span>
         <div class="farkas-box">
           <span><b>y·b</b> = <code>${escapeHtml(r.farkas.inventory_dot)}</code> (&lt; 0)</span>
-          <span>Columns: ${r.farkas.non_zero_column_count}/${r.farkas.total_columns} positive, 0 negative</span>
+          <span>${escapeHtml(t("drawer.farkasCols", { pos: r.farkas.non_zero_column_count, tot: r.farkas.total_columns }))}</span>
           <code>y = ${escapeHtml(r.farkas.y_vector.map(([k, v]) => `${k}:${v}`).join(", "))}</code>
           <span class="diag-note">${escapeHtml(r.farkas.provenance)}</span>
         </div>
@@ -641,68 +687,73 @@ function renderDrawer() {
     : "";
 
   const cgHtml = r && r.const_gamma_compare
-    ? `<article><span class="cap">var-c<sub>p</sub>(T) vs const-γ₁</span>
-        <p><span>γ₁ (at T₁)</span><b class="mono">${r.const_gamma_compare.gamma1.toFixed(4)}</b></p>
-        <p><span>T₂ const-γ</span><b class="mono">${r.const_gamma_compare.t2_const_gamma_k.toFixed(2)} K</b></p>
-        <p><span>ΔT (real−const)</span><b class="mono r">${r.const_gamma_compare.dt_diff_k >= 0 ? "+" : ""}${r.const_gamma_compare.dt_diff_k.toFixed(2)} K</b></p>
-        <p><span>P₂ const-γ</span><b class="mono">${(r.const_gamma_compare.p2_const_gamma_pa / 1e5).toFixed(4)} bar</b></p>
-        <p><span>ΔP rel</span><b class="mono r">${r.const_gamma_compare.dp_rel_pct >= 0 ? "+" : ""}${r.const_gamma_compare.dp_rel_pct.toFixed(2)} %</b></p>
+    ? `<article><span class="cap">${escapeHtml(t("drawer.cgTitle"))}</span>
+        <p><span>${escapeHtml(t("drawer.gamma1"))}</span><b class="mono">${r.const_gamma_compare.gamma1.toFixed(4)}</b></p>
+        <p><span>${escapeHtml(t("drawer.t2Const"))}</span><b class="mono">${r.const_gamma_compare.t2_const_gamma_k.toFixed(2)} K</b></p>
+        <p><span>${escapeHtml(t("drawer.dtDiff"))}</span><b class="mono r">${r.const_gamma_compare.dt_diff_k >= 0 ? "+" : ""}${r.const_gamma_compare.dt_diff_k.toFixed(2)} K</b></p>
+        <p><span>${escapeHtml(t("drawer.p2Const"))}</span><b class="mono">${(r.const_gamma_compare.p2_const_gamma_pa / 1e5).toFixed(4)} bar</b></p>
+        <p><span>${escapeHtml(t("drawer.dpRel"))}</span><b class="mono r">${r.const_gamma_compare.dp_rel_pct >= 0 ? "+" : ""}${r.const_gamma_compare.dp_rel_pct.toFixed(2)} %</b></p>
       </article>`
     : "";
 
   const attemptLines = r && r.attempts && r.attempts.length
-    ? r.attempts.slice(-4).map(a => `<div class="diag-note mono">${escapeHtml(a)}</div>`).join("")
+    ? r.attempts.slice(-4).map(a => `<div class="diag-note mono">${escapeHtml(i18n.localizeDiagLine(a))}</div>`).join("")
     : "";
   const diagLines = r && r.diagnostics && r.diagnostics.length
-    ? r.diagnostics.slice(0, 5).map(d => `<div class="diag-note">${escapeHtml(d)}</div>`).join("")
+    ? r.diagnostics.slice(0, 5).map(d => `<div class="diag-note">${escapeHtml(i18n.localizeDiagLine(d))}</div>`).join("")
     : "";
+
+  const stateTxt = r
+    ? (stale ? t("status.stale") : i18n.localizeStatus(r.status_label, backendVersion))
+    : (lastError ? i18n.localizeStatus(lastError.label, backendVersion) : t("status.idle"));
+
+  const isCompactH = window.innerHeight <= 640;
 
   $("drawerBody").innerHTML = `
     <article>
-      <span class="cap">Solver path</span>
-      <p><span>State</span><b class="${r && r.ok ? (stale ? "warn" : "ok") : (lastError ? "bad" : "warn")}">${r ? (stale ? "Stale" : escapeHtml(r.status_label)) : (lastError ? escapeHtml(lastError.label) : "Idle")}</b></p>
-      <p><span>Backend</span><b>Cantera ${escapeHtml(backendVersion)}</b></p>
-      <p><span>Path</span><span>${r ? escapeHtml(r.solver_path) : "—"}</span></p>
-      <p><span>Constraint</span><b>${escapeHtml(model.mode)}${model.frozen ? " · Frozen" : " · Eq"}</b></p>
-      <p><span>Stability</span><b>${r ? escapeHtml(r.stability || "—") : "—"}</b></p>
-      <p><span>Revision</span><span class="mono">#${r ? r.revision : rev}</span></p>
-      <p><span>Elapsed</span><span class="mono">${r ? r.elapsed_ms.toFixed(2) + " ms" : "—"}</span></p>
-      ${attemptLines}
-      ${diagLines}
+      <span class="cap">${escapeHtml(t("drawer.solverPath"))}</span>
+      <p><span>${escapeHtml(t("drawer.state"))}</span><b class="${r && r.ok ? (stale ? "warn" : "ok") : (lastError ? "bad" : "warn")}">${escapeHtml(stateTxt)}</b></p>
+      <p><span>${escapeHtml(t("drawer.path"))}</span><span>${r ? escapeHtml(i18n.localizeSolverPath(r.solver_path)) : "—"}</span></p>
+      <p><span>${escapeHtml(t("drawer.constraint"))}</span><b>${escapeHtml(model.mode)} · ${escapeHtml(model.frozen ? t("strip.frozen") : t("strip.eq"))}</b></p>
+      <p><span>${escapeHtml(t("drawer.stability"))}</span><b>${r ? escapeHtml(i18n.localizeStability(r.stability)) : "—"}</b></p>
+      <p><span>${escapeHtml(t("drawer.elapsed"))}</span><span class="mono">${r ? r.elapsed_ms.toFixed(2) + " ms" : "—"} · #${r ? r.revision : rev}</span></p>
+      ${isCompactH ? "" : `${attemptLines}${diagLines}`}
     </article>
     ${farkasHtml}
-    ${cgHtml}
     <article>
-      <span class="cap">Element residuals</span>
+      <span class="cap">${escapeHtml(t("drawer.elemRes"))}</span>
       ${balHtml}
-      ${tgtHtml ? `<span class="cap" style="margin-top:6px">Target residuals</span>${tgtHtml}` : ""}
+      ${tgtHtml ? `<span class="cap" style="margin-top:4px">${escapeHtml(t("drawer.tgtRes"))}</span>${tgtHtml}` : ""}
     </article>
     <article>
-      <span class="cap">Window &amp; Material</span>
-      <p><span>Chrome</span><b>${env.mica_active ? "Win11 Mica" : "Solid Fallback"}</b></p>
-      <div class="diag-note">${escapeHtml(env.mica_reason || "")}</div>
-      <p><span>OS Build</span><span class="mono">${escapeHtml(env.os_build || "—")}</span></p>
-      <p><span>RDP / HC</span><span class="mono">${env.is_rdp ? "Yes" : "No"} / ${env.high_contrast ? "Yes" : "No"}</span></p>
-    </article>
-    <article>
-      <span class="cap">Provenance</span>
-      <div class="diag-note">Catalog · ${escapeHtml(catalog ? catalog.file_name : "")} (${catalog ? catalog.species_count : 0} species)</div>
+      <span class="cap">${escapeHtml(t("drawer.prov"))}</span>
+      <div class="diag-note">${escapeHtml(t("drawer.catalog"))} · ${escapeHtml(catalog ? catalog.file_name : "")} (${catalog ? catalog.species_count : 0} ${escapeHtml(t("drawer.speciesUnit"))})</div>
       <code>${escapeHtml(r ? r.catalog_hash : (catalog ? catalog.catalog_hash : ""))}</code>
-      <div class="diag-note">Input hash</div>
+      <div class="diag-note">${escapeHtml(t("drawer.inputHash"))}</div>
       <code>${escapeHtml(r ? r.input_hash : "—")}</code>
-      <div class="diag-note">Cantera commit</div>
+      <div class="diag-note">${escapeHtml(t("drawer.ctCommit"))}</div>
       <code>${escapeHtml(backendCommit || "—")}</code>
-      ${b05Ref ? `<div class="diag-note">CEA2 B05 ref · SHA-256</div><code>${escapeHtml(b05Ref.sha256)}</code>` : ""}
+      ${b05Ref ? `<div class="diag-note">${escapeHtml(t("drawer.b05Ref"))}</div><code>${escapeHtml(b05Ref.sha256)}</code>` : ""}
+    </article>
+    ${cgHtml}
+    ${isCompactH && (attemptLines || diagLines) ? `<article><span class="cap">${escapeHtml(t("prod.diag"))}</span>${attemptLines}${diagLines}</article>` : ""}
+    <article>
+      <span class="cap">${escapeHtml(t("drawer.winMat"))}</span>
+      <p><span>${escapeHtml(t("drawer.chrome"))}</span><b>${escapeHtml(env.mica_active ? t("drawer.mica") : t("drawer.solid"))}</b></p>
+      <div class="diag-note">${escapeHtml(env.mica_reason || "")}</div>
+      <p><span>${escapeHtml(t("drawer.osBuild"))}</span><span class="mono">${escapeHtml(env.os_build || "—")}</span></p>
+      <p><span>${escapeHtml(t("drawer.rdpHc"))}</span><span class="mono">${env.is_rdp ? t("drawer.yes") : t("drawer.no")} / ${env.high_contrast ? t("drawer.yes") : t("drawer.no")}</span></p>
     </article>
     <article>
-      <span class="cap">Actions</span>
-      <button class="primary" id="restore">Restore B05</button>
+      <span class="cap">${escapeHtml(t("drawer.actions"))}</span>
+      <button class="primary" id="restore">${escapeHtml(t("drawer.restore"))}</button>
     </article>`;
   $("restore").onclick = restoreB05;
 }
 
 function renderControlStrip() {
   $("mode").value = model.mode;
+  $("mode").title = t("strip.modeTitle." + model.mode);
   press("freeze", model.frozen);
   $("tunit").value = model.tunit;
   $("punit").value = model.punit;
@@ -785,7 +836,7 @@ async function runSolve(opts = {}) {
   } catch (err) {
     if (myReq >= latestDispatchedReq) {
       lastError = { kind: "InvokeError", label: "Error", message: String(err) };
-      if (!opts.silent) toast("Solve error: " + err, 4500);
+      if (!opts.silent) toast(t("toast.solveErr", { err }), 4500);
     }
   } finally {
     if (myReq === latestDispatchedReq) {
@@ -799,26 +850,26 @@ async function runSolve(opts = {}) {
 
 function showFarkasDialog(res) {
   const f = res.farkas;
-  openModal("Infeasible · Farkas Certificate", `
+  openModal(t("modal.farkasTitle"), `
     <div class="farkas-box">
       <b>${escapeHtml(res.message)}</b>
       <span>y·b = <code>${escapeHtml(f.inventory_dot)}</code> (&lt; 0)</span>
-      <span>Product columns checked: ${f.non_zero_column_count}/${f.total_columns} strictly positive, 0 negative</span>
+      <span>${escapeHtml(t("drawer.farkasCols", { pos: f.non_zero_column_count, tot: f.total_columns }))}</span>
       <code>y = ${escapeHtml(f.y_vector.map(([k, v]) => `${k}:${v}`).join(", "))}</code>
       <small class="mute">${escapeHtml(f.provenance)}</small>
     </div>
-    <p class="meta">Re-enable required product species or adjust reactant composition before computing.</p>
+    <p class="meta">${escapeHtml(t("modal.farkasHint"))}</p>
   `, () => true);
 }
 
 function showDataMismatchDialog(msg) {
-  openModal("DataMismatch · Catalog Hash Rejected", `
+  openModal(t("modal.mismatchTitle"), `
     <div class="farkas-box">
       <b>${escapeHtml(msg)}</b>
-      <small class="mute">Active catalog: ${escapeHtml(catalog ? catalog.file_name : model.catalog_id)}</small>
+      <small class="mute">${escapeHtml(t("modal.mismatchCat"))} ${escapeHtml(catalog ? catalog.file_name : model.catalog_id)}</small>
       <code>${escapeHtml(catalog ? catalog.catalog_hash : "")}</code>
     </div>
-    <p class="meta">Switch to the matching catalog in Species tab before opening this project file.</p>
+    <p class="meta">${escapeHtml(t("modal.mismatchHint"))}</p>
   `, () => true);
 }
 
@@ -827,6 +878,8 @@ async function restoreB05() {
   model = baseModel();
   rev += 1;
   selectedFeed = "CH4";
+  figureManualCollapsed = false;
+  figureManualExpanded = false;
   virtualProducts = null;
   await runSolve();
 }
@@ -841,8 +894,8 @@ async function doTransferRtoP() {
       allowedSpecies: allowed,
     });
     rev = newRev;
-    markStale("R » P updated");
-    toast(`R » P updated candidate selection (rev ${newRev})`);
+    markStale("reason.rToP");
+    toast(t("toast.rToP", { rev: newRev }));
   } catch (err) {
     toast("R » P: " + err);
   }
@@ -850,7 +903,7 @@ async function doTransferRtoP() {
 
 async function doTransferPtoR() {
   if (!lastResult || !lastResult.ok || stale || !lastResult.can_transfer_r_from_p) {
-    toast("R « P requires a fresh checked product snapshot");
+    toast(t("toast.rFromPNeedFresh"));
     return;
   }
   try {
@@ -904,7 +957,7 @@ async function saveProjectDialog(explicitPath = null) {
     if (!explicitPath) toast(msg, 3500);
     return { ok: true, path, msg };
   } catch (err) {
-    if (!explicitPath) toast("Save failed: " + err, 4500);
+    if (!explicitPath) toast(t("toast.saveFail", { err }), 4500);
     return { ok: false, error: String(err) };
   }
 }
@@ -949,7 +1002,7 @@ async function openProjectDialog(explicitPath = null) {
     }
     return res;
   } catch (err) {
-    if (!explicitPath) toast("Open failed: " + err, 4500);
+    if (!explicitPath) toast(t("toast.openFail", { err }), 4500);
     return { ok: false, error: String(err) };
   }
 }
@@ -981,9 +1034,9 @@ async function copyTsv() {
   const text = await invoke("format_export", { rows: buildExportRows(), format: "tsv" });
   try {
     await navigator.clipboard.writeText(text);
-    toast(`Copied ${buildExportRows().length - 1} product rows (TSV)`);
+    toast(t("toast.copiedTsv", { n: buildExportRows().length - 1 }));
   } catch {
-    toast("TSV formatted (clipboard unavailable in headless context)");
+    toast(t("toast.tsvFallback"));
   }
 }
 
@@ -994,7 +1047,7 @@ async function exportCsv() {
     content: text,
     isBase64: false,
   });
-  toast("Exported CSV: " + path.split(/[\\/]/).pop());
+  toast(t("toast.exportedCsv", { name: path.split(/[\\/]/).pop() }));
 }
 
 // Sweep Tab (Live Cantera 3.2.0 via gaseq_app::sweep)
@@ -1049,9 +1102,11 @@ function renderSweepPlot() {
       + svgLabel(L - 12, y + 4, tVal.toFixed(0), "end", "var(--accent)")
       + svgLabel(R + 12, y + 4, zVal, "start", "var(--product)");
   }
+  const axisLabelLoc = i18n.localizeAxisLabel(sweepMeta.axis);
+  const srcLoc = i18n.localizeSource(sweepMeta.sourceLabel);
   s += svgLabel(L, 20, "T (K)", "start", "var(--accent)")
     + svgLabel(R, 20, `X_${sweepMeta.trackSpecies} (−)`, "end", "var(--product)")
-    + svgLabel(w / 2, h - 9, `${sweepMeta.axisLabel} (${sweepMeta.axisUnit}) · ${sweepMeta.sourceLabel}`);
+    + svgLabel(w / 2, h - 9, `${axisLabelLoc} (${sweepMeta.axisUnit}) · ${srcLoc}`);
 
   if (sweepData.length > 0) {
     for (const k of [1, 2]) {
@@ -1071,21 +1126,25 @@ function renderSweepPlot() {
   const skipEl = $("skip");
   if (skippedLog > 0 || sweepMeta.failedCount > 0) {
     skipEl.hidden = false;
-    skipEl.textContent = skippedLog > 0 ? `${skippedLog} skipped` : `${sweepMeta.failedCount} failed`;
+    skipEl.textContent = skippedLog > 0
+      ? t("sweep.skipped", { n: skippedLog })
+      : t("sweep.failed", { n: sweepMeta.failedCount });
   } else {
     skipEl.hidden = true;
   }
   const badge = $("sweepBadge");
   badge.className = sweepMeta.isSample ? "tag warn" : "tag ok";
-  badge.textContent = sweepMeta.isSample ? `SAMPLE · ${sweepData.length}` : `Live · ${backendVersion} · ${sweepData.length} pts`;
+  badge.textContent = sweepMeta.isSample
+    ? t("sweep.badgeSample", { n: sweepData.length })
+    : t("sweep.badgeLive", { ver: backendVersion, n: sweepData.length });
   press("log", logAxis);
   press("linear", !logAxis);
 
-  const tableHtml = `<div class="row srow cap"><span>Point</span><span>${escapeHtml(sweepMeta.axisLabel)} (${escapeHtml(sweepMeta.axisUnit)})</span><span class="r">T (K) · Left</span><span class="p">X_${escapeHtml(sweepMeta.trackSpecies)} (−) · Right</span><span>Status</span></div>`
-    + sweepData.map(([xv, t, z, ok, ek], i) => {
+  const tableHtml = `<div class="row srow cap"><span>${escapeHtml(t("sweep.colPoint"))}</span><span>${escapeHtml(axisLabelLoc)} (${escapeHtml(sweepMeta.axisUnit)})</span><span class="r">${escapeHtml(t("sweep.colLeft"))}</span><span class="p">${escapeHtml(t("sweep.colRight", { sp: sweepMeta.trackSpecies }))}</span><span>${escapeHtml(t("sweep.colStatus"))}</span></div>`
+    + sweepData.map(([xv, tv, z, ok, ek], i) => {
       const skipped = !ok || (logAxis && (!Number.isFinite(z) || z <= 0));
-      const statusTxt = !ok ? (ek || "Failed") : (skipped ? "Skipped · X ≤ 0" : (sweepMeta.isSample ? "SAMPLE" : "Live"));
-      return `<div class="row srow" data-point="${i}"><span class="mono mute">${i + 1}</span>${num(xv, xv >= 10 ? 2 : 5)}${num(t, 3)}${num(z, 5, true)}<span class="${skipped ? "warn" : "mute"}">${escapeHtml(statusTxt)}</span></div>`;
+      const statusTxt = !ok ? (ek || t("sweep.rowFailed")) : (skipped ? t("sweep.rowSkipped") : (sweepMeta.isSample ? t("sweep.rowSample") : t("sweep.rowLive")));
+      return `<div class="row srow" data-point="${i}"><span class="mono mute">${i + 1}</span>${num(xv, xv >= 10 ? 2 : 5)}${num(tv, 3)}${num(z, 5, true)}<span class="${skipped ? "warn" : "mute"}">${escapeHtml(statusTxt)}</span></div>`;
     }).join("");
   $("samples").innerHTML = tableHtml;
 }
@@ -1094,22 +1153,22 @@ function setSweepCursor(i, sy) {
   if (!geometry || !sweepData.length) return;
   sweepIdx = Math.max(0, Math.min(i, sweepData.length - 1));
   const { X, Y, Z, L, R, B } = geometry;
-  const [xv, t, z, ok] = sweepData[sweepIdx];
+  const [xv, tv, z, ok] = sweepData[sweepIdx];
   const x = X(sweepIdx);
-  const y = ok && Number.isFinite(t) ? Math.max(36, Math.min(sy || Y(t), B)) : B / 2;
+  const y = ok && Number.isFinite(tv) ? Math.max(36, Math.min(sy || Y(tv), B)) : B / 2;
   $("cross").innerHTML = svgPath(`M${x} 36V${B} M${L} ${y}H${R}`, "var(--muted)", 1, "3 4")
-    + (ok && Number.isFinite(t) ? `<circle cx="${x}" cy="${Y(t)}" r="4" fill="var(--accent)"/>` : "")
+    + (ok && Number.isFinite(tv) ? `<circle cx="${x}" cy="${Y(tv)}" r="4" fill="var(--accent)"/>` : "")
     + (ok && Number.isFinite(z) && (!logAxis || z > 0) ? `<circle cx="${x}" cy="${Z(z)}" r="4" fill="var(--product)"/>` : "");
   const tip = $("tip");
   tip.hidden = false;
   tip.innerHTML = `#${sweepIdx + 1} · ${escapeHtml(sweepMeta.axis)} ${xv.toFixed(xv >= 10 ? 2 : 5)} ${escapeHtml(sweepMeta.axisUnit)}<br>`
-    + `<span class="r">T   ${ok && Number.isFinite(t) ? t.toFixed(3) + " K" : "—"}</span><br>`
+    + `<span class="r">T   ${ok && Number.isFinite(tv) ? tv.toFixed(3) + " K" : "—"}</span><br>`
     + `<span class="p">X_${escapeHtml(sweepMeta.trackSpecies)} (−)  ${ok && Number.isFinite(z) ? (z === 0 ? "0" : z.toExponential(5)) : "—"}</span>`;
   tip.style.left = (x > R - 260 ? x - tip.offsetWidth - 14 : x + 14) + "px";
   tip.style.top = Math.min(B - tip.offsetHeight, y + 12) + "px";
   document.querySelector(".selrow")?.classList.remove("selrow");
   const row = $("samples").children[sweepIdx + 1];
-  if (row) { row.classList.add("selrow"); $("samples").scrollTop = Math.max(0, (sweepIdx - 3) * ROW_H); }
+  if (row) { row.classList.add("selrow"); $("samples").scrollTop = Math.max(0, (sweepIdx - 3) * getRowH()); }
 }
 
 // FIX #1: Standalone Sweep SVG & 2400x1600 PNG with explicit axis titles, legend, and Consolas font stack!
@@ -1122,19 +1181,22 @@ function buildStandaloneSvg(width = 1200, height = 800) {
   const b = sweepBounds();
   const L = 112, R = width - 122, T = 84, B = height - 82, H = B - T;
   const X = i => L + (sweepData.length > 1 ? i / (sweepData.length - 1) : 0) * (R - L);
-  const Y = t => B - (t - b.tLo) / (b.tHi - b.tLo) * H;
+  const Y = tv => B - (tv - b.tLo) / (b.tHi - b.tLo) * H;
   const Z = x => B - H * (logAxis ? (Math.log10(x) - b.zLo) / (b.zHi - b.zLo) : (x - b.zLo) / (b.zHi - b.zLo));
   const skippedLog = logAxis ? sweepData.filter(d => d[3] && (!Number.isFinite(d[2]) || d[2] <= 0)).length : 0;
   const spName = sweepMeta.trackSpecies;
+  const axisLabelLoc = i18n.localizeAxisLabel(sweepMeta.axis);
+  const srcLoc = i18n.localizeSource(sweepMeta.sourceLabel);
+  const scaleLoc = logAxis ? t("sweep.log") : t("sweep.linear");
   let body = `<rect width="${width}" height="${height}" fill="${bg}"/>`;
-  body += `<text x="${L}" y="34" font-family="${font}" font-size="18" font-weight="600" fill="${fg}">Gaseq RS · ${escapeHtml(sweepMeta.axisLabel)} Sweep (${escapeHtml(sweepMeta.sourceLabel)} · ${sweepData.length} pts · ${logAxis ? "Log" : "Linear"})</text>`;
+  body += `<text x="${L}" y="34" font-family="${font}" font-size="18" font-weight="600" fill="${fg}">${escapeHtml(t("sweep.svgTitle", { axis: axisLabelLoc, src: srcLoc, n: sweepData.length, scale: scaleLoc }))}</text>`;
   // Explicit legend with solid/dashed swatches
   body += `<line x1="${L}" y1="58" x2="${L + 36}" y2="58" stroke="${ac}" stroke-width="3"/>`;
-  body += `<text x="${L + 44}" y="63" font-family="${font}" font-size="13" fill="${ac}">T (K) · Left axis (solid)</text>`;
+  body += `<text x="${L + 44}" y="63" font-family="${font}" font-size="13" fill="${ac}">${escapeHtml(t("sweep.svgLeftLegend"))}</text>`;
   body += `<line x1="${L + 290}" y1="58" x2="${L + 326}" y2="58" stroke="${pr}" stroke-width="3" stroke-dasharray="9 6"/>`;
-  body += `<text x="${L + 334}" y="63" font-family="${font}" font-size="13" fill="${pr}">X_${escapeHtml(spName)} (−) · Right axis (dashed)</text>`;
+  body += `<text x="${L + 334}" y="63" font-family="${font}" font-size="13" fill="${pr}">${escapeHtml(t("sweep.svgRightLegend", { sp: spName }))}</text>`;
   if (skippedLog > 0) {
-    body += `<text x="${R}" y="63" text-anchor="end" font-family="${font}" font-size="13" fill="${warn}">${skippedLog} skipped (X_${escapeHtml(spName)} ≤ 0)</text>`;
+    body += `<text x="${R}" y="63" text-anchor="end" font-family="${font}" font-size="13" fill="${warn}">${escapeHtml(t("sweep.svgSkipped", { n: skippedLog, sp: spName }))}</text>`;
   }
 
   for (let i = 0; i <= 5; i++) {
@@ -1152,7 +1214,7 @@ function buildStandaloneSvg(width = 1200, height = 800) {
   // Explicit rotated axis titles
   body += `<text x="30" y="${(T + B) / 2}" text-anchor="middle" font-family="${font}" font-size="15" font-weight="600" fill="${ac}" transform="rotate(-90 30 ${(T + B) / 2})">T (K)</text>`;
   body += `<text x="${width - 28}" y="${(T + B) / 2}" text-anchor="middle" font-family="${font}" font-size="15" font-weight="600" fill="${pr}" transform="rotate(90 ${width - 28} ${(T + B) / 2})">X_${escapeHtml(spName)} (−)</text>`;
-  body += `<text x="${(L + R) / 2}" y="${height - 22}" text-anchor="middle" font-family="${font}" font-size="15" font-weight="600" fill="${fg}">${escapeHtml(sweepMeta.axisLabel)} (${escapeHtml(sweepMeta.axisUnit)})</text>`;
+  body += `<text x="${(L + R) / 2}" y="${height - 22}" text-anchor="middle" font-family="${font}" font-size="15" font-weight="600" fill="${fg}">${escapeHtml(axisLabelLoc)} (${escapeHtml(sweepMeta.axisUnit)})</text>`;
 
   for (const k of [1, 2]) {
     let d = "", prev = false;
@@ -1169,7 +1231,7 @@ function buildStandaloneSvg(width = 1200, height = 800) {
 async function exportSweepSvg(name = "desktop_sweep_live.svg") {
   const svg = buildStandaloneSvg(1200, 800);
   const path = await invoke("save_export_file", { name, content: svg, isBase64: false });
-  toast("Exported vector SVG: " + path.split(/[\\/]/).pop());
+  toast(t("toast.exportedSvg", { name: path.split(/[\\/]/).pop() }));
   return path;
 }
 
@@ -1185,7 +1247,7 @@ async function exportSweepPng(name = "desktop_sweep_live_2400x1600.png") {
   ctx.drawImage(img, 0, 0, 2400, 1600);
   const b64 = canvas.toDataURL("image/png").split(",")[1];
   const path = await invoke("save_export_file", { name, content: b64, isBase64: true });
-  toast("Exported 2400×1600 PNG: " + path.split(/[\\/]/).pop());
+  toast(t("toast.exportedPng", { name: path.split(/[\\/]/).pop() }));
   return path;
 }
 
@@ -1201,7 +1263,7 @@ async function runLiveSweep(override = null) {
   const startSi = axis === "P" ? startVal * 1e5 : startVal;
   const endSi = axis === "P" ? endVal * 1e5 : endVal;
   if (!Number.isFinite(startSi) || !Number.isFinite(endSi) || startSi === endSi) {
-    toast("Invalid sweep bounds");
+    toast(t("toast.invalidBounds"));
     return;
   }
 
@@ -1245,7 +1307,7 @@ async function runLiveSweep(override = null) {
     $("swRun").hidden = false;
     $("swCancel").hidden = true;
     $("swProgWrap").hidden = true;
-    toast("Sweep start failed: " + err);
+    toast(t("toast.sweepStartFail", { err }));
   }
 }
 
@@ -1328,18 +1390,19 @@ function renderSpeciesDetail() {
   if (!sp) return;
   const r = sp.ranges;
   const headR = sp.single_range
-    ? `<span>Single range ${r[0]}–${r[1]} K</span><span>—</span>`
-    : `<span>Low ${r[0]}–${r[1]} K</span><span>High ${r[1]}–${r[2]} K</span>`;
+    ? `<span>${escapeHtml(t("sp.singleRange", { lo: r[0], hi: r[1] }))}</span><span>—</span>`
+    : `<span>${escapeHtml(t("sp.lowRange", { lo: r[0], hi: r[1] }))}</span><span>${escapeHtml(t("sp.highRange", { lo: r[1], hi: r[2] }))}</span>`;
   const coeffRows = [0, 1, 2, 3, 4, 5, 6].map(i => {
     const lo = sp.coefficients[0]?.[i];
     const hi = sp.coefficients[1]?.[i];
     return `<div class="row crow"><b class="mono mute">a<sub>${i + 1}</sub></b><div>${num(lo, 8, true)}</div><div>${hi !== undefined ? num(hi, 8, true) : `<span class="mute">—</span>`}</div></div>`;
   }).join("");
+  const roleBadge = i18n.getLang() === "zh" ? (sp.zh || i18n.roleLabel(sp.role_default)) : (sp.role_default || sp.zh);
   $("detail").innerHTML = `
-    <div class="flex"><h2 title="${escapeHtml(sp.raw_name)}">${escapeHtml(sp.raw_name)}</h2><span class="tag r">${escapeHtml(sp.zh || sp.role_default)}</span><span class="push mono meta">MW ${sp.molecular_weight.toFixed(4)} g/mol</span></div>
-    <div class="flex meta" style="background:var(--bg-panel);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)"><span>${escapeHtml(sp.source_note)}</span><span class="push mono">Hash ${escapeHtml(catalog.catalog_hash.slice(0, 16))}…</span></div>
-    <div class="scroll"><div class="row crow cap"><span>Coeff</span>${headR}</div>${coeffRows}</div>
-    <div class="flex meta" style="border-top:1px solid var(--border-subtle)"><b>C<sub>p</sub>(T)</b><span>Horner NASA-7 · 301 pts · J/(mol·K)</span><span class="push">${escapeHtml(catalog.file_name)}</span></div>
+    <div class="flex"><h2 title="${escapeHtml(sp.raw_name)}">${escapeHtml(sp.raw_name)}</h2><span class="tag r">${escapeHtml(roleBadge)}</span><span class="push mono meta">MW ${sp.molecular_weight.toFixed(4)} g/mol</span></div>
+    <div class="flex meta" style="background:var(--bg-panel);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)"><span>${escapeHtml(sp.source_note)}</span><span class="push mono">${escapeHtml(t("sp.hash"))} ${escapeHtml(catalog.catalog_hash.slice(0, 16))}…</span></div>
+    <div class="scroll"><div class="row crow cap"><span>${escapeHtml(t("sp.coeff"))}</span>${headR}</div>${coeffRows}</div>
+    <div class="flex meta" style="border-top:1px solid var(--border-subtle)"><b>C<sub>p</sub>(T)</b><span>${escapeHtml(t("sp.cpNote"))}</span><span class="push">${escapeHtml(catalog.file_name)}</span></div>
     <div style="padding:8px 16px">${renderCpPlot(sp)}</div>`;
 }
 
@@ -1351,12 +1414,12 @@ async function switchCatalog(fileName) {
     model.catalog_id = fileName;
     if (!speciesById.has(selectedSpecies)) selectedSpecies = catalog.species[0].raw_name;
     $("catalogSel").value = fileName;
-    markStale(`Switched to ${fileName}`);
+    markStale("reason.catalog", { file: fileName });
     renderLibrary();
     renderFeed();
-    toast(`Loaded ${fileName} (${catalog.species_count} species · ${catalog.catalog_hash.slice(0, 10)}…)`);
+    toast(t("toast.loadedCat", { file: fileName, n: catalog.species_count, hash: catalog.catalog_hash.slice(0, 10) }));
   } catch (err) {
-    toast("Catalog switch failed: " + err);
+    toast(t("toast.catSwitchFail", { err }));
   }
 }
 
@@ -1391,21 +1454,32 @@ function applyTheme(isLight) {
   if (view === "sweep") renderSweepPlot();
 }
 
+function toggleLanguage(next) {
+  i18n.setLang(next);
+  i18n.applyStaticDom();
+  hydrateIcons();
+  renderAll();
+  if (view === "sweep") renderSweepPlot();
+  if (view === "species") renderLibrary();
+  if ($("palette").open) renderPalette();
+}
+
 // Command palette (Ctrl+K + Chinese IME guard)
 function renderPalette() {
   const q = $("find").value;
   const cmds = [
-    { label: "Compute (F10)", sub: "Run live Cantera solve", act: () => runSolve() },
-    { label: "R « P · Transfer products", sub: "gaseq_app::transfer", act: () => doTransferPtoR() },
-    { label: "Open Sweep view", sub: "Live parameter sweep", act: () => showView("sweep") },
-    { label: "Toggle Diagnostics drawer", sub: "Residuals & provenance", act: () => toggleDrawer() },
-    { label: "Save project (.gaseq.json)", sub: "schema 1.0 atomic write", act: () => saveProjectDialog() },
-    { label: "Open project (.gaseq.json)", sub: "schema 1.0 load", act: () => openProjectDialog() },
-    { label: "Restore B05 baseline", sub: "CH4 + Air, 298.15 K, 1 bar HP", act: () => restoreB05() },
+    { label: t("pal.cmd.compute"), sub: t("pal.cmd.computeSub"), act: () => runSolve() },
+    { label: t("pal.cmd.transfer"), sub: t("pal.cmd.transferSub"), act: () => doTransferPtoR() },
+    { label: t("pal.cmd.sweep"), sub: t("pal.cmd.sweepSub"), act: () => showView("sweep") },
+    { label: t("pal.cmd.drawer"), sub: t("pal.cmd.drawerSub"), act: () => toggleDrawer() },
+    { label: t("pal.cmd.save"), sub: t("pal.cmd.saveSub"), act: () => saveProjectDialog() },
+    { label: t("pal.cmd.open"), sub: t("pal.cmd.openSub"), act: () => openProjectDialog() },
+    { label: t("pal.cmd.b05"), sub: t("pal.cmd.b05Sub"), act: () => restoreB05() },
+    { label: t("pal.cmd.lang"), sub: t("pal.cmd.langSub"), act: () => toggleLanguage() },
   ];
   const spHits = filterSpecies(q).slice(0, 12).map(s => ({
     label: s.raw_name,
-    sub: `${s.zh || s.role_default} · MW ${s.molecular_weight.toFixed(2)}`,
+    sub: `${s.zh || i18n.roleLabel(s.role_default)} · MW ${s.molecular_weight.toFixed(2)}`,
     act: () => openSpecies(s.raw_name),
   }));
   const nq = norm(q);
@@ -1422,6 +1496,29 @@ function renderPalette() {
       paletteHits[idx]?.act();
     };
   });
+}
+
+function measureFigureMetrics() {
+  const fig = $("figure");
+  const mol = $("mol");
+  const mr = mol ? mol.getBoundingClientRect() : null;
+  const fr = fig ? fig.getBoundingClientRect() : null;
+  return {
+    figure_mode: fig?.dataset.mode || "none",
+    selected_feed: selectedFeed,
+    svg_rendered: Boolean(mol),
+    avail_h: fig?.dataset.availH ? Number(fig.dataset.availH) : null,
+    figure_box: fr ? { w: +fr.width.toFixed(1), h: +fr.height.toFixed(1) } : null,
+    svg_box: mr ? { w: +mr.width.toFixed(1), h: +mr.height.toFixed(1) } : null,
+    header_overflow: (() => {
+      const h = $("app").querySelector("header");
+      return h ? h.scrollWidth > h.clientWidth + 1 : false;
+    })(),
+    strip_overflow: (() => {
+      const st = $("strip");
+      return st ? st.scrollWidth > st.clientWidth + 1 : false;
+    })(),
+  };
 }
 
 // Decimal-slot alignment metrics collector
@@ -1653,6 +1750,7 @@ function wireEvents() {
     btn.onclick = () => showView(btn.dataset.view);
   });
   $("theme").onclick = () => applyTheme(!light);
+  $("langBtn").onclick = () => toggleLanguage();
   $("details").onclick = () => toggleDrawer();
   $("dismiss").onclick = () => toggleDrawer(false);
   $("winMin").onclick = () => invoke("win_minimize");
@@ -1664,7 +1762,7 @@ function wireEvents() {
   $("mode").onchange = () => {
     remember();
     model.mode = $("mode").value;
-    markStale("Mode changed");
+    markStale("reason.mode");
     renderControlStrip();
     renderProps();
   };
@@ -1672,7 +1770,7 @@ function wireEvents() {
     remember();
     model.frozen = !model.frozen;
     press("freeze", model.frozen);
-    markStale(model.frozen ? "Frozen ON" : "Equilibrium");
+    markStale(model.frozen ? "reason.frozenOn" : "reason.eq");
     renderProps();
   };
   $("tunit").onchange = () => { model.tunit = $("tunit").value; renderControlStrip(); renderProps(); };
@@ -1680,12 +1778,12 @@ function wireEvents() {
   $("temp").onchange = () => {
     const v = Number($("temp").value);
     if (!Number.isFinite(v)) return;
-    remember(); model.t1_k = parseT(v); markStale("T1 edited");
+    remember(); model.t1_k = parseT(v); markStale("reason.t1");
   };
   $("press").onchange = () => {
     const v = Number($("press").value);
     if (!Number.isFinite(v) || v <= 0) return;
-    remember(); model.p1_pa = parseP(v); markStale("P1 edited");
+    remember(); model.p1_pa = parseP(v); markStale("reason.p1");
   };
 
   $("status").onclick = () => toggleDrawer();
@@ -1695,9 +1793,9 @@ function wireEvents() {
   $("toR").onclick = () => doTransferPtoR();
   $("reset").onclick = () => restoreB05();
   $("undo").onclick = () => {
-    if (!undoStack.length) { toast("Nothing to undo"); return; }
+    if (!undoStack.length) { toast(t("toast.nothingUndo")); return; }
     model = undoStack.pop();
-    markStale("Undone");
+    markStale("reason.undone");
     renderAll();
   };
   $("traces").onclick = () => { traces = !traces; renderProducts(); };
@@ -1708,18 +1806,18 @@ function wireEvents() {
   $("addFeed").onclick = () => {
     if (!catalog) return;
     const opts = catalog.species.map(s => `<option value="${escapeHtml(s.raw_name)}">${escapeHtml(s.raw_name)}${s.zh ? " · " + escapeHtml(s.zh) : ""}</option>`).join("");
-    openModal("Add Reactant Species", `
-      <label>Species<select id="mSp" style="width:100%;height:30px;background:var(--bg-input);border:1px solid var(--border-default);border-radius:var(--radius-control);padding:0 8px">${opts}</select></label>
-      <label>Amount (mol)<input id="mMol" value="0.5"></label>
+    openModal(t("modal.addTitle"), `
+      <label>${escapeHtml(t("modal.species"))}<select id="mSp" style="width:100%;height:30px;background:var(--bg-input);border:1px solid var(--border-default);border-radius:var(--radius-control);padding:0 8px">${opts}</select></label>
+      <label>${escapeHtml(t("modal.amountMol"))}<input id="mMol" value="0.5"></label>
     `, () => {
       const sp = $("mSp").value;
       const mol = Number($("mMol").value);
-      if (!Number.isFinite(mol) || mol <= 0) { $("error").textContent = "Amount must be > 0"; return false; }
+      if (!Number.isFinite(mol) || mol <= 0) { $("error").textContent = t("modal.errPosAmount"); return false; }
       remember();
       const ex = model.feed.find(f => f.raw_name === sp);
       if (ex) ex.mol += mol; else model.feed.push({ raw_name: sp, mol });
       selectedFeed = sp;
-      markStale("Feed added");
+      markStale("reason.feedAdded");
       renderAll();
       return true;
     });
@@ -1727,12 +1825,12 @@ function wireEvents() {
 
   $("setPhi").onclick = () => {
     const cur = lastResult?.phi?.value;
-    openModal("Set Equivalence Ratio (Φ)", `
-      <p class="meta">Current Φ: <b class="mono">${Number.isFinite(cur) ? cur.toFixed(4) : "—"}</b></p>
-      <label>Target Φ<input id="mPhi" value="${Number.isFinite(cur) ? cur.toFixed(2) : "1.0"}"></label>
+    openModal(t("modal.phiTitle"), `
+      <p class="meta">${escapeHtml(t("modal.phiCurrent"))} <b class="mono">${Number.isFinite(cur) ? cur.toFixed(4) : "—"}</b></p>
+      <label>${escapeHtml(t("modal.phiTarget"))}<input id="mPhi" value="${Number.isFinite(cur) ? cur.toFixed(2) : "1.0"}"></label>
     `, async () => {
       const val = Number($("mPhi").value);
-      if (!Number.isFinite(val) || val <= 0) { $("error").textContent = "Φ must be > 0"; return false; }
+      if (!Number.isFinite(val) || val <= 0) { $("error").textContent = t("modal.errPosPhi"); return false; }
       try {
         const [newFeed, phiDto] = await invoke("set_phi_preview", {
           catalogId: model.catalog_id,
@@ -1744,7 +1842,7 @@ function wireEvents() {
         remember();
         model.feed = newFeed;
         if (lastResult) lastResult.phi = phiDto;
-        markStale("Set Φ applied");
+        markStale("reason.phi");
         renderAll();
         return true;
       } catch (err) {
@@ -1755,26 +1853,26 @@ function wireEvents() {
   };
 
   $("paste").onclick = () => {
-    openModal("Paste Two-Column Feed", `
-      <p class="meta">One species and mole amount per line (tab/space/comma). C2H2,acetylene supported.</p>
+    openModal(t("modal.pasteTitle"), `
+      <p class="meta">${escapeHtml(t("modal.pasteHint"))}</p>
       <textarea id="mPaste" rows="6" placeholder="CH4\t1.0&#10;O2\t2.0&#10;N2\t7.52"></textarea>
     `, () => {
       const lines = $("mPaste").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const parsed = [];
       for (const line of lines) {
         const parts = line.includes("\t") ? line.split("\t") : line.split(/\s+/);
-        if (parts.length < 2) { $("error").textContent = `Invalid row: ${line}`; return false; }
+        if (parts.length < 2) { $("error").textContent = t("modal.errRow", { line }); return false; }
         const name = parts[0].trim();
         const mol = Number(parts[1].trim());
-        if (!speciesById.has(name)) { $("error").textContent = `Unknown species: ${name}`; return false; }
-        if (!Number.isFinite(mol) || mol < 0) { $("error").textContent = `Invalid mol: ${parts[1]}`; return false; }
+        if (!speciesById.has(name)) { $("error").textContent = t("modal.errUnknown", { name }); return false; }
+        if (!Number.isFinite(mol) || mol < 0) { $("error").textContent = t("modal.errInvalidMol", { val: parts[1] }); return false; }
         parsed.push({ raw_name: name, mol });
       }
-      if (!parsed.length) { $("error").textContent = "No rows parsed"; return false; }
+      if (!parsed.length) { $("error").textContent = t("modal.errNoRows"); return false; }
       remember();
       model.feed = parsed;
       selectedFeed = parsed[0].raw_name;
-      markStale("Feed pasted");
+      markStale("reason.feedPasted");
       renderAll();
       return true;
     });
@@ -1828,8 +1926,8 @@ function wireEvents() {
   // Command palette + IME guard
   $("search").onclick = () => { $("palette").showModal(); $("find").value = ""; renderPalette(); $("find").focus(); };
   const find = $("find");
-  find.addEventListener("compositionstart", () => { composing = true; $("ime").textContent = "中文组词中"; });
-  find.addEventListener("compositionend", () => { composing = false; $("ime").textContent = "中 / EN"; renderPalette(); });
+  find.addEventListener("compositionstart", () => { composing = true; $("ime").textContent = t("pal.imeComposing"); });
+  find.addEventListener("compositionend", () => { composing = false; $("ime").textContent = t("pal.ime"); renderPalette(); });
   find.addEventListener("input", () => { if (!composing) renderPalette(); });
   find.addEventListener("keydown", e => {
     if (composing || e.isComposing || e.keyCode === 229) return;
@@ -1856,7 +1954,7 @@ function wireEvents() {
   });
 
   window.addEventListener("resize", () => {
-    if (view === "eq") renderSelectedCard();
+    if (view === "eq") { renderStatus(); renderSelectedCard(); }
     if (view === "sweep") renderSweepPlot();
   });
 
@@ -1908,6 +2006,8 @@ function wireEvents() {
 }
 
 async function init() {
+  i18n.initLang(boot.lang);
+  i18n.applyStaticDom();
   hydrateIcons();
   const data = await invoke("bootstrap");
   catalog = data.catalog;
@@ -1934,6 +2034,9 @@ async function init() {
   if (boot.frozen) model.frozen = true;
   if (boot.cr) model.target_cr = boot.cr;
   if (boot.species) selectedSpecies = boot.species;
+  if (boot.selectFeed && model.feed.some(f => f.raw_name === boot.selectFeed)) {
+    selectedFeed = boot.selectFeed;
+  }
 
   renderAll();
   await runSolve({ silent: true });
@@ -1963,6 +2066,7 @@ async function init() {
   if (boot.evidence && boot.action !== "sweep_b05") {
     const metrics = {
       tag: boot.tag,
+      lang: i18n.getLang(),
       backend_version: backendVersion,
       mica_active: windowEnv.mica_active,
       mica_reason: windowEnv.mica_reason,
@@ -1972,6 +2076,7 @@ async function init() {
       p2_bar: lastResult?.final_state ? lastResult.final_state.p_pa / 1e5 : null,
       element_balances: lastResult?.element_balances ?? [],
       alignment: measureDecimalSpread(),
+      figure: measureFigureMetrics(),
       layout: {
         header: $("app").querySelector("header")?.getBoundingClientRect().height || 0,
         strip: $("strip")?.getBoundingClientRect().height || 0,
@@ -1987,5 +2092,5 @@ async function init() {
 }
 
 init().catch(err => {
-  toast("Initialization failed: " + err, 6000);
+  toast(t("toast.initFail", { err }), 6000);
 });

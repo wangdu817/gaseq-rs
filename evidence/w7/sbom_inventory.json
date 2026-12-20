@@ -1,0 +1,62 @@
+{
+  "packages": 548,
+  "by_category": {
+    "Rust": 472,
+    "WindowsDll": 36,
+    "LinuxSo": 36,
+    "Catalog": 4
+  },
+  "licenses": {
+    "(MIT OR Apache-2.0) AND Unicode-3.0": 1,
+    "0BSD OR MIT OR Apache-2.0": 1,
+    "Apache-2.0": 6,
+    "Apache-2.0 AND MIT": 1,
+    "Apache-2.0 OR BSL-1.0": 1,
+    "Apache-2.0 OR MIT": 27,
+    "Apache-2.0 WITH LLVM-exception": 1,
+    "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT": 4,
+    "BSD-2-Clause": 2,
+    "BSD-2-Clause OR Apache-2.0 OR MIT": 2,
+    "BSD-3-Clause": 34,
+    "BSD-3-Clause AND MIT": 1,
+    "BSD-3-Clause OR MIT": 1,
+    "BSD-3-Clause OR MIT OR Apache-2.0": 2,
+    "CC0-1.0 OR MIT-0 OR Apache-2.0": 1,
+    "GPL-3.0-only WITH GCC-exception-3.1": 5,
+    "ISC": 1,
+    "LGPL-2.1-or-later": 1,
+    "LicenseRef-MicrosoftVisualCpp2015-2022Runtime": 3,
+    "LicenseRef-MicrosoftWindowsSDK10": 12,
+    "MIT": 124,
+    "MIT OR Apache-2.0": 255,
+    "MIT OR Apache-2.0 OR LGPL-2.1-or-later": 2,
+    "MIT OR Apache-2.0 OR Zlib": 1,
+    "MIT OR Zlib OR Apache-2.0": 2,
+    "MPL-2.0": 5,
+    "NOASSERTION": 4,
+    "Unicode-3.0": 18,
+    "Unlicense OR MIT": 7,
+    "Zlib": 4,
+    "Zlib OR Apache-2.0 OR MIT": 17,
+    "curl": 2
+  },
+  "noassertion": [
+    "graphite_c.yaml",
+    "gri30_ch4_o2_co2_h2o.yaml",
+    "nasa21_gas.yaml",
+    "nasa22_gas_he.yaml"
+  ],
+  "missing_crate_archives": [],
+  "linux_digests_differing_from_w1": [],
+  "gcc_runtime_names": [
+    "libgcc_s.so.1",
+    "libgfortran.so.5",
+    "libgomp.so.1",
+    "libquadmath.so.0",
+    "libstdc++.so.6"
+  ],
+  "lgpl_runtime_names": [
+    "libkeyutils.so.1"
+  ],
+  "embedded_license_texts": 251
+}

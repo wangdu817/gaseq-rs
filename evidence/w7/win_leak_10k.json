@@ -1,0 +1,155 @@
+{
+  "block_backend_instances": 20,
+  "catalog_hash": "38db1502e73452dd74dc0d2d403676623d5c39841113068fb996b0a82fbb98c3",
+  "counts_by_mode": {
+    "HP": 2000,
+    "SP": 2000,
+    "SV_CR10": 2000,
+    "TP": 2000,
+    "UV": 2000
+  },
+  "first_failures": [],
+  "git_commit": "unknown",
+  "handle_or_fd_delta": 0,
+  "iterations": 10000,
+  "lang": null,
+  "lc_all": null,
+  "platform": "windows",
+  "rss_slope_kib_per_1k": -15.313725490196079,
+  "sample_every": 500,
+  "samples": [
+    {
+      "elapsed_ms": 0,
+      "handles_or_fds": 159,
+      "iter": 0,
+      "rss_kib": 12876
+    },
+    {
+      "elapsed_ms": 36953,
+      "handles_or_fds": 159,
+      "iter": 500,
+      "rss_kib": 16780
+    },
+    {
+      "elapsed_ms": 74496,
+      "handles_or_fds": 159,
+      "iter": 1000,
+      "rss_kib": 16840
+    },
+    {
+      "elapsed_ms": 126604,
+      "handles_or_fds": 159,
+      "iter": 1500,
+      "rss_kib": 16924
+    },
+    {
+      "elapsed_ms": 173003,
+      "handles_or_fds": 159,
+      "iter": 2000,
+      "rss_kib": 16924
+    },
+    {
+      "elapsed_ms": 220324,
+      "handles_or_fds": 159,
+      "iter": 2500,
+      "rss_kib": 16968
+    },
+    {
+      "elapsed_ms": 268637,
+      "handles_or_fds": 159,
+      "iter": 3000,
+      "rss_kib": 16996
+    },
+    {
+      "elapsed_ms": 316216,
+      "handles_or_fds": 159,
+      "iter": 3500,
+      "rss_kib": 17224
+    },
+    {
+      "elapsed_ms": 360470,
+      "handles_or_fds": 159,
+      "iter": 4000,
+      "rss_kib": 17240
+    },
+    {
+      "elapsed_ms": 407657,
+      "handles_or_fds": 159,
+      "iter": 4500,
+      "rss_kib": 17112
+    },
+    {
+      "elapsed_ms": 452625,
+      "handles_or_fds": 159,
+      "iter": 5000,
+      "rss_kib": 17088
+    },
+    {
+      "elapsed_ms": 506491,
+      "handles_or_fds": 159,
+      "iter": 5500,
+      "rss_kib": 17060
+    },
+    {
+      "elapsed_ms": 548643,
+      "handles_or_fds": 159,
+      "iter": 6000,
+      "rss_kib": 16296
+    },
+    {
+      "elapsed_ms": 592062,
+      "handles_or_fds": 159,
+      "iter": 6500,
+      "rss_kib": 17068
+    },
+    {
+      "elapsed_ms": 646512,
+      "handles_or_fds": 159,
+      "iter": 7000,
+      "rss_kib": 17364
+    },
+    {
+      "elapsed_ms": 694223,
+      "handles_or_fds": 159,
+      "iter": 7500,
+      "rss_kib": 17092
+    },
+    {
+      "elapsed_ms": 736130,
+      "handles_or_fds": 159,
+      "iter": 8000,
+      "rss_kib": 17144
+    },
+    {
+      "elapsed_ms": 780457,
+      "handles_or_fds": 159,
+      "iter": 8500,
+      "rss_kib": 17156
+    },
+    {
+      "elapsed_ms": 820461,
+      "handles_or_fds": 159,
+      "iter": 9000,
+      "rss_kib": 17060
+    },
+    {
+      "elapsed_ms": 864086,
+      "handles_or_fds": 159,
+      "iter": 9500,
+      "rss_kib": 16380
+    },
+    {
+      "elapsed_ms": 907191,
+      "handles_or_fds": 159,
+      "iter": 10000,
+      "rss_kib": 17028
+    }
+  ],
+  "schema": "gaseq.g4.leak.v1",
+  "solve_failures": 0,
+  "spec_trend_check": "PASS",
+  "status": "PASS",
+  "version": "3.2.0",
+  "warm_rss_delta_mib": 0.1015625,
+  "warmup_iter": 2000
+}

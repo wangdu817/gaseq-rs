@@ -1,0 +1,99 @@
+{
+  "root_hashes": {
+    "Cargo.lock": "585905a499812031431087a6eba45c2c872f84dbd5e4f28f5496369e649a267d",
+    "Cargo.toml": "12c3ea514093e2fb3f080f9a9b9f3d9fa83679a8a78de4eb025f7cc4bd952d18"
+  },
+  "sbom": {
+    "SPDX_schema": "PASS",
+    "packages": 548,
+    "by_category": {
+      "Rust": 472,
+      "WindowsDll": 36,
+      "LinuxSo": 36,
+      "Catalog": 4
+    },
+    "NOASSERTION": [
+      "graphite_c.yaml",
+      "gri30_ch4_o2_co2_h2o.yaml",
+      "nasa21_gas.yaml",
+      "nasa22_gas_he.yaml"
+    ]
+  },
+  "win": {
+    "regression": {
+      "g0_pure": 29,
+      "qualification_cards": 58,
+      "cantera": "3.2.0",
+      "git_commit": "unknown"
+    },
+    "leak": {
+      "status": "PASS",
+      "spec_trend_check": "PASS",
+      "samples_0_2k_10k": [
+        {
+          "elapsed_ms": 0,
+          "handles_or_fds": 159,
+          "iter": 0,
+          "rss_kib": 12876
+        },
+        {
+          "elapsed_ms": 173003,
+          "handles_or_fds": 159,
+          "iter": 2000,
+          "rss_kib": 16924
+        },
+        {
+          "elapsed_ms": 907191,
+          "handles_or_fds": 159,
+          "iter": 10000,
+          "rss_kib": 17028
+        }
+      ],
+      "warm_rss_delta_mib": 0.1015625,
+      "rss_slope_kib_per_1k": -15.313725490196079,
+      "handle_or_fd_delta": 0,
+      "solve_failures": 0
+    }
+  },
+  "linux": {
+    "regression": {
+      "g0_pure": 29,
+      "qualification_cards": 58,
+      "cantera": "3.2.0",
+      "git_commit": "9da1e98"
+    },
+    "leak": {
+      "status": "PASS",
+      "spec_trend_check": "PASS",
+      "samples_0_2k_10k": [
+        {
+          "elapsed_ms": 0,
+          "handles_or_fds": 3,
+          "iter": 0,
+          "rss_kib": 18372
+        },
+        {
+          "elapsed_ms": 103775,
+          "handles_or_fds": 3,
+          "iter": 2000,
+          "rss_kib": 22640
+        },
+        {
+          "elapsed_ms": 497698,
+          "handles_or_fds": 3,
+          "iter": 10000,
+          "rss_kib": 22640
+        }
+      ],
+      "warm_rss_delta_mib": 0.0,
+      "rss_slope_kib_per_1k": 0.0196078431372549,
+      "handle_or_fd_delta": 0,
+      "solve_failures": 0
+    }
+  },
+  "portable": {
+    "status": "PASS",
+    "runtime": "159.0.4402.72",
+    "network_disconnected_host": false
+  }
+}

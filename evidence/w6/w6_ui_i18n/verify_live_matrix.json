@@ -1,0 +1,132 @@
+{
+  "b05_hp": {
+    "ok": true,
+    "t2_k": 2224.784311520392,
+    "p2_bar": 1,
+    "residuals": [
+      {
+        "element": "C",
+        "in_kmol": 0.001,
+        "out_kmol": 0.0009999999999999974,
+        "residual_kmol": -8.239936510889834e-18
+      },
+      {
+        "element": "H",
+        "in_kmol": 0.004,
+        "out_kmol": 0.004000000000000009,
+        "residual_kmol": 2.949029909160572e-17
+      },
+      {
+        "element": "O",
+        "in_kmol": 0.004,
+        "out_kmol": 0.003999999999999998,
+        "residual_kmol": -3.469446951953614e-18
+      },
+      {
+        "element": "N",
+        "in_kmol": 0.01504,
+        "out_kmol": 0.015039999999999993,
+        "residual_kmol": -2.7755575615628914e-17
+      }
+    ]
+  },
+  "save": {
+    "ok": true,
+    "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w6\\w6_ui_i18n\\verify_b05.gaseq.json",
+    "msg": "Saved schema 1.0 project to E:\\gaseq-rust\\gaseq-rs\\evidence\\w6\\w6_ui_i18n\\verify_b05.gaseq.json"
+  },
+  "open_match": {
+    "ok": true,
+    "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w6\\w6_ui_i18n\\verify_b05.gaseq.json",
+    "read_only": false,
+    "error_kind": null,
+    "message": "Opened schema 1.0 project E:\\gaseq-rust\\gaseq-rs\\evidence\\w6\\w6_ui_i18n\\verify_b05.gaseq.json",
+    "schema_version": "1.0",
+    "catalog_hash": "22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214",
+    "revision": 2,
+    "mode": "HP",
+    "frozen": false,
+    "t1_k": 298.15,
+    "p1_pa": 100000,
+    "target_t2_k": null,
+    "target_p2_pa": 100000,
+    "target_v_ratio": null,
+    "target_cr": null,
+    "feed": [
+      {
+        "raw_name": "CH4",
+        "mol": 1
+      },
+      {
+        "raw_name": "N2",
+        "mol": 7.52
+      },
+      {
+        "raw_name": "O2",
+        "mol": 2
+      }
+    ],
+    "disabled_products": [],
+    "display_units": {
+      "pressure": "bar",
+      "temperature": "K"
+    },
+    "has_snapshot": true
+  },
+  "open_mismatch": {
+    "ok": false,
+    "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w6\\w6_ui_i18n\\verify_b05.gaseq.json",
+    "read_only": false,
+    "error_kind": "DataMismatch",
+    "message": "project and active catalog hashes differ",
+    "schema_version": null,
+    "catalog_hash": null,
+    "revision": null,
+    "mode": null,
+    "frozen": null,
+    "t1_k": null,
+    "p1_pa": null,
+    "target_t2_k": null,
+    "target_p2_pa": null,
+    "target_v_ratio": null,
+    "target_cr": null,
+    "feed": [],
+    "disabled_products": [],
+    "display_units": null,
+    "has_snapshot": false
+  },
+  "infeasible_farkas": {
+    "ok": false,
+    "error_kind": "Infeasible",
+    "has_farkas": true,
+    "farkas": {
+      "provenance": "exact missing-carrier proof",
+      "inventory_dot": "-1/1000",
+      "y_vector": [
+        [
+          "C",
+          "-1"
+        ]
+      ],
+      "non_zero_column_count": 0,
+      "total_columns": 15,
+      "summary": "Farkas proof (exact missing-carrier proof) · y·b = -1/1000 < 0 with all 15 product column residuals >= 0 (0 strictly positive)."
+    }
+  },
+  "sv_cr10_frozen": {
+    "ok": true,
+    "t2_k": 687.1493259431415,
+    "p2_bar": 23.047101322929453
+  },
+  "sv_cr10_eq": {
+    "ok": true,
+    "t2_k": 685.8919319232915,
+    "p2_bar": 23.004928128215383
+  },
+  "r_from_p_sp": {
+    "ok": true,
+    "t1_k": 2224.784311520392,
+    "t2_k": 1993.1137499179138,
+    "p2_bar": 0.5
+  }
+}

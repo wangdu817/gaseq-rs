@@ -17,28 +17,29 @@
     <b class="brand" data-tauri-drag-region>Gaseq<span class="r"> RS</span></b>
     <span class="sep" data-tauri-drag-region></span>
     <span class="doc" id="docTitle" data-tauri-drag-region>CH<sub>4</sub> + Air</span>
-    <nav aria-label="Workspace views">
-      <button data-view="eq" aria-pressed="true" data-i="sliders">Equilibrium</button>
-      <button data-view="sweep" aria-pressed="false" data-i="wave">Sweep</button>
-      <button data-view="species" aria-pressed="false" data-i="book">Species</button>
+    <nav aria-label="Workspace views" data-i18n-aria="nav.aria">
+      <button data-view="eq" aria-pressed="true" data-i="sliders"><span data-i18n="nav.eq">Equilibrium</span></button>
+      <button data-view="sweep" aria-pressed="false" data-i="wave"><span data-i18n="nav.sweep">Sweep</span></button>
+      <button data-view="species" aria-pressed="false" data-i="book"><span data-i18n="nav.species">Species</span></button>
     </nav>
     <div class="drag-spacer" data-tauri-drag-region></div>
-    <button id="search" data-i="search">Search species &amp; commands <kbd class="push">Ctrl+K</kbd></button>
+    <button id="search" data-i="search"><span class="search-long" data-i18n="search.placeholder">Search species &amp; commands</span><span class="search-short" data-i18n="search.short">Search</span><kbd class="push">Ctrl+K</kbd></button>
     <div class="drag-spacer" data-tauri-drag-region></div>
-    <button id="openProj" class="chrome-icon" title="Open project (.gaseq.json)" data-i="folder"></button>
-    <button id="saveProj" class="chrome-icon" title="Save project (.gaseq.json · schema 1.0)" data-i="save"></button>
-    <button id="theme" class="chrome-icon" title="Switch theme" data-i="sun"></button>
-    <button id="details" class="chrome-pill" aria-pressed="false" data-i="side">Details</button>
+    <button id="openProj" class="chrome-icon" title="Open project (.gaseq.json)" data-i18n-title="title.openProj" data-i="folder"></button>
+    <button id="saveProj" class="chrome-icon" title="Save project (.gaseq.json · schema 1.0)" data-i18n-title="title.saveProj" data-i="save"></button>
+    <button id="langBtn" class="chrome-pill lang-btn" data-i18n="btn.langSwitch" data-i18n-title="title.lang" title="Switch language (中文 / EN)">中文</button>
+    <button id="theme" class="chrome-icon" title="Switch theme" data-i18n-title="title.theme" data-i="sun"></button>
+    <button id="details" class="chrome-pill" aria-pressed="false" data-i="side"><span class="details-lbl" data-i18n="btn.details">Details</span></button>
     <div class="win">
-      <button id="winMin" data-i="min" title="Minimize"></button>
-      <button id="winMax" data-i="max" title="Maximize / Restore"></button>
-      <button id="winClose" class="close" data-i="x" title="Close"></button>
+      <button id="winMin" data-i="min" title="Minimize" data-i18n-title="title.min"></button>
+      <button id="winMax" data-i="max" title="Maximize / Restore" data-i18n-title="title.max"></button>
+      <button id="winClose" class="close" data-i="x" title="Close" data-i18n-title="title.close"></button>
     </div>
   </header>
 
   <div class="flex" id="strip">
     <label class="sel">
-      <select id="mode" aria-label="Problem type">
+      <select id="mode" aria-label="Problem type" data-i18n-aria="strip.modeAria">
         <option value="TP">TP</option>
         <option value="HP" selected>HP</option>
         <option value="UV">UV</option>
@@ -46,16 +47,16 @@
         <option value="SV">SV</option>
       </select>
     </label>
-    <button id="freeze" aria-pressed="false"><span class="toggle"></span>Frozen</button>
+    <button id="freeze" aria-pressed="false"><span class="toggle"></span><span id="freezeLbl" data-i18n="strip.frozen">Frozen</span></button>
     <span class="sep"></span>
     <label class="chip">T₁ <input class="val" id="temp" inputmode="decimal"><span class="tu"></span></label>
     <label class="chip">P₁ <input class="val" id="press" inputmode="decimal"><span class="pu"></span></label>
-    <span id="targetChips" class="flex" style="gap:6px"></span>
+    <span id="targetChips" class="flex target-chips"></span>
     <button class="r" id="phi"></button>
     <span class="sep"></span>
-    <label class="sel"><select id="tunit" aria-label="Temperature unit"><option value="K">K</option><option value="°C">°C</option></select></label>
-    <label class="sel"><select id="punit" aria-label="Pressure unit"><option value="bar">bar</option><option value="atm">atm</option><option value="Pa">Pa</option><option value="MPa">MPa</option></select></label>
-    <button class="push ok" id="status" title="Inspect solver diagnostics"></button>
+    <label class="sel"><select id="tunit" aria-label="Temperature unit" data-i18n-aria="strip.tunitAria"><option value="K">K</option><option value="°C">°C</option></select></label>
+    <label class="sel"><select id="punit" aria-label="Pressure unit" data-i18n-aria="strip.punitAria"><option value="bar">bar</option><option value="atm">atm</option><option value="Pa">Pa</option><option value="MPa">MPa</option></select></label>
+    <button class="push ok" id="status" title="Inspect solver diagnostics" data-i18n-title="strip.statusTitle"></button>
   </div>
 
   <main id="eq">
@@ -63,85 +64,85 @@
       <section class="panel pane">
         <div class="head">
           <span class="r" data-i="flask"></span>
-          <h2>Reactants</h2>
+          <h2 data-i18n="react.title">Reactants</h2>
           <span id="feedCount" class="tag mute">3</span>
           <span class="push meta opt" id="feedTag">nasa22_gas_he · Read only</span>
-          <button id="addFeed" title="Add reactant species from active catalog">+ Add</button>
-          <button id="reset" data-i="reset" title="Restore B05"></button>
+          <button id="addFeed" title="Add reactant species from active catalog" data-i18n-title="react.addTitle" data-i18n="react.add">+ Add</button>
+          <button id="reset" data-i="reset" title="Restore B05" data-i18n-title="react.resetTitle"></button>
         </div>
         <div class="row feed cap">
-          <span>Species</span>
-          <span class="right">Amount · mol</span>
-          <span class="colx">Mole fraction <span>Xᵢ</span></span>
+          <span data-i18n="react.colSpecies">Species</span>
+          <span class="right" data-i18n="react.colAmount">Amount · mol</span>
+          <span class="colx"><span data-i18n="react.colFrac">Mole fraction</span> <span>Xᵢ</span></span>
         </div>
         <div id="react"></div>
         <footer>
           <b class="r" id="ratio"></b>
           <span class="sep"></span>
-          <span class="meta">Elements</span>
-          <span id="elemBadges" class="flex" style="gap:4px"></span>
+          <span class="meta elem-lbl" data-i18n="react.elements">Elements</span>
+          <span id="elemBadges" class="flex elem-badges"></span>
           <span class="push mono" id="total"></span>
         </footer>
       </section>
 
       <div class="rail">
-        <button id="compute"><span class="flex" data-i="play">Compute</span><kbd>F10</kbd></button>
-        <button id="toP">R » P</button>
-        <button id="toR" aria-disabled="true" title="Transfer checked product state to reactants">R « P</button>
-        <button id="setPhi" data-i="scale">Set Φ</button>
+        <button id="compute"><span class="flex" data-i="play"><span data-i18n="rail.compute">Compute</span></span><kbd>F10</kbd></button>
+        <button id="toP" data-i18n="rail.toP" data-i18n-title="rail.toPTitle">R » P</button>
+        <button id="toR" aria-disabled="true" data-i18n="rail.toR" title="Transfer checked product state to reactants">R « P</button>
+        <button id="setPhi" data-i="scale"><span data-i18n="rail.setPhi">Set Φ</span></button>
         <hr>
-        <button id="paste" data-i="paste">Paste</button>
-        <button id="copy" data-i="copy">Copy TSV</button>
-        <button id="exportCsv" data-i="copy">CSV</button>
-        <button id="undo" data-i="undo">Undo</button>
+        <button id="paste" data-i="paste"><span data-i18n="rail.paste">Paste</span></button>
+        <button id="copy" data-i="copy"><span data-i18n="rail.copyTsv">Copy TSV</span></button>
+        <button id="exportCsv" data-i="copy"><span data-i18n="rail.csv">CSV</span></button>
+        <button id="undo" data-i="undo"><span data-i18n="rail.undo">Undo</span></button>
       </div>
 
       <section class="panel pane">
         <div class="head">
           <span class="p" data-i="atom"></span>
-          <h2>Products</h2>
+          <h2 data-i18n="prod.title">Products</h2>
           <span id="count" class="tag mute">0</span>
-          <span class="meta push" id="source">Cantera 3.2.0 · HP</span>
-          <button id="traces" data-i="filter" aria-pressed="true">Traces</button>
-          <button id="pcopy" data-i="copy" title="Copy product TSV"></button>
+          <span class="meta push source-lbl" id="source">Cantera 3.2.0 · HP</span>
+          <button id="traces" data-i="filter" aria-pressed="true"><span data-i18n="prod.traces">Traces</span></button>
+          <button id="pcopy" data-i="copy" title="Copy product TSV" data-i18n-title="prod.copyTitle"></button>
         </div>
         <div class="row prod cap">
-          <span>Species</span>
-          <span class="colx">Mole fraction <span>Xᵢ</span></span>
-          <span class="right">ppm · molar</span>
+          <span data-i18n="prod.colSpecies">Species</span>
+          <span class="colx"><span data-i18n="prod.colFrac">Mole fraction</span> <span>Xᵢ</span></span>
+          <span class="right" data-i18n="prod.colPpm">ppm · molar</span>
         </div>
         <div class="scroll" id="products"></div>
         <footer>
-          <span class="flex p" data-i="layers">Gas phase</span>
+          <span class="flex p" data-i="layers"><span data-i18n="prod.gasPhase">Gas phase</span></span>
           <span class="sep"></span>
           <span class="meta" id="traceNote"></span>
-          <button class="push" id="diag" data-i="pulse">Diagnostics</button>
+          <button class="push" id="diag" data-i="pulse"><span data-i18n="prod.diag">Diagnostics</span></button>
         </footer>
       </section>
     </div>
 
-    <section id="thermal" class="panel" aria-label="Thermodynamic properties"></section>
+    <section id="thermal" class="panel" aria-label="Thermodynamic properties" data-i18n-aria="prop.aria"></section>
   </main>
 
   <main hidden id="sweep">
     <section class="panel">
       <div class="head sweep-head">
         <span class="r" data-i="wave"></span>
-        <h2 id="sweepTitle">Sweep</h2>
+        <h2 id="sweepTitle" data-i18n="sweep.title">Sweep</h2>
         <span id="sweepBadge" class="tag ok">Live · 3.2.0</span>
-        <label class="sel compact-sel" title="Sweep axis">
-          <select id="swAxis" aria-label="Sweep axis">
+        <label class="sel compact-sel" title="Sweep axis" data-i18n-title="sweep.axisTitle">
+          <select id="swAxis" aria-label="Sweep axis" data-i18n-aria="sweep.axisTitle">
             <option value="T" selected>T (K)</option>
             <option value="P">P (bar)</option>
             <option value="Phi">Φ (−)</option>
             <option value="Amount">n (mol)</option>
           </select>
         </label>
-        <label class="chip compact-chip">From <input class="val sw-in" id="swStart" value="1200"></label>
-        <label class="chip compact-chip">To <input class="val sw-in" id="swEnd" value="2400"></label>
-        <label class="chip compact-chip">Pts <input class="val sw-pts" id="swCount" value="25"></label>
-        <label class="sel compact-sel" title="Track species mole fraction on right axis">
-          <select id="swTrack" aria-label="Track species">
+        <label class="chip compact-chip"><span data-i18n="sweep.from">From</span> <input class="val sw-in" id="swStart" value="1200"></label>
+        <label class="chip compact-chip"><span data-i18n="sweep.to">To</span> <input class="val sw-in" id="swEnd" value="2400"></label>
+        <label class="chip compact-chip"><span data-i18n="sweep.pts">Pts</span> <input class="val sw-pts" id="swCount" value="25"></label>
+        <label class="sel compact-sel" title="Track species mole fraction on right axis" data-i18n-title="sweep.trackTitle">
+          <select id="swTrack" aria-label="Track species" data-i18n-aria="sweep.trackTitle">
             <option value="OH" selected>X_OH</option>
             <option value="CO">X_CO</option>
             <option value="NO">X_NO</option>
@@ -152,18 +153,18 @@
             <option value="O">X_O</option>
           </select>
         </label>
-        <button id="swRun" class="primary sw-btn">Run</button>
-        <button id="swCancel" class="sw-btn" hidden>Cancel</button>
+        <button id="swRun" class="primary sw-btn" data-i18n="sweep.run">Run</button>
+        <button id="swCancel" class="sw-btn" hidden data-i18n="sweep.cancel">Cancel</button>
         <span id="swProgWrap" class="sw-prog" hidden><span id="swProgFill"></span><small id="swProgTxt" class="mono"></small></span>
         <span id="skip" class="tag warn" hidden>0 skipped</span>
         <div class="seg push">
-          <button id="linear" aria-pressed="true">Linear</button>
-          <button id="log" aria-pressed="false">Log</button>
+          <button id="linear" aria-pressed="true" data-i18n="sweep.linear">Linear</button>
+          <button id="log" aria-pressed="false" data-i18n="sweep.log">Log</button>
         </div>
-        <button id="expSvg" title="Export pure vector SVG">SVG</button>
-        <button id="expPng" title="Export 2400×1600 PNG">PNG</button>
+        <button id="expSvg" title="Export pure vector SVG" data-i18n-title="sweep.expSvgTitle">SVG</button>
+        <button id="expPng" title="Export 2400×1600 PNG" data-i18n-title="sweep.expPngTitle">PNG</button>
       </div>
-      <div class="chart" id="chart" tabindex="0" aria-label="Sweep, arrow keys inspect points">
+      <div class="chart" id="chart" tabindex="0" aria-label="Sweep, arrow keys inspect points" data-i18n-aria="sweep.chartAria">
         <svg class="plot" id="plot"></svg>
         <div id="tip" hidden></div>
       </div>
@@ -175,10 +176,10 @@
     <section class="panel list">
       <div class="head">
         <span class="r" data-i="book"></span>
-        <h2>Species</h2>
-        <span class="tag">Layer 0 · Read only</span>
-        <label class="sel compact-sel push" title="Switch read-only thermo catalog">
-          <select id="catalogSel" aria-label="Catalog">
+        <h2 data-i18n="sp.title">Species</h2>
+        <span class="tag" data-i18n="sp.layerBadge">Layer 0 · Read only</span>
+        <label class="sel compact-sel push" title="Switch read-only thermo catalog" data-i18n-title="sp.catTitle">
+          <select id="catalogSel" aria-label="Catalog" data-i18n-aria="sp.catTitle">
             <option value="nasa22_gas_he.yaml" selected>nasa22_gas_he</option>
             <option value="nasa21_gas.yaml">nasa21_gas</option>
           </select>
@@ -186,7 +187,7 @@
         <span class="mono meta" id="matches"></span>
       </div>
       <div>
-        <input id="query" placeholder="Filter by raw name or 中文" aria-label="Filter species">
+        <input id="query" placeholder="Filter by raw name or 中文" data-i18n-placeholder="sp.filterPlaceholder" aria-label="Filter species" data-i18n-aria="sp.filterAria">
       </div>
       <div id="library" class="scroll"></div>
     </section>
@@ -195,8 +196,8 @@
 
   <aside id="drawer" hidden>
     <div class="head">
-      <h2>Diagnostics</h2>
-      <button class="push" data-i="x" id="dismiss" title="Close details"></button>
+      <h2 data-i18n="drawer.title">Diagnostics</h2>
+      <button class="push" data-i="x" id="dismiss" title="Close details" data-i18n-title="drawer.closeTitle"></button>
     </div>
     <div id="drawerBody"></div>
   </aside>
@@ -206,25 +207,26 @@
 
 <dialog id="palette">
   <div class="flex" data-i="search">
-    <input id="find" autocomplete="off" placeholder="Species or command · 物种 / 命令" aria-label="Search">
-    <span id="ime" class="meta">中 / EN</span>
+    <input id="find" autocomplete="off" placeholder="Species or command · 物种 / 命令" data-i18n-placeholder="pal.placeholder" aria-label="Search" data-i18n-aria="pal.aria">
+    <span id="ime" class="meta" data-i18n="pal.ime">中 / EN</span>
   </div>
   <div id="hits"></div>
-  <div class="flex meta">↑ ↓ Navigate　 Enter Open　 Esc Close <span class="push">Layer 0 · 只读</span></div>
+  <div class="flex meta"><span data-i18n="pal.footer">↑ ↓ Navigate　 Enter Open　 Esc Close</span> <span class="push" data-i18n="pal.layer">Layer 0 · Read only</span></div>
 </dialog>
 
 <dialog id="edit">
   <div class="flex">
     <h2 id="title"></h2>
-    <button class="push" id="cancel" data-i="x" title="Cancel"></button>
+    <button class="push" id="cancel" data-i="x" title="Cancel" data-i18n-title="modal.cancel"></button>
   </div>
   <article id="form"></article>
   <div class="flex">
     <span id="error" class="bad"></span>
-    <button id="apply" class="primary push">Apply</button>
+    <button id="apply" class="primary push" data-i18n="modal.apply">Apply</button>
   </div>
 </dialog>
 
+<script src="i18n.js"></script>
 <script src="structures.js"></script>
 <script src="app.js"></script>
 </body>

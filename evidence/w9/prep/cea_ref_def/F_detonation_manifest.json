@@ -1,0 +1,215 @@
+{
+  "group": "F_detonation_CJ",
+  "generator": "run_cea_def.py",
+  "cea_exe_sha256": "e6c230ed1834a1ff6ca7d617022201ebc5d80ecf253a7e257c50c05e663179fd",
+  "thermo_lib_sha256": "bd29483abff95844872c16c656334a9767ca871726577614135b3f183cf61111",
+  "cases": [
+    {
+      "case_id": "F01_2H2_O2_1bar",
+      "description": "Stoich H2/O2 CJ detonation",
+      "initial": {
+        "T1_K": 298.15,
+        "P1_bar": 1.0,
+        "reactants": {
+          "H2": 2.0,
+          "O2": 1.0
+        }
+      },
+      "D_CJ_m_s": 2835.5,
+      "M_CJ": 5.2718,
+      "P_CJ_bar": 18.768,
+      "T_CJ_K": 3674.28,
+      "rho_CJ_kg_m3": 0.89081,
+      "gamma_s_CJ": 1.1288,
+      "a_eq_CJ_m_s": 1542.2,
+      "P_ratio_CJ_1": 18.768,
+      "T_ratio_CJ_1": 12.324,
+      "rho_ratio_CJ_1": 1.8387,
+      "top_product_mole_fractions": {
+        "H2O": 0.53189,
+        "*H2": 0.16211,
+        "*OH": 0.14143,
+        "*H": 0.080079,
+        "*O2": 0.046851,
+        "*O": 0.037436,
+        "HO2": 0.00018402,
+        "H2O2": 2.004e-05
+      },
+      "out_file": "F01_2H2_O2_1bar.out",
+      "out_sha256": "6c93daecc65890089cce062291922575ee10eabfd9e975b2ca8b2ff909567c01"
+    },
+    {
+      "case_id": "F02_2H2_O2_7Ar_1bar",
+      "description": "2H2+O2+7Ar standard SDToolbox benchmark",
+      "initial": {
+        "T1_K": 298.15,
+        "P1_bar": 1.0,
+        "reactants": {
+          "H2": 2.0,
+          "O2": 1.0,
+          "Ar": 7.0
+        }
+      },
+      "D_CJ_m_s": 1691.4,
+      "M_CJ": 4.8378,
+      "P_CJ_bar": 16.824,
+      "T_CJ_K": 3071.9,
+      "rho_CJ_kg_m3": 2.2513,
+      "gamma_s_CJ": 1.2248,
+      "a_eq_CJ_m_s": 956.7,
+      "P_ratio_CJ_1": 16.824,
+      "T_ratio_CJ_1": 10.303,
+      "rho_ratio_CJ_1": 1.7679,
+      "top_product_mole_fractions": {
+        "*Ar": 0.75791,
+        "H2O": 0.17644,
+        "*H2": 0.026356,
+        "*OH": 0.019709,
+        "*O2": 0.0085589,
+        "*H": 0.0077667,
+        "*O": 0.0032474,
+        "HO2": 1.204e-05
+      },
+      "out_file": "F02_2H2_O2_7Ar_1bar.out",
+      "out_sha256": "a37b25d463ff56b6ac74300c33d17560454334ffa14f7ab1be5ffe4d26217ee6"
+    },
+    {
+      "case_id": "F03_CH4_2O2_1bar",
+      "description": "Stoich CH4/O2 CJ detonation",
+      "initial": {
+        "T1_K": 298.15,
+        "P1_bar": 1.0,
+        "reactants": {
+          "CH4": 1.0,
+          "O2": 2.0
+        }
+      },
+      "D_CJ_m_s": 2389.6,
+      "M_CJ": 6.7249,
+      "P_CJ_bar": 29.31,
+      "T_CJ_K": 3719.44,
+      "rho_CJ_kg_m3": 1.9955,
+      "gamma_s_CJ": 1.1309,
+      "a_eq_CJ_m_s": 1288.8,
+      "P_ratio_CJ_1": 29.31,
+      "T_ratio_CJ_1": 12.475,
+      "rho_ratio_CJ_1": 1.8541,
+      "top_product_mole_fractions": {
+        "H2O": 0.36338,
+        "*CO": 0.16815,
+        "*OH": 0.12726,
+        "*CO2": 0.094888,
+        "*O2": 0.079861,
+        "*H2": 0.075038,
+        "*H": 0.047792,
+        "*O": 0.043322
+      },
+      "out_file": "F03_CH4_2O2_1bar.out",
+      "out_sha256": "377342d99282e317986242d107eb1c45a9e9316ce9cfbbe1f899ac43b0f95c2e"
+    },
+    {
+      "case_id": "F04_CH4_air_1bar",
+      "description": "Stoich CH4/air CJ detonation",
+      "initial": {
+        "T1_K": 298.15,
+        "P1_bar": 1.0,
+        "reactants": {
+          "CH4": 1.0,
+          "O2": 2.0,
+          "N2": 7.52
+        }
+      },
+      "D_CJ_m_s": 1802.7,
+      "M_CJ": 5.1104,
+      "P_CJ_bar": 17.168,
+      "T_CJ_K": 2776.46,
+      "rho_CJ_kg_m3": 2.0133,
+      "gamma_s_CJ": 1.1682,
+      "a_eq_CJ_m_s": 998.1,
+      "P_ratio_CJ_1": 17.168,
+      "T_ratio_CJ_1": 9.312,
+      "rho_ratio_CJ_1": 1.8062,
+      "top_product_mole_fractions": {
+        "*N2": 0.69671,
+        "H2O": 0.17189,
+        "*CO2": 0.069636,
+        "*CO": 0.023488,
+        "*OH": 0.010244,
+        "*O2": 0.0096186,
+        "*H2": 0.0083935,
+        "*NO": 0.0071628
+      },
+      "out_file": "F04_CH4_air_1bar.out",
+      "out_sha256": "977f1e20c41d4af80d4a3cb49b4dfd4d94b516d731091e92912b8acf5c9449f1"
+    },
+    {
+      "case_id": "F05_C2H2_2p5O2_1bar",
+      "description": "Stoich C2H2/O2 CJ detonation",
+      "initial": {
+        "T1_K": 298.15,
+        "P1_bar": 1.0,
+        "reactants": {
+          "C2H2,acetylene": 1.0,
+          "O2": 2.5
+        }
+      },
+      "D_CJ_m_s": 2424.9,
+      "M_CJ": 7.3523,
+      "P_CJ_bar": 33.845,
+      "T_CJ_K": 4211.93,
+      "rho_CJ_kg_m3": 2.2509,
+      "gamma_s_CJ": 1.1528,
+      "a_eq_CJ_m_s": 1316.6,
+      "P_ratio_CJ_1": 33.845,
+      "T_ratio_CJ_1": 14.127,
+      "rho_ratio_CJ_1": 1.8418,
+      "top_product_mole_fractions": {
+        "*CO": 0.34728,
+        "*O": 0.1284,
+        "*OH": 0.1197,
+        "*O2": 0.11574,
+        "*CO2": 0.091975,
+        "H2O": 0.086747,
+        "*H": 0.073851,
+        "*H2": 0.035946
+      },
+      "out_file": "F05_C2H2_2p5O2_1bar.out",
+      "out_sha256": "2711b1eb5ca2cf4a6ce9697f6d979bdd465d9cab0d2133de09cfc75bdf571b73"
+    },
+    {
+      "case_id": "F06_2H2_O2_7Ar_0p2bar",
+      "description": "Low-pressure 2H2+O2+7Ar CJ detonation",
+      "initial": {
+        "T1_K": 298.15,
+        "P1_bar": 0.2,
+        "reactants": {
+          "H2": 2.0,
+          "O2": 1.0,
+          "Ar": 7.0
+        }
+      },
+      "D_CJ_m_s": 1647.2,
+      "M_CJ": 4.7115,
+      "P_CJ_bar": 3.234,
+      "T_CJ_K": 2910.29,
+      "rho_CJ_kg_m3": 0.45401,
+      "gamma_s_CJ": 1.1986,
+      "a_eq_CJ_m_s": 924.0,
+      "P_ratio_CJ_1": 16.17,
+      "T_ratio_CJ_1": 9.761,
+      "rho_ratio_CJ_1": 1.7827,
+      "top_product_mole_fractions": {
+        "*Ar": 0.7533,
+        "H2O": 0.16845,
+        "*H2": 0.030256,
+        "*OH": 0.021526,
+        "*H": 0.011517,
+        "*O2": 0.010296,
+        "*O": 0.0046492,
+        "HO2": 6.6667e-06
+      },
+      "out_file": "F06_2H2_O2_7Ar_0p2bar.out",
+      "out_sha256": "9a4130b316196fed8a5151226b769adb5c1ffe7f8d83665b7f221b6ce212d0e3"
+    }
+  ]
+}

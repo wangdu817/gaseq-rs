@@ -1,0 +1,30 @@
+
+Dump of file evidence\w7\_win_build\stage\gaseq-qual.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Image has the following dependencies:
+
+    KERNEL32.dll
+    PSAPI.DLL
+    api-ms-win-core-synch-l1-2-0.dll
+    bcryptprimitives.dll
+    cantera_shared.dll
+    ntdll.dll
+    MSVCP140.dll
+    VCRUNTIME140.dll
+    VCRUNTIME140_1.dll
+    api-ms-win-crt-math-l1-1-0.dll
+    api-ms-win-crt-runtime-l1-1-0.dll
+    api-ms-win-crt-heap-l1-1-0.dll
+    api-ms-win-crt-string-l1-1-0.dll
+    api-ms-win-crt-stdio-l1-1-0.dll
+    api-ms-win-crt-locale-l1-1-0.dll
+
+  Summary
+
+        1000 .data
+       14000 .pdata
+       80000 .rdata
+        2000 .reloc
+      1FF000 .text

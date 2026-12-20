@@ -1,0 +1,14 @@
+[
+  {
+    "Path": "E:\\gaseq-rust\\gaseq-rs\\docs\\THIRD_PARTY_NOTICES.md",
+    "Hash": "0799456FF8FCD48F47506D18F6343DF31B5673B362BB8B7B5DC22058E0765EBA"
+  },
+  {
+    "Path": "E:\\gaseq-rust\\gaseq-rs\\docs\\sbom.spdx.json",
+    "Hash": "2B6E53D5D66B00CB82E56DC6458F08E9E6D101E08C618ADA4704DE1E3956AD81"
+  },
+  {
+    "Path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w7\\_spdx-schema.json",
+    "Hash": "239208B7AC287B3CF5D9A9AF23F9D69863971102A5E1587A27A398B43490B89B"
+  }
+]

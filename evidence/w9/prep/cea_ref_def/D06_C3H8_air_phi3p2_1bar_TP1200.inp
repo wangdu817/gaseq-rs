@@ -1,0 +1,8 @@
+prob case=D06_C3H8_air_phi3p2_1bar_TP1200 tp
+  t,k=1200 p,bar=1.0
+react
+  name=C3H8 moles=0.64 t,k=298.15
+  name=O2 moles=1.0 t,k=298.15
+  name=N2 moles=3.76 t,k=298.15
+output trace=1e-12 siunits
+end

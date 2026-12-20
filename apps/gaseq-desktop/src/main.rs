@@ -344,6 +344,8 @@ struct CliConfig {
     evidence: bool,
     evidence_dir: Option<PathBuf>,
     tag: Option<String>,
+    lang: Option<String>,
+    select_feed: Option<String>,
     width: Option<f64>,
     height: Option<f64>,
     stress_scroll: bool,
@@ -393,6 +395,13 @@ fn parse_cli() -> CliConfig {
             cfg.evidence_dir = Some(PathBuf::from(v));
         } else if let Some(v) = arg.strip_prefix("--tag=") {
             cfg.tag = Some(v.to_string());
+        } else if let Some(v) = arg.strip_prefix("--lang=").or_else(|| arg.strip_prefix("-lang=")) {
+            let norm = v.trim().to_ascii_lowercase();
+            if norm == "zh" || norm == "en" {
+                cfg.lang = Some(norm);
+            }
+        } else if let Some(v) = arg.strip_prefix("--select-feed=") {
+            cfg.select_feed = Some(v.to_string());
         } else if let Some(v) = arg.strip_prefix("--width=") {
             cfg.width = v.parse().ok();
         } else if let Some(v) = arg.strip_prefix("--height=") {
@@ -416,7 +425,7 @@ fn default_evidence_dir(state: &AppState) -> PathBuf {
     state
         .evidence_dir
         .clone()
-        .unwrap_or_else(|| engine::repo_root().join("evidence/w5/w5_ui"))
+        .unwrap_or_else(|| engine::repo_root().join("evidence/w6/w6_ui_i18n"))
 }
 
 #[tauri::command]
@@ -737,7 +746,7 @@ fn main() {
     let eng = match Engine::new() {
         Ok(e) => Arc::new(e),
         Err(err) => {
-            let log_dir = engine::repo_root().join("evidence/w5/w5_ui");
+            let log_dir = engine::repo_root().join("evidence/w6/w6_ui_i18n");
             let _ = std::fs::create_dir_all(&log_dir);
             let _ = std::fs::write(
                 log_dir.join("cantera_init_error.log"),
@@ -767,6 +776,8 @@ fn main() {
             "stressScroll": cfg.stress_scroll,
             "stressRace": cfg.stress_race,
             "verifyIo": cfg.verify_io,
+            "lang": cfg.lang,
+            "selectFeed": cfg.select_feed,
             "tag": cfg.tag.clone().unwrap_or_else(|| "default".to_string()),
         })
     );
@@ -833,7 +844,7 @@ fn main() {
                     .title("Gaseq RS")
                     .decorations(false)
                     .inner_size(init_w, init_h)
-                    .min_inner_size(1000.0, 680.0)
+                    .min_inner_size(640.0, 400.0)
                     .data_directory(profile.clone())
                     .transparent(mica_desired);
             #[cfg(target_os = "windows")]
@@ -857,7 +868,7 @@ fn main() {
                     .title("Gaseq RS")
                     .decorations(false)
                     .inner_size(init_w, init_h)
-                    .min_inner_size(1000.0, 680.0)
+                    .min_inner_size(640.0, 400.0)
                     .data_directory(profile2)
                     .transparent(false)
                     .build()?;
@@ -867,7 +878,7 @@ fn main() {
         .run(tauri::generate_context!());
 
     if let Err(error) = outcome {
-        let log_dir = engine::repo_root().join("evidence/w5/w5_ui");
+        let log_dir = engine::repo_root().join("evidence/w6/w6_ui_i18n");
         let _ = std::fs::create_dir_all(&log_dir);
         let _ = std::fs::write(log_dir.join("tauri_start_error.log"), error.to_string());
         std::process::exit(1);

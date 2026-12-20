@@ -4,16 +4,16 @@
  */
 window.GASEQ_STRUCTURES = (function () {
   const META = {
-    CH4: { name: "Methane", kind: "Tetrahedral" },
-    O2:  { name: "Oxygen", kind: "Diatomic · double bond" },
-    N2:  { name: "Nitrogen", kind: "Diatomic · triple bond" },
-    H2:  { name: "Hydrogen", kind: "Diatomic · single bond" },
-    H2O: { name: "Water", kind: "Bent · triatomic" },
-    CO:  { name: "Carbon monoxide", kind: "Diatomic · triple bond" },
-    CO2: { name: "Carbon dioxide", kind: "Linear · double bonds" },
-    NH3: { name: "Ammonia", kind: "Trigonal pyramidal" },
-    Ar:  { name: "Argon", kind: "Monatomic noble gas" },
-    He:  { name: "Helium", kind: "Monatomic noble gas" },
+    CH4: { name: "Methane", name_zh: "甲烷", kind: "Tetrahedral", kind_zh: "正四面体" },
+    O2:  { name: "Oxygen", name_zh: "氧气", kind: "Diatomic · double bond", kind_zh: "双原子 · 双键" },
+    N2:  { name: "Nitrogen", name_zh: "氮气", kind: "Diatomic · triple bond", kind_zh: "双原子 · 三键" },
+    H2:  { name: "Hydrogen", name_zh: "氢气", kind: "Diatomic · single bond", kind_zh: "双原子 · 单键" },
+    H2O: { name: "Water", name_zh: "水", kind: "Bent · triatomic", kind_zh: "折线型 · 三原子" },
+    CO:  { name: "Carbon monoxide", name_zh: "一氧化碳", kind: "Diatomic · triple bond", kind_zh: "双原子 · 三键" },
+    CO2: { name: "Carbon dioxide", name_zh: "二氧化碳", kind: "Linear · double bonds", kind_zh: "直线型 · 双键" },
+    NH3: { name: "Ammonia", name_zh: "氨", kind: "Trigonal pyramidal", kind_zh: "三角锥型" },
+    Ar:  { name: "Argon", name_zh: "氩", kind: "Monatomic noble gas", kind_zh: "单原子惰性气体" },
+    He:  { name: "Helium", name_zh: "氦", kind: "Monatomic noble gas", kind_zh: "单原子惰性气体" },
   };
 
   function defs(r, p, bg, fg) {

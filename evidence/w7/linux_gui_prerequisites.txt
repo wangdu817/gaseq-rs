@@ -1,0 +1,5 @@
+dpkg-query: no packages found matching libwebkit2gtk-4.1-dev
+dpkg-query: no packages found matching libayatana-appindicator3-dev
+dpkg-query: no packages found matching librsvg2-dev
+dpkg-query: no packages found matching xvfb
+libgtk-3-dev not-installed 

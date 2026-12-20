@@ -1,0 +1,137 @@
+cff-version: 1.2.0
+message: If you use C3MechV4.2.0, cite the publication under preferred-citation and both works under references.
+title: C3Mech
+version: 4.2.0-rc.3
+authors:
+- family-names: Pratali Maffei
+  given-names: Luna
+- family-names: Langer
+  given-names: Raymond
+- family-names: Murakami
+  given-names: Yuki
+- family-names: Wagnon
+  given-names: Scott W.
+- family-names: Wang
+  given-names: Pengzhi
+- family-names: Liu
+  given-names: Jiaxin
+- family-names: Raza
+  given-names: Mohsin
+- family-names: Zhu
+  given-names: Yuxiang
+- family-names: Girhe
+  given-names: Sanket
+- family-names: Schwenzer
+  given-names: Christian
+- family-names: Beeckmann
+  given-names: Joachim
+- family-names: Klippenstein
+  given-names: Stephen J.
+- family-names: Faravelli
+  given-names: Tiziano
+- family-names: Pitsch
+  given-names: Heinz
+- family-names: Senecal
+  given-names: Peter Kelly
+- family-names: Curran
+  given-names: Henry J.
+repository-code: https://github.com/C3Mech/C3Mech
+preferred-citation:
+  type: article
+  title: 'Modeling combustion chemistry using C3MechV4.0: An extension to mixtures of hydrogen, ammonia, alkanes, and cycloalkanes'
+  authors:
+  - family-names: Pratali Maffei
+    given-names: Luna
+  - family-names: Langer
+    given-names: Raymond
+  - family-names: Murakami
+    given-names: Yuki
+  - family-names: Wagnon
+    given-names: Scott W.
+  - family-names: Wang
+    given-names: Pengzhi
+  - family-names: Liu
+    given-names: Jiaxin
+  - family-names: Raza
+    given-names: Mohsin
+  - family-names: Zhu
+    given-names: Yuxiang
+  - family-names: Girhe
+    given-names: Sanket
+  - family-names: Schwenzer
+    given-names: Christian
+  - family-names: Beeckmann
+    given-names: Joachim
+  - family-names: Klippenstein
+    given-names: Stephen J.
+  - family-names: Faravelli
+    given-names: Tiziano
+  - family-names: Pitsch
+    given-names: Heinz
+  - family-names: Senecal
+    given-names: Peter Kelly
+  - family-names: Curran
+    given-names: Henry J.
+  year: 2025
+  journal: Applications in Energy and Combustion Science
+  volume: '24'
+  doi: 10.1016/j.jaecs.2025.100385
+  url: https://www.sciencedirect.com/science/article/pii/S2666352X25000664
+  number: '100385'
+references:
+- type: unpublished
+  title: Ammonia combustion kinetic model optimization using elementary rate coefficient and global combustion data
+  authors:
+  - family-names: Girhe
+    given-names: Sanket
+  - family-names: Loffredo
+    given-names: Francesca
+  - family-names: Langer
+    given-names: Raymond
+  - family-names: Pitsch
+    given-names: Heinz
+  year: 2026
+  doi: 10.26434/chemrxiv.15011965/v1
+  url: https://doi.org/10.26434/chemrxiv.15011965/v1
+  notes: ChemRxiv preprint. Under review at Combustion and Flame.
+- type: article
+  title: 'Corrigendum to “Modeling Combustion Chemistry using C3MechV4.0: An extension to mixtures of hydrogen, ammonia, alkanes, and cycloalkanes” [Appl. Energy Combust. Sci. 24 (2025) 100385]'
+  authors:
+  - family-names: Pratali Maffei
+    given-names: Luna
+  - family-names: Langer
+    given-names: Raymond
+  - family-names: Murakami
+    given-names: Yuki
+  - family-names: Wagnon
+    given-names: Scott W.
+  - family-names: Wang
+    given-names: Pengzhi
+  - family-names: Liu
+    given-names: Jiaxin
+  - family-names: Raza
+    given-names: Mohsin
+  - family-names: Zhu
+    given-names: Yuxiang
+  - family-names: Girhe
+    given-names: Sanket
+  - family-names: Schwenzer
+    given-names: Christian
+  - family-names: Beeckmann
+    given-names: Joachim
+  - family-names: Klippenstein
+    given-names: Stephen J.
+  - family-names: Faravelli
+    given-names: Tiziano
+  - family-names: Pitsch
+    given-names: Heinz
+  - family-names: Senecal
+    given-names: Peter Kelly
+  - family-names: Curran
+    given-names: Henry J.
+  year: 2026
+  journal: Applications in Energy and Combustion Science
+  volume: '26'
+  doi: 10.1016/j.jaecs.2026.100462
+  url: https://doi.org/10.1016/j.jaecs.2026.100462
+  number: '100462'

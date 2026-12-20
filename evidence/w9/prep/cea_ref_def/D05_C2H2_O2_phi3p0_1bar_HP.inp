@@ -1,0 +1,7 @@
+prob case=D05_C2H2_O2_phi3p0_1bar_HP hp
+  p,bar=1.0
+react
+  name=C2H2,acetylene moles=1.2 t,k=298.15
+  name=O2 moles=1.0 t,k=298.15
+output trace=1e-12 siunits
+end

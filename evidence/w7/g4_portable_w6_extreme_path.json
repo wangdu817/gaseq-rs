@@ -1,0 +1,75 @@
+{
+  "schema": "gaseq.g4.portable.v1",
+  "status": "PASS",
+  "run_id": "742dc5c457274bfaa471cdfa097e18e1",
+  "installation": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w7\\_tmp_stage\\测试 目录\\Gaseq RS 便携版",
+  "input": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w6\\portable_stage",
+  "artifacts": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w7\\portable_run_742dc5c457274bfaa471cdfa097e18e1",
+  "webview2": {
+    "registry": [
+      {
+        "key": "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}",
+        "pv": "159.0.4402.72",
+        "valid": true
+      },
+      {
+        "key": "HKLM:\\SOFTWARE\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}",
+        "pv": null,
+        "valid": false
+      },
+      {
+        "key": "HKCU:\\SOFTWARE\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}",
+        "pv": null,
+        "valid": false
+      }
+    ],
+    "mode": "Evergreen",
+    "version": "159.0.4402.72"
+  },
+  "tests": {
+    "read_only_acl": true,
+    "debug_crt": true,
+    "native_modules": true,
+    "b05_hp": true,
+    "sv_cr10": true,
+    "r_from_p": true,
+    "roundtrip": true,
+    "data_mismatch": true,
+    "farkas": true,
+    "sweep": true,
+    "zero_writes": true
+  },
+  "write_delta": {
+    "created": [],
+    "modified": [],
+    "deleted": []
+  },
+  "errors": [],
+  "network_disconnected_operator_attestation": false,
+  "webview_network_mode": "Loopback dead proxy and Chromium background networking disabled",
+  "exe_sha256": "CE42FD56B9DB8FB02BABDD092A111B0516AE484D6F0021146DED5C4D080D18E6",
+  "debug_crt_count": 0,
+  "dll_count": 36,
+  "external_system_prerequisites": [
+    {
+      "ModuleName": "EmbeddedBrowserWebView.dll",
+      "FileName": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\EBWebView\\x64\\EmbeddedBrowserWebView.dll"
+    },
+    {
+      "ModuleName": "COMCTL32.dll",
+      "FileName": "C:\\WINDOWS\\WinSxS\\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.9818_none_3e071914e3359bdd\\COMCTL32.dll"
+    }
+  ],
+  "private_modules_loaded": 24,
+  "external_native_modules": [],
+  "conda_native_modules": 0,
+  "b05_hp_k": 2224.784311520392,
+  "sweep": {
+    "requested": 25,
+    "succeeded": 25,
+    "failed": 0,
+    "wall_ms": 259.5199,
+    "backend_version": "3.2.0"
+  },
+  "clean_environment_path": "C:\\WINDOWS\\System32;E:\\gaseq-rust\\gaseq-rs\\evidence\\w7\\_tmp_stage\\测试 目录\\Gaseq RS 便携版"
+}

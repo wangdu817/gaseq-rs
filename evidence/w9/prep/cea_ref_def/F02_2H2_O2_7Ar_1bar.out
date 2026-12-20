@@ -1,0 +1,140 @@
+
+ *******************************************************************************
+
+         NASA-GLENN CHEMICAL EQUILIBRIUM PROGRAM CEA2, MAY 21, 2004
+                   BY  BONNIE MCBRIDE AND SANFORD GORDON
+      REFS: NASA RP-1311, PART I, 1994 AND NASA RP-1311, PART II, 1996
+
+ *******************************************************************************
+
+
+
+ prob case=F02_2H2_O2_7Ar_1bar det
+   t,k=298.15 p,bar=1.0
+ react
+   name=H2 moles=2.0 t,k=298.15
+   name=O2 moles=1.0 t,k=298.15
+   name=Ar moles=7.0 t,k=298.15
+ output trace=1e-12 siunits
+ end
+
+ OPTIONS: TP=F  HP=F  SP=F  TV=F  UV=F  SV=F  DETN=T  SHOCK=F  REFL=F  INCD=F
+ RKT=F  FROZ=F  EQL=F  IONS=F  SIUNIT=T  DEBUGF=F  SHKDBG=F  DETDBG=F  TRNSPT=F
+
+ T,K =   298.1500
+
+ TRACE= 1.00E-12  S/R= 0.000000E+00  H/R= 0.000000E+00  U/R= 0.000000E+00
+
+ P,BAR =     1.000000
+
+    REACTANT           MOLES    (ENERGY/R),K   TEMP,K  DENSITY
+        EXPLODED FORMULA
+ N: H2               2.000000  -0.326752E-06   298.15  0.0000
+          H  2.00000
+ N: O2               1.000000  -0.154035E-05   298.15  0.0000
+          O  2.00000
+ N: Ar               7.000000   0.000000E+00   298.15  0.0000
+          AR 1.00000
+
+  SPECIES BEING CONSIDERED IN THIS SYSTEM
+ (CONDENSED PHASE MAY HAVE NAME LISTED SEVERAL TIMES)
+  LAST thermo.inp UPDATE:    9/09/04
+
+  g 3/98  *Ar              g 6/97  *H               g 4/02  HO2            
+  tpis78  *H2              g 8/89  H2O              g 6/99  H2O2           
+  g 5/97  *O               g 4/02  *OH              tpis89  *O2            
+  g 8/01  O3               g11/99  H2O(cr)          g 8/01  H2O(L)         
+  g 8/01  H2O(L)         
+
+ O/F =   0.000000
+
+                       EFFECTIVE FUEL     EFFECTIVE OXIDANT        MIXTURE
+ ENTHALPY                  h(2)/R              h(1)/R               h0/R
+ (KG-MOL)(K)/KG       -0.69499224E-08      0.00000000E+00     -0.69499224E-08
+
+ KG-FORM.WT./KG             bi(2)               bi(1)               b0i
+  *H                   0.12671599E-01      0.00000000E+00      0.12671599E-01
+  *O                   0.63357994E-02      0.00000000E+00      0.63357994E-02
+  *Ar                  0.22175298E-01      0.00000000E+00      0.22175298E-01
+
+ POINT ITN      T            H           O           AR
+   1   12    3012.513     -10.934     -16.212     -19.720
+
+ POINT ITN      T            H           O           AR
+   1    4    3058.731     -10.879     -16.165     -19.650
+
+ POINT ITN      T            H           O           AR
+   1    3    3071.690     -10.871     -16.159     -19.652
+
+ POINT ITN      T            H           O           AR
+   1    2    3071.903     -10.871     -16.159     -19.652
+
+
+                     DETONATION PROPERTIES OF AN IDEAL REACTING GAS
+ CASE = F02_2H2_O2_7Ar_
+
+             REACTANT                       MOLES         ENERGY      TEMP
+                                                         KJ/KG-MOL      K
+ NAME        H2                           2.0000000         0.000    298.150
+ NAME        O2                           1.0000000         0.000    298.150
+ NAME        Ar                           7.0000000         0.000    298.150
+
+ O/F=    0.00000  %FUEL=  0.000000  R,EQ.RATIO= 1.000000  PHI,EQ.RATIO= 0.000000
+
+ UNBURNED GAS
+
+ P1, BAR           1.0000
+ T1, K             298.15
+ H1, KJ/KG           0.00
+ M1, (1/n)         31.567
+ GAMMA1            1.5565
+ SON VEL1,M/SEC     349.6
+
+ BURNED GAS
+
+ P, BAR            16.824
+ T, K             3071.90
+ RHO, KG/CU M    2.2513 0
+ H, KJ/KG          972.77
+ U, KJ/KG          225.47
+ G, KJ/KG        -17263.9
+ S, KJ/(KG)(K)     5.9366
+
+ M, (1/n)          34.178
+ (dLV/dLP)t      -1.01001
+ (dLV/dLT)p        1.2010
+ Cp, KJ/(KG)(K)    1.8132
+ GAMMAs            1.2248
+ SON VEL,M/SEC      956.7
+
+ DETONATION PARAMETERS
+
+ P/P1              16.824
+ T/T1              10.303
+ M/M1              1.0827
+ RHO/RHO1          1.7679
+ DET MACH NUMBER   4.8378
+ DET VEL,M/SEC     1691.4
+
+ MOLE FRACTIONS
+
+ *Ar             7.5791-1
+ *H              7.7667-3
+ HO2             1.2040-5
+ *H2             2.6356-2
+ H2O             1.7644-1
+ H2O2            1.2999-6
+ *O              3.2474-3
+ *OH             1.9709-2
+ *O2             8.5589-3
+ O3              5.1299-9
+
+  * THERMODYNAMIC PROPERTIES FITTED TO 20000.K
+
+    PRODUCTS WHICH WERE CONSIDERED BUT WHOSE MOLE FRACTIONS
+    WERE LESS THAN 1.000000E-12 FOR ALL ASSIGNED CONDITIONS
+
+ H2O(cr)         H2O(L)         
+
+
+

@@ -34,3 +34,14 @@
 /apps/gaseq-desktop/target/
 /apps/gaseq-desktop/.tmp/
 /evidence/w5/portable_stage/
+/evidence/w6/portable_stage/
+/evidence/w7/_crate_cache/
+/evidence/w7/_tmp_stage/
+/evidence/w7/portable_run_*/
+/evidence/w7/_linux_*.tar.gz
+/evidence/w7/_vm_meta.json
+/evidence/w7/_spdx-*.json
+/evidence/w7/_gcc_*
+/evidence/w9/prep/raw_sources/burcat*
+/evidence/w9/prep/cea_ref_def/*.lib
+/crates/gaseq-thermo-db/target/
