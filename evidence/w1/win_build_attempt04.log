@@ -1,0 +1,222 @@
+started_utc=2026-12-20T00:23:02.8580083Z mode=Native
+vcvars=E:\Program Files\VSC\VC\Auxiliary\Build\vcvars64.bat exit_code=0
+Windows=Microsoft Windows NT 10.0.26200.0
+CANTERA_PREFIX=E:\gaseq-rust\envs\ct32-win CONDA_PREFIX=
+VC=14.44.35207 SDK=10.0.26100.0\
+cl=E:\Program Files\VSC\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\cl.exe link=E:\Program Files\VSC\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\link.exe
+> rustc -Vv
+rustc 1.85.0 (4d91de4e4 2025-02-17)
+binary: rustc
+commit-hash: 4d91de4e48198da2e33413efdcd9cd2cc0c46688
+commit-date: 2025-02-17
+host: x86_64-pc-windows-msvc
+release: 1.85.0
+LLVM version: 19.1.7
+exit_code=0
+> cargo -V
+cargo 1.85.0 (d73d2caf9 2024-12-31)
+exit_code=0
+cl_file_version=19.44.35221.0
+> cl.exe 
+用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.44.35221 版
+用法: cl [ 选项... ] 文件名... [ /link 链接选项... ]
+版权所有(C) Microsoft Corporation。保留所有权利。
+
+exit_code=0
+> cargo rustc -vv --locked -p gaseq-shell --bin gaseq-smoke -- -C link-arg=/MAP:E:\gaseq-rust\gaseq-rs\evidence\w1/win_debug.map
+       Fresh shlex v1.3.0
+warning: unexpected `cfg` condition name: `manual_codegen_check`
+   --> E:\gaseq-rust\gaseq-rs/.local/cargo\registry\src\index.crates.io-1949cf8c6b5b557f\shlex-1.3.0\src\bytes.rs:353:12
+    |
+353 | #[cfg_attr(manual_codegen_check, inline(never))]
+    |            ^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: expected names are: `clippy`, `debug_assertions`, `doc`, `docsrs`, `doctest`, `feature`, `fmt_debug`, `miri`, `overflow_checks`, `panic`, `proc_macro`, `relocation_model`, `rustfmt`, `sanitize`, `sanitizer_cfi_generalize_pointers`, `sanitizer_cfi_normalize_integers`, `target_abi`, `target_arch`, `target_endian`, `target_env`, `target_family`, `target_feature`, `target_has_atomic`, `target_has_atomic_equal_alignment`, `target_has_atomic_load_store`, `target_os`, `target_pointer_width`, `target_thread_local`, `target_vendor`, `test`, `ub_checks`, `unix`, and `windows`
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(manual_codegen_check)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(manual_codegen_check)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `shlex` (lib) generated 1 warning
+       Fresh find-msvc-tools v0.1.18
+warning: function `GetMachineTypeAttributes` is never used
+  --> E:\gaseq-rust\gaseq-rs/.local/cargo\registry\src\index.crates.io-1949cf8c6b5b557f\find-msvc-tools-0.1.18\src\windows_sys_bindings.rs:13:48
+   |
+13 | windows_link::link!("kernel32.dll" "system" fn GetMachineTypeAttributes(machine : USHORT, machinetypeattributes : *mut MACHINE_ATTRIBUTES...
+   |                                                ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+   = note: this warning originates in the macro `windows_link::link` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+       Fresh version_check v0.9.5
+       Fresh unicode-ident v1.0.27
+       Fresh windows-link v0.2.1
+       Fresh typenum v1.20.1
+       Fresh equivalent v1.0.3
+       Fresh hashbrown v0.17.2
+       Fresh cxxbridge-flags v1.0.194
+       Fresh unicode-width v0.2.3
+       Fresh memchr v2.8.4
+       Fresh itoa v1.0.19
+       Fresh cpufeatures v0.2.17
+       Fresh cfg-if v1.0.5
+       Fresh gaseq-domain v0.1.0 (E:\gaseq-rust\gaseq-rs\crates\gaseq-domain)
+       Fresh foldhash v0.2.0
+warning: `find-msvc-tools` (lib) generated 1 warning
+       Fresh cc v1.2.57
+       Fresh windows-sys v0.61.2
+       Fresh indexmap v2.15.0
+       Fresh gaseq-app v0.1.0 (E:\gaseq-rust\gaseq-rs\crates\gaseq-app)
+       Fresh gaseq-view-model v0.1.0 (E:\gaseq-rust\gaseq-rs\crates\gaseq-view-model)
+       Fresh proc-macro2 v1.0.107
+       Fresh winapi-util v0.1.11
+warning: unused return value of `into_raw_handle` that must be used
+   --> E:\gaseq-rust\gaseq-rs/.local/cargo\registry\src\index.crates.io-1949cf8c6b5b557f\winapi-util-0.1.11\src\win.rs:104:9
+    |
+104 |         self.0.take().unwrap().into_raw_handle();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: losing the raw handle may leak resources
+    = note: `#[warn(unused_must_use)]` on by default
+help: use `let _ = ...` to ignore the resulting value
+    |
+104 |         let _ = self.0.take().unwrap().into_raw_handle();
+    |         +++++++
+
+       Fresh scratch v1.0.9
+       Fresh serde_core v1.0.230
+       Fresh zmij v1.0.23
+warning: `winapi-util` (lib) generated 1 warning
+       Fresh generic-array v0.14.7
+warning: unexpected `cfg` condition name: `relaxed_coherence`
+   --> E:\gaseq-rust\gaseq-rs/.local/cargo\registry\src\index.crates.io-1949cf8c6b5b557f\generic-array-0.14.7\src\impls.rs:136:19
+    |
+136 |               #[cfg(relaxed_coherence)]
+    |                     ^^^^^^^^^^^^^^^^^
+...
+183 | / impl_from! {
+184 | |     1  => ::typenum::U1,
+185 | |     2  => ::typenum::U2,
+186 | |     3  => ::typenum::U3,
+...   |
+215 | |     32 => ::typenum::U32
+216 | | }
+    | |_- in this macro invocation
+    |
+    = help: expected names are: `clippy`, `debug_assertions`, `doc`, `docsrs`, `doctest`, `feature`, `fmt_debug`, `miri`, `overflow_checks`, `panic`, `proc_macro`, `relocation_model`, `rustfmt`, `sanitize`, `sanitizer_cfi_generalize_pointers`, `sanitizer_cfi_normalize_integers`, `target_abi`, `target_arch`, `target_endian`, `target_env`, `target_family`, `target_feature`, `target_has_atomic`, `target_has_atomic_equal_alignment`, `target_has_atomic_load_store`, `target_os`, `target_pointer_width`, `target_thread_local`, `target_vendor`, `test`, `ub_checks`, `unix`, and `windows`
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(relaxed_coherence)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(relaxed_coherence)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+    = note: this warning originates in the macro `impl_from` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition name: `relaxed_coherence`
+   --> E:\gaseq-rust\gaseq-rs/.local/cargo\registry\src\index.crates.io-1949cf8c6b5b557f\generic-array-0.14.7\src\impls.rs:158:23
+    |
+158 |               #[cfg(not(relaxed_coherence))]
+    |                         ^^^^^^^^^^^^^^^^^
+...
+183 | / impl_from! {
+184 | |     1  => ::typenum::U1,
+185 | |     2  => ::typenum::U2,
+186 | |     3  => ::typenum::U3,
+...   |
+215 | |     32 => ::typenum::U32
+216 | | }
+    | |_- in this macro invocation
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(relaxed_coherence)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(relaxed_coherence)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: this warning originates in the macro `impl_from` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition name: `relaxed_coherence`
+   --> E:\gaseq-rust\gaseq-rs/.local/cargo\registry\src\index.crates.io-1949cf8c6b5b557f\generic-array-0.14.7\src\impls.rs:136:19
+    |
+136 |               #[cfg(relaxed_coherence)]
+    |                     ^^^^^^^^^^^^^^^^^
+...
+219 | / impl_from! {
+220 | |     33 => ::typenum::U33,
+221 | |     34 => ::typenum::U34,
+222 | |     35 => ::typenum::U35,
+...   |
+268 | |     1024 => ::typenum::U1024
+269 | | }
+    | |_- in this macro invocation
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(relaxed_coherence)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(relaxed_coherence)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: this warning originates in the macro `impl_from` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition name: `relaxed_coherence`
+   --> E:\gaseq-rust\gaseq-rs/.local/cargo\registry\src\index.crates.io-1949cf8c6b5b557f\generic-array-0.14.7\src\impls.rs:158:23
+    |
+158 |               #[cfg(not(relaxed_coherence))]
+    |                         ^^^^^^^^^^^^^^^^^
+...
+219 | / impl_from! {
+220 | |     33 => ::typenum::U33,
+221 | |     34 => ::typenum::U34,
+222 | |     35 => ::typenum::U35,
+...   |
+268 | |     1024 => ::typenum::U1024
+269 | | }
+    | |_- in this macro invocation
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(relaxed_coherence)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(relaxed_coherence)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: this warning originates in the macro `impl_from` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+       Fresh quote v1.0.47
+       Fresh termcolor v1.4.1
+       Fresh serde_json v1.0.157
+warning: `generic-array` (lib) generated 4 warnings
+       Fresh syn v2.0.119
+       Fresh block-buffer v0.10.4
+       Fresh crypto-common v0.1.7
+       Fresh codespan-reporting v0.13.1
+       Fresh link-cplusplus v1.0.12
+warning: cxx@1.0.194: cl: 命令行 warning D9002 :忽略未知选项“-std:c++11”
+       Fresh digest v0.10.7
+       Fresh cxx-build v1.0.194
+       Fresh cxxbridge-macro v1.0.194
+       Fresh sha2 v0.10.9
+       Fresh cxx v1.0.194
+       Dirty gaseq-backend-cantera v0.1.0 (E:\gaseq-rust\gaseq-rs\crates\gaseq-backend-cantera): the file `crates\gaseq-backend-cantera\build.rs` has changed (13442199782.034185700s, 5m 1s after last build at 13442199481.188748800s)
+   Compiling gaseq-backend-cantera v0.1.0 (E:\gaseq-rust\gaseq-rs\crates\gaseq-backend-cantera)
+     Running `set CARGO=\\?\E:\gaseq-rust\gaseq-rs\.local\rustup\toolchains\1.85.0-x86_64-pc-windows-msvc\bin\cargo.exe&& set CARGO_CRATE_NAME=build_script_build&& set CARGO_MANIFEST_DIR=E:\gaseq-rust\gaseq-rs\crates\gaseq-backend-cantera&& set CARGO_MANIFEST_PATH=E:\gaseq-rust\gaseq-rs\crates\gaseq-backend-cantera\Cargo.toml&& set CARGO_PKG_AUTHORS=""&& set CARGO_PKG_DESCRIPTION=""&& set CARGO_PKG_HOMEPAGE=""&& set CARGO_PKG_LICENSE=BSD-3-Clause&& set CARGO_PKG_LICENSE_FILE=""&& set CARGO_PKG_NAME=gaseq-backend-cantera&& set CARGO_PKG_README=""&& set CARGO_PKG_REPOSITORY=""&& set CARGO_PKG_RUST_VERSION=1.85&& set CARGO_PKG_VERSION=0.1.0&& set CARGO_PKG_VERSION_MAJOR=0&& set CARGO_PKG_VERSION_MINOR=1&& set CARGO_PKG_VERSION_PATCH=0&& set CARGO_PKG_VERSION_PRE=""&& set PATH="E:\gaseq-rust\gaseq-rs\target\debug\deps;E:\Program Files\VSC\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64;E:\Program Files\VSC\Common7\IDE\VC\VCPackages;E:\Program Files\VSC\Common7\IDE\CommonExtensions\Microsoft\TestWindow;E:\Program Files\VSC\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;E:\Program Files\VSC\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\;E:\Program Files\VSC\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools;E:\Program Files\VSC\Team Tools\DiagnosticsHub\Collector;E:\Program Files\VSC\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;E:\Program Files\VSC\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;E:\Program Files\VSC\Common7\IDE\;E:\Program Files\VSC\Common7\Tools\;E:\gaseq-rust\gaseq-rs/.local/cargo/bin;C:\Program Files\WindowsApps\OpenAI.Codex_26.1215.5372.0_x64__2p2nqsd0c76g0\app\resources;C:\Users\17915\AppData\Local\Microsoft\WindowsApps\Microsoft.PowerShell_8wekyb3d8bbwe;C:\Users\17915\.codex\tmp\arg0-windows\codex-arg0Gv3sUn;C:\Users\17915\AppData\Roaming\npm\node_modules\@openai\codex\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\codex-path;E:\TaroBird\resources\host;C:\Users\17915\.local\bin;C:\Users\17915\.npm-global\bin;C:\Users\17915\.kimi-code\bin;C:\Users\17915\.opencode\bin;C:\Users\17915\AppData\Roaming\npm;C:\Users\17915\.cargo\bin;C:\Users\17915\scoop\shims;E:\Program Files\Microsoft MPI\Bin\;E:\Program Files\CONVERGE CFD Bundle5\CONVERGE CFD\5.1.1\CONVERGE\x64\bin;E:\Program Files\CONVERGE CFD Bundle5\CONVERGE CFD\5.1.1\CONVERGE\x64\bin\intel64_win\compiler;E:\Program Files\CONVERGE CFD Bundle5\CONVERGE CFD\5.1.1\CONVERGE\x64\bin\mpi\intel64\bin;E:\Program Files\CONVERGE CFD Bundle5\CONVERGE CFD\5.1.1\CONVERGE\x64\bin\mpi\intel64\opt\mpi\libfabric\bin;D:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Program Files\PerkinElmerInformatics\ChemOffice2021\ChemScript\Lib;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;D:\AvogadroOrca4.2.1.current\Avogadro\bin;C:\Program Files\Graphviz\bin;D:\irfanview;d:\Programs\cursor\resources\app\bin;D:\Program Files\nodejs\;C:\ProgramData\chocolatey\bin;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;E:\Program Files\CONVERGE CFD Bundle\CONVERGE CFD\4.1.2\CONVERGE\x64\bin\mpi\intel64\bin\release;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\Pandoc\;E:\Program Files\GitHub CLI\;E:\MATLAB\runtime\win64;E:\MATLAB\bin;C:\Users\17915\AppData\Local\agy\bin;C:\Program Files\WindowsApps\Microsoft.PowerShell_7.6.3.0_x64__8wekyb3d8bbwe\;C:\Python313\Scripts\;C:\Python313\;D:\Program Files\Microsoft VS Code\bin;D:\Program Files\MINGW\mingw64\bin;C:\Users\17915\AppData\Local\Microsoft\WindowsApps;C:\Users\17915\.dotnet\tools;E:\Program Files (x86)\Mamox2;C:\Users\17915\AppData\Local\Microsoft\WinGet\Packages\oschwartz10612.Poppler_Microsoft.Winget.Source_8wekyb3d8bbwe\poppler-25.07.0\Library\bin;C:\Users\17915\AppData\Local\Microsoft\WinGet\Packages\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\ripgrep-15.2.0-x86_64-pc-windows-msvc;C:\Users\17915\AppData\Local\Programs\Antigravity IDE\bin;C:\Users\17915\AppData\Local\omp;C:\Users\17915\AppData\Local\Programs\Antigravity;C:\Users\17915\AppData\Local\Microsoft\WinGet\Links;C:\Users\17915\AppData\Local\Programs;C:\Users\17915\AppData\Local\pnpm;C:\Program Files\Git\usr\bin;C:/Users/17915/AppData/Roaming/npm/node_modules/@openai/codex/node_modules/@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin;E:\Program Files\VSC\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;E:\Program Files\VSC\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;E:\Program Files\VSC\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;E:\Program Files\VSC\VC\vcpkg;E:\gaseq-rust\gaseq-rs/.local/rustup\toolchains\1.85.0-x86_64-pc-windows-msvc\bin"&& E:\gaseq-rust\gaseq-rs/.local/rustup\toolchains\1.85.0-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name build_script_build --edition=2024 crates\gaseq-backend-cantera\build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no --cfg "feature=\"ct32-prod\"" --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"ct32-cxx20\", \"ct32-prod\", \"ct40-probe\", \"default\"))" -C metadata=c2a33859930cbb63 -C extra-filename=-b03b70846d65e7e1 --out-dir E:\gaseq-rust\gaseq-rs\target\debug\build\gaseq-backend-cantera-b03b70846d65e7e1 -C incremental=E:\gaseq-rust\gaseq-rs\target\debug\incremental -L dependency=E:\gaseq-rust\gaseq-rs\target\debug\deps --extern cc=E:\gaseq-rust\gaseq-rs\target\debug\deps\libcc-fcb16780419ca048.rlib --extern cxx_build=E:\gaseq-rust\gaseq-rs\target\debug\deps\libcxx_build-7d2983ba5ba451a1.rlib --extern serde_json=E:\gaseq-rust\gaseq-rs\target\debug\deps\libserde_json-5f2a905ca120bbeb.rlib --extern sha2=E:\gaseq-rust\gaseq-rs\target\debug\deps\libsha2-25736301c94175e0.rlib`
+error: unexpected closing delimiter: `)`
+  --> crates\gaseq-backend-cantera\build.rs:76:10
+   |
+62 | fn verify_installed(prefix: &Path, record: &Value, relative: &str) {
+   |                                                                    - this delimiter might not be properly closed...
+...
+76 |         })
+   |         -^ unexpected closing delimiter
+   |         |
+   |         ...as it matches this but it has different indentation
+
+error: could not compile `gaseq-backend-cantera` (build script) due to 1 previous error
+
+Caused by:
+  process didn't exit successfully: `set CARGO=\\?\E:\gaseq-rust\gaseq-rs\.local\rustup\toolchains\1.85.0-x86_64-pc-windows-msvc\bin\cargo.exe&& set CARGO_CRATE_NAME=build_script_build&& set CARGO_MANIFEST_DIR=E:\gaseq-rust\gaseq-rs\crates\gaseq-backend-cantera&& set CARGO_MANIFEST_PATH=E:\gaseq-rust\gaseq-rs\crates\gaseq-backend-cantera\Cargo.toml&& set CARGO_PKG_AUTHORS=""&& set CARGO_PKG_DESCRIPTION=""&& set CARGO_PKG_HOMEPAGE=""&& set CARGO_PKG_LICENSE=BSD-3-Clause&& set CARGO_PKG_LICENSE_FILE=""&& set CARGO_PKG_NAME=gaseq-backend-cantera&& set CARGO_PKG_README=""&& set CARGO_PKG_REPOSITORY=""&& set CARGO_PKG_RUST_VERSION=1.85&& set CARGO_PKG_VERSION=0.1.0&& set CARGO_PKG_VERSION_MAJOR=0&& set CARGO_PKG_VERSION_MINOR=1&& set CARGO_PKG_VERSION_PATCH=0&& set CARGO_PKG_VERSION_PRE=""&& set PATH="E:\gaseq-rust\gaseq-rs\target\debug\deps;E:\Program Files\VSC\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64;E:\Program Files\VSC\Common7\IDE\VC\VCPackages;E:\Program Files\VSC\Common7\IDE\CommonExtensions\Microsoft\TestWindow;E:\Program Files\VSC\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;E:\Program Files\VSC\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\;E:\Program Files\VSC\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools;E:\Program Files\VSC\Team Tools\DiagnosticsHub\Collector;E:\Program Files\VSC\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;E:\Program Files\VSC\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;E:\Program Files\VSC\Common7\IDE\;E:\Program Files\VSC\Common7\Tools\;E:\gaseq-rust\gaseq-rs/.local/cargo/bin;C:\Program Files\WindowsApps\OpenAI.Codex_26.1215.5372.0_x64__2p2nqsd0c76g0\app\resources;C:\Users\17915\AppData\Local\Microsoft\WindowsApps\Microsoft.PowerShell_8wekyb3d8bbwe;C:\Users\17915\.codex\tmp\arg0-windows\codex-arg0Gv3sUn;C:\Users\17915\AppData\Roaming\npm\node_modules\@openai\codex\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\codex-path;E:\TaroBird\resources\host;C:\Users\17915\.local\bin;C:\Users\17915\.npm-global\bin;C:\Users\17915\.kimi-code\bin;C:\Users\17915\.opencode\bin;C:\Users\17915\AppData\Roaming\npm;C:\Users\17915\.cargo\bin;C:\Users\17915\scoop\shims;E:\Program Files\Microsoft MPI\Bin\;E:\Program Files\CONVERGE CFD Bundle5\CONVERGE CFD\5.1.1\CONVERGE\x64\bin;E:\Program Files\CONVERGE CFD Bundle5\CONVERGE CFD\5.1.1\CONVERGE\x64\bin\intel64_win\compiler;E:\Program Files\CONVERGE CFD Bundle5\CONVERGE CFD\5.1.1\CONVERGE\x64\bin\mpi\intel64\bin;E:\Program Files\CONVERGE CFD Bundle5\CONVERGE CFD\5.1.1\CONVERGE\x64\bin\mpi\intel64\opt\mpi\libfabric\bin;D:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Program Files\PerkinElmerInformatics\ChemOffice2021\ChemScript\Lib;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;D:\AvogadroOrca4.2.1.current\Avogadro\bin;C:\Program Files\Graphviz\bin;D:\irfanview;d:\Programs\cursor\resources\app\bin;D:\Program Files\nodejs\;C:\ProgramData\chocolatey\bin;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;E:\Program Files\CONVERGE CFD Bundle\CONVERGE CFD\4.1.2\CONVERGE\x64\bin\mpi\intel64\bin\release;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\Pandoc\;E:\Program Files\GitHub CLI\;E:\MATLAB\runtime\win64;E:\MATLAB\bin;C:\Users\17915\AppData\Local\agy\bin;C:\Program Files\WindowsApps\Microsoft.PowerShell_7.6.3.0_x64__8wekyb3d8bbwe\;C:\Python313\Scripts\;C:\Python313\;D:\Program Files\Microsoft VS Code\bin;D:\Program Files\MINGW\mingw64\bin;C:\Users\17915\AppData\Local\Microsoft\WindowsApps;C:\Users\17915\.dotnet\tools;E:\Program Files (x86)\Mamox2;C:\Users\17915\AppData\Local\Microsoft\WinGet\Packages\oschwartz10612.Poppler_Microsoft.Winget.Source_8wekyb3d8bbwe\poppler-25.07.0\Library\bin;C:\Users\17915\AppData\Local\Microsoft\WinGet\Packages\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\ripgrep-15.2.0-x86_64-pc-windows-msvc;C:\Users\17915\AppData\Local\Programs\Antigravity IDE\bin;C:\Users\17915\AppData\Local\omp;C:\Users\17915\AppData\Local\Programs\Antigravity;C:\Users\17915\AppData\Local\Microsoft\WinGet\Links;C:\Users\17915\AppData\Local\Programs;C:\Users\17915\AppData\Local\pnpm;C:\Program Files\Git\usr\bin;C:/Users/17915/AppData/Roaming/npm/node_modules/@openai/codex/node_modules/@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin;E:\Program Files\VSC\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;E:\Program Files\VSC\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;E:\Program Files\VSC\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;E:\Program Files\VSC\VC\vcpkg;E:\gaseq-rust\gaseq-rs/.local/rustup\toolchains\1.85.0-x86_64-pc-windows-msvc\bin"&& E:\gaseq-rust\gaseq-rs/.local/rustup\toolchains\1.85.0-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name build_script_build --edition=2024 crates\gaseq-backend-cantera\build.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C embed-bitcode=no --cfg "feature=\"ct32-prod\"" --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"ct32-cxx20\", \"ct32-prod\", \"ct40-probe\", \"default\"))" -C metadata=c2a33859930cbb63 -C extra-filename=-b03b70846d65e7e1 --out-dir E:\gaseq-rust\gaseq-rs\target\debug\build\gaseq-backend-cantera-b03b70846d65e7e1 -C incremental=E:\gaseq-rust\gaseq-rs\target\debug\incremental -L dependency=E:\gaseq-rust\gaseq-rs\target\debug\deps --extern cc=E:\gaseq-rust\gaseq-rs\target\debug\deps\libcc-fcb16780419ca048.rlib --extern cxx_build=E:\gaseq-rust\gaseq-rs\target\debug\deps\libcxx_build-7d2983ba5ba451a1.rlib --extern serde_json=E:\gaseq-rust\gaseq-rs\target\debug\deps\libserde_json-5f2a905ca120bbeb.rlib --extern sha2=E:\gaseq-rust\gaseq-rs\target\debug\deps\libsha2-25736301c94175e0.rlib` (exit code: 1)
+exit_code=101
+verification_exit_code=1 error=cargo exited 101. See E:\gaseq-rust\gaseq-rs\evidence\w1\win_build.log

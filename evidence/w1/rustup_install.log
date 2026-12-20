@@ -1,0 +1,16 @@
+info: profile set to minimal
+info: setting default host tuple to x86_64-pc-windows-msvc
+info: syncing channel updates for 1.85.0-x86_64-pc-windows-msvc
+info: latest update on 2025-02-20 for version 1.85.0 (4d91de4e4 2025-02-17)
+info: downloading 4 components
+info: default toolchain set to 1.85.0-x86_64-pc-windows-msvc
+
+  1.85.0-x86_64-pc-windows-msvc installed - rustc 1.85.0 (4d91de4e4 2025-02-17)
+
+
+Rust is installed now. Great!
+
+To get started you need Cargo's bin directory (E:\gaseq-rust\gaseq-rs\.local
+\cargo\bin) in your PATH
+environment variable. This has not been done automatically.
+exit_code=0

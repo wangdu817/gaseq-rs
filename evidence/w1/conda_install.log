@@ -1,0 +1,1799 @@
+Collecting package metadata (current_repodata.json): ...working... done
+Solving environment: ...working... done
+
+## Package Plan ##
+
+  environment location: E:\gaseq-rust\envs\ct32-win
+
+  added / updated specs:
+    - libcantera-devel==3.2.0=h088445d_0
+    - libcantera==3.2.0=h0728cb6_0
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    _openmp_mutex-4.5          |           20_gnu          51 KB  conda-forge
+    blas-2.312                 |         openblas          18 KB  conda-forge
+    blas-devel-3.11.0          |12_ha590de0_openblas          18 KB  conda-forge
+    ca-certificates-2026.11.20 |       h4c7d964_0         121 KB  conda-forge
+    eigen-5.0.1                |       h5112557_3         1.2 MB  conda-forge
+    fmt-12.0.0                 |       h29169d4_0         183 KB  conda-forge
+    gmp-6.3.0                  |       hbc858fe_3         552 KB  conda-forge
+    hdf5-1.14.6                |nompi_hace45bc_111         2.2 MB  conda-forge
+    icu-79.1                   |       h5112557_0        16.2 MB  conda-forge
+    krb5-1.22.3                |       h88049bf_1         738 KB  conda-forge
+    libaec-1.1.8               |       h78347af_1          35 KB  conda-forge
+    libamd-3.3.3               | h60129d2_7100102          43 KB  conda-forge
+    libblas-3.11.0             |12_h0adab6e_openblas          65 KB  conda-forge
+    libbtf-2.3.2               | h8c1c262_7100102          27 KB  conda-forge
+    libcamd-3.3.3              | h8c1c262_7100102          39 KB  conda-forge
+    libcantera-3.2.0           |       h0728cb6_0         1.9 MB  conda-forge
+    libcantera-devel-3.2.0     |       h088445d_0        12.9 MB  conda-forge
+    libcblas-3.11.0            |12_h2a8eebe_openblas          66 KB  conda-forge
+    libccolamd-3.3.4           | h8c1c262_7100102          41 KB  conda-forge
+    libcholmod-5.3.1           | hdf2ebef_7100102         895 KB  conda-forge
+    libcolamd-3.3.4            | h8c1c262_7100102          33 KB  conda-forge
+    libcurl-8.24.0             |       hbbc124c_0         419 KB  conda-forge
+    libcxsparse-4.4.1          | h8c1c262_7100102          69 KB  conda-forge
+    libgcc-16.2.0              |       h110b43a_8         781 KB  conda-forge
+    libgomp-16.2.0             |       h8ee18e1_8         620 KB  conda-forge
+    libklu-2.3.5               | h77a2eaa_7100102         130 KB  conda-forge
+    liblapack-3.11.0           |12_hd232482_openblas          78 KB  conda-forge
+    liblapacke-3.11.0          |12_hbb0e6ff_openblas          82 KB  conda-forge
+    libldl-3.3.2               | h8c1c262_7100102          25 KB  conda-forge
+    libopenblas-0.3.34         |pthreads_h952cde7_2         4.6 MB  conda-forge
+    libparu-1.0.0              | hd80212b_7100102         106 KB  conda-forge
+    libpsl-0.23.1              |       h6a2ebfe_4          71 KB  conda-forge
+    librbio-4.3.4              | h8c1c262_7100102          44 KB  conda-forge
+    libspex-3.2.3              | h2f847cc_7100102          76 KB  conda-forge
+    libspqr-4.3.4              | h60c7c62_7100102         177 KB  conda-forge
+    libssh2-1.11.1             |       h7d29b90_3         293 KB  conda-forge
+    libsuitesparseconfig-7.10.1| h0795de7_7100102          44 KB  conda-forge
+    libumfpack-6.3.5           | h4ca129d_7100102         353 KB  conda-forge
+    libwinpthread-12.0.0.r688.g6b2176247.1|       h57928b3_0          34 KB  conda-forge
+    libzlib-1.3.2              |       h6590445_4          58 KB  conda-forge
+    llvm-openmp-23.1.7         |       ha52be66_0         337 KB  conda-forge
+    metis-5.1.0                |    h91a0a1d_1008         3.9 MB  conda-forge
+    mpfr-4.2.2                 |       hb393127_1         725 KB  conda-forge
+    openblas-0.3.34            |pthreads_h1c64c9f_2         301 KB  conda-forge
+    openssl-3.6.5              |       hf411b9b_0         9.0 MB  conda-forge
+    suitesparse-7.10.1         | hfa24a04_7100102          12 KB  conda-forge
+    sundials-7.5.0             |       hfc9163e_1        1003 KB  conda-forge
+    ucrt-10.0.28000.0          |       h57928b3_0         667 KB  conda-forge
+    vc-14.5                    |      h17caf24_46          18 KB  conda-forge
+    vc14_runtime-14.52.37029   |      h0e191be_46         817 KB  conda-forge
+    vcomp14-14.52.37029        |      h54d7a3b_46         163 KB  conda-forge
+    yaml-cpp-0.8.0             |       h5112557_1         147 KB  conda-forge
+    ------------------------------------------------------------
+                                           Total:        62.3 MB
+
+The following NEW packages will be INSTALLED:
+
+  _openmp_mutex      conda-forge/win-64::_openmp_mutex-4.5-20_gnu 
+  blas               conda-forge/win-64::blas-2.312-openblas 
+  blas-devel         conda-forge/win-64::blas-devel-3.11.0-12_ha590de0_openblas 
+  ca-certificates    conda-forge/noarch::ca-certificates-2026.11.20-h4c7d964_0 
+  eigen              conda-forge/win-64::eigen-5.0.1-h5112557_3 
+  fmt                conda-forge/win-64::fmt-12.0.0-h29169d4_0 
+  gmp                conda-forge/win-64::gmp-6.3.0-hbc858fe_3 
+  hdf5               conda-forge/win-64::hdf5-1.14.6-nompi_hace45bc_111 
+  icu                conda-forge/win-64::icu-79.1-h5112557_0 
+  krb5               conda-forge/win-64::krb5-1.22.3-h88049bf_1 
+  libaec             conda-forge/win-64::libaec-1.1.8-h78347af_1 
+  libamd             conda-forge/win-64::libamd-3.3.3-h60129d2_7100102 
+  libblas            conda-forge/win-64::libblas-3.11.0-12_h0adab6e_openblas 
+  libbtf             conda-forge/win-64::libbtf-2.3.2-h8c1c262_7100102 
+  libcamd            conda-forge/win-64::libcamd-3.3.3-h8c1c262_7100102 
+  libcantera         conda-forge/win-64::libcantera-3.2.0-h0728cb6_0 
+  libcantera-devel   conda-forge/win-64::libcantera-devel-3.2.0-h088445d_0 
+  libcblas           conda-forge/win-64::libcblas-3.11.0-12_h2a8eebe_openblas 
+  libccolamd         conda-forge/win-64::libccolamd-3.3.4-h8c1c262_7100102 
+  libcholmod         conda-forge/win-64::libcholmod-5.3.1-hdf2ebef_7100102 
+  libcolamd          conda-forge/win-64::libcolamd-3.3.4-h8c1c262_7100102 
+  libcurl            conda-forge/win-64::libcurl-8.24.0-hbbc124c_0 
+  libcxsparse        conda-forge/win-64::libcxsparse-4.4.1-h8c1c262_7100102 
+  libgcc             conda-forge/win-64::libgcc-16.2.0-h110b43a_8 
+  libgomp            conda-forge/win-64::libgomp-16.2.0-h8ee18e1_8 
+  libklu             conda-forge/win-64::libklu-2.3.5-h77a2eaa_7100102 
+  liblapack          conda-forge/win-64::liblapack-3.11.0-12_hd232482_openblas 
+  liblapacke         conda-forge/win-64::liblapacke-3.11.0-12_hbb0e6ff_openblas 
+  libldl             conda-forge/win-64::libldl-3.3.2-h8c1c262_7100102 
+  libopenblas        conda-forge/win-64::libopenblas-0.3.34-pthreads_h952cde7_2 
+  libparu            conda-forge/win-64::libparu-1.0.0-hd80212b_7100102 
+  libpsl             conda-forge/win-64::libpsl-0.23.1-h6a2ebfe_4 
+  librbio            conda-forge/win-64::librbio-4.3.4-h8c1c262_7100102 
+  libspex            conda-forge/win-64::libspex-3.2.3-h2f847cc_7100102 
+  libspqr            conda-forge/win-64::libspqr-4.3.4-h60c7c62_7100102 
+  libssh2            conda-forge/win-64::libssh2-1.11.1-h7d29b90_3 
+  libsuitesparsecon~ conda-forge/win-64::libsuitesparseconfig-7.10.1-h0795de7_7100102 
+  libumfpack         conda-forge/win-64::libumfpack-6.3.5-h4ca129d_7100102 
+  libwinpthread      conda-forge/win-64::libwinpthread-12.0.0.r688.g6b2176247.1-h57928b3_0 
+  libzlib            conda-forge/win-64::libzlib-1.3.2-h6590445_4 
+  llvm-openmp        conda-forge/win-64::llvm-openmp-23.1.7-ha52be66_0 
+  metis              conda-forge/win-64::metis-5.1.0-h91a0a1d_1008 
+  mpfr               conda-forge/win-64::mpfr-4.2.2-hb393127_1 
+  openblas           conda-forge/win-64::openblas-0.3.34-pthreads_h1c64c9f_2 
+  openssl            conda-forge/win-64::openssl-3.6.5-hf411b9b_0 
+  suitesparse        conda-forge/win-64::suitesparse-7.10.1-hfa24a04_7100102 
+  sundials           conda-forge/win-64::sundials-7.5.0-hfc9163e_1 
+  ucrt               conda-forge/win-64::ucrt-10.0.28000.0-h57928b3_0 
+  vc                 conda-forge/win-64::vc-14.5-h17caf24_46 
+  vc14_runtime       conda-forge/win-64::vc14_runtime-14.52.37029-h0e191be_46 
+  vcomp14            conda-forge/win-64::vcomp14-14.52.37029-h54d7a3b_46 
+  yaml-cpp           conda-forge/win-64::yaml-cpp-0.8.0-h5112557_1 
+
+
+
+Downloading and Extracting Packages
+
+vcomp14-14.52.37029  | 163 KB    |            |   0% 
+
+libccolamd-3.3.4     | 41 KB     |            |   0% [A
+
+
+libcblas-3.11.0      | 66 KB     |            |   0% [A[A
+
+
+
+liblapacke-3.11.0    | 82 KB     |            |   0% [A[A[A
+
+
+
+
+libamd-3.3.3         | 43 KB     |            |   0% [A[A[A[A
+
+
+
+
+
+libcxsparse-4.4.1    | 69 KB     |            |   0% [A[A[A[A[A
+
+
+
+
+
+
+libldl-3.3.2         | 25 KB     |            |   0% [A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurl-8.24.0       | 419 KB    |            |   0% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+ucrt-10.0.28000.0    | 667 KB    |            |   0% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    |            |   0% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+liblapack-3.11.0     | 78 KB     |            |   0% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+ca-certificates-2026 | 121 KB    |            |   0% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+blas-devel-3.11.0    | 18 KB     |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+libaec-1.1.8         | 35 KB     |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libumfpack-6.3.5     | 353 KB    |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libcolamd-3.3.4      | 33 KB     |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+sundials-7.5.0       | 1003 KB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libparu-1.0.0        | 106 KB    |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libcamd-3.3.3        | 39 KB     |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+libamd-3.3.3         | 43 KB     | ###7       |  37% [A[A[A[A
+vcomp14-14.52.37029  | 163 KB    | 9          |  10% 
+
+libccolamd-3.3.4     | 41 KB     | ###9       |  39% [A
+
+
+libcblas-3.11.0      | 66 KB     | ##4        |  24% [A[A
+
+
+
+liblapacke-3.11.0    | 82 KB     | #9         |  20% [A[A[A
+
+
+
+
+libamd-3.3.3         | 43 KB     | ########## | 100% [A[A[A[A
+
+libccolamd-3.3.4     | 41 KB     | ########## | 100% [A
+vcomp14-14.52.37029  | 163 KB    | ##9        |  29% 
+
+
+libcblas-3.11.0      | 66 KB     | #######2   |  73% [A[A
+
+
+
+liblapacke-3.11.0    | 82 KB     | #####8     |  59% [A[A[A
+vcomp14-14.52.37029  | 163 KB    | #####8     |  59% 
+
+
+
+
+
+libcxsparse-4.4.1    | 69 KB     | ##3        |  23% [A[A[A[A[A
+
+
+
+
+libamd-3.3.3         | 43 KB     | ########## | 100% [A[A[A[A
+vcomp14-14.52.37029  | 163 KB    | ########8  |  88% 
+
+
+
+
+
+
+libldl-3.3.2         | 25 KB     | ######4    |  65% [A[A[A[A[A[A
+
+
+
+
+
+libcxsparse-4.4.1    | 69 KB     | #########2 |  93% [A[A[A[A[A
+
+
+
+
+
+
+
+libcurl-8.24.0       | 419 KB    | 3          |   4% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+ucrt-10.0.28000.0    | 667 KB    | 2          |   2% [A[A[A[A[A[A[A[A
+
+libccolamd-3.3.4     | 41 KB     | ########## | 100% [A
+
+
+
+
+
+
+
+libcurl-8.24.0       | 419 KB    | #5         |  15% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+ucrt-10.0.28000.0    | 667 KB    | 9          |  10% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+liblapack-3.11.0     | 78 KB     | ##         |  21% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    |            |   0% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+ca-certificates-2026 | 121 KB    | #3         |  13% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurl-8.24.0       | 419 KB    | ###4       |  34% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+ucrt-10.0.28000.0    | 667 KB    | ##1        |  22% [A[A[A[A[A[A[A[A
+
+
+libcblas-3.11.0      | 66 KB     | ########## | 100% [A[A
+
+
+libcblas-3.11.0      | 66 KB     | ########## | 100% [A[A
+
+
+
+
+
+
+
+
+ucrt-10.0.28000.0    | 667 KB    | ###1       |  31% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurl-8.24.0       | 419 KB    | #####3     |  53% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    | 1          |   2% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+ca-certificates-2026 | 121 KB    | #########2 |  93% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+blas-devel-3.11.0    | 18 KB     | #########  |  91% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurl-8.24.0       | 419 KB    | ########4  |  84% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+ucrt-10.0.28000.0    | 667 KB    | #####7     |  58% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    | 2          |   3% [A[A[A[A[A[A[A[A[A
+
+
+
+liblapacke-3.11.0    | 82 KB     | ########## | 100% [A[A[A
+
+
+
+liblapacke-3.11.0    | 82 KB     | ########## | 100% [A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    | 5          |   6% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+ucrt-10.0.28000.0    | 667 KB    | #######4   |  74% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+libaec-1.1.8         | 35 KB     | ####5      |  46% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libumfpack-6.3.5     | 353 KB    | 4          |   5% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    | 6          |   7% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libumfpack-6.3.5     | 353 KB    | ###6       |  36% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libcolamd-3.3.4      | 33 KB     | ####7      |  48% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    | #1         |  11% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libldl-3.3.2         | 25 KB     | ########## | 100% [A[A[A[A[A[A
+
+
+
+
+
+
+libldl-3.3.2         | 25 KB     | ########## | 100% [A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libumfpack-6.3.5     | 353 KB    | ######7    |  68% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libparu-1.0.0        | 106 KB    | #5         |  15% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libumfpack-6.3.5     | 353 KB    | #########5 |  95% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    | #3         |  14% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+sundials-7.5.0       | 1003 KB   | 1          |   2% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libcamd-3.3.3        | 39 KB     | ####       |  41% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    | ##         |  21% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+sundials-7.5.0       | 1003 KB   | ##         |  21% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+vcomp14-14.52.37029  | 163 KB    | ########## | 100% 
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    | ##6        |  27% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+sundials-7.5.0       | 1003 KB   | ###1       |  32% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    | ###2       |  32% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+libcxsparse-4.4.1    | 69 KB     | ########## | 100% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    | ###7       |  38% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+sundials-7.5.0       | 1003 KB   | ####7      |  48% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    | #####4     |  55% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+sundials-7.5.0       | 1003 KB   | #######8   |  78% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    | ######4    |  65% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+liblapack-3.11.0     | 78 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+liblapack-3.11.0     | 78 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+sundials-7.5.0       | 1003 KB   | #########5 |  96% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    | #######8   |  79% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    | #########  |  91% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+ca-certificates-2026 | 121 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+blas-devel-3.11.0    | 18 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+blas-devel-3.11.0    | 18 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurl-8.24.0       | 419 KB    | ########## | 100% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+libaec-1.1.8         | 35 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+libaec-1.1.8         | 35 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+ucrt-10.0.28000.0    | 667 KB    | ########## | 100% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+ucrt-10.0.28000.0    | 667 KB    | ########## | 100% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libcolamd-3.3.4      | 33 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libcolamd-3.3.4      | 33 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libumfpack-6.3.5     | 353 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libparu-1.0.0        | 106 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libparu-1.0.0        | 106 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libcamd-3.3.3        | 39 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libcamd-3.3.3        | 39 KB     | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+sundials-7.5.0       | 1003 KB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+metis-5.1.0          | 3.9 MB    | ########## | 100% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                      
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+                                                     
+
+
+                                                     [A
+
+
+                                                     [A[A
+
+
+
+                                                     [A[A[A
+
+
+
+
+                                                     [A[A[A[A
+
+
+
+
+
+                                                     [A[A[A[A[A
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+[A
+
+
+[A[A
+
+
+
+[A[A[A
+
+
+
+
+[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+[A
+
+
+[A[A
+
+
+
+[A[A[A
+
+
+
+
+[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... done
+#
+# To activate this environment, use
+#
+#     $ conda activate E:\gaseq-rust\envs\ct32-win
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+
+exit_code=0

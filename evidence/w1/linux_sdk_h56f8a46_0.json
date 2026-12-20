@@ -1,0 +1,12 @@
+{
+  "archive": "libcantera-devel-3.2.0-h56f8a46_0.conda",
+  "sha256": "33b30c9116524bf756e2196337065debbdd59f0d0036c86da3f604fb756a5cae",
+  "paths": [
+    {
+      "_path": "include/cantera/base/config.h",
+      "path_type": "hardlink",
+      "sha256": "81a4e67de6ce3abbaabac747e7ab16b17b93e899dc0992e88102a4c45c4d7d21",
+      "size_in_bytes": 2021
+    }
+  ]
+}

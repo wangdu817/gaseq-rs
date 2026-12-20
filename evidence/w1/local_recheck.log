@@ -1,0 +1,17 @@
+spec_sha256=2995C9AFC046D095B8D7446967E9FAA66C8D35DECBEFDF1E40D1049C926DBC2E
+gaseq-domain v0.1.0 (E:\gaseq-rust\gaseq-rs\crates\gaseq-domain)
+gaseq-app v0.1.0 (E:\gaseq-rust\gaseq-rs\crates\gaseq-app)
+└── gaseq-domain v0.1.0 (E:\gaseq-rust\gaseq-rs\crates\gaseq-domain)
+gaseq-view-model v0.1.0 (E:\gaseq-rust\gaseq-rs\crates\gaseq-view-model)
+└── gaseq-domain v0.1.0 (E:\gaseq-rust\gaseq-rs\crates\gaseq-domain)
+include=base/ct_defs.h file=ct_compat.hpp
+include=equil/MultiPhase.h file=ct_compat.hpp
+include=thermo/ThermoPhase.h file=ct_compat.hpp
+include=base/AnyMap.h file=smoke.cpp
+include=base/ctexceptions.h file=smoke.cpp
+include=base/global.h file=smoke.cpp
+include=thermo/ThermoFactory.h file=smoke.cpp
+linux_script_bash_n_exit=0
+receipt=. matches_current_executable=true staged=22 modules=54
+receipt=ct32_cxx20 matches_current_executable=true staged=22 modules=55
+exit_code=0

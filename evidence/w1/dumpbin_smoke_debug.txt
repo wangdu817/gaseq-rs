@@ -1,0 +1,439 @@
+input=E:\gaseq-rust\gaseq-rs/target/debug/gaseq-smoke.exe SHA256=A3D669C35AA470A9C4D6BBEA91D9324968A03C7DF50D1A4B4BB54F25F6F9ADBC
+> dumpbin /headers E:\gaseq-rust\gaseq-rs/target/debug/gaseq-smoke.exe
+Microsoft (R) COFF/PE Dumper Version 14.44.35221.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file E:\gaseq-rust\gaseq-rs\target\debug\gaseq-smoke.exe
+
+PE signature found
+
+File Type: EXECUTABLE IMAGE
+
+FILE HEADER VALUES
+            8664 machine (x64)
+               5 number of sections
+        6B27200A time date stamp Sun Dec 20 08:23:38 2026
+               0 file pointer to symbol table
+               0 number of symbols
+              F0 size of optional header
+              22 characteristics
+                   Executable
+                   Application can handle large (>2GB) addresses
+
+OPTIONAL HEADER VALUES
+             20B magic # (PE32+)
+           14.44 linker version
+           CD600 size of code
+           4D800 size of initialized data
+               0 size of uninitialized data
+           CAD70 entry point (00000001400CAD70) mainCRTStartup
+            1000 base of code
+       140000000 image base (0000000140000000 to 000000014011DFFF)
+            1000 section alignment
+             200 file alignment
+            6.00 operating system version
+            0.00 image version
+            6.00 subsystem version
+               0 Win32 version
+          11E000 size of image
+             400 size of headers
+               0 checksum
+               3 subsystem (Windows CUI)
+            8160 DLL characteristics
+                   High Entropy Virtual Addresses
+                   Dynamic base
+                   NX compatible
+                   Terminal Server Aware
+          100000 size of stack reserve
+            1000 size of stack commit
+          100000 size of heap reserve
+            1000 size of heap commit
+               0 loader flags
+              10 number of directories
+               0 [       0] RVA [size] of Export Directory
+          1089EC [     118] RVA [size] of Import Directory
+               0 [       0] RVA [size] of Resource Directory
+          10C000 [   10B48] RVA [size] of Exception Directory
+               0 [       0] RVA [size] of Certificates Directory
+          11D000 [     9A4] RVA [size] of Base Relocation Directory
+           E7690 [      54] RVA [size] of Debug Directory
+               0 [       0] RVA [size] of Architecture Directory
+               0 [       0] RVA [size] of Global Pointer Directory
+           E7700 [      28] RVA [size] of Thread Storage Directory
+           E7550 [     140] RVA [size] of Load Configuration Directory
+               0 [       0] RVA [size] of Bound Import Directory
+           CF000 [     4B8] RVA [size] of Import Address Table Directory
+               0 [       0] RVA [size] of Delay Import Directory
+               0 [       0] RVA [size] of COM Descriptor Directory
+               0 [       0] RVA [size] of Reserved Directory
+
+
+SECTION HEADER #1
+   .text name
+   CD59E virtual size
+    1000 virtual address (0000000140001000 to 00000001400CE59D)
+   CD600 size of raw data
+     400 file pointer to raw data (00000400 to 000CD9FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+60000020 flags
+         Code
+         Execute Read
+
+SECTION HEADER #2
+  .rdata name
+   3B2BE virtual size
+   CF000 virtual address (00000001400CF000 to 000000014010A2BD)
+   3B400 size of raw data
+   CDA00 file pointer to raw data (000CDA00 to 00108DFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Debug Directories
+
+        Time Type        Size      RVA  Pointer
+    -------- ------- -------- -------- --------
+    6B27200A cv            28 000E8460    E6E60    Format: RSDS, {BFBE01BB-8A86-4550-B78B-BE03674879B0}, 1, gaseq_smoke.pdb
+    6B27200A feat          14 000E8488    E6E88    Counts: Pre-VC++ 11.00=226, C/C++=46, /GS=46, /sdl=0, guardN=43
+    6B27200A coffgrp      37C 000E849C    E6E9C
+
+SECTION HEADER #3
+   .data name
+     DB8 virtual size
+  10B000 virtual address (000000014010B000 to 000000014010BDB7)
+     600 size of raw data
+  108E00 file pointer to raw data (00108E00 to 001093FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #4
+  .pdata name
+   10B48 virtual size
+  10C000 virtual address (000000014010C000 to 000000014011CB47)
+   10C00 size of raw data
+  109400 file pointer to raw data (00109400 to 00119FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #5
+  .reloc name
+     9A4 virtual size
+  11D000 virtual address (000000014011D000 to 000000014011D9A3)
+     A00 size of raw data
+  11A000 file pointer to raw data (0011A000 to 0011A9FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+42000040 flags
+         Initialized Data
+         Discardable
+         Read Only
+
+  Summary
+
+        1000 .data
+       11000 .pdata
+       3C000 .rdata
+        1000 .reloc
+       CE000 .text
+exit_code=0
+> dumpbin /imports E:\gaseq-rust\gaseq-rs/target/debug/gaseq-smoke.exe
+Microsoft (R) COFF/PE Dumper Version 14.44.35221.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file E:\gaseq-rust\gaseq-rs\target\debug\gaseq-smoke.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Section contains the following imports:
+
+    api-ms-win-core-synch-l1-2-0.dll
+             1400CF210 Import Address Table
+             140108D40 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 WaitOnAddress
+                           0 WakeByAddressAll
+                           0 WakeByAddressSingle
+
+    cantera_shared.dll
+             1400CF378 Import Address Table
+             140108EA8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                        1B14 ??1AnyValue@Cantera@@UEAA@XZ
+                        333E ?getMoleFractions@Phase@Cantera@@QEBAXQEAN@Z
+                        36E1 ?massFraction@Phase@Cantera@@QEBAN_K@Z
+                        3F94 ?speciesName@Phase@Cantera@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_K@Z
+                        3F8F ?speciesIndex@Phase@Cantera@@QEBA_KAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z
+                        3068 ?equilibrate@ThermoPhase@Cantera@@QEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0NHHHH@Z
+                        3889 ?nElements@Phase@Cantera@@QEBA_KXZ
+                        2FB8 ?elementIndex@Phase@Cantera@@QEBA_KAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z
+                        2FBB ?elementName@Phase@Cantera@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_K@Z
+                        38B5 ?name@Phase@Cantera@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+                        41CE ?updatePhases@MultiPhase@Cantera@@QEBAXXZ
+                        42B5 ?volume@MultiPhase@Cantera@@QEBANXZ
+                        3E77 ?setTemperature@MultiPhase@Cantera@@QEAAXN@Z
+                         82A ??$asVector@VAnyMap@Cantera@@@AnyValue@Cantera@@QEBAAEBV?$vector@VAnyMap@Cantera@@V?$allocator@VAnyMap@Cantera@@@std@@@std@@_K0@Z
+                        2FB9 ?elementMoles@MultiPhase@Cantera@@QEBAN_K@Z
+                        39A0 ?phase@MultiPhase@Cantera@@QEAAAEAVThermoPhase@2@_K@Z
+                        39A8 ?phaseMoles@MultiPhase@Cantera@@QEBAN_K@Z
+                        39A7 ?phaseIndex@MultiPhase@Cantera@@QEBA_KAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z
+                        358C ?init@MultiPhase@Cantera@@QEAAXXZ
+                        2FB6 ?elementIndex@MultiPhase@Cantera@@QEBA_KAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z
+                        2FBA ?elementName@MultiPhase@Cantera@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_K@Z
+                        2A83 ?addPhase@MultiPhase@Cantera@@QEAAXV?$shared_ptr@VThermoPhase@Cantera@@@std@@N@Z
+                        1B96 ??1MultiPhase@Cantera@@UEAA@XZ
+                        3695 ?leftMult@DenseMatrix@Cantera@@UEBAXQEBNQEAN@Z
+                        386A ?mult@DenseMatrix@Cantera@@UEBAXAEBV12@AEAV12@@Z
+                        42AD ?version@Cantera@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+                        317B ?fromYamlString@AnyMap@Cantera@@SA?AV12@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+                        36D0 ?make_deprecation_warnings_fatal@Cantera@@YAXXZ
+                        3B91 ?resize@Array2D@Cantera@@UEAAX_K0N@Z
+                        34EB ?gitCommit@Cantera@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+                        3913 ?newThermo@Cantera@@YA?AV?$shared_ptr@VThermoPhase@Cantera@@@std@@AEBVAnyMap@1@0@Z
+                        386B ?mult@DenseMatrix@Cantera@@UEBAXPEBNPEAN@Z
+                        2D19 ?colPts@DenseMatrix@Cantera@@UEAAPEBQEANXZ
+                        3B94 ?resize@DenseMatrix@Cantera@@UEAAX_K0N@Z
+                        1E11 ??AAnyMap@Cantera@@QEBAAEBVAnyValue@1@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+
+    KERNEL32.dll
+             1400CF000 Import Address Table
+             140108B30 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         65F WriteConsoleW
+                         38E InitOnceBeginInitialize
+                         3B8 IsProcessorFeaturePresent
+                         5B8 SetUnhandledExceptionFilter
+                         5FB UnhandledExceptionFilter
+                         3B0 IsDebuggerPresent
+                         39A InitializeSListHead
+                         31A GetSystemTimeAsFileTime
+                         246 GetCurrentThreadId
+                          F3 CreateMutexA
+                         3F4 LoadLibraryA
+                         626 WaitForSingleObjectEx
+                         37C HeapAlloc
+                         2DD GetProcAddress
+                         2A2 GetModuleHandleA
+                         4A6 ReadConsoleW
+                         64C WideCharToMultiByte
+                         38F InitOnceComplete
+                         423 MultiByteToWideChar
+                         229 GetConsoleOutputCP
+                         2A1 GetModuleFileNameW
+                         1D0 FormatMessageW
+                         2A5 GetModuleHandleW
+                         225 GetConsoleMode
+                          9D CloseHandle
+                         28D GetLastError
+                          14 AddVectoredExceptionHandler
+                         5AB SetThreadStackGuarantee
+                         245 GetCurrentThread
+                         625 WaitForSingleObject
+                         481 QueryPerformanceCounter
+                         509 RtlCaptureContext
+                         511 RtlLookupFunctionEntry
+                         518 RtlVirtualUnwind
+                         578 SetLastError
+                         23A GetCurrentDirectoryW
+                         264 GetEnvironmentVariableW
+                         200 GetCommandLineW
+                         241 GetCurrentProcess
+                         303 GetStdHandle
+                         242 GetCurrentProcessId
+                         5D8 TerminateProcess
+                         2E4 GetProcessHeap
+                         380 HeapFree
+                         383 HeapReAlloc
+                         68E lstrlenW
+                         4E6 ReleaseMutex
+
+    ntdll.dll
+             1400CF498 Import Address Table
+             140108FC8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         52C RtlNtStatusToDosError
+                         2A7 NtWriteFile
+                         218 NtReadFile
+
+    MSVCP140.dll
+             1400CF180 Import Address Table
+             140108CB0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         28E ?_Xlength_error@std@@YAXPEBD@Z
+                         28F ?_Xout_of_range@std@@YAXPEBD@Z
+                         53F ?write@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV12@PEBD_J@Z
+
+    VCRUNTIME140.dll
+             1400CF1A0 Import Address Table
+             140108CD0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          21 __std_exception_copy
+                          22 __std_exception_destroy
+                           1 _CxxThrowException
+                          3D memmove
+                          3B memcmp
+                          3E memset
+                          3C memcpy
+                           E __CxxFrameHandler3
+                           8 __C_specific_handler
+                          1B __current_exception
+                          1C __current_exception_context
+
+    VCRUNTIME140_1.dll
+             1400CF200 Import Address Table
+             140108D30 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 __CxxFrameHandler4
+
+    api-ms-win-crt-runtime-l1-1-0.dll
+             1400CF298 Import Address Table
+             140108DC8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          34 _initialize_onexit_table
+                          3D _register_thread_local_exe_atexit_callback
+                          15 _c_exit
+                          3C _register_onexit_function
+                           5 __p___argv
+                           4 __p___argc
+                          23 _exit
+                          55 exit
+                          37 _initterm_e
+                          36 _initterm
+                          28 _get_initial_narrow_environment
+                          33 _initialize_narrow_environment
+                          18 _configure_narrow_argv
+                          42 _set_app_type
+                          4F _wassert
+                          54 abort
+                          3A _invoke_watson
+                          1E _crt_atexit
+                          67 terminate
+                          16 _cexit
+                          40 _seh_filter_exe
+
+    api-ms-win-crt-string-l1-1-0.dll
+             1400CF360 Import Address Table
+             140108E90 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          A3 wcslen
+                          8B strlen
+
+    api-ms-win-crt-math-l1-1-0.dll
+             1400CF268 Import Address Table
+             140108D98 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          DA log
+                          BA fabs
+                           9 __setusermatherr
+                          19 _dtest
+                          FE pow
+
+    api-ms-win-crt-heap-l1-1-0.dll
+             1400CF230 Import Address Table
+             140108D60 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          16 _set_new_mode
+                          18 free
+                           8 _callnewh
+                          19 malloc
+
+    api-ms-win-crt-stdio-l1-1-0.dll
+             1400CF348 Import Address Table
+             140108E78 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          54 _set_fmode
+                           1 __p__commode
+
+    api-ms-win-crt-locale-l1-1-0.dll
+             1400CF258 Import Address Table
+             140108D88 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           8 _configthreadlocale
+
+  Summary
+
+        1000 .data
+       11000 .pdata
+       3C000 .rdata
+        1000 .reloc
+       CE000 .text
+exit_code=0
+> dumpbin /dependents E:\gaseq-rust\gaseq-rs/target/debug/gaseq-smoke.exe
+Microsoft (R) COFF/PE Dumper Version 14.44.35221.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file E:\gaseq-rust\gaseq-rs\target\debug\gaseq-smoke.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Image has the following dependencies:
+
+    api-ms-win-core-synch-l1-2-0.dll
+    cantera_shared.dll
+    KERNEL32.dll
+    ntdll.dll
+    MSVCP140.dll
+    VCRUNTIME140.dll
+    VCRUNTIME140_1.dll
+    api-ms-win-crt-runtime-l1-1-0.dll
+    api-ms-win-crt-string-l1-1-0.dll
+    api-ms-win-crt-math-l1-1-0.dll
+    api-ms-win-crt-heap-l1-1-0.dll
+    api-ms-win-crt-stdio-l1-1-0.dll
+    api-ms-win-crt-locale-l1-1-0.dll
+
+  Summary
+
+        1000 .data
+       11000 .pdata
+       3C000 .rdata
+        1000 .reloc
+       CE000 .text
+exit_code=0

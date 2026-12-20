@@ -1,0 +1,42 @@
+input=E:\gaseq-rust\gaseq-rs\target\release\build\gaseq-backend-cantera-83214b6318c41395\out\5811b530fb0dbdaf-smoke.o SHA256=D67FCA07DCB4646BFC3AD498D1E2294AF8234FA5D9E7B2484BB7EAF344F20DC9
+> dumpbin /directives E:\gaseq-rust\gaseq-rs\target\release\build\gaseq-backend-cantera-83214b6318c41395\out\5811b530fb0dbdaf-smoke.o
+Microsoft (R) COFF/PE Dumper Version 14.44.35221.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file E:\gaseq-rust\gaseq-rs\target\release\build\gaseq-backend-cantera-83214b6318c41395\out\5811b530fb0dbdaf-smoke.o
+
+File Type: COFF OBJECT
+
+   Linker Directives
+   -----------------
+   /FAILIFMISMATCH:_MSC_VER=1900
+   /FAILIFMISMATCH:_ITERATOR_DEBUG_LEVEL=0
+   /FAILIFMISMATCH:RuntimeLibrary=MD_DynamicRelease
+   /DEFAULTLIB:msvcprt
+   /FAILIFMISMATCH:_CRT_STDIO_ISO_WIDE_SPECIFIERS=0
+   /alternatename:_Avx2WmemEnabled=_Avx2WmemEnabledWeakValue
+   /FAILIFMISMATCH:annotate_string=0
+   /FAILIFMISMATCH:annotate_vector=0
+   /DEFAULTLIB:MSVCRT
+   /DEFAULTLIB:OLDNAMES
+
+  Summary
+
+          10 .CRT$XCU
+          1C .bss
+        31E8 .chks64
+         140 .data$r
+          C6 .data$rs
+          C0 .debug$S
+         177 .drectve
+         F30 .pdata
+         916 .rdata
+         530 .rdata$r
+          AC .text$di
+        80CF .text$mn
+         5B5 .text$x
+          71 .voltbl
+        1623 .xdata
+         178 .xdata$x
+exit_code=0

@@ -1,0 +1,5 @@
+started_utc=2026-12-20T00:15:48.8056764Z mode=Pure
+vcvars=E:\Program Files\VSC\VC\Auxiliary\Build\vcvars64.bat exit_code=1
+'""E:\Program' is not recognized as an internal or external command,
+operable program or batch file.
+verification_exit_code=1 error=vcvars64 failed

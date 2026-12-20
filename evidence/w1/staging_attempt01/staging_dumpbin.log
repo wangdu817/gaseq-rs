@@ -1,0 +1,391 @@
+scan started 2026-12-20T00:18:38.2468031Z
+> E:\Program Files\VSC\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\dumpbin.exe /headers E:\gaseq-rust\gaseq-rs\target\release\gaseq-smoke.exe
+Microsoft (R) COFF/PE Dumper Version 14.44.35221.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file E:\gaseq-rust\gaseq-rs\target\release\gaseq-smoke.exe
+
+PE signature found
+
+File Type: EXECUTABLE IMAGE
+
+FILE HEADER VALUES
+            8664 machine (x64)
+               5 number of sections
+        6B271ECD time date stamp Sun Dec 20 08:18:21 2026
+               0 file pointer to symbol table
+               0 number of symbols
+              F0 size of optional header
+              22 characteristics
+                   Executable
+                   Application can handle large (>2GB) addresses
+
+OPTIONAL HEADER VALUES
+             20B magic # (PE32+)
+           14.44 linker version
+           4D600 size of code
+           23000 size of initialized data
+               0 size of uninitialized data
+           4B940 entry point (000000014004B940) mainCRTStartup
+            1000 base of code
+       140000000 image base (0000000140000000 to 0000000140073FFF)
+            1000 section alignment
+             200 file alignment
+            6.00 operating system version
+            0.00 image version
+            6.00 subsystem version
+               0 Win32 version
+           74000 size of image
+             400 size of headers
+               0 checksum
+               3 subsystem (Windows CUI)
+            8160 DLL characteristics
+                   High Entropy Virtual Addresses
+                   Dynamic base
+                   NX compatible
+                   Terminal Server Aware
+          100000 size of stack reserve
+            1000 size of stack commit
+          100000 size of heap reserve
+            1000 size of heap commit
+               0 loader flags
+              10 number of directories
+               0 [       0] RVA [size] of Export Directory
+           6BA4C [     118] RVA [size] of Import Directory
+               0 [       0] RVA [size] of Resource Directory
+           6F000 [    37E0] RVA [size] of Exception Directory
+               0 [       0] RVA [size] of Certificates Directory
+           73000 [     658] RVA [size] of Base Relocation Directory
+           60500 [      54] RVA [size] of Debug Directory
+               0 [       0] RVA [size] of Architecture Directory
+               0 [       0] RVA [size] of Global Pointer Directory
+           60580 [      28] RVA [size] of Thread Storage Directory
+           603C0 [     140] RVA [size] of Load Configuration Directory
+               0 [       0] RVA [size] of Bound Import Directory
+           4F000 [     498] RVA [size] of Import Address Table Directory
+               0 [       0] RVA [size] of Delay Import Directory
+               0 [       0] RVA [size] of COM Descriptor Directory
+               0 [       0] RVA [size] of Reserved Directory
+
+
+SECTION HEADER #1
+   .text name
+   4D47F virtual size
+    1000 virtual address (0000000140001000 to 000000014004E47E)
+   4D600 size of raw data
+     400 file pointer to raw data (00000400 to 0004D9FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+60000020 flags
+         Code
+         Execute Read
+
+SECTION HEADER #2
+  .rdata name
+   1E27A virtual size
+   4F000 virtual address (000000014004F000 to 000000014006D279)
+   1E400 size of raw data
+   4DA00 file pointer to raw data (0004DA00 to 0006BDFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Debug Directories
+
+        Time Type        Size      RVA  Pointer
+    -------- ------- -------- -------- --------
+    6B271ECD cv            28 00060B6C    5F56C    Format: RSDS, {89FC15E4-5BB0-4AE9-8E84-D5C10C547A75}, 1, gaseq_smoke.pdb
+    6B271ECD feat          14 00060B94    5F594    Counts: Pre-VC++ 11.00=52, C/C++=46, /GS=46, /sdl=0, guardN=43
+    6B271ECD coffgrp      37C 00060BA8    5F5A8
+
+SECTION HEADER #3
+   .data name
+     AD8 virtual size
+   6E000 virtual address (000000014006E000 to 000000014006EAD7)
+     400 size of raw data
+   6BE00 file pointer to raw data (0006BE00 to 0006C1FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #4
+  .pdata name
+    37E0 virtual size
+   6F000 virtual address (000000014006F000 to 00000001400727DF)
+    3800 size of raw data
+   6C200 file pointer to raw data (0006C200 to 0006F9FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #5
+  .reloc name
+     658 virtual size
+   73000 virtual address (0000000140073000 to 0000000140073657)
+     800 size of raw data
+   6FA00 file pointer to raw data (0006FA00 to 000701FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+42000040 flags
+         Initialized Data
+         Discardable
+         Read Only
+
+  Summary
+
+        1000 .data
+        4000 .pdata
+       1F000 .rdata
+        1000 .reloc
+       4E000 .text
+exit_code=0
+> E:\Program Files\VSC\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\dumpbin.exe /dependents E:\gaseq-rust\gaseq-rs\evidence\w1\staging_attempt01\staging_smoke\gaseq-smoke.exe
+Microsoft (R) COFF/PE Dumper Version 14.44.35221.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file E:\gaseq-rust\gaseq-rs\evidence\w1\staging_attempt01\staging_smoke\gaseq-smoke.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Image has the following dependencies:
+
+    api-ms-win-core-synch-l1-2-0.dll
+    cantera_shared.dll
+    KERNEL32.dll
+    ntdll.dll
+    MSVCP140.dll
+    VCRUNTIME140.dll
+    VCRUNTIME140_1.dll
+    api-ms-win-crt-runtime-l1-1-0.dll
+    api-ms-win-crt-heap-l1-1-0.dll
+    api-ms-win-crt-math-l1-1-0.dll
+    api-ms-win-crt-string-l1-1-0.dll
+    api-ms-win-crt-stdio-l1-1-0.dll
+    api-ms-win-crt-locale-l1-1-0.dll
+
+  Summary
+
+        1000 .data
+        4000 .pdata
+       1F000 .rdata
+        1000 .reloc
+       4E000 .text
+exit_code=0
+> E:\Program Files\VSC\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\dumpbin.exe /headers E:\gaseq-rust\envs\ct32-win\Library\bin\cantera_shared.dll
+Microsoft (R) COFF/PE Dumper Version 14.44.35221.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file E:\gaseq-rust\envs\ct32-win\Library\bin\cantera_shared.dll
+
+PE signature found
+
+File Type: DLL
+
+FILE HEADER VALUES
+            8664 machine (x64)
+               5 number of sections
+        691CFCA1 time date stamp Wed Nov 19 07:09:21 2025
+               0 file pointer to symbol table
+               0 number of symbols
+              F0 size of optional header
+            2022 characteristics
+                   Executable
+                   Application can handle large (>2GB) addresses
+                   DLL
+
+OPTIONAL HEADER VALUES
+             20B magic # (PE32+)
+           14.44 linker version
+          35BA00 size of code
+          312C00 size of initialized data
+               0 size of uninitialized data
+          340AB0 entry point (0000000180340AB0)
+            1000 base of code
+       180000000 image base (0000000180000000 to 0000000180670FFF)
+            1000 section alignment
+             200 file alignment
+            6.00 operating system version
+            0.00 image version
+            6.00 subsystem version
+               0 Win32 version
+          671000 size of image
+             400 size of headers
+               0 checksum
+               2 subsystem (Windows GUI)
+             160 DLL characteristics
+                   High Entropy Virtual Addresses
+                   Dynamic base
+                   NX compatible
+          100000 size of stack reserve
+            1000 size of stack commit
+          100000 size of heap reserve
+            1000 size of heap commit
+               0 loader flags
+              10 number of directories
+          401940 [  228014] RVA [size] of Export Directory
+          629954 [     208] RVA [size] of Import Directory
+               0 [       0] RVA [size] of Resource Directory
+          648000 [   225CC] RVA [size] of Exception Directory
+               0 [       0] RVA [size] of Certificates Directory
+          66B000 [    5D78] RVA [size] of Base Relocation Directory
+          39CF40 [      1C] RVA [size] of Debug Directory
+               0 [       0] RVA [size] of Architecture Directory
+               0 [       0] RVA [size] of Global Pointer Directory
+          39CF80 [      28] RVA [size] of Thread Storage Directory
+          39CE00 [     140] RVA [size] of Load Configuration Directory
+               0 [       0] RVA [size] of Bound Import Directory
+          35D000 [    1008] RVA [size] of Import Address Table Directory
+               0 [       0] RVA [size] of Delay Import Directory
+               0 [       0] RVA [size] of COM Descriptor Directory
+               0 [       0] RVA [size] of Reserved Directory
+
+
+SECTION HEADER #1
+   .text name
+  35B9CF virtual size
+    1000 virtual address (0000000180001000 to 000000018035C9CE)
+  35BA00 size of raw data
+     400 file pointer to raw data (00000400 to 0035BDFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+60000020 flags
+         Code
+         Execute Read
+
+SECTION HEADER #2
+  .rdata name
+  2D1ABA virtual size
+  35D000 virtual address (000000018035D000 to 000000018062EAB9)
+  2D1C00 size of raw data
+  35BE00 file pointer to raw data (0035BE00 to 0062D9FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Debug Directories
+
+        Time Type        Size      RVA  Pointer
+    -------- ------- -------- -------- --------
+    691CFCA1 coffgrp      33C 003B5BCC   3B49CC
+
+SECTION HEADER #3
+   .data name
+   18AB0 virtual size
+  62F000 virtual address (000000018062F000 to 0000000180647AAF)
+   17000 size of raw data
+  62DA00 file pointer to raw data (0062DA00 to 006449FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #4
+  .pdata name
+   225CC virtual size
+  648000 virtual address (0000000180648000 to 000000018066A5CB)
+   22600 size of raw data
+  644A00 file pointer to raw data (00644A00 to 00666FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #5
+  .reloc name
+    5D78 virtual size
+  66B000 virtual address (000000018066B000 to 0000000180670D77)
+    5E00 size of raw data
+  667000 file pointer to raw data (00667000 to 0066CDFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+42000040 flags
+         Initialized Data
+         Discardable
+         Read Only
+
+  Summary
+
+       19000 .data
+       23000 .pdata
+      2D2000 .rdata
+        6000 .reloc
+      35C000 .text
+exit_code=0
+> E:\Program Files\VSC\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\dumpbin.exe /dependents E:\gaseq-rust\gaseq-rs\evidence\w1\staging_attempt01\staging_smoke\cantera_shared.dll
+Microsoft (R) COFF/PE Dumper Version 14.44.35221.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file E:\gaseq-rust\gaseq-rs\evidence\w1\staging_attempt01\staging_smoke\cantera_shared.dll
+
+File Type: DLL
+
+  Image has the following dependencies:
+
+    sundials_cvodes.dll
+    sundials_idas.dll
+    sundials_core.dll
+    sundials_sunlinsollapackdense.dll
+    sundials_sunlinsollapackband.dll
+    hdf5.dll
+    fmt.dll
+    yaml-cpp.dll
+    openblas.dll
+    MSVCP140.dll
+    dbgeng.dll
+    ADVAPI32.dll
+    KERNEL32.dll
+    VCRUNTIME140.dll
+    VCRUNTIME140_1.dll
+    api-ms-win-crt-runtime-l1-1-0.dll
+    api-ms-win-crt-heap-l1-1-0.dll
+    api-ms-win-crt-stdio-l1-1-0.dll
+    api-ms-win-crt-filesystem-l1-1-0.dll
+    api-ms-win-crt-string-l1-1-0.dll
+    api-ms-win-crt-math-l1-1-0.dll
+    api-ms-win-crt-time-l1-1-0.dll
+    api-ms-win-crt-environment-l1-1-0.dll
+    api-ms-win-crt-convert-l1-1-0.dll
+    api-ms-win-crt-locale-l1-1-0.dll
+
+  Summary
+
+       19000 .data
+       23000 .pdata
+      2D2000 .rdata
+        6000 .reloc
+      35C000 .text
+exit_code=0

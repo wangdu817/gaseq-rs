@@ -1,0 +1,21 @@
+error: failed to load manifest for workspace member `E:\gaseq-rust\gaseq-rs\crates\gaseq-backend-cantera`
+referenced by workspace at `E:\gaseq-rust\gaseq-rs\Cargo.toml`
+
+Caused by:
+  failed to parse manifest at `E:\gaseq-rust\gaseq-rs\crates\gaseq-backend-cantera\Cargo.toml`
+
+Caused by:
+  no targets specified in the manifest
+  either src/lib.rs, src/main.rs, a [lib] section, or [[bin]] section must be present
+exit_code=101
+    Updating crates.io index
+     Locking 47 packages to latest Rust 1.85 compatible versions
+      Adding cc v1.2.57 (available: v1.15.0)
+      Adding cxx v1.0.194 (available: v1.0.198)
+      Adding cxx-build v1.0.194 (available: v1.0.198)
+      Adding cxxbridge-cmd v1.0.194 (available: v1.0.198)
+      Adding cxxbridge-flags v1.0.194 (available: v1.0.198)
+      Adding cxxbridge-macro v1.0.194 (available: v1.0.198)
+      Adding generic-array v0.14.7 (available: v0.14.9)
+      Adding sha2 v0.10.9 (available: v0.11.0)
+exit_code=0

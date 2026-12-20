@@ -1,0 +1,2131 @@
+{
+  "started_utc": "2026-12-20T00:22:10.9443914Z",
+  "staging": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke",
+  "exe": "E:\\gaseq-rust\\gaseq-rs\\target\\release\\gaseq-smoke.exe",
+  "prefix": "E:\\gaseq-rust\\envs\\ct32-win",
+  "scanner": "E:\\Program Files\\VSC\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\dumpbin.exe",
+  "staged_files": [
+    {
+      "name": "gaseq-smoke.exe",
+      "source": "E:\\gaseq-rust\\gaseq-rs\\target\\release\\gaseq-smoke.exe",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\gaseq-smoke.exe",
+      "sha256": "0c6341fe957c8f8a053c05ddb32f7ae7805c48da2e7979e1fdfde76b5776421b"
+    },
+    {
+      "name": "cantera_shared.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\cantera_shared.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\cantera_shared.dll",
+      "sha256": "011f0ba896e0ad976ae25e8f70493e95f376c6bd1aa7662712f567b332005a96"
+    },
+    {
+      "name": "fmt.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\fmt.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\fmt.dll",
+      "sha256": "c6a44c6fedfd5e4bb7c075401f72db44719aab23ee86b9a409e5cd502a9d3a8a"
+    },
+    {
+      "name": "hdf5.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\hdf5.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\hdf5.dll",
+      "sha256": "49a8736f42acaabce3a1cfca7fcbd1f1c2879a29143a95603f29faebc004a2b1"
+    },
+    {
+      "name": "openblas.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\openblas.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\openblas.dll",
+      "sha256": "d0073463ce449d6bb4a3f720b1ebf8a858b49ca2e376271585a7f75f6a1795d8"
+    },
+    {
+      "name": "sundials_core.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\sundials_core.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\sundials_core.dll",
+      "sha256": "ab76c8378bef31486831c27457977f8db20eeaf5a308bf52caa2511ba0357397"
+    },
+    {
+      "name": "sundials_cvodes.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\sundials_cvodes.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\sundials_cvodes.dll",
+      "sha256": "29f6a0cc790c2471b3788361679ee527e037d760f78af974a2ae32d814e3542e"
+    },
+    {
+      "name": "sundials_idas.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\sundials_idas.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\sundials_idas.dll",
+      "sha256": "51a57d63d7aa430da62aa87bb0d6b6eab4e1efb06694e1d448c6bd713c60b0d6"
+    },
+    {
+      "name": "sundials_sunlinsollapackband.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\sundials_sunlinsollapackband.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\sundials_sunlinsollapackband.dll",
+      "sha256": "0979d5fbf0f71bfbca9980d768650b18f37f38b71484c01255f201f88efbc174"
+    },
+    {
+      "name": "sundials_sunlinsollapackdense.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\sundials_sunlinsollapackdense.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\sundials_sunlinsollapackdense.dll",
+      "sha256": "1fe96efb68db39e06fc7503041ec13d2485fb31c7464c648bec5267ca080e7ce"
+    },
+    {
+      "name": "yaml-cpp.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\yaml-cpp.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\yaml-cpp.dll",
+      "sha256": "c15dae2c127510ffb1cfb46732768aa7071f97a06bc79b0e7d2c4dace4b7d538"
+    },
+    {
+      "name": "libcrypto-3-x64.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\libcrypto-3-x64.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\libcrypto-3-x64.dll",
+      "sha256": "7ff26fb03c914b87e22f55c6abed6eda0bfbfc628f9c1f1fde67993ddf1f8d47"
+    },
+    {
+      "name": "libcurl.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\libcurl.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\libcurl.dll",
+      "sha256": "04e10da8fc055208026b03275c7165a23dfed3b50905a14fc3cfd9b244569275"
+    },
+    {
+      "name": "szip.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\szip.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\szip.dll",
+      "sha256": "773bee94d772ae2d14a5e50aa6582850a0468341970dac1c2fdc8b107ed36d2a"
+    },
+    {
+      "name": "zlib.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\zlib.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\zlib.dll",
+      "sha256": "60c49bbb5ef31b5c46e159b1fffa4ce806d1ca0bbc51c065d22cb3987c6ca108"
+    },
+    {
+      "name": "liblapack.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\liblapack.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\liblapack.dll",
+      "sha256": "efcef2b6df6cc9d67291a8625fc2e35419b10648b6744a2526e661fe56cacad9"
+    },
+    {
+      "name": "sundials_sunmatrixband.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\sundials_sunmatrixband.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\sundials_sunmatrixband.dll",
+      "sha256": "1ad671859662cec8b55ae45f72cf8e64f0701604eb8673b456e9ddcb464cb872"
+    },
+    {
+      "name": "sundials_sunmatrixdense.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\sundials_sunmatrixdense.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\sundials_sunmatrixdense.dll",
+      "sha256": "bb043eacba409ceb6a99e11b7f87977a879ee03709700ef61fee31b43404ac3d"
+    },
+    {
+      "name": "libssh2.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\libssh2.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\libssh2.dll",
+      "sha256": "d6c5396f79c474cf5ec155e012daf9d025bda37c6bbf62344ba77e70a6983c87"
+    },
+    {
+      "name": "psl-5.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\psl-5.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\psl-5.dll",
+      "sha256": "c91d69cfcb4d33c141bd632531ded1e0e6c9381f115c94bc31abb2c1236ddbac"
+    },
+    {
+      "name": "icuuc79.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\icuuc79.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\icuuc79.dll",
+      "sha256": "2029b7604d21c4f03139ca7c59726f2aced8cb6e45665f3166d1ab9b5579d1c8"
+    },
+    {
+      "name": "icudt79.dll",
+      "source": "E:\\gaseq-rust\\envs\\ct32-win\\Library\\bin\\icudt79.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\icudt79.dll",
+      "sha256": "f3443cf33599cc636ab54d214b95bd64bd13f30e1083b892f7fc419f9f99b7a8"
+    }
+  ],
+  "system_imports": [
+    {
+      "name": "api-ms-win-core-synch-l1-2-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-locale-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-math-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "def46aa6a8f72f27bafac0c43334419486a4d1dcdb6c479a8ef7034b3e1fa4cb",
+      "name": "msvcp140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\msvcp140.dll"
+    },
+    {
+      "sha256": "a0f81bf5c610c0ff0a550adc020a58446f214790c748057bb575042e972e6a34",
+      "name": "ntdll.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\ntdll.dll"
+    },
+    {
+      "sha256": "e6bfb3662ab4b1969a73441dbe35c96d51441b6bff8cf1fe7430bd5b246ca605",
+      "name": "vcruntime140_1.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140_1.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "sha256": "85dcf04481d8362bc3b47b9a63db52d7ed9d5af90a28cf3532d9354e568d26a6",
+      "name": "advapi32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\advapi32.dll"
+    },
+    {
+      "name": "api-ms-win-crt-convert-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-environment-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-locale-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-math-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-time-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "bfa188b10eb64a94f1eb59bfb0f8d85eb5dfc803cd0f6b5c554816fe311a236e",
+      "name": "dbgeng.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\dbgeng.dll"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "def46aa6a8f72f27bafac0c43334419486a4d1dcdb6c479a8ef7034b3e1fa4cb",
+      "name": "msvcp140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\msvcp140.dll"
+    },
+    {
+      "sha256": "e6bfb3662ab4b1969a73441dbe35c96d51441b6bff8cf1fe7430bd5b246ca605",
+      "name": "vcruntime140_1.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140_1.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-locale-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-math-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "def46aa6a8f72f27bafac0c43334419486a4d1dcdb6c479a8ef7034b3e1fa4cb",
+      "name": "msvcp140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\msvcp140.dll"
+    },
+    {
+      "sha256": "e6bfb3662ab4b1969a73441dbe35c96d51441b6bff8cf1fe7430bd5b246ca605",
+      "name": "vcruntime140_1.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140_1.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "name": "api-ms-win-crt-convert-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-environment-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-math-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-time-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-utility-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "855aa0dc138d81ce2491f5c96cbcbc33d72eac697d6b447b80e81b9a378a320a",
+      "name": "shlwapi.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\shlwapi.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "name": "api-ms-win-crt-convert-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-environment-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-math-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "name": "api-ms-win-crt-convert-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-environment-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-math-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-utility-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "name": "api-ms-win-crt-convert-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-math-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "name": "api-ms-win-crt-convert-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-math-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "name": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "def46aa6a8f72f27bafac0c43334419486a4d1dcdb6c479a8ef7034b3e1fa4cb",
+      "name": "msvcp140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\msvcp140.dll"
+    },
+    {
+      "sha256": "e6bfb3662ab4b1969a73441dbe35c96d51441b6bff8cf1fe7430bd5b246ca605",
+      "name": "vcruntime140_1.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140_1.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "sha256": "85dcf04481d8362bc3b47b9a63db52d7ed9d5af90a28cf3532d9354e568d26a6",
+      "name": "advapi32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\advapi32.dll"
+    },
+    {
+      "name": "api-ms-win-crt-convert-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-environment-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-time-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-utility-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "bca7a7a91c758b78c7fb9b6fcc6b72dcb2c660aae809b402a2ade9999ac5df6b",
+      "name": "crypt32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\crypt32.dll"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "4f66c3c584276f7df0dbfb78332315990ef81276661c8eacd8ba93197931ff91",
+      "name": "user32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\user32.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "sha256": "d4dbce9799d1b6260b20c595f212496a0d3067428a0b5a1a9a33d325f6ca1a4b",
+      "name": "ws2_32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\ws2_32.dll"
+    },
+    {
+      "name": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-math-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-time-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-utility-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "fb658b74aea2fc655d86e6f567c69e251a527c413a750d3952a7830fc715b446",
+      "name": "bcrypt.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\bcrypt.dll"
+    },
+    {
+      "sha256": "bca7a7a91c758b78c7fb9b6fcc6b72dcb2c660aae809b402a2ade9999ac5df6b",
+      "name": "crypt32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\crypt32.dll"
+    },
+    {
+      "sha256": "75c96c32969e9e1c13590287a63fb124af734bf4984fcb545cbc95523405cb2b",
+      "name": "iphlpapi.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\iphlpapi.dll"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "4050dfd0d4e04e8d013cb16c09d90c2177e2b7e4f102f5931187b2bd0c9d14fc",
+      "name": "secur32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\secur32.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "sha256": "3cba45dcac099db5cb52095f3c068917055fce2bf62655dd4f4b0fdba1a41afd",
+      "name": "wldap32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\wldap32.dll"
+    },
+    {
+      "sha256": "d4dbce9799d1b6260b20c595f212496a0d3067428a0b5a1a9a33d325f6ca1a4b",
+      "name": "ws2_32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\ws2_32.dll"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "name": "api-ms-win-crt-convert-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "name": "api-ms-win-crt-convert-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-environment-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-time-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "4f66c3c584276f7df0dbfb78332315990ef81276661c8eacd8ba93197931ff91",
+      "name": "user32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\user32.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "sha256": "d4dbce9799d1b6260b20c595f212496a0d3067428a0b5a1a9a33d325f6ca1a4b",
+      "name": "ws2_32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\ws2_32.dll"
+    },
+    {
+      "name": "api-ms-win-crt-convert-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "name": "api-ms-win-crt-utility-l1-1-0.dll",
+      "source": "Windows API-set contract"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    },
+    {
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2",
+      "name": "vcruntime140.dll",
+      "category": "host VC runtime",
+      "source": "C:\\WINDOWS\\System32\\vcruntime140.dll"
+    },
+    {
+      "sha256": "85dcf04481d8362bc3b47b9a63db52d7ed9d5af90a28cf3532d9354e568d26a6",
+      "name": "advapi32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\advapi32.dll"
+    },
+    {
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+      "name": "kernel32.dll",
+      "category": "Windows",
+      "source": "C:\\WINDOWS\\System32\\kernel32.dll"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "dependency": "api-ms-win-core-synch-l1-2-0.dll",
+      "image": "gaseq-smoke.exe"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "gaseq-smoke.exe"
+    },
+    {
+      "dependency": "api-ms-win-crt-locale-l1-1-0.dll",
+      "image": "gaseq-smoke.exe"
+    },
+    {
+      "dependency": "api-ms-win-crt-math-l1-1-0.dll",
+      "image": "gaseq-smoke.exe"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "gaseq-smoke.exe"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "gaseq-smoke.exe"
+    },
+    {
+      "dependency": "api-ms-win-crt-string-l1-1-0.dll",
+      "image": "gaseq-smoke.exe"
+    },
+    {
+      "dependency": "cantera_shared.dll",
+      "image": "gaseq-smoke.exe"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "gaseq-smoke.exe"
+    },
+    {
+      "dependency": "msvcp140.dll",
+      "image": "gaseq-smoke.exe"
+    },
+    {
+      "dependency": "ntdll.dll",
+      "image": "gaseq-smoke.exe"
+    },
+    {
+      "dependency": "vcruntime140_1.dll",
+      "image": "gaseq-smoke.exe"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "gaseq-smoke.exe"
+    },
+    {
+      "dependency": "advapi32.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-convert-l1-1-0.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-environment-l1-1-0.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-locale-l1-1-0.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-math-l1-1-0.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-string-l1-1-0.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-time-l1-1-0.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "dbgeng.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "fmt.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "hdf5.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "msvcp140.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "openblas.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "sundials_core.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "sundials_cvodes.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "sundials_idas.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "sundials_sunlinsollapackband.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "sundials_sunlinsollapackdense.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "vcruntime140_1.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "yaml-cpp.dll",
+      "image": "cantera_shared.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "fmt.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-locale-l1-1-0.dll",
+      "image": "fmt.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-math-l1-1-0.dll",
+      "image": "fmt.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "fmt.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "fmt.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-string-l1-1-0.dll",
+      "image": "fmt.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "fmt.dll"
+    },
+    {
+      "dependency": "msvcp140.dll",
+      "image": "fmt.dll"
+    },
+    {
+      "dependency": "vcruntime140_1.dll",
+      "image": "fmt.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "fmt.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-convert-l1-1-0.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-environment-l1-1-0.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-math-l1-1-0.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-string-l1-1-0.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-time-l1-1-0.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-utility-l1-1-0.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "libcrypto-3-x64.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "libcurl.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "shlwapi.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "szip.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "zlib.dll",
+      "image": "hdf5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-convert-l1-1-0.dll",
+      "image": "openblas.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-environment-l1-1-0.dll",
+      "image": "openblas.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "openblas.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-math-l1-1-0.dll",
+      "image": "openblas.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "openblas.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "openblas.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-string-l1-1-0.dll",
+      "image": "openblas.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "openblas.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "openblas.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-convert-l1-1-0.dll",
+      "image": "sundials_core.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-environment-l1-1-0.dll",
+      "image": "sundials_core.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "sundials_core.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-math-l1-1-0.dll",
+      "image": "sundials_core.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "sundials_core.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "sundials_core.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-string-l1-1-0.dll",
+      "image": "sundials_core.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-utility-l1-1-0.dll",
+      "image": "sundials_core.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "sundials_core.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "sundials_core.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-convert-l1-1-0.dll",
+      "image": "sundials_cvodes.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "sundials_cvodes.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-math-l1-1-0.dll",
+      "image": "sundials_cvodes.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "sundials_cvodes.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "sundials_cvodes.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-string-l1-1-0.dll",
+      "image": "sundials_cvodes.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "sundials_cvodes.dll"
+    },
+    {
+      "dependency": "sundials_core.dll",
+      "image": "sundials_cvodes.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "sundials_cvodes.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-convert-l1-1-0.dll",
+      "image": "sundials_idas.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "sundials_idas.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-math-l1-1-0.dll",
+      "image": "sundials_idas.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "sundials_idas.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "sundials_idas.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-string-l1-1-0.dll",
+      "image": "sundials_idas.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "sundials_idas.dll"
+    },
+    {
+      "dependency": "sundials_core.dll",
+      "image": "sundials_idas.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "sundials_idas.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "sundials_sunlinsollapackband.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "sundials_sunlinsollapackband.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "sundials_sunlinsollapackband.dll"
+    },
+    {
+      "dependency": "liblapack.dll",
+      "image": "sundials_sunlinsollapackband.dll"
+    },
+    {
+      "dependency": "sundials_core.dll",
+      "image": "sundials_sunlinsollapackband.dll"
+    },
+    {
+      "dependency": "sundials_sunmatrixband.dll",
+      "image": "sundials_sunlinsollapackband.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "sundials_sunlinsollapackband.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "sundials_sunlinsollapackdense.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "sundials_sunlinsollapackdense.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "sundials_sunlinsollapackdense.dll"
+    },
+    {
+      "dependency": "liblapack.dll",
+      "image": "sundials_sunlinsollapackdense.dll"
+    },
+    {
+      "dependency": "sundials_core.dll",
+      "image": "sundials_sunlinsollapackdense.dll"
+    },
+    {
+      "dependency": "sundials_sunmatrixdense.dll",
+      "image": "sundials_sunlinsollapackdense.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "sundials_sunlinsollapackdense.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "image": "yaml-cpp.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "yaml-cpp.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "yaml-cpp.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "yaml-cpp.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-string-l1-1-0.dll",
+      "image": "yaml-cpp.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "yaml-cpp.dll"
+    },
+    {
+      "dependency": "msvcp140.dll",
+      "image": "yaml-cpp.dll"
+    },
+    {
+      "dependency": "vcruntime140_1.dll",
+      "image": "yaml-cpp.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "yaml-cpp.dll"
+    },
+    {
+      "dependency": "advapi32.dll",
+      "image": "libcrypto-3-x64.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-convert-l1-1-0.dll",
+      "image": "libcrypto-3-x64.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-environment-l1-1-0.dll",
+      "image": "libcrypto-3-x64.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "image": "libcrypto-3-x64.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "libcrypto-3-x64.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "libcrypto-3-x64.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "libcrypto-3-x64.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-string-l1-1-0.dll",
+      "image": "libcrypto-3-x64.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-time-l1-1-0.dll",
+      "image": "libcrypto-3-x64.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-utility-l1-1-0.dll",
+      "image": "libcrypto-3-x64.dll"
+    },
+    {
+      "dependency": "crypt32.dll",
+      "image": "libcrypto-3-x64.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "libcrypto-3-x64.dll"
+    },
+    {
+      "dependency": "user32.dll",
+      "image": "libcrypto-3-x64.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "libcrypto-3-x64.dll"
+    },
+    {
+      "dependency": "ws2_32.dll",
+      "image": "libcrypto-3-x64.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-math-l1-1-0.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-string-l1-1-0.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-time-l1-1-0.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-utility-l1-1-0.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "bcrypt.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "crypt32.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "iphlpapi.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "libssh2.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "psl-5.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "secur32.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "wldap32.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "ws2_32.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "zlib.dll",
+      "image": "libcurl.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "szip.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "szip.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "szip.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "szip.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "szip.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-convert-l1-1-0.dll",
+      "image": "zlib.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "zlib.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "zlib.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "zlib.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-string-l1-1-0.dll",
+      "image": "zlib.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "zlib.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "zlib.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "liblapack.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "sundials_sunmatrixband.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "sundials_sunmatrixband.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "sundials_sunmatrixband.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "sundials_sunmatrixband.dll"
+    },
+    {
+      "dependency": "sundials_core.dll",
+      "image": "sundials_sunmatrixband.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "sundials_sunmatrixband.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "sundials_sunmatrixdense.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "sundials_sunmatrixdense.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "sundials_sunmatrixdense.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "sundials_sunmatrixdense.dll"
+    },
+    {
+      "dependency": "sundials_core.dll",
+      "image": "sundials_sunmatrixdense.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "sundials_sunmatrixdense.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-convert-l1-1-0.dll",
+      "image": "libssh2.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-environment-l1-1-0.dll",
+      "image": "libssh2.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "libssh2.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "libssh2.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "libssh2.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-string-l1-1-0.dll",
+      "image": "libssh2.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-time-l1-1-0.dll",
+      "image": "libssh2.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "libssh2.dll"
+    },
+    {
+      "dependency": "libcrypto-3-x64.dll",
+      "image": "libssh2.dll"
+    },
+    {
+      "dependency": "user32.dll",
+      "image": "libssh2.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "libssh2.dll"
+    },
+    {
+      "dependency": "ws2_32.dll",
+      "image": "libssh2.dll"
+    },
+    {
+      "dependency": "zlib.dll",
+      "image": "libssh2.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-convert-l1-1-0.dll",
+      "image": "psl-5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "image": "psl-5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-heap-l1-1-0.dll",
+      "image": "psl-5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "image": "psl-5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "image": "psl-5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-string-l1-1-0.dll",
+      "image": "psl-5.dll"
+    },
+    {
+      "dependency": "api-ms-win-crt-utility-l1-1-0.dll",
+      "image": "psl-5.dll"
+    },
+    {
+      "dependency": "icuuc79.dll",
+      "image": "psl-5.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "psl-5.dll"
+    },
+    {
+      "dependency": "vcruntime140.dll",
+      "image": "psl-5.dll"
+    },
+    {
+      "dependency": "advapi32.dll",
+      "image": "icuuc79.dll"
+    },
+    {
+      "dependency": "icudt79.dll",
+      "image": "icuuc79.dll"
+    },
+    {
+      "dependency": "kernel32.dll",
+      "image": "icuuc79.dll"
+    }
+  ],
+  "loaded_modules": [
+    {
+      "name": "gaseq-smoke.exe",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\gaseq-smoke.exe",
+      "sha256": "0c6341fe957c8f8a053c05ddb32f7ae7805c48da2e7979e1fdfde76b5776421b"
+    },
+    {
+      "name": "ntdll.dll",
+      "path": "C:\\WINDOWS\\SYSTEM32\\ntdll.dll",
+      "sha256": "a0f81bf5c610c0ff0a550adc020a58446f214790c748057bb575042e972e6a34"
+    },
+    {
+      "name": "KERNEL32.DLL",
+      "path": "C:\\WINDOWS\\System32\\KERNEL32.DLL",
+      "sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f"
+    },
+    {
+      "name": "KERNELBASE.dll",
+      "path": "C:\\WINDOWS\\System32\\KERNELBASE.dll",
+      "sha256": "9eb6768c3020992f8f616f7edfead6254dd6d4c6042d1468d790ec3004cb4bbc"
+    },
+    {
+      "name": "apphelp.dll",
+      "path": "C:\\WINDOWS\\SYSTEM32\\apphelp.dll",
+      "sha256": "055a5f86aae369ab44d0deebac7cc2104b4ab328718f3c028625bd63984cba32"
+    },
+    {
+      "name": "ucrtbase.dll",
+      "path": "C:\\WINDOWS\\System32\\ucrtbase.dll",
+      "sha256": "dedb7611e1abc1ff3852dcac3d4c93a048d729e25b061973b9969f22698f14ca"
+    },
+    {
+      "name": "VCRUNTIME140.dll",
+      "path": "C:\\WINDOWS\\SYSTEM32\\VCRUNTIME140.dll",
+      "sha256": "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2"
+    },
+    {
+      "name": "VCRUNTIME140_1.dll",
+      "path": "C:\\WINDOWS\\SYSTEM32\\VCRUNTIME140_1.dll",
+      "sha256": "e6bfb3662ab4b1969a73441dbe35c96d51441b6bff8cf1fe7430bd5b246ca605"
+    },
+    {
+      "name": "MSVCP140.dll",
+      "path": "C:\\WINDOWS\\SYSTEM32\\MSVCP140.dll",
+      "sha256": "def46aa6a8f72f27bafac0c43334419486a4d1dcdb6c479a8ef7034b3e1fa4cb"
+    },
+    {
+      "name": "cantera_shared.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\cantera_shared.dll",
+      "sha256": "011f0ba896e0ad976ae25e8f70493e95f376c6bd1aa7662712f567b332005a96"
+    },
+    {
+      "name": "ADVAPI32.dll",
+      "path": "C:\\WINDOWS\\System32\\ADVAPI32.dll",
+      "sha256": "85dcf04481d8362bc3b47b9a63db52d7ed9d5af90a28cf3532d9354e568d26a6"
+    },
+    {
+      "name": "msvcrt.dll",
+      "path": "C:\\WINDOWS\\System32\\msvcrt.dll",
+      "sha256": "fc1447db4e4814cbcb002179a8003a41f383fc417879f628727043cab8c25093"
+    },
+    {
+      "name": "sechost.dll",
+      "path": "C:\\WINDOWS\\System32\\sechost.dll",
+      "sha256": "bfba167e580dd8ceecc0ebf6087fc6dfac4e3a0d5fe53494ae26e7313df00878"
+    },
+    {
+      "name": "RPCRT4.dll",
+      "path": "C:\\WINDOWS\\System32\\RPCRT4.dll",
+      "sha256": "35fa5f92f985cba9b33bc5f17968211d84ebb910d639ba2db8f35596befca6a6"
+    },
+    {
+      "name": "sundials_cvodes.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\sundials_cvodes.dll",
+      "sha256": "29f6a0cc790c2471b3788361679ee527e037d760f78af974a2ae32d814e3542e"
+    },
+    {
+      "name": "sundials_core.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\sundials_core.dll",
+      "sha256": "ab76c8378bef31486831c27457977f8db20eeaf5a308bf52caa2511ba0357397"
+    },
+    {
+      "name": "sundials_idas.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\sundials_idas.dll",
+      "sha256": "51a57d63d7aa430da62aa87bb0d6b6eab4e1efb06694e1d448c6bd713c60b0d6"
+    },
+    {
+      "name": "sundials_sunlinsollapackdense.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\sundials_sunlinsollapackdense.dll",
+      "sha256": "1fe96efb68db39e06fc7503041ec13d2485fb31c7464c648bec5267ca080e7ce"
+    },
+    {
+      "name": "sundials_sunlinsollapackband.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\sundials_sunlinsollapackband.dll",
+      "sha256": "0979d5fbf0f71bfbca9980d768650b18f37f38b71484c01255f201f88efbc174"
+    },
+    {
+      "name": "fmt.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\fmt.dll",
+      "sha256": "c6a44c6fedfd5e4bb7c075401f72db44719aab23ee86b9a409e5cd502a9d3a8a"
+    },
+    {
+      "name": "yaml-cpp.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\yaml-cpp.dll",
+      "sha256": "c15dae2c127510ffb1cfb46732768aa7071f97a06bc79b0e7d2c4dace4b7d538"
+    },
+    {
+      "name": "dbgeng.dll",
+      "path": "C:\\WINDOWS\\SYSTEM32\\dbgeng.dll",
+      "sha256": "bfa188b10eb64a94f1eb59bfb0f8d85eb5dfc803cd0f6b5c554816fe311a236e"
+    },
+    {
+      "name": "OLEAUT32.dll",
+      "path": "C:\\WINDOWS\\System32\\OLEAUT32.dll",
+      "sha256": "3b1e3a9338a0d56dff16ad80423654eb6d63d16f0672666d5f7de6a90b7b1e86"
+    },
+    {
+      "name": "msvcp_win.dll",
+      "path": "C:\\WINDOWS\\System32\\msvcp_win.dll",
+      "sha256": "b9dacd83201e59bb74e5282d8f0dcc8c428525409b4bc458a39eb8d2a9373a9a"
+    },
+    {
+      "name": "combase.dll",
+      "path": "C:\\WINDOWS\\System32\\combase.dll",
+      "sha256": "b9136a89f90897b8423b10dea838babbf1b6318fd717a37c9dd638caa0a305e3"
+    },
+    {
+      "name": "sundials_sunmatrixdense.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\sundials_sunmatrixdense.dll",
+      "sha256": "bb043eacba409ceb6a99e11b7f87977a879ee03709700ef61fee31b43404ac3d"
+    },
+    {
+      "name": "hdf5.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\hdf5.dll",
+      "sha256": "49a8736f42acaabce3a1cfca7fcbd1f1c2879a29143a95603f29faebc004a2b1"
+    },
+    {
+      "name": "SHLWAPI.dll",
+      "path": "C:\\WINDOWS\\System32\\SHLWAPI.dll",
+      "sha256": "855aa0dc138d81ce2491f5c96cbcbc33d72eac697d6b447b80e81b9a378a320a"
+    },
+    {
+      "name": "liblapack.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\liblapack.dll",
+      "sha256": "efcef2b6df6cc9d67291a8625fc2e35419b10648b6744a2526e661fe56cacad9"
+    },
+    {
+      "name": "sundials_sunmatrixband.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\sundials_sunmatrixband.dll",
+      "sha256": "1ad671859662cec8b55ae45f72cf8e64f0701604eb8673b456e9ddcb464cb872"
+    },
+    {
+      "name": "dbgmodel.dll",
+      "path": "C:\\WINDOWS\\SYSTEM32\\dbgmodel.dll",
+      "sha256": "b1711ae13f4385c2c12e694c8a549c01bcee1f77e149fb792329eefbe4e61798"
+    },
+    {
+      "name": "bcrypt.dll",
+      "path": "C:\\WINDOWS\\SYSTEM32\\bcrypt.dll",
+      "sha256": "fb658b74aea2fc655d86e6f567c69e251a527c413a750d3952a7830fc715b446"
+    },
+    {
+      "name": "dbghelp.dll",
+      "path": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+      "sha256": "547a1a6b57ca6c3d77bf8a1ab1096377c11e7c35d28622463729daf28841e578"
+    },
+    {
+      "name": "XmlLite.dll",
+      "path": "C:\\WINDOWS\\SYSTEM32\\XmlLite.dll",
+      "sha256": "fa7955b5ee4a9cba238b224425a1ed89321e78e5b3687bde979195e052f35434"
+    },
+    {
+      "name": "CFGMGR32.dll",
+      "path": "C:\\WINDOWS\\SYSTEM32\\CFGMGR32.dll",
+      "sha256": "8f1d9eb7e0315ab1b07970d15016953e22aedd44fe70337ca9c592983495506d"
+    },
+    {
+      "name": "libcurl.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\libcurl.dll",
+      "sha256": "04e10da8fc055208026b03275c7165a23dfed3b50905a14fc3cfd9b244569275"
+    },
+    {
+      "name": "WLDAP32.dll",
+      "path": "C:\\WINDOWS\\System32\\WLDAP32.dll",
+      "sha256": "3cba45dcac099db5cb52095f3c068917055fce2bf62655dd4f4b0fdba1a41afd"
+    },
+    {
+      "name": "CRYPT32.dll",
+      "path": "C:\\WINDOWS\\System32\\CRYPT32.dll",
+      "sha256": "bca7a7a91c758b78c7fb9b6fcc6b72dcb2c660aae809b402a2ade9999ac5df6b"
+    },
+    {
+      "name": "WS2_32.dll",
+      "path": "C:\\WINDOWS\\System32\\WS2_32.dll",
+      "sha256": "d4dbce9799d1b6260b20c595f212496a0d3067428a0b5a1a9a33d325f6ca1a4b"
+    },
+    {
+      "name": "zlib.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\zlib.dll",
+      "sha256": "60c49bbb5ef31b5c46e159b1fffa4ce806d1ca0bbc51c065d22cb3987c6ca108"
+    },
+    {
+      "name": "szip.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\szip.dll",
+      "sha256": "773bee94d772ae2d14a5e50aa6582850a0468341970dac1c2fdc8b107ed36d2a"
+    },
+    {
+      "name": "Secur32.dll",
+      "path": "C:\\WINDOWS\\SYSTEM32\\Secur32.dll",
+      "sha256": "4050dfd0d4e04e8d013cb16c09d90c2177e2b7e4f102f5931187b2bd0c9d14fc"
+    },
+    {
+      "name": "IPHLPAPI.DLL",
+      "path": "C:\\WINDOWS\\SYSTEM32\\IPHLPAPI.DLL",
+      "sha256": "75c96c32969e9e1c13590287a63fb124af734bf4984fcb545cbc95523405cb2b"
+    },
+    {
+      "name": "libssh2.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\libssh2.dll",
+      "sha256": "d6c5396f79c474cf5ec155e012daf9d025bda37c6bbf62344ba77e70a6983c87"
+    },
+    {
+      "name": "USER32.dll",
+      "path": "C:\\WINDOWS\\System32\\USER32.dll",
+      "sha256": "4f66c3c584276f7df0dbfb78332315990ef81276661c8eacd8ba93197931ff91"
+    },
+    {
+      "name": "win32u.dll",
+      "path": "C:\\WINDOWS\\System32\\win32u.dll",
+      "sha256": "5db5c7ceec0b8c19344d3720bb3548ad01831966d27d766204429d3147e46ecc"
+    },
+    {
+      "name": "GDI32.dll",
+      "path": "C:\\WINDOWS\\System32\\GDI32.dll",
+      "sha256": "772c73e294a4c5f5e0d4146288af95287a85c074d3aee3fa9f320dc010d7dbfe"
+    },
+    {
+      "name": "gdi32full.dll",
+      "path": "C:\\WINDOWS\\System32\\gdi32full.dll",
+      "sha256": "cdb6e40c9d5e5d0ea32eca7fbec65841ac73b527696dd49c20d1e8369d79767b"
+    },
+    {
+      "name": "psl-5.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\psl-5.dll",
+      "sha256": "c91d69cfcb4d33c141bd632531ded1e0e6c9381f115c94bc31abb2c1236ddbac"
+    },
+    {
+      "name": "libcrypto-3-x64.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\libcrypto-3-x64.dll",
+      "sha256": "7ff26fb03c914b87e22f55c6abed6eda0bfbfc628f9c1f1fde67993ddf1f8d47"
+    },
+    {
+      "name": "openblas.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\openblas.dll",
+      "sha256": "d0073463ce449d6bb4a3f720b1ebf8a858b49ca2e376271585a7f75f6a1795d8"
+    },
+    {
+      "name": "SSPICLI.DLL",
+      "path": "C:\\WINDOWS\\SYSTEM32\\SSPICLI.DLL",
+      "sha256": "3cd898a6e69c0aeac1aaccb1494944fb36e3fec873e1840105b097edc0954184"
+    },
+    {
+      "name": "icuuc79.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\icuuc79.dll",
+      "sha256": "2029b7604d21c4f03139ca7c59726f2aced8cb6e45665f3166d1ab9b5579d1c8"
+    },
+    {
+      "name": "icudt79.dll",
+      "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke\\icudt79.dll",
+      "sha256": "f3443cf33599cc636ab54d214b95bd64bd13f30e1083b892f7fc419f9f99b7a8"
+    },
+    {
+      "name": "IMM32.DLL",
+      "path": "C:\\WINDOWS\\System32\\IMM32.DLL",
+      "sha256": "a0a5953dbe06dc43af9bc617139bf2cfe1c3976403f9682ee8d8d470a94a2364"
+    }
+  ],
+  "environment": {
+    "PATH": "C:\\WINDOWS\\System32;C:\\Windows",
+    "CANTERA_DATA": null,
+    "CONDA_PREFIX": null,
+    "WINDIR": "C:\\Windows",
+    "cwd": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\staging_smoke",
+    "SystemRoot": "C:\\Windows",
+    "CANTERA_PREFIX": null
+  },
+  "expected_git_commit": "",
+  "runtime_provenance": {
+    "manifest_sha256": "86e6aacbe5cf3fbf26c09c70cf2852a21d8e9cc5552c607e585075150a1be59a",
+    "upstream_release_commit": "4a8358eb80cfeb50474386b5f9ec0b3a83519889",
+    "method": "pinned Conda build recipe and source archive",
+    "manifest": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w1\\conda_ct32_win_manifest.json"
+  },
+  "sdk_dll_sha256": "011f0ba896e0ad976ae25e8f70493e95f376c6bd1aa7662712f567b332005a96",
+  "stdout": "{\"cantera\":{\"git_commit\":\"unknown\",\"version\":\"3.2.0\"},\"create_destroy_cycles\":100,\"fixture_sha256\":\"cc80e7aab574d3f5334b3ae5b19bca8d338198521b26308fdd619641431f323c\",\"hp\":{\"enthalpy_j_per_kg\":667079.8869084467,\"initial_enthalpy_j_per_kg\":667079.8869107957,\"initial_temperature_k\":1200.0,\"mass_kg\":315.68,\"max_element_residual_kmol\":9.052758542793526e-13,\"mole_fractions\":{\"AR\":0.761608085823955,\"H2\":0.04157920788109839,\"H2O\":0.17602310235436683,\"O2\":0.02078960394057959},\"pressure_pa\":101325.00000027074,\"temperature_k\":2987.3085371731654},\"hp_enthalpy_residual_j_per_kg\":2.3490283638238907e-6,\"invalid_bridge_input\":{\"kind\":\"InvalidInput\",\"message\":\"invalid feed shape or state\"},\"invalid_feed\":{\"kind\":\"InvalidInput\",\"message\":\"invalid smoke feed phase, streams or TP\"},\"invalid_phase\":{\"kind\":\"InvalidInput\",\"message\":\"\\n*******************************************************************************\\nCanteraError thrown by MultiPhase::phaseIndex:\\nPhase 'no-such-phase' not found\\n*******************************************************************************\\n\"},\"status\":\"pass\",\"tp\":{\"enthalpy_j_per_kg\":-474420.54577454017,\"initial_enthalpy_j_per_kg\":667079.8869107957,\"initial_temperature_k\":1200.0,\"mass_kg\":315.6800000000001,\"max_element_residual_kmol\":7.82207631999654e-11,\"mole_fractions\":{\"AR\":0.7775669606790362,\"H2\":0.0005421010986699374,\"H2O\":0.2216198876694422,\"O2\":0.000271050552851751},\"pressure_pa\":101324.99999985532,\"temperature_k\":1800.0000000000005},\"tp_display\":{\"pressure\":\"1.01325 bar\",\"temperature\":\"1800.00 K\"}}",
+  "stderr": "",
+  "exit_code": 0,
+  "status": "PASS",
+  "failure": null,
+  "finished_utc": "2026-12-20T00:22:16.9737705Z"
+}

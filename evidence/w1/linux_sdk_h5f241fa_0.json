@@ -1,0 +1,26 @@
+{
+  "archive": "libcantera-3.2.0-h5f241fa_0.conda",
+  "sha256": "9b810bbe82eb34f44dfa9ee58c5a7d259ba5161174d997c9ba58410f9c72885e",
+  "paths": [
+    {
+      "_path": "lib/libcantera.so",
+      "path_type": "softlink",
+      "sha256": "9be8fe2cd8e63c36a726f2c765288f8243795c8598796c1a6c9ab6ed8864c256",
+      "size_in_bytes": 9131968
+    },
+    {
+      "_path": "lib/libcantera.so.3",
+      "path_type": "softlink",
+      "sha256": "9be8fe2cd8e63c36a726f2c765288f8243795c8598796c1a6c9ab6ed8864c256",
+      "size_in_bytes": 9131968
+    },
+    {
+      "_path": "lib/libcantera.so.3.2.0",
+      "file_mode": "binary",
+      "path_type": "hardlink",
+      "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/cantera-recipe_1763506297377/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+      "sha256": "9be8fe2cd8e63c36a726f2c765288f8243795c8598796c1a6c9ab6ed8864c256",
+      "size_in_bytes": 9131968
+    }
+  ]
+}
