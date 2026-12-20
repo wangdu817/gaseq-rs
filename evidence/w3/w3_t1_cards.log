@@ -1,0 +1,21 @@
+cargo test -p gaseq-domain --test solve --locked --offline -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running tests\solve.rs (target\debug\deps\solve-0654121dce250e7d.exe)
+
+running 7 tests
+test bounded_brent_distinguishes_range_multiple_branches_and_failed_inner_state ... ok
+test audit_rejects_nonstationary_gas_and_missing_reachable_species ... ok
+test audit_rejects_independent_inventory_mass_fractions_energy_target_and_domain ... ok
+A-core SP: actual=189.4155106677 K reference=189.415511 K relative=1.754e-9
+C-nasa21: actual=5166.3895786140 K reference=5166.3895786139 K delta=1.355e-10 K
+test nasa21_fixed_product_hp_matches_c_card ... ok
+A-core SV: actual=227.3574849766 K reference=227.357485 K relative=1.031e-10
+test cancellation_budget_invalid_products_and_audited_native_fallback ... ok
+test a_core_sp_and_sv_and_tv_fallback ... ok
+C-gri CH4/O2=1/2: OutOfRange: target is outside the continuous monotone sampled range; domain [200, 3500] K limited by CO2 and CO2
+C-gri CH4/O2=1/1: Infeasible: scaled Bland basis, exact dual reconstruction: y=["-1", "-1/4", "1/2", "0", "0", "0", "0"]; A^T y=["0", "0"]; b^T y=-1000/48041
+test gri_limit_and_oxygen_deficit_report_expected_errors ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+exit_code=0

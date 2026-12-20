@@ -1,3 +1,14 @@
+pub mod audit;
+pub mod catalog;
+pub mod feasibility;
+pub mod phi;
+pub mod rational;
+pub mod sha256;
+pub mod solver;
+pub mod thermo;
+pub mod units;
+pub use units::{GAS_CONSTANT_SI, Unit, ideal_gas_reference_entropy};
+
 use std::collections::BTreeMap;
 
 macro_rules! quantity {
@@ -34,55 +45,6 @@ quantity!(
     MolarMass,
     Velocity
 );
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Unit {
-    Kelvin,
-    Celsius,
-    Pascal,
-    Bar,
-    JoulePerKg,
-    KilojoulePerKg,
-}
-
-impl Unit {
-    pub fn to_si(self, value: f64) -> Result<f64, Error> {
-        let si = match self {
-            Self::Celsius => value + 273.15,
-            Self::Bar => value * 100_000.0,
-            Self::KilojoulePerKg => value * 1000.0,
-            _ => value,
-        };
-        if si.is_finite() {
-            Ok(si)
-        } else {
-            Err(Error::new(
-                ErrorKind::InvalidInput,
-                "non-finite converted value",
-            ))
-        }
-    }
-
-    pub fn from_si(self, si: f64) -> f64 {
-        match self {
-            Self::Celsius => si - 273.15,
-            Self::Bar => si / 100_000.0,
-            Self::KilojoulePerKg => si / 1000.0,
-            _ => si,
-        }
-    }
-
-    pub fn symbol(self) -> &'static str {
-        match self {
-            Self::Kelvin => "K",
-            Self::Celsius => "°C",
-            Self::Pascal => "Pa",
-            Self::Bar => "bar",
-            Self::JoulePerKg => "J/kg",
-            Self::KilojoulePerKg => "kJ/kg",
-        }
-    }
-}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Element {
@@ -492,7 +454,30 @@ pub struct SolveControl<'a> {
 
 pub trait ThermoBackend {
     fn evaluate(&mut self, feed: &FeedState) -> Result<MixtureState, Error>;
+    /// Opt in only for independently qualified target pairs and exact fixed-composition presets.
+    fn verified_native_pair(&self, _target: &Target) -> bool {
+        false
+    }
+
+    /// Opt in only after qualifying the backend's multiphase TV path.
+    fn verified_multiphase_tv(&self) -> bool {
+        false
+    }
+
+    /// Reset the product session to the supplied immutable inventory before each trial.
     fn prepare(&mut self, products: &ProductSet, inventory: &Inventory) -> Result<(), Error>;
+
+    /// Rebuild a failed product session and request an independently generated equilibrium estimate.
+    fn prepare_reestimated(
+        &mut self,
+        _products: &ProductSet,
+        _inventory: &Inventory,
+    ) -> Result<(), Error> {
+        Err(Error::new(
+            ErrorKind::Unsupported,
+            "backend does not expose re-estimation",
+        ))
+    }
     fn solve_pair(
         &mut self,
         target: &Target,
