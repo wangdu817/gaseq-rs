@@ -1,0 +1,23 @@
+[package]
+name = "gaseq-backend-cantera"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+links = "gaseq_cantera"
+
+[features]
+default = ["ct32-prod"]
+ct32-prod = []
+ct32-cxx20 = []
+ct40-probe = []
+
+[dependencies]
+gaseq-domain.workspace = true
+cxx.workspace = true
+
+[build-dependencies]
+cxx-build = "=1.0.194"
+cc = "=1.2.57"
+serde_json.workspace = true
+sha2 = "0.10"

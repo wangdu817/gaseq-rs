@@ -1,0 +1,7 @@
+/target/
+/.local/
+/evidence/w1/staging_smoke/
+/evidence/w1/staging_attempt*/staging_smoke/
+/evidence/w1/staging_pre_final/
+/evidence/w1/recheck_final/staging_smoke/
+/evidence/w1/ct32_cxx20/staging_smoke/

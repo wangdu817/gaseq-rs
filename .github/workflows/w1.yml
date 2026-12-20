@@ -1,0 +1,17 @@
+name: W1 pure crates
+on: [push, pull_request]
+jobs:
+  pure:
+    strategy:
+      matrix:
+        os: [ubuntu-22.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify pure workspace
+        shell: bash
+        run: |
+          unset CANTERA_PREFIX CONDA_PREFIX CANTERA_DATA
+          cargo fmt --all -- --check
+          cargo test --locked -p gaseq-domain -p gaseq-app -p gaseq-view-model
+          cargo test --locked --offline -p gaseq-domain -p gaseq-app -p gaseq-view-model

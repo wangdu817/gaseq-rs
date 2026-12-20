@@ -1,0 +1,23 @@
+[package]
+name = "gaseq-shell"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "gaseq-smoke"
+path = "src/main.rs"
+
+[features]
+default = ["ct32-prod"]
+ct32-prod = ["gaseq-backend-cantera/ct32-prod"]
+ct32-cxx20 = ["gaseq-backend-cantera/ct32-cxx20"]
+ct40-probe = ["gaseq-backend-cantera/ct40-probe"]
+
+[dependencies]
+gaseq-domain.workspace = true
+gaseq-app = { path = "../gaseq-app" }
+gaseq-view-model = { path = "../gaseq-view-model" }
+gaseq-backend-cantera = { path = "../gaseq-backend-cantera", default-features = false }
+serde_json.workspace = true
