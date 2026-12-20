@@ -1,0 +1,32 @@
+/* Gaseq-RS Design System W3-UI-SPEC · 1.0 — VERBATIM from UI_DESIGN_SYSTEM.md §02 */
+:root{
+ --ui:"Segoe UI Variable Text","Segoe UI Variable","Inter","Segoe UI","Microsoft YaHei UI",sans-serif;
+ --mono:"JetBrains Mono","Cascadia Mono","Consolas",monospace;
+ --u:4px;--gap:8px;--pad:12px;--row:26px;--chrome:38px;--strip:32px;--rail:96px;--drawer:268px;
+ --radius-control:6px;--radius-panel:8px;--radius-pill:999px;--radius-window:12px;
+ --fast:120ms;--ease:cubic-bezier(.2,0,0,1);
+ color-scheme:dark;
+ --desk:#080b11;--bg-canvas:#101319;--bg-chrome-solid:#1a202a;--bg-mica-chrome:rgba(25,31,41,.86);
+ --bg-panel:#171b22;--bg-panel-header:#1e242e;--bg-table-solid:#161a21;--bg-elevated:#242b36;
+ --bg-row-hover:#232c37;--bg-row-selected:#233744;--bg-input:#12171f;--bg-input-focus:#1c2935;
+ --border-subtle:rgba(205,224,255,.085);--border-default:rgba(205,224,255,.15);--border-strong:#8394a9;--border-focus:#88dcff;
+ --text:#edf2fa;--secondary:#c3cddd;--muted:#a4b2c6;--accent:#88d6ff;--product:#c0afff;
+ --solved:#6ee2b2;--warning:#ffcc7d;--error:#ff99a9;
+ --bar-r:rgba(88,192,248,.18);--bar-p:rgba(168,139,255,.21);--wash:rgba(95,191,255,.10);
+ --glow:rgba(125,132,245,.13);--action:#a4dbf9;--on-action:#102433;
+ --shadow-panel:0 1px 3px rgba(0,0,0,.18);--shadow-popover:0 14px 40px rgba(0,0,0,.38);
+ --shadow-window:0 20px 72px rgba(0,0,0,.48);--veil:rgba(4,9,18,.48);
+}
+:root[data-theme="light"]{
+ color-scheme:light;
+ --desk:#cdd6e2;--bg-canvas:#eaf0f6;--bg-chrome-solid:#e5edf6;--bg-mica-chrome:rgba(238,244,252,.85);
+ --bg-panel:#f9fbfe;--bg-panel-header:#f2f6fb;--bg-table-solid:#ffffff;--bg-elevated:#ffffff;
+ --bg-row-hover:#edf3fa;--bg-row-selected:#dfedf9;--bg-input:#f8fbff;--bg-input-focus:#ffffff;
+ --border-subtle:rgba(18,43,76,.09);--border-default:rgba(18,43,76,.17);--border-strong:#617289;--border-focus:#00669b;
+ --text:#182638;--secondary:#35475d;--muted:#506076;--accent:#005b8b;--product:#5933a8;
+ --solved:#006749;--warning:#884900;--error:#ae1f40;
+ --bar-r:rgba(28,154,222,.16);--bar-p:rgba(125,92,226,.17);--wash:rgba(40,144,216,.09);
+ --glow:rgba(133,126,237,.10);--action:#185e84;--on-action:#ffffff;
+ --shadow-panel:0 1px 3px rgba(30,52,85,.06);--shadow-popover:0 14px 40px rgba(21,45,86,.17);
+ --shadow-window:0 20px 72px rgba(33,53,80,.24);--veil:rgba(32,45,66,.24);
+}

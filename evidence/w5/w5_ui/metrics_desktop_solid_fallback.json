@@ -1,0 +1,52 @@
+{
+  "tag": "desktop_solid_fallback",
+  "backend_version": "3.2.0",
+  "mica_active": false,
+  "mica_reason": "Fallback: -Solid flag requested",
+  "mode": "HP",
+  "frozen": false,
+  "t2_k": 2224.784311520392,
+  "p2_bar": 1,
+  "element_balances": [
+    {
+      "element": "C",
+      "in_kmol": 0.001,
+      "out_kmol": 0.0009999999999999974,
+      "residual_kmol": -8.239936510889834e-18
+    },
+    {
+      "element": "H",
+      "in_kmol": 0.004,
+      "out_kmol": 0.004000000000000009,
+      "residual_kmol": 2.949029909160572e-17
+    },
+    {
+      "element": "O",
+      "in_kmol": 0.004,
+      "out_kmol": 0.003999999999999998,
+      "residual_kmol": -3.469446951953614e-18
+    },
+    {
+      "element": "N",
+      "in_kmol": 0.01504,
+      "out_kmol": 0.015039999999999993,
+      "residual_kmol": -2.7755575615628914e-17
+    }
+  ],
+  "alignment": {
+    "dpr": 1,
+    "inner_w": 1280,
+    "inner_h": 800,
+    "reactants_X": 0,
+    "products_X": 0,
+    "products_ppm": 0,
+    "props_left": 0,
+    "props_right": 0
+  },
+  "layout": {
+    "header": 38,
+    "strip": 32,
+    "thermal": 288,
+    "drawer": 0
+  }
+}

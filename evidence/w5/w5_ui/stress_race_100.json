@@ -1,0 +1,9 @@
+{
+  "test": "100x rapid edit/compute/cancel race",
+  "iterations": 100,
+  "completed": 100,
+  "start_rev": 1,
+  "end_rev": 101,
+  "stale_overwrites": 0,
+  "pass": true
+}

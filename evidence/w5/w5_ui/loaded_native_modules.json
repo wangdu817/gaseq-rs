@@ -1,0 +1,54 @@
+﻿[
+    {
+        "ModuleName":  "cantera_shared.dll",
+        "FileName":  "E:\\gaseq-rust\\gaseq-rs\\evidence\\w5\\portable_stage\\cantera_shared.dll"
+    },
+    {
+        "ModuleName":  "sundials_cvodes.dll",
+        "FileName":  "E:\\gaseq-rust\\gaseq-rs\\evidence\\w5\\portable_stage\\sundials_cvodes.dll"
+    },
+    {
+        "ModuleName":  "sundials_core.dll",
+        "FileName":  "E:\\gaseq-rust\\gaseq-rs\\evidence\\w5\\portable_stage\\sundials_core.dll"
+    },
+    {
+        "ModuleName":  "sundials_idas.dll",
+        "FileName":  "E:\\gaseq-rust\\gaseq-rs\\evidence\\w5\\portable_stage\\sundials_idas.dll"
+    },
+    {
+        "ModuleName":  "sundials_sunlinsollapackdense.dll",
+        "FileName":  "E:\\gaseq-rust\\gaseq-rs\\evidence\\w5\\portable_stage\\sundials_sunlinsollapackdense.dll"
+    },
+    {
+        "ModuleName":  "sundials_sunlinsollapackband.dll",
+        "FileName":  "E:\\gaseq-rust\\gaseq-rs\\evidence\\w5\\portable_stage\\sundials_sunlinsollapackband.dll"
+    },
+    {
+        "ModuleName":  "fmt.dll",
+        "FileName":  "E:\\gaseq-rust\\gaseq-rs\\evidence\\w5\\portable_stage\\fmt.dll"
+    },
+    {
+        "ModuleName":  "yaml-cpp.dll",
+        "FileName":  "E:\\gaseq-rust\\gaseq-rs\\evidence\\w5\\portable_stage\\yaml-cpp.dll"
+    },
+    {
+        "ModuleName":  "hdf5.dll",
+        "FileName":  "E:\\gaseq-rust\\gaseq-rs\\evidence\\w5\\portable_stage\\hdf5.dll"
+    },
+    {
+        "ModuleName":  "openblas.dll",
+        "FileName":  "E:\\gaseq-rust\\gaseq-rs\\evidence\\w5\\portable_stage\\openblas.dll"
+    },
+    {
+        "ModuleName":  "sundials_sunmatrixdense.dll",
+        "FileName":  "E:\\gaseq-rust\\gaseq-rs\\evidence\\w5\\portable_stage\\sundials_sunmatrixdense.dll"
+    },
+    {
+        "ModuleName":  "sundials_sunmatrixband.dll",
+        "FileName":  "E:\\gaseq-rust\\gaseq-rs\\evidence\\w5\\portable_stage\\sundials_sunmatrixband.dll"
+    },
+    {
+        "ModuleName":  "icuuc79.dll",
+        "FileName":  "E:\\gaseq-rust\\gaseq-rs\\evidence\\w5\\portable_stage\\icuuc79.dll"
+    }
+]

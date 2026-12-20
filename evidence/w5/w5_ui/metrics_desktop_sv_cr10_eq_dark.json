@@ -1,0 +1,52 @@
+{
+  "tag": "desktop_sv_cr10_eq_dark",
+  "backend_version": "3.2.0",
+  "mica_active": true,
+  "mica_reason": "Mica active (Win11 build 26200)",
+  "mode": "SV",
+  "frozen": false,
+  "t2_k": 685.8919319232915,
+  "p2_bar": 23.004928128215383,
+  "element_balances": [
+    {
+      "element": "C",
+      "in_kmol": 0.001,
+      "out_kmol": 0.000999999999999998,
+      "residual_kmol": -6.5052130349130266e-18
+    },
+    {
+      "element": "H",
+      "in_kmol": 0.004,
+      "out_kmol": 0.003999999999999999,
+      "residual_kmol": -3.469446951953614e-18
+    },
+    {
+      "element": "O",
+      "in_kmol": 0.004,
+      "out_kmol": 0.003999999999999996,
+      "residual_kmol": -1.734723475976807e-17
+    },
+    {
+      "element": "N",
+      "in_kmol": 0.01504,
+      "out_kmol": 0.015039999999999967,
+      "residual_kmol": -1.1102230246251565e-16
+    }
+  ],
+  "alignment": {
+    "dpr": 1.5,
+    "inner_w": 854,
+    "inner_h": 534,
+    "reactants_X": 0,
+    "products_X": 0,
+    "products_ppm": 0,
+    "props_left": 0,
+    "props_right": 0
+  },
+  "layout": {
+    "header": 38,
+    "strip": 32,
+    "thermal": 288,
+    "drawer": 0
+  }
+}

@@ -31,3 +31,6 @@
 **/*.pdb
 **/*.lib
 /evidence/w4/.scratch/
+/apps/gaseq-desktop/target/
+/apps/gaseq-desktop/.tmp/
+/evidence/w5/portable_stage/
