@@ -2,12 +2,13 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "Gaseq-RS Gas Core MVP W7 dual-platform inventory",
-  "documentNamespace": "https://spdx.org/spdxdocs/gaseq-rs-w7-32eb3907a113c72ec6d356c1f2f95659e870debc72933e9ff2e86cc6825a1d29",
+  "name": "Gaseq-RS v1.0.0 dual-platform release inventory",
+  "documentNamespace": "https://spdx.org/spdxdocs/gaseq-rs-v1.0.0-3651a157487ba75b0eb7891fc62372575ff138b4b77f9a612c72e026f2886f14",
   "creationInfo": {
-    "created": "2026-12-20T00:00:00Z",
+    "created": "2026-12-20T12:35:00Z",
     "creators": [
-      "Tool: gaseq-qual/create_sbom.py"
+      "Tool: gaseq-qual/create_sbom.py",
+      "Tool: gaseq-rs/w11-docs-pack"
     ]
   },
   "packages": [
@@ -9838,6 +9839,150 @@
           "checksumValue": "22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214"
         }
       ]
+    },
+    {
+      "name": "gaseq-thermo-db",
+      "SPDXID": "SPDXRef-Rust-58c0f4e442d9914a7849",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseDeclared": "BSD-3-Clause",
+      "licenseConcluded": "BSD-3-Clause",
+      "copyrightText": "Copyright (c) 2026, Gaseq-RS contributors",
+      "sourceInfo": "crates/gaseq-thermo-db (independent workspace, pure Rust std + path dep gaseq-domain, zero external crate dependencies); Cargo.toml SHA-256: 2d6237a39ae6312c73ad3420acff74c795a0cab4d17584b019d9d7fcd6ae41d8",
+      "primaryPackagePurpose": "LIBRARY",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2d6237a39ae6312c73ad3420acff74c795a0cab4d17584b019d9d7fcd6ae41d8"
+        }
+      ]
+    },
+    {
+      "name": "nasa_gas_graphite_23.yaml",
+      "SPDXID": "SPDXRef-Catalog-e5d4593ffa757621b9cf",
+      "versionInfo": "Cantera-3.2.0-and-CEA-derived",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "sourceInfo": "data/catalogs/nasa_gas_graphite_23.yaml; 21 Cantera 3.2.0 NASA-7 gas species (nasa_gas.yaml SHA-256 4de6199d65d2d3db782e0953707336add59713b02d8667e4db) + C3H8 L 6/90 + C(gr) n 4/83 (graphite.yaml SHA-256 6074b6dd691785403dee1eeebf8e583b747681c34a148746bab2256282939cbd, solid density 2160 kg/m3)",
+      "primaryPackagePurpose": "OTHER",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b049ec48fd8bd31589e013a1511faa6d8017e29dcd6bb80c937cf13e05987054"
+        }
+      ]
+    },
+    {
+      "name": "data/catalogs/c3mech_v420/c3mech_v420_clean.dat",
+      "SPDXID": "SPDXRef-Catalog-5cde44a6bbf023e47e5f",
+      "versionInfo": "V4.2.0-rc.3",
+      "downloadLocation": "https://github.com/C3Mech/C3Mech",
+      "filesAnalyzed": false,
+      "licenseDeclared": "CC-BY-4.0",
+      "licenseConcluded": "CC-BY-4.0",
+      "copyrightText": "Copyright (c) C3Mech authors (Pratali Maffei et al. 2025, 2026; Girhe et al. 2026)",
+      "sourceInfo": "Cleaned NASA-7 subset of C3Mech V4.2.0-rc.3 SUBMODULES/SOURCE-C3Mech.THERM (commit c44ea80f437a9d93a0081145f54883c6e7ffb000, source SHA-256 aac26dc8cc3543d36705ac86971e0ea3e799b864922c93b50c635b7aa5672f31). 5115 clean records, 219 quarantined (30+30 continuity gate), 0 parse errors, contains_burcat_data=false. Attribution: CITATION.cff, LICENSE, USAGE_TERMS.md.",
+      "primaryPackagePurpose": "OTHER",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "65ffbc0bcefee55ae8465fadecafba5b5141c735a6bc62263eb29f1433e35901"
+        }
+      ]
+    },
+    {
+      "name": "data/catalogs/c3mech_v420/c3mech_v420_quarantine.json",
+      "SPDXID": "SPDXRef-Catalog-9b3b3785f11e57118a8c",
+      "versionInfo": "V4.2.0-rc.3",
+      "downloadLocation": "https://github.com/C3Mech/C3Mech",
+      "filesAnalyzed": false,
+      "licenseDeclared": "CC-BY-4.0",
+      "licenseConcluded": "CC-BY-4.0",
+      "copyrightText": "Copyright (c) C3Mech authors",
+      "sourceInfo": "219 quarantined records metadata from C3Mech V4.2.0-rc.3 (30+30 continuity gate). Accompanies CITATION.cff, LICENSE, USAGE_TERMS.md.",
+      "primaryPackagePurpose": "OTHER",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "624bd5197d025a9cce22d58fe1beba45311aa69cf039714fa17953eb6521b90e"
+        }
+      ]
+    },
+    {
+      "name": "data/catalogs/c3mech_v420/c3mech_v420_manifest.json",
+      "SPDXID": "SPDXRef-Catalog-6101d848a915b9cfa4b3",
+      "versionInfo": "V4.2.0-rc.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseDeclared": "CC-BY-4.0",
+      "licenseConcluded": "CC-BY-4.0",
+      "copyrightText": "Copyright (c) 2026, Gaseq-RS contributors; C3Mech authors",
+      "sourceInfo": "gaseq-rs.catalog-package.v2 manifest for built-in cleaned C3Mech V4.2.0-rc.3 package.",
+      "primaryPackagePurpose": "OTHER",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ad92c7fe140e0e29abf1c7ed08c2da5ae457066d4154ea426788bced0d04bd0a"
+        }
+      ]
+    },
+    {
+      "name": "data/catalogs/c3mech_v420/CITATION.cff",
+      "SPDXID": "SPDXRef-Catalog-69f221319a026bac56b8",
+      "versionInfo": "V4.2.0-rc.3",
+      "downloadLocation": "https://github.com/C3Mech/C3Mech",
+      "filesAnalyzed": false,
+      "licenseDeclared": "CC-BY-4.0",
+      "licenseConcluded": "CC-BY-4.0",
+      "copyrightText": "Copyright (c) C3Mech authors",
+      "sourceInfo": "Upstream C3Mech V4.2.0-rc.3 CITATION.cff attribution metadata.",
+      "primaryPackagePurpose": "OTHER",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "639da8bde71d67be98b1909cd6535e9b0eb5e8e8a641d38d72856260ecdf7480"
+        }
+      ]
+    },
+    {
+      "name": "data/catalogs/c3mech_v420/LICENSE",
+      "SPDXID": "SPDXRef-Catalog-1186c3c1ac4a3149d549",
+      "versionInfo": "CC-BY-4.0",
+      "downloadLocation": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "filesAnalyzed": false,
+      "licenseDeclared": "CC-BY-4.0",
+      "licenseConcluded": "CC-BY-4.0",
+      "copyrightText": "Creative Commons Attribution 4.0 International Public License",
+      "sourceInfo": "Upstream C3Mech V4.2.0-rc.3 LICENSE text (CC-BY-4.0).",
+      "primaryPackagePurpose": "OTHER",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7e7170e3cebf88a9f60c7b8421418323c09304da1af4d5e90f4da1dc1c8a2661"
+        }
+      ]
+    },
+    {
+      "name": "data/catalogs/c3mech_v420/USAGE_TERMS.md",
+      "SPDXID": "SPDXRef-Catalog-62d85ad86e862e627ec2",
+      "versionInfo": "V4.2.0-rc.3",
+      "downloadLocation": "https://github.com/C3Mech/C3Mech",
+      "filesAnalyzed": false,
+      "licenseDeclared": "CC-BY-4.0",
+      "licenseConcluded": "CC-BY-4.0",
+      "copyrightText": "Copyright (c) C3Mech authors",
+      "sourceInfo": "Upstream C3Mech V4.2.0-rc.3 USAGE_TERMS.md.",
+      "primaryPackagePurpose": "OTHER",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3b866e85c5f79f8bf64855115b5b1e9756bda5795a18ec43390dada48243b4ad"
+        }
+      ]
     }
   ],
   "relationships": [
@@ -12580,6 +12725,46 @@
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
       "relatedSpdxElement": "SPDXRef-Catalog-08e3fd52f92ae29f0edf"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Rust-58c0f4e442d9914a7849"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Catalog-e5d4593ffa757621b9cf"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Catalog-5cde44a6bbf023e47e5f"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Catalog-9b3b3785f11e57118a8c"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Catalog-6101d848a915b9cfa4b3"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Catalog-69f221319a026bac56b8"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Catalog-1186c3c1ac4a3149d549"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Catalog-62d85ad86e862e627ec2"
     }
   ],
   "hasExtractedLicensingInfos": [

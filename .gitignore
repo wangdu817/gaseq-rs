@@ -52,3 +52,8 @@
 /evidence/w9/w9_t2_shock_cj_gr/same_data_cea/*.lib
 /evidence/w10/portable_stage/
 /release_dist/
+/evidence/w10/w10_ui_v1/verify_mixed.gaseq.json
+/evidence/w12/portable_run_*/
+/evidence/w11/w11_docs_pack/dryrun_out/*.zip
+/evidence/w11/w11_docs_pack/dryrun_out/*.exe
+/evidence/w10/w10_ui_v1/runtime/

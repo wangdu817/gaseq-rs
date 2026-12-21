@@ -14,7 +14,7 @@ serde_json = "1"
 
 [package]
 name = "gaseq-desktop"
-version = "0.5.0"
+version = "1.0.0"
 edition = "2024"
 rust-version = "1.85"
 license = "BSD-3-Clause"
@@ -26,6 +26,7 @@ path = "src/main.rs"
 [dependencies]
 gaseq-domain = { path = "../../crates/gaseq-domain" }
 gaseq-app = { path = "../../crates/gaseq-app" }
+gaseq-thermo-db = { path = "../../crates/gaseq-thermo-db" }
 gaseq-view-model = { path = "../../crates/gaseq-view-model" }
 gaseq-backend-cantera = { path = "../../crates/gaseq-backend-cantera", default-features = false, features = ["ct32-prod"] }
 gaseq-shell = { path = "../../crates/gaseq-shell", default-features = false, features = ["ct32-prod"] }

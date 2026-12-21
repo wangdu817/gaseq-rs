@@ -1,0 +1,296 @@
+{
+  "advanced": {
+    "graphite": false,
+    "mach_input": true,
+    "mode": "HP",
+    "reflected": false,
+    "wave_speed": 2
+  },
+  "budget": {
+    "max_evaluations": "100000",
+    "max_milliseconds": "120000"
+  },
+  "catalog_hash": "3fe896fdfa8d1c211c5f19455b1e5377ce18c61ca6963ad6166637c66ed032d2",
+  "catalog_id": "nasa22_gas_he.yaml",
+  "catalog_provenance": {
+    "alias_table": {},
+    "allow_quarantined": false,
+    "catalog_mode": "single",
+    "merged_catalog_hash": "3fe896fdfa8d1c211c5f19455b1e5377ce18c61ca6963ad6166637c66ed032d2",
+    "per_species_override": {},
+    "priority_order": [
+      "builtin:nasa22"
+    ],
+    "single_source_id": "builtin:nasa22",
+    "species_provenance": [
+      {
+        "entry_id": "builtin:nasa22:Ar:8a394662",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "8a394662016268b94903e87aaf69ded1cb4ecd076a3348af90028c9a9bf7f4d2",
+        "source_id": "builtin:nasa22",
+        "species_key": "Ar"
+      },
+      {
+        "entry_id": "builtin:nasa22:C:d18c2030",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "d18c2030bcce12b76d0ac800e489b142fcbc60ac8509a212f7462b39fc75a098",
+        "source_id": "builtin:nasa22",
+        "species_key": "C"
+      },
+      {
+        "entry_id": "builtin:nasa22:C2H2,acetylene:fa5f8d72",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "fa5f8d721961b0033cc42f5f651d8dac7102c5b0e242e193d032d787fc0daf67",
+        "source_id": "builtin:nasa22",
+        "species_key": "C2H2,acetylene"
+      },
+      {
+        "entry_id": "builtin:nasa22:C2H4:2dd0705c",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "2dd0705ce8d3d26e755e087c43aedcabc7b8bf9f54bd9c06e344de9588f27655",
+        "source_id": "builtin:nasa22",
+        "species_key": "C2H4"
+      },
+      {
+        "entry_id": "builtin:nasa22:CH3:bc8428ac",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "bc8428ac6863221bf79598af5399aaeef7c2478d4cabfeb3396e26e0245c706e",
+        "source_id": "builtin:nasa22",
+        "species_key": "CH3"
+      },
+      {
+        "entry_id": "builtin:nasa22:CH4:3bd79d9d",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "3bd79d9d2309b9aa014107067da12101188bb1ff7dabe2d1579399cca9607617",
+        "source_id": "builtin:nasa22",
+        "species_key": "CH4"
+      },
+      {
+        "entry_id": "builtin:nasa22:CO:828f7465",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "828f7465298f9738dce5c2627d6867da6edb64b1697cb608ac324071037ce066",
+        "source_id": "builtin:nasa22",
+        "species_key": "CO"
+      },
+      {
+        "entry_id": "builtin:nasa22:CO2:e4d1e5a2",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "e4d1e5a21e1cf13a89b55cb4c7a17a5a24803457df8d26fdbf337d8653155dd0",
+        "source_id": "builtin:nasa22",
+        "species_key": "CO2"
+      },
+      {
+        "entry_id": "builtin:nasa22:H:ff98e589",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "ff98e5891fb5a2d6fc965d54010fcef7184f5090a1455173c891d0ae0f57b949",
+        "source_id": "builtin:nasa22",
+        "species_key": "H"
+      },
+      {
+        "entry_id": "builtin:nasa22:H2:a384d5f3",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "a384d5f3eb45f2abca8d7d9ce456e4c2a3691755b91dc7da427794cec48cadf2",
+        "source_id": "builtin:nasa22",
+        "species_key": "H2"
+      },
+      {
+        "entry_id": "builtin:nasa22:H2O:359f8c5a",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "359f8c5a030f63ad87edd36efea4b172951e11404e2f3d9145c75b887fb4b274",
+        "source_id": "builtin:nasa22",
+        "species_key": "H2O"
+      },
+      {
+        "entry_id": "builtin:nasa22:H2O2:8d6be1cb",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "8d6be1cb48cffa6cd47d1a6036aa7e0b13ab555aaf3ef988e4c05a22e0b8676b",
+        "source_id": "builtin:nasa22",
+        "species_key": "H2O2"
+      },
+      {
+        "entry_id": "builtin:nasa22:HO2:9a13f5a8",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "9a13f5a8ee315d454d79fcda021514a96d0282bedc67cb1a7f9eb187c89d31f5",
+        "source_id": "builtin:nasa22",
+        "species_key": "HO2"
+      },
+      {
+        "entry_id": "builtin:nasa22:He:c227ae1e",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "c227ae1edc25aa453ce19f855f9324ee8f14c74e5266e71b6e9b03291eead137",
+        "source_id": "builtin:nasa22",
+        "species_key": "He"
+      },
+      {
+        "entry_id": "builtin:nasa22:N:9ce74ce7",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "9ce74ce7b0bef8627b9c3cefa1f6579cf0c58ac3ae7e1227d2c7e92c91ae3751",
+        "source_id": "builtin:nasa22",
+        "species_key": "N"
+      },
+      {
+        "entry_id": "builtin:nasa22:N2:ad19c74c",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "ad19c74cf22ee1203426b8addbff47a457a51db9b284786691018d48214c12f9",
+        "source_id": "builtin:nasa22",
+        "species_key": "N2"
+      },
+      {
+        "entry_id": "builtin:nasa22:NH3:72d48709",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "72d48709088c93b107259effcfeff071e3977f71126523e2d59918778ded0923",
+        "source_id": "builtin:nasa22",
+        "species_key": "NH3"
+      },
+      {
+        "entry_id": "builtin:nasa22:NO:f449a80c",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "f449a80c9d1ab70c15a6c9bd946625fad78dbb36eee352cabbebdf174cc4f136",
+        "source_id": "builtin:nasa22",
+        "species_key": "NO"
+      },
+      {
+        "entry_id": "builtin:nasa22:NO2:4e3e341d",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "4e3e341d5f1f08c8ba603c86f4dd6359635cde164a97aa9248e17768b67244a8",
+        "source_id": "builtin:nasa22",
+        "species_key": "NO2"
+      },
+      {
+        "entry_id": "builtin:nasa22:O:f8df3f75",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "f8df3f75e54459fec12e934f6a2397f45bba0639d5184f0f210e27ff5c03dc8f",
+        "source_id": "builtin:nasa22",
+        "species_key": "O"
+      },
+      {
+        "entry_id": "builtin:nasa22:O2:e1892d19",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "e1892d19e539c854df31c0f58f1dae239b89ad730681252b23ad0e61ec0566fa",
+        "source_id": "builtin:nasa22",
+        "species_key": "O2"
+      },
+      {
+        "entry_id": "builtin:nasa22:OH:7e17e287",
+        "is_builtin": true,
+        "p_ref_pa": 101325,
+        "record_sha256": "7e17e28744ef69cc3c0bcab6e344f41007ec35f9d3612af4c836b74dbf21c0b5",
+        "source_id": "builtin:nasa22",
+        "species_key": "OH"
+      }
+    ]
+  },
+  "chemistry": {
+    "kind": "Equilibrium"
+  },
+  "display_units": {
+    "pressure": "bar",
+    "temperature": "K"
+  },
+  "feed": {
+    "initial_velocity": null,
+    "phases": [
+      {
+        "amounts": {
+          "CH4": 0.001,
+          "N2": 0.00752,
+          "O2": 0.002
+        },
+        "phase_id": "gas"
+      }
+    ],
+    "pressure": 100000,
+    "streams": [],
+    "temperature": 298.15
+  },
+  "id": "desktop-main",
+  "mode_ui": "HP",
+  "native_catalog_hash": "22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214",
+  "origin_of_targets": {
+    "kind": "Feed"
+  },
+  "page": "main",
+  "products": {
+    "condensed_candidates": [],
+    "eos": "IdealGas",
+    "gas_phase": "gas",
+    "selection": {
+      "kind": "All"
+    },
+    "transport_policy": "Disabled"
+  },
+  "result_snapshot": {
+    "catalog_hash": "22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214",
+    "input_hash": "fbbc7e97e945af89872a143251605ce0a6de41bbaddfd983164fd34ade612ba8",
+    "phases": [
+      {
+        "amounts": {
+          "C": 0.00000000000000000023325952845857044,
+          "C2H2,acetylene": 0.000000000000000000000009477654224608873,
+          "C2H4": 0.00000000000000000000000000007359468105188777,
+          "CH3": 0.000000000000000000645468544952845,
+          "CH4": 0.0000000000000000003122368275908017,
+          "CO": 0.00009540350016601148,
+          "CO2": 0.0009045964998339849,
+          "H": 0.000004145631867956413,
+          "H2": 0.00003823516094397681,
+          "H2O": 0.0019444244233929873,
+          "H2O2": 0.0000000004911831650755379,
+          "HO2": 0.000000005269200687078595,
+          "N": 0.00000000014997971313574576,
+          "N2": 0.007510033710344549,
+          "NH3": 0.000000000027392532368016092,
+          "NO": 0.000019928761035797657,
+          "NO2": 0.0000000036409028520387374,
+          "O": 0.000002294758522422541,
+          "O2": 0.00004910394446394741,
+          "OH": 0.000030528865713507
+        },
+        "phase_id": "gas"
+      }
+    ],
+    "pressure": 100000,
+    "revision": "2",
+    "temperature": 2224.784311520392
+  },
+  "revision": "2",
+  "schema_version": "2.0",
+  "solver_policy": {
+    "max_iterations": "100",
+    "max_steps": "50000",
+    "relative_tolerance": 0.000000001
+  },
+  "solver_species": [],
+  "target": {
+    "enthalpy": -256616.70478956698,
+    "kind": "HP",
+    "pressure": 100000
+  },
+  "target_cr": 10,
+  "target_v_ratio": 1,
+  "tolerances": {
+    "inventory": 0.00000001,
+    "targets": 0.0000001
+  }
+}

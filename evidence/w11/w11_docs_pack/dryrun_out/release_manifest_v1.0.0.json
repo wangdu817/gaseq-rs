@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "timestamp": "2026-12-20T12:38:21.2215045Z",
+  "portable_source": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w6\\portable_stage",
+  "installer_backend": "iexpress_sfx",
+  "dll_count": 36,
+  "preflight": {
+    "exe_present": true,
+    "c3mech_v420_present": true,
+    "burcat_files": 0,
+    "debug_crt_dlls": 0
+  },
+  "artifacts": [
+    {
+      "name": "Gaseq-RS-v1.0.0-windows-x64-portable.zip",
+      "bytes": 33991225,
+      "sha256": "2e6f237d9556fcfb104fd99aea10558165e511cdc67fbf46ad890d646fa508db"
+    },
+    {
+      "name": "Gaseq-RS-v1.0.0-windows-x64-setup.exe",
+      "bytes": 33705984,
+      "sha256": "d9d141167810c6e650c15bce4f7d991202a0518efbc8eecaaf9dfa525b8eeaab"
+    },
+    {
+      "name": "Gaseq-RS-v1.0.0.nsi",
+      "bytes": 963,
+      "sha256": "1e7d56bb1b59092be067c584fd6dc2e0c35953d09fb9be01b0d849bdf65e9846"
+    }
+  ],
+  "root_cargo_lock_sha256": "585905a499812031431087a6eba45c2c872f84dbd5e4f28f5496369e649a267d"
+}

@@ -1,0 +1,10 @@
+﻿{
+    "zip_total_entries":  54,
+    "zip_dll_count":  36,
+    "zip_burcat_hits":  0,
+    "zip_missing_required":  [
+
+                             ],
+    "sha256sums_verified":  true,
+    "root_cargo_lock_sha256":  "585905A499812031431087A6EBA45C2C872F84DBD5E4F28F5496369E649A267D"
+}

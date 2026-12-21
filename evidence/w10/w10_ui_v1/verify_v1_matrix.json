@@ -1,0 +1,1052 @@
+{
+  "status": "PASS",
+  "exe_sha256": "1BA0051E8F281361FDAB8D8DE9C42DF7FD8DD7AB230BC346242383C2722652BC",
+  "checks": {
+    "B05_HP": {
+      "pass": true,
+      "observed": {
+        "tag": "v1_zh_dark_b05_mol",
+        "lang": "zh",
+        "backend_version": "3.2.0",
+        "mica_active": true,
+        "mica_reason": "Mica active (Win11 build 26200)",
+        "mode": "HP",
+        "frozen": false,
+        "t2_k": 2224.784311520392,
+        "p2_bar": 1,
+        "element_balances": [
+          {
+            "element": "C",
+            "in_kmol": 0.001,
+            "out_kmol": 0.0009999999999999974,
+            "residual_kmol": -8.239936510889834e-18
+          },
+          {
+            "element": "H",
+            "in_kmol": 0.004,
+            "out_kmol": 0.004000000000000009,
+            "residual_kmol": 2.949029909160572e-17
+          },
+          {
+            "element": "O",
+            "in_kmol": 0.004,
+            "out_kmol": 0.003999999999999998,
+            "residual_kmol": -3.469446951953614e-18
+          },
+          {
+            "element": "N",
+            "in_kmol": 0.01504,
+            "out_kmol": 0.015039999999999993,
+            "residual_kmol": -2.7755575615628914e-17
+          }
+        ],
+        "advanced": null,
+        "error_kind": null,
+        "products_count": 20,
+        "error_message": "Solved T₂ = 2224.78 K, P₂ = 1.0000 bar (83.0 ms)",
+        "physical_hint": null,
+        "ok": true,
+        "db": null,
+        "alignment": {
+          "dpr": 1.5,
+          "inner_w": 854,
+          "inner_h": 534,
+          "reactants_X": 0,
+          "products_X": 0,
+          "products_ppm": 0,
+          "props_left": 0,
+          "props_right": 0
+        },
+        "figure": {
+          "figure_mode": "compact",
+          "selected_feed": "CH4",
+          "svg_rendered": true,
+          "avail_h": 93,
+          "figure_box": {
+            "w": 381.7,
+            "h": 92.7
+          },
+          "svg_box": {
+            "w": 100.8,
+            "h": 84
+          },
+          "header_overflow": false,
+          "strip_overflow": false
+        },
+        "layout": {
+          "header": 38,
+          "strip": 32,
+          "thermal": 204,
+          "drawer": 0
+        }
+      }
+    },
+    "SV_CR10": {
+      "pass": true,
+      "observed": {
+        "tag": "v1_sv_cr10",
+        "lang": "zh",
+        "backend_version": "3.2.0",
+        "mica_active": true,
+        "mica_reason": "Mica active (Win11 build 26200)",
+        "mode": "SV",
+        "frozen": false,
+        "t2_k": 685.8919319232915,
+        "p2_bar": 23.004928128215383,
+        "element_balances": [
+          {
+            "element": "C",
+            "in_kmol": 0.001,
+            "out_kmol": 0.000999999999999998,
+            "residual_kmol": -6.5052130349130266e-18
+          },
+          {
+            "element": "H",
+            "in_kmol": 0.004,
+            "out_kmol": 0.003999999999999999,
+            "residual_kmol": -3.469446951953614e-18
+          },
+          {
+            "element": "O",
+            "in_kmol": 0.004,
+            "out_kmol": 0.003999999999999996,
+            "residual_kmol": -1.734723475976807e-17
+          },
+          {
+            "element": "N",
+            "in_kmol": 0.01504,
+            "out_kmol": 0.015039999999999967,
+            "residual_kmol": -1.1102230246251565e-16
+          }
+        ],
+        "advanced": null,
+        "error_kind": null,
+        "products_count": 20,
+        "error_message": "Solved T₂ = 685.89 K, P₂ = 23.0049 bar (113.4 ms)",
+        "physical_hint": null,
+        "ok": true,
+        "db": null,
+        "alignment": {
+          "dpr": 1.5,
+          "inner_w": 854,
+          "inner_h": 534,
+          "reactants_X": 0,
+          "products_X": 0,
+          "products_ppm": 0,
+          "props_left": 0,
+          "props_right": 0
+        },
+        "figure": {
+          "figure_mode": "compact",
+          "selected_feed": "CH4",
+          "svg_rendered": true,
+          "avail_h": 93,
+          "figure_box": {
+            "w": 381.7,
+            "h": 92.7
+          },
+          "svg_box": {
+            "w": 100.8,
+            "h": 84
+          },
+          "header_overflow": false,
+          "strip_overflow": false
+        },
+        "layout": {
+          "header": 38,
+          "strip": 32,
+          "thermal": 204,
+          "drawer": 0
+        }
+      }
+    },
+    "D03_graphite": {
+      "pass": true,
+      "observed": {
+        "tag": "v1_zh_dark_graphite_d03",
+        "lang": "zh",
+        "backend_version": "3.2.0",
+        "mica_active": true,
+        "mica_reason": "Mica active (Win11 build 26200)",
+        "mode": "HP",
+        "frozen": false,
+        "t2_k": 1007.2738656961095,
+        "p2_bar": 1,
+        "element_balances": [
+          {
+            "element": "C",
+            "in_kmol": 0.0022500000000000003,
+            "out_kmol": 0.002250000000000001,
+            "residual_kmol": 6.938893903907228e-18
+          },
+          {
+            "element": "H",
+            "in_kmol": 0.009000000000000001,
+            "out_kmol": 0.008999999999999996,
+            "residual_kmol": -5.551115123125783e-17
+          },
+          {
+            "element": "O",
+            "in_kmol": 0.002,
+            "out_kmol": 0.0019999999999999996,
+            "residual_kmol": -6.938893903907228e-18
+          },
+          {
+            "element": "N",
+            "in_kmol": 0,
+            "out_kmol": 0,
+            "residual_kmol": 0
+          },
+          {
+            "element": "S",
+            "in_kmol": 0,
+            "out_kmol": 0,
+            "residual_kmol": 0
+          },
+          {
+            "element": "Ar",
+            "in_kmol": 0,
+            "out_kmol": 0,
+            "residual_kmol": 0
+          },
+          {
+            "element": "He",
+            "in_kmol": 0,
+            "out_kmol": 0,
+            "residual_kmol": 0
+          }
+        ],
+        "advanced": {
+          "condensed_moles": 0.5034557966591829,
+          "kind": "graphite",
+          "soot_formed": true,
+          "x": 0.0795979600222928,
+          "y": 0.08880284564776941
+        },
+        "error_kind": null,
+        "products_count": 16,
+        "error_message": "Cantera 3.2.0",
+        "physical_hint": null,
+        "ok": true,
+        "db": null,
+        "alignment": {
+          "dpr": 1.5,
+          "inner_w": 854,
+          "inner_h": 534,
+          "reactants_X": 0,
+          "products_X": 0,
+          "products_ppm": 0,
+          "props_left": 0,
+          "props_right": 0
+        },
+        "figure": {
+          "figure_mode": "compact",
+          "selected_feed": "CH4",
+          "svg_rendered": true,
+          "avail_h": 115,
+          "figure_box": {
+            "w": 381.7,
+            "h": 114.7
+          },
+          "svg_box": {
+            "w": 100.8,
+            "h": 84
+          },
+          "header_overflow": false,
+          "strip_overflow": false
+        },
+        "layout": {
+          "header": 38,
+          "strip": 32,
+          "thermal": 204,
+          "drawer": 0
+        }
+      }
+    },
+    "E05b_shock": {
+      "pass": true,
+      "observed": {
+        "tag": "v1_zh_dark_shock_e05b",
+        "lang": "zh",
+        "backend_version": "3.2.0",
+        "mica_active": true,
+        "mica_reason": "Mica active (Win11 build 26200)",
+        "mode": "SHOCK",
+        "frozen": false,
+        "t2_k": null,
+        "p2_bar": null,
+        "element_balances": [],
+        "advanced": {
+          "incident": {
+            "energy": 5.245555602874802e-13,
+            "mach": 0.6024434024157983,
+            "mass": 5.5714282342075815e-15,
+            "momentum": 9.955527198916392e-13,
+            "p_pa": 336946.0904262416,
+            "rho_kg_m3": 0.41668966260309304,
+            "t_k": 3194.1592338157548,
+            "u_lab_m_s": 1335.2151663343275,
+            "u_wave_m_s": 587.6411031192702,
+            "x": {
+              "Ar": 0.7282726903868582,
+              "C": 0,
+              "C2H2,acetylene": 0,
+              "C2H4": 0,
+              "C3H8": 0,
+              "CH3": 0,
+              "CH4": 0,
+              "CO": 0,
+              "CO2": 0,
+              "H": 0.032720015144146825,
+              "H2": 0.04653862127886567,
+              "H2O": 0.12798129879638098,
+              "H2O2": 6.786799460853604e-07,
+              "HO2": 1.2864632182798668e-05,
+              "N": 0,
+              "N2": 0,
+              "NH3": 0,
+              "NO": 0,
+              "NO2": 0,
+              "O": 0.01449639025173472,
+              "O2": 0.01559569503742344,
+              "OH": 0.03438174579246122
+            }
+          },
+          "kind": "shock",
+          "mach1": 5.5,
+          "reflected": {
+            "energy": 3.0718373359554596e-12,
+            "mach": 0.5370441484974473,
+            "mass": 1.5484902635614605e-15,
+            "momentum": 3.016248404408639e-12,
+            "p_pa": 1415261.0973878694,
+            "rho_kg_m3": 1.3394990274809262,
+            "t_k": 3887.5548532860234,
+            "u_lab_m_s": 0,
+            "u_wave_m_s": -602.9093096991251,
+            "x": {
+              "Ar": 0.6783713858196727,
+              "C": 0,
+              "C2H2,acetylene": 0,
+              "C2H4": 0,
+              "C3H8": 0,
+              "CH3": 0,
+              "CH4": 0,
+              "CO": 0,
+              "CO2": 0,
+              "H": 0.08530826979729393,
+              "H2": 0.05983933301815365,
+              "H2O": 0.06535270943532395,
+              "H2O2": 1.6001050580983533e-06,
+              "HO2": 3.56396176440347e-05,
+              "N": 0,
+              "N2": 0,
+              "NH3": 0,
+              "NO": 0,
+              "NO2": 0,
+              "O": 0.04187931997670637,
+              "O2": 0.017302144862500767,
+              "OH": 0.05190959736764616
+            }
+          },
+          "u1_m_s": 1922.8562694535976
+        },
+        "error_kind": null,
+        "products_count": 22,
+        "error_message": "Cantera 3.2.0",
+        "physical_hint": null,
+        "ok": true,
+        "db": null,
+        "alignment": {
+          "dpr": 1.5,
+          "inner_w": 854,
+          "inner_h": 534,
+          "reactants_X": 0,
+          "products_X": 0,
+          "products_ppm": 0,
+          "props_left": 0,
+          "props_right": 0
+        },
+        "figure": {
+          "figure_mode": "compact",
+          "selected_feed": "H2",
+          "svg_rendered": true,
+          "avail_h": 93,
+          "figure_box": {
+            "w": 381.7,
+            "h": 92.7
+          },
+          "svg_box": {
+            "w": 100.8,
+            "h": 84
+          },
+          "header_overflow": false,
+          "strip_overflow": false
+        },
+        "layout": {
+          "header": 38,
+          "strip": 32,
+          "thermal": 204,
+          "drawer": 0
+        }
+      }
+    },
+    "E05_sub_CJ_EN_ZH": {
+      "pass": true,
+      "observed": {
+        "en": {
+          "tag": "v1_en_e05",
+          "lang": "en",
+          "backend_version": "3.2.0",
+          "mica_active": true,
+          "mica_reason": "Mica active (Win11 build 26200)",
+          "mode": "SHOCK",
+          "frozen": false,
+          "t2_k": null,
+          "p2_bar": null,
+          "element_balances": [],
+          "advanced": null,
+          "error_kind": "NoPhysicalBranch",
+          "products_count": 0,
+          "error_message": "incident speed 1223.635808 m/s below equilibrium compression minimum 1628.431034 m/s",
+          "physical_hint": "NoPhysicalBranch · The upstream speed is below the CJ speed (u₁ < D_CJ). An equilibrium incident shock has no physical branch at this speed.",
+          "ok": false,
+          "db": null,
+          "alignment": {
+            "dpr": 1.5,
+            "inner_w": 854,
+            "inner_h": 534,
+            "reactants_X": 0,
+            "products_X": 0,
+            "products_ppm": 0,
+            "props_left": 0,
+            "props_right": 0
+          },
+          "figure": {
+            "figure_mode": "compact",
+            "selected_feed": "H2",
+            "svg_rendered": true,
+            "avail_h": 93,
+            "figure_box": {
+              "w": 381.7,
+              "h": 92.7
+            },
+            "svg_box": {
+              "w": 100.8,
+              "h": 84
+            },
+            "header_overflow": false,
+            "strip_overflow": false
+          },
+          "layout": {
+            "header": 38,
+            "strip": 32,
+            "thermal": 204,
+            "drawer": 0
+          }
+        },
+        "zh": {
+          "tag": "v1_zh_e05",
+          "lang": "zh",
+          "backend_version": "3.2.0",
+          "mica_active": true,
+          "mica_reason": "Mica active (Win11 build 26200)",
+          "mode": "SHOCK",
+          "frozen": false,
+          "t2_k": null,
+          "p2_bar": null,
+          "element_balances": [],
+          "advanced": null,
+          "error_kind": "NoPhysicalBranch",
+          "products_count": 0,
+          "error_message": "incident speed 1223.635808 m/s below equilibrium compression minimum 1628.431034 m/s",
+          "physical_hint": "NoPhysicalBranch · 来流速度低于 CJ 速度（u₁ < D_CJ）。该速度下的平衡入射激波不存在物理分支。",
+          "ok": false,
+          "db": null,
+          "alignment": {
+            "dpr": 1.5,
+            "inner_w": 854,
+            "inner_h": 534,
+            "reactants_X": 0,
+            "products_X": 0,
+            "products_ppm": 0,
+            "props_left": 0,
+            "props_right": 0
+          },
+          "figure": {
+            "figure_mode": "compact",
+            "selected_feed": "H2",
+            "svg_rendered": true,
+            "avail_h": 93,
+            "figure_box": {
+              "w": 381.7,
+              "h": 92.7
+            },
+            "svg_box": {
+              "w": 100.8,
+              "h": 84
+            },
+            "header_overflow": false,
+            "strip_overflow": false
+          },
+          "layout": {
+            "header": 38,
+            "strip": 32,
+            "thermal": 204,
+            "drawer": 0
+          }
+        }
+      }
+    },
+    "F04_CJ": {
+      "pass": true,
+      "observed": {
+        "tag": "v1_zh_dark_cj_f04",
+        "lang": "zh",
+        "backend_version": "3.2.0",
+        "mica_active": true,
+        "mica_reason": "Mica active (Win11 build 26200)",
+        "mode": "CJ",
+        "frozen": false,
+        "t2_k": null,
+        "p2_bar": null,
+        "element_balances": [],
+        "advanced": {
+          "a_eq_cj_m_s": 998.2495025314946,
+          "d_cj_m_s": 1803.0346127387375,
+          "gamma_s_cj": 1.168172774943284,
+          "kind": "cj",
+          "m_cj": 5.111437560741544,
+          "p_cj_pa": 1717523.9595060262,
+          "rho_cj": 2.013407489668641,
+          "sonic_rel_err": 7.14020621517264e-08,
+          "t_cj_k": 2777.773958763686,
+          "tangency_rel_err": 1.6425634075112328e-07
+        },
+        "error_kind": null,
+        "products_count": 22,
+        "error_message": "Cantera 3.2.0",
+        "physical_hint": null,
+        "ok": true,
+        "db": null,
+        "alignment": {
+          "dpr": 1.5,
+          "inner_w": 854,
+          "inner_h": 534,
+          "reactants_X": 0,
+          "products_X": 0,
+          "products_ppm": 0,
+          "props_left": 0,
+          "props_right": 0
+        },
+        "figure": {
+          "figure_mode": "compact",
+          "selected_feed": "CH4",
+          "svg_rendered": true,
+          "avail_h": 93,
+          "figure_box": {
+            "w": 381.7,
+            "h": 92.7
+          },
+          "svg_box": {
+            "w": 100.8,
+            "h": 84
+          },
+          "header_overflow": false,
+          "strip_overflow": false
+        },
+        "layout": {
+          "header": 38,
+          "strip": 32,
+          "thermal": 204,
+          "drawer": 0
+        }
+      }
+    },
+    "DB_conflict_Dark_Light": {
+      "pass": true,
+      "observed": {
+        "dark": {
+          "sources": [
+            {
+              "clean": 22,
+              "diagnostics": 0,
+              "id": "builtin:nasa22",
+              "label": "NASA-22",
+              "license": "BSD-3-Clause",
+              "quarantine": 0,
+              "sha256": "22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214"
+            },
+            {
+              "clean": 21,
+              "diagnostics": 0,
+              "id": "builtin:nasa21",
+              "label": "NASA-21",
+              "license": "BSD-3-Clause",
+              "quarantine": 0,
+              "sha256": "38db1502e73452dd74dc0d2d403676623d5c39841113068fb996b0a82fbb98c3"
+            },
+            {
+              "clean": 23,
+              "diagnostics": 0,
+              "id": "builtin:nasa23",
+              "label": "NASA-23 + C(gr)",
+              "license": "BSD-3-Clause",
+              "quarantine": 0,
+              "sha256": "b049ec48fd8bd31589e013a1511faa6d8017e29dcd6bb80c937cf13e05987054"
+            },
+            {
+              "clean": 5115,
+              "diagnostics": 0,
+              "id": "builtin:c3mech_v4.2.0",
+              "label": "C3Mech V4.2.0",
+              "license": "CC-BY-4.0",
+              "quarantine": 219,
+              "sha256": "65ffbc0bcefee55ae8465fadecafba5b5141c735a6bc62263eb29f1433e35901"
+            }
+          ],
+          "key": "CH4",
+          "curves": 2,
+          "candidates": [
+            "builtin:nasa22",
+            "builtin:nasa21",
+            "builtin:nasa23",
+            "builtin:c3mech_v4.2.0"
+          ],
+          "hash": "f9af54823a8ce8b78378f57b2fcf7db8d7f9b533a75f157390d07bc193e44d15",
+          "active": null,
+          "overflow": []
+        },
+        "light": {
+          "sources": [
+            {
+              "clean": 22,
+              "diagnostics": 0,
+              "id": "builtin:nasa22",
+              "label": "NASA-22",
+              "license": "BSD-3-Clause",
+              "quarantine": 0,
+              "sha256": "22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214"
+            },
+            {
+              "clean": 21,
+              "diagnostics": 0,
+              "id": "builtin:nasa21",
+              "label": "NASA-21",
+              "license": "BSD-3-Clause",
+              "quarantine": 0,
+              "sha256": "38db1502e73452dd74dc0d2d403676623d5c39841113068fb996b0a82fbb98c3"
+            },
+            {
+              "clean": 23,
+              "diagnostics": 0,
+              "id": "builtin:nasa23",
+              "label": "NASA-23 + C(gr)",
+              "license": "BSD-3-Clause",
+              "quarantine": 0,
+              "sha256": "b049ec48fd8bd31589e013a1511faa6d8017e29dcd6bb80c937cf13e05987054"
+            },
+            {
+              "clean": 5115,
+              "diagnostics": 0,
+              "id": "builtin:c3mech_v4.2.0",
+              "label": "C3Mech V4.2.0",
+              "license": "CC-BY-4.0",
+              "quarantine": 219,
+              "sha256": "65ffbc0bcefee55ae8465fadecafba5b5141c735a6bc62263eb29f1433e35901"
+            }
+          ],
+          "key": "CH4",
+          "curves": 2,
+          "candidates": [
+            "builtin:nasa22",
+            "builtin:nasa21",
+            "builtin:nasa23",
+            "builtin:c3mech_v4.2.0"
+          ],
+          "hash": "f9af54823a8ce8b78378f57b2fcf7db8d7f9b533a75f157390d07bc193e44d15",
+          "active": null,
+          "overflow": []
+        }
+      }
+    },
+    "multi_DB_hot_load": {
+      "pass": true,
+      "observed": {
+        "solver_species_count": 22,
+        "origins": {
+          "Ar": "builtin:nasa22",
+          "C": "builtin:nasa22",
+          "C2H2": "builtin:nasa22",
+          "C2H4": "builtin:nasa22",
+          "CH3": "builtin:nasa22",
+          "CH4": "builtin:c3mech_v4.2.0",
+          "CO": "builtin:nasa22",
+          "CO2": "builtin:nasa22",
+          "H": "builtin:nasa22",
+          "H2": "import:1bcc0261e5003a94",
+          "H2O": "builtin:nasa22",
+          "H2O2": "builtin:nasa22",
+          "HO2": "builtin:nasa22",
+          "He": "builtin:nasa22",
+          "N": "builtin:nasa22",
+          "N2": "builtin:nasa22",
+          "NH3": "builtin:nasa22",
+          "NO": "builtin:nasa22",
+          "NO2": "builtin:nasa22",
+          "O": "builtin:nasa22",
+          "O2": "builtin:nasa22",
+          "OH": "builtin:nasa22"
+        },
+        "vinylidene": true,
+        "temperature_k": 2224.8039614445397,
+        "pressure_pa": 100000,
+        "native_hash": "31ffa225251692d1ecf233df1d1f12b10b43a23dd8e0b2142a813c8062fa4673",
+        "merged_hash": "74e154cd6af80503b8f83db069f3d0cfd5a7d6be716d8bf29647ff4542de508b",
+        "saved": {
+          "ok": true,
+          "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w10\\w10_ui_v1\\verify_mixed.gaseq.json",
+          "msg": "Saved schema 2.0 project to E:\\gaseq-rust\\gaseq-rs\\evidence\\w10\\w10_ui_v1\\verify_mixed.gaseq.json"
+        }
+      }
+    },
+    "schema_2_offline": {
+      "pass": true,
+      "observed": {
+        "schema": "2.0",
+        "h2_coefficients": 14,
+        "native_hash": "31ffa225251692d1ecf233df1d1f12b10b43a23dd8e0b2142a813c8062fa4673",
+        "temperature_k": 2224.8039614445397,
+        "pressure_pa": 100000,
+        "fresh_process_without_import": true
+      }
+    },
+    "schema_1_upgrade": {
+      "pass": true,
+      "observed": {
+        "input_schema": "1.0",
+        "output_schema": "2.0",
+        "changed_legacy_fields": [
+          "catalog_hash",
+          "schema_version"
+        ],
+        "temperature_k": 2224.784311520392
+      }
+    },
+    "bilingual_DPR": {
+      "pass": true,
+      "observed": {
+        "css_px": 0,
+        "physical_px": 0,
+        "samples": {
+          "en_100": {
+            "alignment": {
+              "dpr": 1,
+              "inner_w": 1280,
+              "inner_h": 800,
+              "reactants_X": 0,
+              "products_X": 0,
+              "products_ppm": 0,
+              "props_left": 0,
+              "props_right": 0
+            },
+            "figure": {
+              "figure_mode": "full",
+              "selected_feed": "CH4",
+              "svg_rendered": true,
+              "avail_h": 250,
+              "figure_box": {
+                "w": 582,
+                "h": 250
+              },
+              "svg_box": {
+                "w": 256.7,
+                "h": 213.9
+              },
+              "header_overflow": false,
+              "strip_overflow": false
+            }
+          },
+          "en_150": {
+            "alignment": {
+              "dpr": 1.5,
+              "inner_w": 854,
+              "inner_h": 534,
+              "reactants_X": 0,
+              "products_X": 0,
+              "products_ppm": 0,
+              "props_left": 0,
+              "props_right": 0
+            },
+            "figure": {
+              "figure_mode": "compact",
+              "selected_feed": "CH4",
+              "svg_rendered": true,
+              "avail_h": 93,
+              "figure_box": {
+                "w": 381.7,
+                "h": 92.7
+              },
+              "svg_box": {
+                "w": 100.8,
+                "h": 84
+              },
+              "header_overflow": false,
+              "strip_overflow": false
+            }
+          },
+          "en_200": {
+            "alignment": {
+              "dpr": 2,
+              "inner_w": 640,
+              "inner_h": 400,
+              "reactants_X": 0,
+              "products_X": 0,
+              "products_ppm": 0,
+              "props_left": 0,
+              "props_right": 0
+            },
+            "figure": {
+              "figure_mode": "collapsed",
+              "selected_feed": "CH4",
+              "svg_rendered": false,
+              "avail_h": 0,
+              "figure_box": {
+                "w": 264,
+                "h": 28
+              },
+              "svg_box": null,
+              "header_overflow": false,
+              "strip_overflow": false
+            }
+          },
+          "zh_100": {
+            "alignment": {
+              "dpr": 1,
+              "inner_w": 1280,
+              "inner_h": 800,
+              "reactants_X": 0,
+              "products_X": 0,
+              "products_ppm": 0,
+              "props_left": 0,
+              "props_right": 0
+            },
+            "figure": {
+              "figure_mode": "full",
+              "selected_feed": "CH4",
+              "svg_rendered": true,
+              "avail_h": 250,
+              "figure_box": {
+                "w": 582,
+                "h": 250
+              },
+              "svg_box": {
+                "w": 256.7,
+                "h": 213.9
+              },
+              "header_overflow": false,
+              "strip_overflow": false
+            }
+          },
+          "zh_150": {
+            "alignment": {
+              "dpr": 1.5,
+              "inner_w": 854,
+              "inner_h": 534,
+              "reactants_X": 0,
+              "products_X": 0,
+              "products_ppm": 0,
+              "props_left": 0,
+              "props_right": 0
+            },
+            "figure": {
+              "figure_mode": "compact",
+              "selected_feed": "CH4",
+              "svg_rendered": true,
+              "avail_h": 93,
+              "figure_box": {
+                "w": 381.7,
+                "h": 92.7
+              },
+              "svg_box": {
+                "w": 100.8,
+                "h": 84
+              },
+              "header_overflow": false,
+              "strip_overflow": false
+            }
+          },
+          "zh_200": {
+            "alignment": {
+              "dpr": 2,
+              "inner_w": 640,
+              "inner_h": 400,
+              "reactants_X": 0,
+              "products_X": 0,
+              "products_ppm": 0,
+              "props_left": 0,
+              "props_right": 0
+            },
+            "figure": {
+              "figure_mode": "collapsed",
+              "selected_feed": "CH4",
+              "svg_rendered": false,
+              "avail_h": 0,
+              "figure_box": {
+                "w": 264,
+                "h": 28
+              },
+              "svg_box": null,
+              "header_overflow": false,
+              "strip_overflow": false
+            }
+          }
+        }
+      }
+    },
+    "portable_integrity": {
+      "pass": true,
+      "observed": {
+        "exe_sha256": "1BA0051E8F281361FDAB8D8DE9C42DF7FD8DD7AB230BC346242383C2722652BC",
+        "private_dll_count": 36,
+        "debug_crt_hits": 0,
+        "missing_imports": 0,
+        "sdk_hash_mismatches": [],
+        "unexpected_local_files": [],
+        "root_lock_sha256": "585905A499812031431087A6EBA45C2C872F84DBD5E4F28F5496369E649A267D"
+      }
+    },
+    "screenshots": {
+      "pass": true,
+      "observed": {
+        "v1_zh_dark_b05_mol": {
+          "window_title": "Gaseq RS",
+          "size": [
+            1280,
+            800
+          ],
+          "os_dpi": 96,
+          "webview_dpr": 1.5,
+          "window_seconds": 0.2930993000045419,
+          "ready_seconds": 1.4965798000339419,
+          "receipt": "metrics_v1_zh_dark_b05_mol.json",
+          "exe_sha256": "1ba0051e8f281361fdab8d8de9c42df7fd8dd7ab230bc346242383c2722652bc",
+          "capture_api": "PrintWindow(PW_CLIENTONLY | PW_RENDERFULLCONTENT)",
+          "png_size": [
+            1280,
+            800
+          ],
+          "png_sha256": "1f9508a07f564b39c44c696f915fc15262a21d97581302e9a5cf7c95b4f1af11"
+        },
+        "v1_zh_dark_graphite_d03": {
+          "window_title": "Gaseq RS",
+          "size": [
+            1280,
+            800
+          ],
+          "os_dpi": 96,
+          "webview_dpr": 1.5,
+          "window_seconds": 0.2928185000200756,
+          "ready_seconds": 1.197154599998612,
+          "receipt": "metrics_v1_zh_dark_graphite_d03.json",
+          "exe_sha256": "1ba0051e8f281361fdab8d8de9c42df7fd8dd7ab230bc346242383c2722652bc",
+          "capture_api": "PrintWindow(PW_CLIENTONLY | PW_RENDERFULLCONTENT)",
+          "png_size": [
+            1280,
+            800
+          ],
+          "png_sha256": "d0c7a892359e5947870e0cbf917b2e9f27aef3aeca0b8e5660e80a03bf49200e"
+        },
+        "v1_zh_dark_shock_e05b": {
+          "window_title": "Gaseq RS",
+          "size": [
+            1280,
+            800
+          ],
+          "os_dpi": 96,
+          "webview_dpr": 1.5,
+          "window_seconds": 0.32739959994796664,
+          "ready_seconds": 1.837787099997513,
+          "receipt": "metrics_v1_zh_dark_shock_e05b.json",
+          "exe_sha256": "1ba0051e8f281361fdab8d8de9c42df7fd8dd7ab230bc346242383c2722652bc",
+          "capture_api": "PrintWindow(PW_CLIENTONLY | PW_RENDERFULLCONTENT)",
+          "png_size": [
+            1280,
+            800
+          ],
+          "png_sha256": "273884246ad4db3747b766fa60567d976f04d56dd96d91bc95f44fece0f65d3d"
+        },
+        "v1_zh_dark_cj_f04": {
+          "window_title": "Gaseq RS",
+          "size": [
+            1280,
+            800
+          ],
+          "os_dpi": 96,
+          "webview_dpr": 1.5,
+          "window_seconds": 0.34864620002917945,
+          "ready_seconds": 23.081264600041322,
+          "receipt": "metrics_v1_zh_dark_cj_f04.json",
+          "exe_sha256": "1ba0051e8f281361fdab8d8de9c42df7fd8dd7ab230bc346242383c2722652bc",
+          "capture_api": "PrintWindow(PW_CLIENTONLY | PW_RENDERFULLCONTENT)",
+          "png_size": [
+            1280,
+            800
+          ],
+          "png_sha256": "855f3e40b7801a67bea20b6b2d7cf9b0ee85d0c96063e8fdf5ca7a218dc6e202"
+        },
+        "v1_zh_dark_db_conflict": {
+          "window_title": "Gaseq RS",
+          "size": [
+            1280,
+            800
+          ],
+          "os_dpi": 96,
+          "webview_dpr": 1.5,
+          "window_seconds": 0.3225967999896966,
+          "ready_seconds": 1.9791042999713682,
+          "receipt": "metrics_v1_zh_dark_db_conflict.json",
+          "exe_sha256": "1ba0051e8f281361fdab8d8de9c42df7fd8dd7ab230bc346242383c2722652bc",
+          "capture_api": "PrintWindow(PW_CLIENTONLY | PW_RENDERFULLCONTENT)",
+          "png_size": [
+            1280,
+            800
+          ],
+          "png_sha256": "6cb55f97c359ffbeb8fd083944558c3ba86ed0c84a6d7194c998a9d1d8de422e"
+        },
+        "v1_zh_light_db_conflict": {
+          "window_title": "Gaseq RS",
+          "size": [
+            1280,
+            800
+          ],
+          "os_dpi": 96,
+          "webview_dpr": 1.5,
+          "window_seconds": 0.3245047000236809,
+          "ready_seconds": 1.979768300021533,
+          "receipt": "metrics_v1_zh_light_db_conflict.json",
+          "exe_sha256": "1ba0051e8f281361fdab8d8de9c42df7fd8dd7ab230bc346242383c2722652bc",
+          "capture_api": "PrintWindow(PW_CLIENTONLY | PW_RENDERFULLCONTENT)",
+          "png_size": [
+            1280,
+            800
+          ],
+          "png_sha256": "c3ced988db0b18cff7022812e6e574ae60b184a01cfd221b586e69e0b8540137"
+        }
+      }
+    },
+    "section_08_static": {
+      "pass": true,
+      "observed": {
+        "COLOR_HITS": 0,
+        "URL_HITS": 0,
+        "EMOJI_HITS": 0,
+        "findings": {
+          "COLOR": [],
+          "URL": [],
+          "EMOJI": []
+        }
+      }
+    }
+  }
+}

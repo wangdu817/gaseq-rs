@@ -1,4 +1,4 @@
-﻿#Requires -Version 7.0
+#Requires -Version 7.0
 param(
     [string]$PortableDir = (Join-Path $PSScriptRoot '../evidence/w5/portable_stage'),
     [string]$OutJson = (Join-Path $PSScriptRoot '../evidence/w7/g4_portable_extreme_path.json'),
@@ -233,10 +233,32 @@ try {
         [Math]::Abs([double]$matrix.r_from_p_sp.t1_k - 2224.7843) -lt 0.0001 -and
         [Math]::Abs([double]$matrix.r_from_p_sp.t2_k - 1993.1137) -lt 0.01 -and
         [Math]::Abs([double]$matrix.r_from_p_sp.p2_bar - 0.5) -lt 0.000001
-    $checks.roundtrip = $matrix.save.ok -eq $true -and $matrix.open_match.ok -eq $true -and
-        $matrix.open_match.schema_version -eq '1.0' -and $matrix.open_match.has_snapshot -eq $true -and
-        (Test-Path -LiteralPath "$raw/verify_b05.gaseq.json" -PathType Leaf)
-    $checks.data_mismatch = $matrix.open_mismatch.ok -eq $false -and $matrix.open_mismatch.error_kind -eq 'DataMismatch'
+    $projectPath = "$raw/verify_b05.gaseq.json"
+    $opened = $matrix.open_match
+    $reopened = $matrix.open_mismatch
+    $schemaVersion = $opened.schema_version
+    $checks.roundtrip = $matrix.save.ok -eq $true -and $opened.ok -eq $true -and
+        $schemaVersion -in @('1.0', '2.0') -and $opened.has_snapshot -eq $true -and
+        (Test-Path -LiteralPath $projectPath -PathType Leaf)
+    if ($schemaVersion -eq '2.0' -and $checks.roundtrip) {
+        $saved = Get-Content -LiteralPath $projectPath -Raw | ConvertFrom-Json -AsHashtable
+        $checks.roundtrip = $saved.schema_version -eq '2.0' -and
+            $saved.catalog_hash -cmatch '^[a-f0-9]{64}$' -and
+            $saved.catalog_provenance.merged_catalog_hash -ceq $saved.catalog_hash -and
+            $null -ne $saved.result_snapshot -and
+            $saved.native_catalog_hash -cmatch '^[a-f0-9]{64}$' -and
+            $opened.catalog_hash -ceq $saved.native_catalog_hash -and
+            $opened.active_catalog -ceq $saved.catalog_id
+    }
+    if ($schemaVersion -eq '2.0') {
+        # Compare the complete restored project view, including its snapshot presence.
+        $checks.data_mismatch = $checks.roundtrip -and $reopened.ok -eq $true -and
+            (ConvertTo-Json -InputObject $reopened -Depth 20 -Compress) -ceq
+            (ConvertTo-Json -InputObject $opened -Depth 20 -Compress)
+    } else {
+        $checks.data_mismatch = $reopened.ok -eq $false -and $reopened.error_kind -eq 'DataMismatch'
+    }
+    $receipt.project_schema_version = $schemaVersion
     $checks.farkas = $matrix.infeasible_farkas.ok -eq $false -and $matrix.infeasible_farkas.error_kind -eq 'Infeasible' -and
         $matrix.infeasible_farkas.has_farkas -eq $true -and
         $matrix.infeasible_farkas.farkas.inventory_dot -eq '-1/1000' -and

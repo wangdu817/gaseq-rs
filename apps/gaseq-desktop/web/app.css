@@ -362,3 +362,54 @@ mark{color:var(--accent);background:var(--wash)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){header,#app.mica header{background:var(--bg-chrome-solid);backdrop-filter:none}}
 @media(forced-colors:active){button,input,.panel,.row{border:1px solid CanvasText}.check input{appearance:auto}.bar:before{display:none}:focus-visible{outline:2px solid Highlight}.plot path{stroke:CanvasText}.plot text{fill:CanvasText}}
+
+#strip [hidden]{display:none}
+#graphite,#reflect{white-space:nowrap}
+#graphite{flex:none}
+#strip #waveSpeed{width:5ch}
+.advanced-message{padding:12px;color:var(--secondary)}
+#species{grid-template-columns:minmax(280px,36%) minmax(0,1fr)}
+#species .list{display:grid;grid-template-rows:auto auto auto minmax(0,1fr)}
+#species .head{gap:6px}
+#species .dbitem{grid-template-columns:minmax(0,1fr) auto}
+#species .dbitem>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dbControls{display:grid;gap:4px;padding:4px 8px;border-bottom:1px solid var(--border-subtle);min-width:0}
+#dbControls select,#dbControls button,#dbFilter,.db-candidate button{height:24px;min-width:0}
+#dbControls .flex{gap:4px}
+.db-source-scroll{max-height:125px}
+.db-source{display:grid;grid-template-columns:minmax(0,1fr) auto auto 21px 21px;gap:4px;align-items:center;min-height:24px}
+.db-source label{min-width:0;display:flex;align-items:center;gap:4px}
+.db-source label span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-source small{font-size:10px;color:var(--secondary)}
+.db-source button{padding:0;font-size:10px}
+.db-source input,.db-quarantine input{appearance:auto;width:13px;height:13px;accent-color:var(--accent)}
+.db-select{height:24px!important}
+.db-quarantine{font-size:11px;white-space:nowrap}
+.db-filter-row{display:flex;gap:4px;padding:4px 8px;align-items:center}
+#species #query{margin:0;min-width:0;flex:1}
+#species #detail{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#species #detail .head button{padding:0 6px;height:24px}
+#species .db-detail-body{padding:0;display:flex;flex-direction:column;align-items:stretch;gap:0}
+.db-candidates{padding:3px 8px;border-bottom:1px solid var(--border-subtle)}
+.db-candidate{min-height:26px;display:grid;grid-template-columns:11px minmax(60px,1fr) auto auto auto;align-items:center;gap:5px}
+.db-candidate b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.db-candidate button{white-space:nowrap;font-size:11px;padding:0 5px}
+.db-line{border-top:2px solid currentColor}
+.db-charts{padding:5px 8px 0;display:grid;grid-template-rows:auto minmax(80px,1fr) auto minmax(80px,1fr);flex:1;min-height:198px}
+.db-charts h3{font:inherit;margin:0 0 0 8px;color:var(--secondary)}
+.db-plot{display:block;width:100%;height:100%;min-height:0}
+.db-footer{padding:5px 10px;display:grid;gap:2px;border-top:1px solid var(--border-subtle);margin-top:auto}
+.db-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.db-edit-grid label:nth-child(n+5){grid-column:1/-1}
+@container(max-width:720px){
+  #strip #mode{width:70px}
+  #strip #phi,#strip #graphite .toggle{display:none}
+  #strip .chip input{width:6.5ch}
+  #strip #status{flex:0 0 auto;padding-inline:4px}
+}
+@media(max-width:920px){
+  #dbControls button{font-size:10px;padding:0 4px}
+  #dbControls select,#dbFilter{font-size:10px}
+  .db-source{font-size:11px}
+  #species #detail .tag{font-size:10px}
+}

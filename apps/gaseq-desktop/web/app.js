@@ -151,10 +151,18 @@ function baseModel() {
     punit: "bar",
     feed: defaultFeed(),
     disabled_products: [],
+    graphite: false,
+    mach_input: true,
+    wave_speed: 2.0,
+    mach_value: 2.0,
+    velocity_value: 700,
+    reflected: false,
   };
 }
 
 let model = baseModel();
+let legacyProject = null;
+let reflectedProducts = false;
 
 function cloneModel() { return JSON.parse(JSON.stringify(model)); }
 function remember() { undoStack.push(cloneModel()); if (undoStack.length > 30) undoStack.shift(); }
@@ -274,6 +282,7 @@ function renderStatus(extraReason = "") {
 function renderTargetChips() {
   const host = $("targetChips");
   const m = model.mode;
+  if (m === "SHOCK") { renderShockTargets(host); return; }
   let html = "";
   if (m === "TP") {
     html = `<label class="chip">T₂ <input class="val" id="t2" inputmode="decimal" value="${dispT(model.target_t2_k).toFixed(2)}"><span class="tu">${tu()}</span></label>`
@@ -523,7 +532,10 @@ function activeProductsList() {
   if (virtualProducts) return virtualProducts;
   const r = lastResult;
   if (!r || !r.products) return [];
-  return traces ? r.products : r.products.filter(p => p.mole_fraction >= 1e-6);
+  const source = reflectedProducts && r.advanced?.reflected?.x ?
+    Object.entries(r.advanced.reflected.x).map(([raw_name, mole_fraction]) => ({raw_name, mole_fraction}))
+      .sort((a, b) => b.mole_fraction - a.mole_fraction) : r.products;
+  return traces ? source : source.filter(p => p.mole_fraction >= 1e-6);
 }
 
 function renderProductRowHtml(p) {
@@ -532,7 +544,7 @@ function renderProductRowHtml(p) {
   const muteCls = p.mole_fraction < 1e-6 ? " mute" : "";
   const ppmHtml = ppm >= 0.01 ? num(ppm, 2, false) : num(ppm, 4, true);
   return `<div class="row prod${muteCls}" data-prod="${escapeHtml(p.raw_name)}">
-    <label class="flex check"><input type="checkbox" data-chk="${escapeHtml(p.raw_name)}" ${disabled ? "" : "checked"}>${chem(p.raw_name)}</label>
+    <label class="flex check"><input type="checkbox" data-chk="${escapeHtml(p.raw_name)}" ${disabled ? "" : "checked"} ${isAdvanced() ? "disabled" : ""}>${chem(p.raw_name)}</label>
     ${bar(p.mole_fraction, true)}
     <div class="right">${ppmHtml}</div>
   </div>`;
@@ -584,7 +596,16 @@ function wireProductCheckboxes(scope) {
 
 function renderProducts() {
   const list = activeProductsList();
-  const allCount = virtualProducts ? virtualProducts.length : (lastResult?.products?.length || 0);
+  const reflectedX = reflectedProducts && lastResult?.advanced?.reflected?.x;
+  const allCount = reflectedX ? Object.keys(reflectedX).length :
+    (virtualProducts ? virtualProducts.length : (lastResult?.products?.length || 0));
+  const reflection = $("reflectComposition");
+  reflection.hidden = !(model.mode === "SHOCK" && lastResult?.advanced?.reflected);
+  reflection.textContent = reflectedProducts ? "X₅" : "X₂";
+  reflection.title = reflectedProducts ? bi("Show incident composition", "查看入射波后组分") :
+    bi("Show reflected composition", "查看反射波后组分");
+  reflection.setAttribute("aria-label", reflection.title);
+  press("reflectComposition", reflectedProducts);
   const traceCount = virtualProducts
     ? virtualProducts.filter(p => p.mole_fraction < 1e-6).length
     : (lastResult?.products?.filter(p => p.mole_fraction < 1e-6).length || 0);
@@ -612,6 +633,7 @@ function propRow(sym, name, unit, leftVal, rightVal, opts = {}) {
 }
 
 function renderProps() {
+  if (isAdvanced()) { renderAdvancedResults(stale ? null : lastResult?.advanced); return; }
   const s1 = lastResult?.initial;
   const s2 = lastResult?.final_state;
   const lT = s1 ? dispT(s1.t_k) : dispT(model.t1_k);
@@ -716,7 +738,7 @@ function renderDrawer() {
       <p><span>${escapeHtml(t("drawer.path"))}</span><span>${r ? escapeHtml(i18n.localizeSolverPath(r.solver_path)) : "—"}</span></p>
       <p><span>${escapeHtml(t("drawer.constraint"))}</span><b>${escapeHtml(model.mode)} · ${escapeHtml(model.frozen ? t("strip.frozen") : t("strip.eq"))}</b></p>
       <p><span>${escapeHtml(t("drawer.stability"))}</span><b>${r ? escapeHtml(i18n.localizeStability(r.stability)) : "—"}</b></p>
-      <p><span>${escapeHtml(t("drawer.elapsed"))}</span><span class="mono">${r ? r.elapsed_ms.toFixed(2) + " ms" : "—"} · #${r ? r.revision : rev}</span></p>
+      <p><span>${escapeHtml(t("drawer.elapsed"))}</span><span class="mono">${r ? (r.elapsed_ms?.toFixed(2) ?? "—") + " ms" : "—"} · #${r ? r.revision : rev}</span></p>
       ${isCompactH ? "" : `${attemptLines}${diagLines}`}
     </article>
     ${farkasHtml}
@@ -752,6 +774,7 @@ function renderDrawer() {
 }
 
 function renderControlStrip() {
+  renderAdvancedStrip();
   $("mode").value = model.mode;
   $("mode").title = t("strip.modeTitle." + model.mode);
   press("freeze", model.frozen);
@@ -809,7 +832,9 @@ async function runSolve(opts = {}) {
     renderStatus();
   }
   try {
-    const res = await invoke("solve_case", { req: payload });
+    const res = isAdvanced() ? await invoke("solve_advanced", { req: payload, options: {
+      graphite: model.graphite, mach_input: model.mach_input, speed: model.wave_speed, reflected: model.reflected,
+    } }) : await invoke("solve_case", { req: payload });
     // Strict race / stale-overwrite guard: reject ANY out-of-order response
     if (res.request_id < latestAppliedReq || res.request_id < latestDispatchedReq || res.revision < rev) {
       if (res.revision > rev) staleOverwritesDetected += 1;
@@ -819,6 +844,7 @@ async function runSolve(opts = {}) {
     if (opts.is_stress_tick) return res;
 
     lastResult = res;
+    reflectedProducts = false;
     if (res.ok) {
       stale = false;
       lastError = null;
@@ -826,7 +852,9 @@ async function runSolve(opts = {}) {
     } else {
       lastError = { kind: res.error_kind, label: res.status_label, message: res.message };
       if (!opts.silent) {
-        if (res.farkas) {
+        if (res.error_kind === "NoPhysicalBranch" && model.mode === "SHOCK" && !model.frozen) {
+          openModal("NoPhysicalBranch", '<p>' + escapeHtml(subCjHint()) + '</p>', () => true);
+        } else if (res.farkas) {
           showFarkasDialog(res);
         } else {
           toast(`${res.status_label}: ${res.message}`, 4500);
@@ -941,7 +969,7 @@ async function saveProjectDialog(explicitPath = null) {
     const msg = await invoke("save_project", {
       path,
       catalogId: model.catalog_id,
-      mode: model.mode,
+      mode: isWave() ? "HP" : model.mode,
       frozen: model.frozen,
       t1K: model.t1_k,
       p1Pa: model.p1_pa,
@@ -953,6 +981,9 @@ async function saveProjectDialog(explicitPath = null) {
       disabledProducts: model.disabled_products,
       revision: rev,
       displayUnits: { temperature: model.tunit, pressure: model.punit },
+      legacyDocument: legacyProject?.model === JSON.stringify(model) ? legacyProject.original : null,
+      advanced: {graphite:model.graphite, mode:model.mode, mach_input:model.mach_input,
+        wave_speed:model.wave_speed, reflected:model.reflected},
     });
     if (!explicitPath) toast(msg, 3500);
     return { ok: true, path, msg };
@@ -980,7 +1011,9 @@ async function openProjectDialog(explicitPath = null) {
       return res;
     }
     remember();
+    if (res.active_catalog && res.active_catalog !== model.catalog_id) await switchCatalog(res.active_catalog);
     model.mode = res.mode || "HP";
+    if (res.advanced) Object.assign(model, res.advanced);
     model.frozen = Boolean(res.frozen);
     model.t1_k = res.t1_k ?? 298.15;
     model.p1_pa = res.p1_pa ?? 100000;
@@ -994,6 +1027,7 @@ async function openProjectDialog(explicitPath = null) {
     if (res.display_units?.pressure) model.punit = res.display_units.pressure;
     rev = Math.max(rev + 1, (res.revision || 1));
     selectedFeed = model.feed[0]?.raw_name || "CH4";
+    legacyProject = res.legacy_document ? {original:res.legacy_document, model:JSON.stringify(model)} : null;
     renderAll();
     if (!explicitPath) {
       toast(res.message, 3500);
@@ -1330,80 +1364,8 @@ function filterSpecies(q) {
   );
 }
 
-function evalCpOverR(sp, t) {
-  const r = sp.ranges;
-  let coeffs = sp.coefficients[0];
-  if (sp.coefficients.length > 1 && r.length >= 3 && t > r[1]) {
-    coeffs = sp.coefficients[1];
-  }
-  const [a1, a2, a3, a4, a5] = coeffs;
-  return (((a5 * t + a4) * t + a3) * t + a2) * t + a1;
-}
-
-function renderCpPlot(sp) {
-  const tLo = sp.ranges[0];
-  const tHi = sp.ranges[sp.ranges.length - 1];
-  const n = 301;
-  const pts = [];
-  let cMin = Infinity, cMax = -Infinity;
-  for (let i = 0; i < n; i++) {
-    const t = tLo + (tHi - tLo) * i / (n - 1);
-    const cp = evalCpOverR(sp, t) * R_GAS;
-    if (cp < cMin) cMin = cp;
-    if (cp > cMax) cMax = cp;
-    pts.push([t, cp]);
-  }
-  const pad = Math.max(1, (cMax - cMin) * 0.12);
-  const y0 = cMin - pad, y1 = cMax + pad;
-  const W = 720, H = 200, L = 66, R = W - 24, T = 16, B = H - 30;
-  const X = t => L + (t - tLo) / (tHi - tLo) * (R - L);
-  const Y = c => B - (c - y0) / (y1 - y0) * (B - T);
-  let s = "";
-  for (let i = 0; i <= 4; i++) {
-    const x = L + (R - L) * i / 4, y = B - (B - T) * i / 4;
-    s += svgPath(`M${x} ${T}V${B} M${L} ${y}H${R}`)
-      + svgLabel(x, B + 18, (tLo + (tHi - tLo) * i / 4).toFixed(0))
-      + svgLabel(L - 8, y + 4, (y0 + (y1 - y0) * i / 4).toFixed(1), "end");
-  }
-  const d = pts.map(([t, c], i) => `${i ? "L" : "M"}${X(t).toFixed(2)} ${Y(c).toFixed(2)}`).join("");
-  s += svgPath(d, "var(--accent)", 2.2);
-  return `<svg viewBox="0 0 ${W} ${H}" class="plot" aria-label="Horner Cp(T)">${s}</svg>`;
-}
-
 function renderLibrary() {
-  if (!catalog) return;
-  const q = $("query").value;
-  const hits = filterSpecies(q);
-  $("matches").textContent = `${hits.length}/${catalog.species_count}`;
-  $("library").innerHTML = hits.map(s => {
-    const active = s.raw_name === selectedSpecies ? " active" : "";
-    return `<button class="dbitem${active}" data-sp="${escapeHtml(s.raw_name)}">${chem(s.raw_name)}<span class="mute">${highlight(s.zh || s.role_default, q.toLowerCase())}</span><span class="push mono mute">${s.molecular_weight.toFixed(2)}</span></button>`;
-  }).join("");
-  all(".dbitem", $("library")).forEach(btn => {
-    btn.onclick = () => { selectedSpecies = btn.dataset.sp; renderLibrary(); renderSpeciesDetail(); };
-  });
-  renderSpeciesDetail();
-}
-
-function renderSpeciesDetail() {
-  const sp = speciesById.get(selectedSpecies) || catalog?.species[0];
-  if (!sp) return;
-  const r = sp.ranges;
-  const headR = sp.single_range
-    ? `<span>${escapeHtml(t("sp.singleRange", { lo: r[0], hi: r[1] }))}</span><span>—</span>`
-    : `<span>${escapeHtml(t("sp.lowRange", { lo: r[0], hi: r[1] }))}</span><span>${escapeHtml(t("sp.highRange", { lo: r[1], hi: r[2] }))}</span>`;
-  const coeffRows = [0, 1, 2, 3, 4, 5, 6].map(i => {
-    const lo = sp.coefficients[0]?.[i];
-    const hi = sp.coefficients[1]?.[i];
-    return `<div class="row crow"><b class="mono mute">a<sub>${i + 1}</sub></b><div>${num(lo, 8, true)}</div><div>${hi !== undefined ? num(hi, 8, true) : `<span class="mute">—</span>`}</div></div>`;
-  }).join("");
-  const roleBadge = i18n.getLang() === "zh" ? (sp.zh || i18n.roleLabel(sp.role_default)) : (sp.role_default || sp.zh);
-  $("detail").innerHTML = `
-    <div class="flex"><h2 title="${escapeHtml(sp.raw_name)}">${escapeHtml(sp.raw_name)}</h2><span class="tag r">${escapeHtml(roleBadge)}</span><span class="push mono meta">MW ${sp.molecular_weight.toFixed(4)} g/mol</span></div>
-    <div class="flex meta" style="background:var(--bg-panel);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)"><span>${escapeHtml(sp.source_note)}</span><span class="push mono">${escapeHtml(t("sp.hash"))} ${escapeHtml(catalog.catalog_hash.slice(0, 16))}…</span></div>
-    <div class="scroll"><div class="row crow cap"><span>${escapeHtml(t("sp.coeff"))}</span>${headR}</div>${coeffRows}</div>
-    <div class="flex meta" style="border-top:1px solid var(--border-subtle)"><b>C<sub>p</sub>(T)</b><span>${escapeHtml(t("sp.cpNote"))}</span><span class="push">${escapeHtml(catalog.file_name)}</span></div>
-    <div style="padding:8px 16px">${renderCpPlot(sp)}</div>`;
+  return dbAction(() => refreshThermo());
 }
 
 async function switchCatalog(fileName) {
@@ -1413,9 +1375,8 @@ async function switchCatalog(fileName) {
     speciesById = new Map(catalog.species.map(s => [s.raw_name, s]));
     model.catalog_id = fileName;
     if (!speciesById.has(selectedSpecies)) selectedSpecies = catalog.species[0].raw_name;
-    $("catalogSel").value = fileName;
+    if (view === "species") renderLibrary();
     markStale("reason.catalog", { file: fileName });
-    renderLibrary();
     renderFeed();
     toast(t("toast.loadedCat", { file: fileName, n: catalog.species_count, hash: catalog.catalog_hash.slice(0, 10) }));
   } catch (err) {
@@ -1434,7 +1395,7 @@ function showView(name) {
   all("nav button").forEach(b => press(b.dataset.view ? b.id || "" : "", false));
   all("nav button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === name)));
   if (name === "sweep") renderSweepPlot();
-  if (name === "species") renderLibrary();
+  if (name === "species") return boot.evidence ? refreshThermo() : renderLibrary();
   if (name === "eq") renderSelectedCard();
 }
 
@@ -1762,14 +1723,24 @@ function wireEvents() {
   $("mode").onchange = () => {
     remember();
     model.mode = $("mode").value;
+    if (!["HP", "TP"].includes(model.mode)) model.graphite = false;
     markStale("reason.mode");
     renderControlStrip();
     renderProps();
   };
+  $("graphite").onclick = () => {
+    remember();
+    model.graphite = !model.graphite;
+    model.disabled_products = [];
+    if (model.graphite && model.mode === "HP") model.target_p2_pa = model.p1_pa;
+    markStale("reason.mode");
+    renderControlStrip();
+    runSolve();
+  };
   $("freeze").onclick = () => {
     remember();
     model.frozen = !model.frozen;
-    press("freeze", model.frozen);
+    renderAdvancedStrip();
     markStale(model.frozen ? "reason.frozenOn" : "reason.eq");
     renderProps();
   };
@@ -1783,7 +1754,10 @@ function wireEvents() {
   $("press").onchange = () => {
     const v = Number($("press").value);
     if (!Number.isFinite(v) || v <= 0) return;
-    remember(); model.p1_pa = parseP(v); markStale("reason.p1");
+    remember(); model.p1_pa = parseP(v);
+    if (model.graphite && model.mode === "HP") model.target_p2_pa = model.p1_pa;
+    markStale("reason.p1");
+    if (model.graphite) renderTargetChips();
   };
 
   $("status").onclick = () => toggleDrawer();
@@ -1799,6 +1773,11 @@ function wireEvents() {
     renderAll();
   };
   $("traces").onclick = () => { traces = !traces; renderProducts(); };
+  $("reflectComposition").onclick = () => {
+    reflectedProducts = !reflectedProducts;
+    $("products").scrollTop = 0;
+    renderProducts();
+  };
   $("copy").onclick = () => copyTsv();
   $("pcopy").onclick = () => copyTsv();
   $("exportCsv").onclick = () => exportCsv();
@@ -1920,8 +1899,7 @@ function wireEvents() {
   });
 
   // Species filter & catalog switch
-  $("query").addEventListener("input", () => renderLibrary());
-  $("catalogSel").onchange = () => switchCatalog($("catalogSel").value);
+  wireThermoDb();
 
   // Command palette + IME guard
   $("search").onclick = () => { $("palette").showModal(); $("find").value = ""; renderPalette(); $("find").focus(); };
@@ -2030,7 +2008,11 @@ async function init() {
   if (boot.catalog && boot.catalog !== model.catalog_id) {
     await switchCatalog(boot.catalog);
   }
+  configureExample(boot.action);
   if (boot.mode) model.mode = boot.mode;
+  if (boot.importDb) {
+    try { await importThermo(boot.importDb); } catch (err) { toast(String(err), 6000); }
+  }
   if (boot.frozen) model.frozen = true;
   if (boot.cr) model.target_cr = boot.cr;
   if (boot.species) selectedSpecies = boot.species;
@@ -2052,7 +2034,12 @@ async function init() {
     renderAll();
   }
   if (boot.drawer) toggleDrawer(true);
-  if (boot.view) showView(boot.view);
+  if (boot.view) await showView(boot.view);
+  if (boot.action === "db_conflict") {
+    $("dbFilter").value = "conflict";
+    $("query").value = "CH4";
+    renderDbList();
+  }
   if (boot.action === "sweep_b05") {
     showView("sweep");
     model.mode = "TP";
@@ -2075,6 +2062,13 @@ async function init() {
       t2_k: lastResult?.final_state?.t_k ?? null,
       p2_bar: lastResult?.final_state ? lastResult.final_state.p_pa / 1e5 : null,
       element_balances: lastResult?.element_balances ?? [],
+      advanced: lastResult?.advanced ?? null,
+      error_kind: lastResult?.error_kind ?? null,
+      products_count: lastResult?.products?.length ?? 0,
+      error_message: lastResult?.message ?? null,
+      physical_hint: lastResult?.error_kind === "NoPhysicalBranch" ? subCjHint() : null,
+      ok: lastResult?.ok ?? false,
+      db: view === "species" ? dbMetrics() : null,
       alignment: measureDecimalSpread(),
       figure: measureFigureMetrics(),
       layout: {
@@ -2086,11 +2080,14 @@ async function init() {
     };
     await invoke("report_evidence", { kind: `metrics_${boot.tag}.json`, payload: JSON.stringify(metrics, null, 2) });
   }
+  await verifyV1(boot.action);
   if (boot.verifyIo) await runIoVerification();
   if (boot.stressRace) await runRaceStress();
   if (boot.stressScroll) await runScrollStress();
 }
 
-init().catch(err => {
+init().catch(async err => {
   toast(t("toast.initFail", { err }), 6000);
+  if (boot.evidence) await invoke("report_evidence", {kind:"error_" + boot.tag + ".json",
+    payload:JSON.stringify({error:String(err)},null,2)});
 });

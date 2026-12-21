@@ -45,6 +45,8 @@
         <option value="UV">UV</option>
         <option value="SP">SP</option>
         <option value="SV">SV</option>
+        <option value="SHOCK">Shock</option>
+        <option value="CJ">CJ Detonation</option>
       </select>
     </label>
     <button id="freeze" aria-pressed="false"><span class="toggle"></span><span id="freezeLbl" data-i18n="strip.frozen">Frozen</span></button>
@@ -52,6 +54,7 @@
     <label class="chip">T₁ <input class="val" id="temp" inputmode="decimal"><span class="tu"></span></label>
     <label class="chip">P₁ <input class="val" id="press" inputmode="decimal"><span class="pu"></span></label>
     <span id="targetChips" class="flex target-chips"></span>
+    <button id="graphite" aria-pressed="false"><span class="toggle"></span><span id="graphiteLabel">C(gr)</span></button>
     <button class="r" id="phi"></button>
     <span class="sep"></span>
     <label class="sel"><select id="tunit" aria-label="Temperature unit" data-i18n-aria="strip.tunitAria"><option value="K">K</option><option value="°C">°C</option></select></label>
@@ -104,6 +107,7 @@
           <span id="count" class="tag mute">0</span>
           <span class="meta push source-lbl" id="source">Cantera 3.2.0 · HP</span>
           <button id="traces" data-i="filter" aria-pressed="true"><span data-i18n="prod.traces">Traces</span></button>
+          <button id="reflectComposition" hidden>X₂</button>
           <button id="pcopy" data-i="copy" title="Copy product TSV" data-i18n-title="prod.copyTitle"></button>
         </div>
         <div class="row prod cap">
@@ -176,18 +180,13 @@
     <section class="panel list">
       <div class="head">
         <span class="r" data-i="book"></span>
-        <h2 data-i18n="sp.title">Species</h2>
-        <span class="tag" data-i18n="sp.layerBadge">Layer 0 · Read only</span>
-        <label class="sel compact-sel push" title="Switch read-only thermo catalog" data-i18n-title="sp.catTitle">
-          <select id="catalogSel" aria-label="Catalog" data-i18n-aria="sp.catTitle">
-            <option value="nasa22_gas_he.yaml" selected>nasa22_gas_he</option>
-            <option value="nasa21_gas.yaml">nasa21_gas</option>
-          </select>
-        </label>
-        <span class="mono meta" id="matches"></span>
+        <h2 id="dbTitle">Thermo libraries</h2>
+        <span class="push mono meta" id="matches"></span>
       </div>
-      <div>
-        <input id="query" placeholder="Filter by raw name or 中文" data-i18n-placeholder="sp.filterPlaceholder" aria-label="Filter species" data-i18n-aria="sp.filterAria">
+      <div id="dbControls"></div>
+      <div class="db-filter-row">
+        <input id="query" data-i18n-placeholder="sp.filterPlaceholder" data-i18n-aria="sp.filterAria">
+        <label class="sel db-select"><select id="dbFilter" aria-label="Filter · 筛选"></select></label>
       </div>
       <div id="library" class="scroll"></div>
     </section>
@@ -228,6 +227,9 @@
 
 <script src="i18n.js"></script>
 <script src="structures.js"></script>
+<script src="advanced.js"></script>
+<script src="database.js"></script>
+<script src="verify-v1.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

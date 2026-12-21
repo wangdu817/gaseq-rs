@@ -20,7 +20,7 @@ use gaseq_domain::{
     Selection, SolveControl, SolverPolicy, SpecificVolume, Target, TargetOrigin,
     Temperature, Tolerances, TransportPolicy, Unit, Value,
 };
-use gaseq_shell::project_json::{self, JsonProject};
+use gaseq_shell::project_json;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value as J, json};
 
@@ -28,7 +28,7 @@ pub const DEFAULT_CATALOG_FILE: &str = "nasa22_gas_he.yaml";
 pub const B05_CEA_EXPECTED_SHA256: &str =
     "9f42df4f1d5d76cd54592092b38eb85abdf11ff291a2a6fd4ead4b7271e2c27a";
 
-const DEFAULT_POLICY: SolverPolicy = SolverPolicy {
+pub const DEFAULT_POLICY: SolverPolicy = SolverPolicy {
     relative_tolerance: 1e-9,
     max_steps: 50_000,
     max_iterations: 100,
@@ -39,7 +39,7 @@ const DEFAULT_TOLERANCES: Tolerances = Tolerances {
     targets: 1e-7,
 };
 
-const DEFAULT_BUDGET: Budget = Budget {
+pub const DEFAULT_BUDGET: Budget = Budget {
     max_evaluations: 100_000,
     max_milliseconds: 120_000,
 };
@@ -320,6 +320,9 @@ pub struct ProjectOpenDto {
     pub disabled_products: Vec<String>,
     pub display_units: Option<J>,
     pub has_snapshot: bool,
+    pub active_catalog: Option<String>,
+    pub advanced: J,
+    pub legacy_document: Option<String>,
 }
 
 #[derive(Default)]
@@ -370,6 +373,7 @@ pub fn catalog_file_name(catalog_id: &str) -> Result<&'static str, String> {
     match catalog_id {
         "nasa22_gas_he.yaml" | "nasa22" | "nasa22_gas_he" => Ok("nasa22_gas_he.yaml"),
         "nasa21_gas.yaml" | "nasa21" | "nasa21_gas" => Ok("nasa21_gas.yaml"),
+        crate::advanced::GRAPHITE => Ok(crate::advanced::GRAPHITE),
         other => Err(format!("Unsupported read-only catalog: {other}")),
     }
 }
@@ -462,12 +466,16 @@ fn parse_species_notes(yaml_bytes: &[u8]) -> BTreeMap<String, String> {
     notes
 }
 
-pub fn load_catalog_raw(catalog_id: &str) -> Result<(ThermoCatalog, Vec<u8>, &'static str), String> {
+pub fn load_catalog_raw(catalog_id: &str) -> Result<(ThermoCatalog, Vec<u8>, String), String> {
+    if let Some(bytes) = crate::database::session_yaml(catalog_id) {
+        let tc = ThermoCatalog::parse(catalog_id, &bytes).map_err(|e| e.to_string())?;
+        return Ok((tc, bytes, catalog_id.to_string()));
+    }
     let file_name = catalog_file_name(catalog_id)?;
     let path = catalog_path(file_name)?;
     let bytes = std::fs::read(&path).map_err(|e| format!("Failed reading {}: {e}", path.display()))?;
-    let cat = ThermoCatalog::parse(file_name, &bytes).map_err(|e| e.to_string())?;
-    Ok((cat, bytes, file_name))
+    let cat = if file_name == crate::advanced::GRAPHITE { ThermoCatalog::parse_graphite_catalog(file_name, &bytes).map(|(gas, _)| gas) } else { ThermoCatalog::parse(file_name, &bytes) }.map_err(|e| e.to_string())?;
+    Ok((cat, bytes, file_name.to_string()))
 }
 
 pub fn load_catalog_dto(catalog_id: &str) -> Result<CatalogDto, String> {
@@ -515,7 +523,7 @@ pub fn load_catalog_dto(catalog_id: &str) -> Result<CatalogDto, String> {
         bounds_k: [tc.catalog.bounds.0.si(), tc.catalog.bounds.1.si()],
         species,
         read_only: true,
-        layer: "Layer 0 · Read only".to_string(),
+        layer: if catalog_id.starts_with("session:") { "Merged".into() } else { "Layer 0 · Read only".into() },
     })
 }
 
@@ -531,7 +539,7 @@ pub fn load_b05_ref_info() -> Option<B05RefInfoDto> {
     })
 }
 
-fn build_feed_state(
+pub fn build_feed_state(
     tc: &ThermoCatalog,
     t1_k: f64,
     p1_pa: f64,
@@ -658,7 +666,7 @@ fn value_num_and_method(v: &Value, scale: f64) -> (f64, String) {
     }
 }
 
-fn state_to_dto(state: &MixtureState, use_eq_responses: bool) -> ThermoStateDto {
+pub fn state_to_dto(state: &MixtureState, use_eq_responses: bool) -> ThermoStateDto {
     let frz = &state.responses.frozen;
     let eq = &state.responses.equilibrium;
     let (cp_frz, cp_frz_m) = value_num_and_method(&frz.cp, 1e-3);
@@ -1698,6 +1706,8 @@ pub fn save_project_file(
     disabled_products: &[String],
     revision: u64,
     display_units: J,
+    advanced: J,
+    legacy_document: Option<String>,
 ) -> Result<String, String> {
     let path = Path::new(path_str);
     let (tc, _, _) = load_catalog_raw(catalog_id)?;
@@ -1738,8 +1748,18 @@ pub fn save_project_file(
     )
     .map_err(|e| e.to_string())?;
 
-    project::save(path, &tc.catalog.hash, &JsonProject, &doc).map_err(|e| e.to_string())?;
-    Ok(format!("Saved schema 1.0 project to {}", path.display()))
+    let doc = if let Some(original) = legacy_document {
+        use gaseq_app::project::ProjectCodec;
+        let original = gaseq_shell::project_json::JsonProject.decode(&original).map_err(|e| e.to_string())?;
+        if original["catalog_hash"] != doc["catalog_hash"] {
+            return Err("Original project catalog hash has changed".into());
+        }
+        original
+    } else { doc };
+    let doc = crate::desktop_project::upgrade(doc, catalog_id, advanced)?;
+    let hash = doc["catalog_hash"].as_str().ok_or("Missing provenance hash")?;
+    project::save(path, hash, &crate::desktop_project::DesktopProject, &doc).map_err(|e| e.to_string())?;
+    Ok(format!("Saved schema 2.0 project to {}", path.display()))
 }
 
 pub fn open_project_file(path_str: &str, active_catalog_id: &str) -> ProjectOpenDto {
@@ -1764,24 +1784,28 @@ pub fn open_project_file(path_str: &str, active_catalog_id: &str) -> ProjectOpen
         disabled_products: Vec::new(),
         display_units: None,
         has_snapshot: false,
+        active_catalog: None,
+        advanced: J::Null,
+        legacy_document: None,
     };
 
-    let (tc, _, _) = match load_catalog_raw(active_catalog_id) {
+    let path = Path::new(path_str);
+    let input = match std::fs::read_to_string(path) {
+        Ok(input) => input,
+        Err(error) => return fail(ErrorKind::BackendFailure, error.to_string()),
+    };
+    let (document, active_catalog) = match crate::desktop_project::bind(&input, active_catalog_id) {
+        Ok(result) => result,
+        Err(error) => return fail(ErrorKind::DataMismatch, error),
+    };
+    let (tc, _, _) = match load_catalog_raw(&active_catalog) {
         Ok(v) => v,
         Err(e) => return fail(ErrorKind::DataMismatch, e),
     };
-    let path = Path::new(path_str);
-    let loaded = match project::load(path, &tc.catalog.hash, &JsonProject) {
-        Ok(l) => l,
-        Err(e) => return fail(e.kind, e.message),
-    };
-    let schema_ver = loaded.document["schema_version"]
-        .as_str()
-        .map(str::to_string);
-    let cat_hash = loaded.document["catalog_hash"]
-        .as_str()
-        .map(str::to_string);
-    if loaded.read_only {
+    let schema_ver = document["_desktop_original_schema"].as_str()
+        .or_else(|| document["schema_version"].as_str()).map(str::to_string);
+    let cat_hash = document["catalog_hash"].as_str().map(str::to_string);
+    if document["schema_version"] != "1.0" {
         return ProjectOpenDto {
             ok: true,
             path: path_str.to_string(),
@@ -1791,7 +1815,7 @@ pub fn open_project_file(path_str: &str, active_catalog_id: &str) -> ProjectOpen
                 "Opened future-schema project ({}) in read-only mode",
                 schema_ver.clone().unwrap_or_default()
             ),
-            schema_version: schema_ver,
+            schema_version: schema_ver.clone(),
             catalog_hash: cat_hash,
             revision: None,
             mode: None,
@@ -1806,10 +1830,16 @@ pub fn open_project_file(path_str: &str, active_catalog_id: &str) -> ProjectOpen
             disabled_products: Vec::new(),
             display_units: None,
             has_snapshot: false,
+        active_catalog: None,
+        advanced: J::Null,
+        legacy_document: None,
         };
     }
 
-    let spec = match project_json::problem(&loaded.document) {
+    if cat_hash.as_deref() != Some(&tc.catalog.hash) {
+        return fail(ErrorKind::DataMismatch, "Project and active catalog hashes differ".into());
+    }
+    let spec = match project_json::problem(&document) {
         Ok(s) => s,
         Err(e) => return fail(e.kind, e.message),
     };
@@ -1844,7 +1874,7 @@ pub fn open_project_file(path_str: &str, active_catalog_id: &str) -> ProjectOpen
             "UV",
             None,
             None,
-            loaded.document["target_v_ratio"].as_f64().or(Some(v.si())),
+            document["target_v_ratio"].as_f64().or(Some(v.si())),
             None,
         ),
         Target::Sp(_, p) => ("SP", None, Some(p.si()), None, None),
@@ -1852,20 +1882,20 @@ pub fn open_project_file(path_str: &str, active_catalog_id: &str) -> ProjectOpen
             "SV",
             None,
             None,
-            loaded.document["target_v_ratio"].as_f64(),
-            loaded.document["target_cr"].as_f64(),
+            document["target_v_ratio"].as_f64(),
+            document["target_cr"].as_f64(),
         ),
         _ => ("HP", None, None, None, None),
     };
 
-    let has_snapshot = !loaded.document["result_snapshot"].is_null();
+    let has_snapshot = !document["result_snapshot"].is_null();
     ProjectOpenDto {
         ok: true,
         path: path_str.to_string(),
         read_only: false,
         error_kind: None,
-        message: format!("Opened schema 1.0 project {}", path.display()),
-        schema_version: schema_ver,
+        message: format!("Opened schema {} project {}", schema_ver.as_deref().unwrap_or("1.0"), path.display()),
+        schema_version: schema_ver.clone(),
         catalog_hash: cat_hash,
         revision: spec.revision.parse().ok(),
         mode: Some(mode.to_string()),
@@ -1878,8 +1908,11 @@ pub fn open_project_file(path_str: &str, active_catalog_id: &str) -> ProjectOpen
         target_cr: cr,
         feed,
         disabled_products,
-        display_units: Some(loaded.document["display_units"].clone()),
+        display_units: Some(document["display_units"].clone()),
         has_snapshot,
+        active_catalog: Some(active_catalog),
+        advanced: document["advanced"].clone(),
+        legacy_document: (schema_ver.as_deref() == Some("1.0")).then_some(input),
     }
 }
 

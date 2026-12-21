@@ -1,0 +1,14 @@
+{
+  "window_title": "Gaseq RS",
+  "size": [
+    1280,
+    800
+  ],
+  "os_dpi": 96,
+  "webview_dpr": 1.5,
+  "window_seconds": 0.34864620002917945,
+  "ready_seconds": 23.081264600041322,
+  "receipt": "metrics_v1_zh_dark_cj_f04.json",
+  "exe_sha256": "1ba0051e8f281361fdab8d8de9c42df7fd8dd7ab230bc346242383c2722652bc",
+  "capture_api": "PrintWindow(PW_CLIENTONLY | PW_RENDERFULLCONTENT)"
+}

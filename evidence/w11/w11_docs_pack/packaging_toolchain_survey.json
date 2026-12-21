@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-12-20T12:33:06.7379531Z",
+  "host_os": "Windows 11 Pro build 26200",
+  "path_lookup": {
+    "makensis.exe": null,
+    "ISCC.exe": null,
+    "wix.exe": null,
+    "candle.exe": null,
+    "light.exe": null,
+    "cargo-tauri.exe": null,
+    "iexpress.exe": "C:\\Windows\\system32\\iexpress.exe",
+    "7z.exe": null,
+    "gh.exe": "E:\\Program Files\\GitHub CLI\\gh.exe",
+    "git.exe": "C:\\Program Files\\Git\\cmd\\git.exe",
+    "pwsh.exe": "C:\\Users\\17915\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe"
+  },
+  "common_paths": {
+    "NSIS_ProgramFiles": false,
+    "NSIS_ProgramFiles64": false,
+    "InnoSetup_x86": false,
+    "InnoSetup_64": false,
+    "WiX_v3": false,
+    "WiX_v314": false
+  },
+  "compress_archive_available": true,
+  "recommended_setup_backend": "iexpress",
+  "notes": "No third-party installer compiler (NSIS/Inno Setup/WiX/cargo-tauri) detected. Windows built-in iexpress.exe and Compress-Archive are available. build_release_v1.ps1 auto-detects NSIS/Inno Setup/WiX first, falls back to a zero-dependency IExpress self-extracting installer with PowerShell install/uninstall/shortcut scripts, and also emits an NSIS .nsi template for future upgrades.",
+  "gh_authenticated": true,
+  "gh_account": "wangdu817"
+}

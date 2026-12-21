@@ -1,0 +1,507 @@
+{
+  "exe_sha256": "1BA0051E8F281361FDAB8D8DE9C42DF7FD8DD7AB230BC346242383C2722652BC",
+  "private_dll_count": 36,
+  "debug_crt_hits": 0,
+  "missing_imports": 0,
+  "sdk_hash_mismatches": [],
+  "unexpected_local_files": [],
+  "binaries": [
+    {
+      "file": "api-ms-win-core-synch-l1-2-0.dll",
+      "imports": [],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "api-ms-win-crt-convert-l1-1-0.dll",
+      "imports": [],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "api-ms-win-crt-environment-l1-1-0.dll",
+      "imports": [],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "imports": [],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "api-ms-win-crt-heap-l1-1-0.dll",
+      "imports": [],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "api-ms-win-crt-locale-l1-1-0.dll",
+      "imports": [],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "api-ms-win-crt-math-l1-1-0.dll",
+      "imports": [],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "imports": [],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "imports": [],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "api-ms-win-crt-string-l1-1-0.dll",
+      "imports": [],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "api-ms-win-crt-time-l1-1-0.dll",
+      "imports": [],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "api-ms-win-crt-utility-l1-1-0.dll",
+      "imports": [],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "cantera_shared.dll",
+      "imports": [
+        "sundials_cvodes.dll",
+        "sundials_idas.dll",
+        "sundials_core.dll",
+        "sundials_sunlinsollapackdense.dll",
+        "sundials_sunlinsollapackband.dll",
+        "hdf5.dll",
+        "fmt.dll",
+        "yaml-cpp.dll",
+        "openblas.dll",
+        "MSVCP140.dll",
+        "dbgeng.dll",
+        "ADVAPI32.dll",
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "fmt.dll",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "gaseq-desktop.exe",
+      "imports": [
+        "KERNEL32.dll",
+        "USER32.dll",
+        "ADVAPI32.dll",
+        "COMDLG32.dll",
+        "ole32.dll",
+        "comctl32.dll",
+        "shlwapi.dll",
+        "shell32.dll",
+        "combase.dll",
+        "kernel32.dll",
+        "bcryptprimitives.dll",
+        "ntdll.dll",
+        "advapi32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "gdi32.dll",
+        "dwmapi.dll",
+        "user32.dll",
+        "oleaut32.dll",
+        "cantera_shared.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "hdf5.dll",
+      "imports": [
+        "libcurl.dll",
+        "libcrypto-3-x64.dll",
+        "zlib.dll",
+        "szip.dll",
+        "SHLWAPI.dll",
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "icudt79.dll",
+      "imports": [],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "icuuc79.dll",
+      "imports": [
+        "icudt79.dll",
+        "ADVAPI32.dll",
+        "KERNEL32.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "libcrypto-3-x64.dll",
+      "imports": [
+        "WS2_32.dll",
+        "ADVAPI32.dll",
+        "CRYPT32.dll",
+        "USER32.dll",
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "libcurl.dll",
+      "imports": [
+        "zlib.dll",
+        "WLDAP32.dll",
+        "bcrypt.dll",
+        "CRYPT32.dll",
+        "Secur32.dll",
+        "WS2_32.dll",
+        "IPHLPAPI.DLL",
+        "libssh2.dll",
+        "psl-5.dll",
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "liblapack.dll",
+      "imports": [
+        "KERNEL32.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "libssh2.dll",
+      "imports": [
+        "libcrypto-3-x64.dll",
+        "zlib.dll",
+        "WS2_32.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "MSVCP140.dll",
+      "imports": [
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "KERNEL32.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "openblas.dll",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "psl-5.dll",
+      "imports": [
+        "icuuc79.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "KERNEL32.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "sundials_core.dll",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "sundials_cvodes.dll",
+      "imports": [
+        "sundials_core.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "KERNEL32.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "sundials_idas.dll",
+      "imports": [
+        "sundials_core.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "KERNEL32.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "sundials_sunlinsollapackband.dll",
+      "imports": [
+        "sundials_sunmatrixband.dll",
+        "sundials_core.dll",
+        "liblapack.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "KERNEL32.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "sundials_sunlinsollapackdense.dll",
+      "imports": [
+        "sundials_sunmatrixdense.dll",
+        "sundials_core.dll",
+        "liblapack.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "KERNEL32.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "sundials_sunmatrixband.dll",
+      "imports": [
+        "sundials_core.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "KERNEL32.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "sundials_sunmatrixdense.dll",
+      "imports": [
+        "sundials_core.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "KERNEL32.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "szip.dll",
+      "imports": [
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "KERNEL32.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "VCRUNTIME140_1.dll",
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "VCRUNTIME140.dll",
+        "KERNEL32.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "VCRUNTIME140.dll",
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "KERNEL32.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "yaml-cpp.dll",
+      "imports": [
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "KERNEL32.dll"
+      ],
+      "debug": [],
+      "missing": []
+    },
+    {
+      "file": "zlib.dll",
+      "imports": [
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "KERNEL32.dll"
+      ],
+      "debug": [],
+      "missing": []
+    }
+  ]
+}

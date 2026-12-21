@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "spdxVersion": "SPDX-2.3",
+  "documentName": "Gaseq-RS v1.0.0 dual-platform release inventory",
+  "sbom_sha256": "5ab3b750e6bccc11e1f151a44a8ac46d28686667bec3f169d66f62089db01652",
+  "packages_total": 556,
+  "relationships_total": 556,
+  "by_category": {
+    "Rust": 473,
+    "WindowsDll": 36,
+    "LinuxSo": 36,
+    "Catalog": 11,
+    "Other": 0
+  },
+  "added_in_v1": [
+    "gaseq-thermo-db",
+    "nasa_gas_graphite_23.yaml",
+    "data/catalogs/c3mech_v420/c3mech_v420_clean.dat",
+    "data/catalogs/c3mech_v420/c3mech_v420_quarantine.json",
+    "data/catalogs/c3mech_v420/c3mech_v420_manifest.json",
+    "data/catalogs/c3mech_v420/CITATION.cff",
+    "data/catalogs/c3mech_v420/LICENSE",
+    "data/catalogs/c3mech_v420/USAGE_TERMS.md"
+  ],
+  "burcat_included": false,
+  "errors": [],
+  "root_cargo_lock_sha256": "585905a499812031431087a6eba45c2c872f84dbd5e4f28f5496369e649a267d"
+}

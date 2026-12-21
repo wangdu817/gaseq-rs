@@ -957,13 +957,14 @@ dependencies = [
 
 [[package]]
 name = "gaseq-desktop"
-version = "0.5.0"
+version = "1.0.0"
 dependencies = [
  "base64 0.22.1",
  "gaseq-app",
  "gaseq-backend-cantera",
  "gaseq-domain",
  "gaseq-shell",
+ "gaseq-thermo-db",
  "gaseq-view-model",
  "serde",
  "serde_json",
@@ -989,6 +990,13 @@ dependencies = [
  "gaseq-domain",
  "gaseq-view-model",
  "serde_json",
+]
+
+[[package]]
+name = "gaseq-thermo-db"
+version = "0.1.0"
+dependencies = [
+ "gaseq-domain",
 ]
 
 [[package]]

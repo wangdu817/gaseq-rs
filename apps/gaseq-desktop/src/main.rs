@@ -1,6 +1,9 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 
+mod advanced;
 mod engine;
+mod database;
+mod desktop_project;
 
 use base64::Engine as _;
 use engine::{
@@ -248,8 +251,16 @@ mod win_dialog {
     }
 
     pub fn open_project_dialog() -> Option<String> {
-        let filter = wide_filter();
-        let title = to_wide_nul("Open Gaseq Project (.gaseq.json)");
+        open_dialog(wide_filter(), "Open Gaseq Project (.gaseq.json)")
+    }
+
+    pub fn open_thermo_dialog() -> Option<String> {
+        let filter = OsStr::new("CHEMKIN NASA-7 (*.dat)\0*.dat\0\0").encode_wide().collect();
+        open_dialog(filter, "Import local NASA-7 / 导入本地 NASA-7")
+    }
+
+    fn open_dialog(filter: Vec<u16>, title: &str) -> Option<String> {
+        let title = to_wide_nul(title);
         let mut buf = vec![0u16; 1024];
         let mut ofn = OpenFileNameW {
             l_struct_size: std::mem::size_of::<OpenFileNameW>() as u32,
@@ -352,6 +363,8 @@ struct CliConfig {
     stress_race: bool,
     verify_io: bool,
     auto_exit_ms: Option<u64>,
+    import_db: Option<String>,
+    open_project: Option<String>,
 }
 
 fn parse_cli() -> CliConfig {
@@ -359,7 +372,16 @@ fn parse_cli() -> CliConfig {
     if std::env::var_os("GASEQ_SOLID").is_some_and(|v| v == "1" || v == "true") {
         cfg.solid = true;
     }
-    for arg in std::env::args().skip(1) {
+    let mut args = std::env::args().skip(1);
+    while let Some(arg) = args.next() {
+        if arg == "--import-db" {
+            cfg.import_db = args.next();
+            continue;
+        }
+        if let Some(path) = arg.strip_prefix("--import-db=") {
+            cfg.import_db = Some(path.to_string());
+            continue;
+        }
         let low = arg.to_ascii_lowercase();
         if low == "--light" || low == "-light" {
             cfg.light = true;
@@ -389,6 +411,8 @@ fn parse_cli() -> CliConfig {
             cfg.species = Some(v.to_string());
         } else if let Some(v) = arg.strip_prefix("--catalog=") {
             cfg.catalog = Some(v.to_string());
+        } else if let Some(v) = arg.strip_prefix("--open-project=") {
+            cfg.open_project = Some(v.to_string());
         } else if let Some(v) = arg.strip_prefix("--action=") {
             cfg.action = Some(v.to_string());
         } else if let Some(v) = arg.strip_prefix("--evidence-dir=") {
@@ -425,7 +449,7 @@ fn default_evidence_dir(state: &AppState) -> PathBuf {
     state
         .evidence_dir
         .clone()
-        .unwrap_or_else(|| engine::repo_root().join("evidence/w6/w6_ui_i18n"))
+        .unwrap_or_else(|| engine::repo_root().join("evidence/w10/w10_ui_v1"))
 }
 
 #[tauri::command]
@@ -581,6 +605,8 @@ fn save_project(
     disabled_products: Vec<String>,
     revision: u64,
     display_units: Value,
+    advanced: Option<Value>,
+    legacy_document: Option<String>,
 ) -> Result<String, String> {
     save_project_file(
         &state.engine,
@@ -598,6 +624,8 @@ fn save_project(
         &disabled_products,
         revision,
         display_units,
+        advanced.unwrap_or(Value::Null),
+        legacy_document,
     )
 }
 
@@ -746,7 +774,7 @@ fn main() {
     let eng = match Engine::new() {
         Ok(e) => Arc::new(e),
         Err(err) => {
-            let log_dir = engine::repo_root().join("evidence/w6/w6_ui_i18n");
+            let log_dir = engine::repo_root().join("evidence/w10/w10_ui_v1");
             let _ = std::fs::create_dir_all(&log_dir);
             let _ = std::fs::write(
                 log_dir.join("cantera_init_error.log"),
@@ -772,6 +800,8 @@ fn main() {
             "species": cfg.species,
             "catalog": cfg.catalog,
             "action": cfg.action,
+            "importDb": cfg.import_db,
+            "openProject": cfg.open_project,
             "evidence": cfg.evidence,
             "stressScroll": cfg.stress_scroll,
             "stressRace": cfg.stress_race,
@@ -806,10 +836,18 @@ fn main() {
 
     let outcome = tauri::Builder::default()
         .manage(app_state)
+        .manage(database::DesktopDb::default())
         .invoke_handler(tauri::generate_handler![
             bootstrap,
             get_catalog,
             solve_case,
+            advanced::solve_advanced,
+            database::db_view,
+            database::db_import,
+            database::pick_db_path,
+            database::db_validate,
+            database::db_edit,
+            database::db_apply,
             cancel_active_solve,
             cmd_transfer_p_to_r,
             cmd_transfer_r_to_p,
@@ -878,7 +916,7 @@ fn main() {
         .run(tauri::generate_context!());
 
     if let Err(error) = outcome {
-        let log_dir = engine::repo_root().join("evidence/w6/w6_ui_i18n");
+        let log_dir = engine::repo_root().join("evidence/w10/w10_ui_v1");
         let _ = std::fs::create_dir_all(&log_dir);
         let _ = std::fs::write(log_dir.join("tauri_start_error.log"), error.to_string());
         std::process::exit(1);

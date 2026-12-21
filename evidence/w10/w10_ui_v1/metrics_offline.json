@@ -1,0 +1,76 @@
+{
+  "tag": "offline",
+  "lang": "zh",
+  "backend_version": "3.2.0",
+  "mica_active": true,
+  "mica_reason": "Mica active (Win11 build 26200)",
+  "mode": "HP",
+  "frozen": false,
+  "t2_k": 2224.784311520392,
+  "p2_bar": 1,
+  "element_balances": [
+    {
+      "element": "C",
+      "in_kmol": 0.001,
+      "out_kmol": 0.0009999999999999974,
+      "residual_kmol": -8.239936510889834e-18
+    },
+    {
+      "element": "H",
+      "in_kmol": 0.004,
+      "out_kmol": 0.004000000000000009,
+      "residual_kmol": 2.949029909160572e-17
+    },
+    {
+      "element": "O",
+      "in_kmol": 0.004,
+      "out_kmol": 0.003999999999999998,
+      "residual_kmol": -3.469446951953614e-18
+    },
+    {
+      "element": "N",
+      "in_kmol": 0.01504,
+      "out_kmol": 0.015039999999999993,
+      "residual_kmol": -2.7755575615628914e-17
+    }
+  ],
+  "advanced": null,
+  "error_kind": null,
+  "products_count": 20,
+  "error_message": "Solved T₂ = 2224.78 K, P₂ = 1.0000 bar (96.8 ms)",
+  "physical_hint": null,
+  "ok": true,
+  "db": null,
+  "alignment": {
+    "dpr": 1.5,
+    "inner_w": 854,
+    "inner_h": 534,
+    "reactants_X": 0,
+    "products_X": 0,
+    "products_ppm": 0,
+    "props_left": 0,
+    "props_right": 0
+  },
+  "figure": {
+    "figure_mode": "compact",
+    "selected_feed": "CH4",
+    "svg_rendered": true,
+    "avail_h": 93,
+    "figure_box": {
+      "w": 381.7,
+      "h": 92.7
+    },
+    "svg_box": {
+      "w": 100.8,
+      "h": 84
+    },
+    "header_overflow": false,
+    "strip_overflow": false
+  },
+  "layout": {
+    "header": 38,
+    "strip": 32,
+    "thermal": 204,
+    "drawer": 0
+  }
+}

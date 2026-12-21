@@ -1,0 +1,100 @@
+{
+  "tag": "v1_zh_dark_graphite_d03",
+  "lang": "zh",
+  "backend_version": "3.2.0",
+  "mica_active": true,
+  "mica_reason": "Mica active (Win11 build 26200)",
+  "mode": "HP",
+  "frozen": false,
+  "t2_k": 1007.2738656961095,
+  "p2_bar": 1,
+  "element_balances": [
+    {
+      "element": "C",
+      "in_kmol": 0.0022500000000000003,
+      "out_kmol": 0.002250000000000001,
+      "residual_kmol": 6.938893903907228e-18
+    },
+    {
+      "element": "H",
+      "in_kmol": 0.009000000000000001,
+      "out_kmol": 0.008999999999999996,
+      "residual_kmol": -5.551115123125783e-17
+    },
+    {
+      "element": "O",
+      "in_kmol": 0.002,
+      "out_kmol": 0.0019999999999999996,
+      "residual_kmol": -6.938893903907228e-18
+    },
+    {
+      "element": "N",
+      "in_kmol": 0,
+      "out_kmol": 0,
+      "residual_kmol": 0
+    },
+    {
+      "element": "S",
+      "in_kmol": 0,
+      "out_kmol": 0,
+      "residual_kmol": 0
+    },
+    {
+      "element": "Ar",
+      "in_kmol": 0,
+      "out_kmol": 0,
+      "residual_kmol": 0
+    },
+    {
+      "element": "He",
+      "in_kmol": 0,
+      "out_kmol": 0,
+      "residual_kmol": 0
+    }
+  ],
+  "advanced": {
+    "condensed_moles": 0.5034557966591829,
+    "kind": "graphite",
+    "soot_formed": true,
+    "x": 0.0795979600222928,
+    "y": 0.08880284564776941
+  },
+  "error_kind": null,
+  "products_count": 16,
+  "error_message": "Cantera 3.2.0",
+  "physical_hint": null,
+  "ok": true,
+  "db": null,
+  "alignment": {
+    "dpr": 1.5,
+    "inner_w": 854,
+    "inner_h": 534,
+    "reactants_X": 0,
+    "products_X": 0,
+    "products_ppm": 0,
+    "props_left": 0,
+    "props_right": 0
+  },
+  "figure": {
+    "figure_mode": "compact",
+    "selected_feed": "CH4",
+    "svg_rendered": true,
+    "avail_h": 115,
+    "figure_box": {
+      "w": 381.7,
+      "h": 114.7
+    },
+    "svg_box": {
+      "w": 100.8,
+      "h": 84
+    },
+    "header_overflow": false,
+    "strip_overflow": false
+  },
+  "layout": {
+    "header": 38,
+    "strip": 32,
+    "thermal": 204,
+    "drawer": 0
+  }
+}

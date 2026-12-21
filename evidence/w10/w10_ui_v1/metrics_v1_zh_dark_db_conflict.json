@@ -1,0 +1,126 @@
+{
+  "tag": "v1_zh_dark_db_conflict",
+  "lang": "zh",
+  "backend_version": "3.2.0",
+  "mica_active": true,
+  "mica_reason": "Mica active (Win11 build 26200)",
+  "mode": "HP",
+  "frozen": false,
+  "t2_k": 2224.784311520392,
+  "p2_bar": 1,
+  "element_balances": [
+    {
+      "element": "C",
+      "in_kmol": 0.001,
+      "out_kmol": 0.0009999999999999974,
+      "residual_kmol": -8.239936510889834e-18
+    },
+    {
+      "element": "H",
+      "in_kmol": 0.004,
+      "out_kmol": 0.004000000000000009,
+      "residual_kmol": 2.949029909160572e-17
+    },
+    {
+      "element": "O",
+      "in_kmol": 0.004,
+      "out_kmol": 0.003999999999999998,
+      "residual_kmol": -3.469446951953614e-18
+    },
+    {
+      "element": "N",
+      "in_kmol": 0.01504,
+      "out_kmol": 0.015039999999999993,
+      "residual_kmol": -2.7755575615628914e-17
+    }
+  ],
+  "advanced": null,
+  "error_kind": null,
+  "products_count": 20,
+  "error_message": "Solved T₂ = 2224.78 K, P₂ = 1.0000 bar (101.1 ms)",
+  "physical_hint": null,
+  "ok": true,
+  "db": {
+    "sources": [
+      {
+        "clean": 22,
+        "diagnostics": 0,
+        "id": "builtin:nasa22",
+        "label": "NASA-22",
+        "license": "BSD-3-Clause",
+        "quarantine": 0,
+        "sha256": "22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214"
+      },
+      {
+        "clean": 21,
+        "diagnostics": 0,
+        "id": "builtin:nasa21",
+        "label": "NASA-21",
+        "license": "BSD-3-Clause",
+        "quarantine": 0,
+        "sha256": "38db1502e73452dd74dc0d2d403676623d5c39841113068fb996b0a82fbb98c3"
+      },
+      {
+        "clean": 23,
+        "diagnostics": 0,
+        "id": "builtin:nasa23",
+        "label": "NASA-23 + C(gr)",
+        "license": "BSD-3-Clause",
+        "quarantine": 0,
+        "sha256": "b049ec48fd8bd31589e013a1511faa6d8017e29dcd6bb80c937cf13e05987054"
+      },
+      {
+        "clean": 5115,
+        "diagnostics": 0,
+        "id": "builtin:c3mech_v4.2.0",
+        "label": "C3Mech V4.2.0",
+        "license": "CC-BY-4.0",
+        "quarantine": 219,
+        "sha256": "65ffbc0bcefee55ae8465fadecafba5b5141c735a6bc62263eb29f1433e35901"
+      }
+    ],
+    "key": "CH4",
+    "curves": 2,
+    "candidates": [
+      "builtin:nasa22",
+      "builtin:nasa21",
+      "builtin:nasa23",
+      "builtin:c3mech_v4.2.0"
+    ],
+    "hash": "f9af54823a8ce8b78378f57b2fcf7db8d7f9b533a75f157390d07bc193e44d15",
+    "active": null,
+    "overflow": []
+  },
+  "alignment": {
+    "dpr": 1.5,
+    "inner_w": 854,
+    "inner_h": 534,
+    "reactants_X": 0,
+    "products_X": 0,
+    "products_ppm": 0,
+    "props_left": 0,
+    "props_right": 0
+  },
+  "figure": {
+    "figure_mode": "compact",
+    "selected_feed": "CH4",
+    "svg_rendered": true,
+    "avail_h": 93,
+    "figure_box": {
+      "w": 0,
+      "h": 0
+    },
+    "svg_box": {
+      "w": 0,
+      "h": 0
+    },
+    "header_overflow": false,
+    "strip_overflow": false
+  },
+  "layout": {
+    "header": 38,
+    "strip": 32,
+    "thermal": 0,
+    "drawer": 0
+  }
+}

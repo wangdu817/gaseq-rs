@@ -1,0 +1,276 @@
+{
+  "opened": {
+    "ok": true,
+    "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w6\\w6_ui_i18n\\verify_b05.gaseq.json",
+    "read_only": false,
+    "error_kind": null,
+    "message": "Opened schema 1.0 project E:\\gaseq-rust\\gaseq-rs\\evidence\\w6\\w6_ui_i18n\\verify_b05.gaseq.json",
+    "schema_version": "1.0",
+    "catalog_hash": "22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214",
+    "revision": 2,
+    "mode": "HP",
+    "frozen": false,
+    "t1_k": 298.15,
+    "p1_pa": 100000,
+    "target_t2_k": null,
+    "target_p2_pa": 100000,
+    "target_v_ratio": null,
+    "target_cr": null,
+    "feed": [
+      {
+        "raw_name": "CH4",
+        "mol": 1
+      },
+      {
+        "raw_name": "N2",
+        "mol": 7.52
+      },
+      {
+        "raw_name": "O2",
+        "mol": 2
+      }
+    ],
+    "disabled_products": [],
+    "display_units": {
+      "pressure": "bar",
+      "temperature": "K"
+    },
+    "has_snapshot": true,
+    "active_catalog": "nasa22_gas_he.yaml",
+    "advanced": null,
+    "legacy_document": "{\n  \"budget\": {\n    \"max_evaluations\": \"100000\",\n    \"max_milliseconds\": \"120000\"\n  },\n  \"catalog_hash\": \"22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214\",\n  \"catalog_id\": \"nasa22_gas_he.yaml\",\n  \"chemistry\": {\n    \"kind\": \"Equilibrium\"\n  },\n  \"display_units\": {\n    \"pressure\": \"bar\",\n    \"temperature\": \"K\"\n  },\n  \"feed\": {\n    \"initial_velocity\": null,\n    \"phases\": [\n      {\n        \"amounts\": {\n          \"CH4\": 0.001,\n          \"N2\": 0.00752,\n          \"O2\": 0.002\n        },\n        \"phase_id\": \"gas\"\n      }\n    ],\n    \"pressure\": 100000.0,\n    \"streams\": [],\n    \"temperature\": 298.15\n  },\n  \"id\": \"desktop-main\",\n  \"mode_ui\": \"HP\",\n  \"origin_of_targets\": {\n    \"kind\": \"Feed\"\n  },\n  \"page\": \"main\",\n  \"products\": {\n    \"condensed_candidates\": [],\n    \"eos\": \"IdealGas\",\n    \"gas_phase\": \"gas\",\n    \"selection\": {\n      \"kind\": \"All\"\n    },\n    \"transport_policy\": \"Disabled\"\n  },\n  \"result_snapshot\": {\n    \"catalog_hash\": \"22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214\",\n    \"input_hash\": \"fbbc7e97e945af89872a143251605ce0a6de41bbaddfd983164fd34ade612ba8\",\n    \"phases\": [\n      {\n        \"amounts\": {\n          \"C\": 2.3325952845857044e-19,\n          \"C2H2,acetylene\": 9.477654224608873e-24,\n          \"C2H4\": 7.359468105188777e-29,\n          \"CH3\": 6.45468544952845e-19,\n          \"CH4\": 3.122368275908017e-19,\n          \"CO\": 0.00009540350016601148,\n          \"CO2\": 0.0009045964998339849,\n          \"H\": 4.145631867956413e-6,\n          \"H2\": 0.00003823516094397681,\n          \"H2O\": 0.0019444244233929873,\n          \"H2O2\": 4.911831650755379e-10,\n          \"HO2\": 5.269200687078595e-9,\n          \"N\": 1.4997971313574576e-10,\n          \"N2\": 0.007510033710344549,\n          \"NH3\": 2.7392532368016092e-11,\n          \"NO\": 0.000019928761035797657,\n          \"NO2\": 3.6409028520387374e-9,\n          \"O\": 2.294758522422541e-6,\n          \"O2\": 0.00004910394446394741,\n          \"OH\": 0.000030528865713507\n        },\n        \"phase_id\": \"gas\"\n      }\n    ],\n    \"pressure\": 100000.0,\n    \"revision\": \"2\",\n    \"temperature\": 2224.784311520392\n  },\n  \"revision\": \"2\",\n  \"schema_version\": \"1.0\",\n  \"solver_policy\": {\n    \"max_iterations\": \"100\",\n    \"max_steps\": \"50000\",\n    \"relative_tolerance\": 1e-9\n  },\n  \"target\": {\n    \"enthalpy\": -256616.70478956698,\n    \"kind\": \"HP\",\n    \"pressure\": 100000.0\n  },\n  \"target_cr\": 10.0,\n  \"target_v_ratio\": 1.0,\n  \"tolerances\": {\n    \"inventory\": 1e-8,\n    \"targets\": 1e-7\n  }\n}"
+  },
+  "result": {
+    "ok": true,
+    "request_id": 2,
+    "revision": 2,
+    "error_kind": null,
+    "status_label": "Solved · Cantera 3.2.0",
+    "source_label": "Cantera 3.2.0 · HP",
+    "method_label": "Cantera 3.2.0 (Eq)",
+    "backend_version": "3.2.0",
+    "backend_commit": "unknown",
+    "solver_path": "native pair independently audited",
+    "mode": "HP",
+    "frozen": false,
+    "is_live_cantera": true,
+    "can_transfer_r_from_p": true,
+    "message": "Solved T₂ = 2224.78 K, P₂ = 1.0000 bar (101.6 ms)",
+    "elapsed_ms": 239.4627,
+    "catalog_id": "nasa22_gas_he.yaml",
+    "catalog_hash": "22fc1ce5d86f0563cf14e681fcd96c46da237a1e829909c771d62b1f5d34f214",
+    "input_hash": "fbbc7e97e945af89872a143251605ce0a6de41bbaddfd983164fd34ade612ba8",
+    "phi": {
+      "status": "Auto",
+      "value": 1,
+      "suggestions": [],
+      "can_set_phi": true
+    },
+    "initial": {
+      "t_k": 298.15,
+      "p_pa": 100000,
+      "rho_kg_m3": 1.1147222949825586,
+      "v_m3_kg": 0.8970844169001271,
+      "h_kj_kg": -256.616704789567,
+      "u_kj_kg": -346.3251464795797,
+      "s_kj_kg_k": 7.247495665633542,
+      "mw_kg_kmol": 27.633486692015207,
+      "cp_kj_kg_k": 1.0782820707664562,
+      "cv_kj_kg_k": 0.7773984830085735,
+      "cp_cv": 1.3870390724116763,
+      "gamma_s": null,
+      "a_frz_m_s": null,
+      "a_eq_m_s": null,
+      "total_mol": 10.52,
+      "volume_m3": 0.26078627951417127,
+      "cp_method": "Cantera frozen NASA7",
+      "gamma_s_method": "NotEvaluated",
+      "a_method": "NotEvaluated"
+    },
+    "final_state": {
+      "t_k": 2224.784311520392,
+      "p_pa": 100000,
+      "rho_kg_m3": 0.1482779352367359,
+      "v_m3_kg": 6.744091751772988,
+      "h_kj_kg": -256.61670484561625,
+      "u_kj_kg": -931.0258800229151,
+      "s_kj_kg_k": 9.881483832037995,
+      "mw_kg_kmol": 27.428283410775197,
+      "cp_kj_kg_k": 2.1999682810726275,
+      "cv_kj_kg_k": 1.8514845699946672,
+      "cp_cv": 1.1882185337785258,
+      "gamma_s": 1.1853133232627804,
+      "a_frz_m_s": 918.1815691803062,
+      "a_eq_m_s": 894.0839897170258,
+      "total_mol": 10.59870483494409,
+      "volume_m3": 1.9605363369531044,
+      "cp_method": "Audited equilibrium step halving",
+      "gamma_s_method": "Audited equilibrium step halving",
+      "a_method": "Audited equilibrium step halving"
+    },
+    "products": [
+      {
+        "raw_name": "N2",
+        "mole_fraction": 0.7085803244169848,
+        "mol": 7.510033710344549
+      },
+      {
+        "raw_name": "H2O",
+        "mole_fraction": 0.18345868232712648,
+        "mol": 1.9444244233929873
+      },
+      {
+        "raw_name": "CO2",
+        "mole_fraction": 0.08534972092547728,
+        "mol": 0.9045964998339849
+      },
+      {
+        "raw_name": "CO",
+        "mole_fraction": 0.009001430047515305,
+        "mol": 0.09540350016601148
+      },
+      {
+        "raw_name": "O2",
+        "mole_fraction": 0.004633013677487363,
+        "mol": 0.04910394446394741
+      },
+      {
+        "raw_name": "H2",
+        "mole_fraction": 0.003607531442701839,
+        "mol": 0.03823516094397681
+      },
+      {
+        "raw_name": "OH",
+        "mole_fraction": 0.0028804336179693267,
+        "mol": 0.030528865713507002
+      },
+      {
+        "raw_name": "NO",
+        "mole_fraction": 0.0018803015411932437,
+        "mol": 0.019928761035797656
+      },
+      {
+        "raw_name": "H",
+        "mole_fraction": 0.0003911451382520062,
+        "mol": 0.004145631867956413
+      },
+      {
+        "raw_name": "O",
+        "mole_fraction": 0.00021651310779565136,
+        "mol": 0.002294758522422541
+      },
+      {
+        "raw_name": "HO2",
+        "mole_fraction": 4.971551495335506e-7,
+        "mol": 0.000005269200687078595
+      },
+      {
+        "raw_name": "NO2",
+        "mole_fraction": 3.435233746707075e-7,
+        "mol": 0.0000036409028520387373
+      },
+      {
+        "raw_name": "H2O2",
+        "mole_fraction": 4.634369696343459e-8,
+        "mol": 4.91183165075538e-7
+      },
+      {
+        "raw_name": "N",
+        "mole_fraction": 1.415075855695692e-8,
+        "mol": 1.4997971313574575e-7
+      },
+      {
+        "raw_name": "NH3",
+        "mole_fraction": 2.584516956987282e-9,
+        "mol": 2.739253236801609e-8
+      },
+      {
+        "raw_name": "CH3",
+        "mole_fraction": 6.090070013316396e-17,
+        "mol": 6.45468544952845e-16
+      },
+      {
+        "raw_name": "CH4",
+        "mole_fraction": 2.9459904059348095e-17,
+        "mol": 3.122368275908017e-16
+      },
+      {
+        "raw_name": "C",
+        "mole_fraction": 2.200830498548372e-17,
+        "mol": 2.3325952845857043e-16
+      },
+      {
+        "raw_name": "C2H2,acetylene",
+        "mole_fraction": 8.94227584615896e-22,
+        "mol": 9.477654224608872e-21
+      },
+      {
+        "raw_name": "C2H4",
+        "mole_fraction": 6.943742862735925e-27,
+        "mol": 7.359468105188777e-26
+      }
+    ],
+    "target_residuals": [
+      {
+        "name": "P",
+        "value": 0
+      },
+      {
+        "name": "h",
+        "value": -0.00005604926263913512
+      }
+    ],
+    "element_balances": [
+      {
+        "element": "C",
+        "in_kmol": 0.001,
+        "out_kmol": 0.0009999999999999974,
+        "residual_kmol": -8.239936510889834e-18
+      },
+      {
+        "element": "H",
+        "in_kmol": 0.004,
+        "out_kmol": 0.004000000000000009,
+        "residual_kmol": 2.949029909160572e-17
+      },
+      {
+        "element": "O",
+        "in_kmol": 0.004,
+        "out_kmol": 0.003999999999999998,
+        "residual_kmol": -3.469446951953614e-18
+      },
+      {
+        "element": "N",
+        "in_kmol": 0.01504,
+        "out_kmol": 0.015039999999999993,
+        "residual_kmol": -2.7755575615628914e-17
+      }
+    ],
+    "stability": "Stable",
+    "checks": [
+      "reconstructed inventory, mass, composition, energy, EOS, domain and targets"
+    ],
+    "attempts": [
+      "Phase I: scaled Bland basis, exact primal reconstruction",
+      "native pair independently audited"
+    ],
+    "target_cr": null,
+    "target_v_ratio": null,
+    "p_ratio": 1,
+    "vp_vr": 7.517789435109326,
+    "np_nr": 1.0074814481886019,
+    "delta_t_k": 1926.6343115203917,
+    "const_gamma_compare": null,
+    "farkas": null,
+    "diagnostics": [
+      "Live solve: Cantera 3.2.0 (unknown) · catalog nasa22_gas_he.yaml",
+      "Stability: Stable",
+      "check: reconstructed inventory, mass, composition, energy, EOS, domain and targets"
+    ]
+  },
+  "upgraded": {
+    "ok": true,
+    "path": "E:\\gaseq-rust\\gaseq-rs\\evidence\\w10\\w10_ui_v1/verify_legacy_upgraded.gaseq.json",
+    "msg": "Saved schema 2.0 project to E:\\gaseq-rust\\gaseq-rs\\evidence\\w10\\w10_ui_v1/verify_legacy_upgraded.gaseq.json"
+  }
+}
