@@ -1,14 +1,35 @@
 "use strict";
 
 let dbState = null;
-let dbConfig = { priority: [], single: false, quarantined: false, benchmarks: {} };
+const singleConfig = id => ({priority:[id], single:true, quarantined:false, benchmarks:{}});
+const C3_SOURCE = "builtin:c3mech_v4.2.0";
+const builtinOrder = [C3_SOURCE,"builtin:nasa22","builtin:nasa21","builtin:nasa23"];
+const fileSource = file => ({
+  "nasa22_gas_he.yaml":"builtin:nasa22", "nasa21_gas.yaml":"builtin:nasa21",
+  "nasa_gas_graphite_23.yaml":"builtin:nasa23",
+})[String(file).split(/[\\/]/).pop()];
+let activeConfig = null;
+let dbConfig = {priority:[],single:false,quarantined:false,benchmarks:{}};
+
+function configureLibraries() {
+  if (boot.evidence || boot.action || boot.importDb) return;
+  activeConfig = singleConfig(fileSource(model.catalog_id) || "builtin:nasa22");
+  dbConfig = structuredClone(activeConfig);
+}
+let dbVersion = 0;
+let dbIndexCache = null;
+let dbFallback = "";
+let dbExternalError = "";
 let dbSourceOrder = [];
 let dbPlotMetric = 0;
 let dbRequest = 0;
 let dbActive = null;
-const dbMetricsNames = ["Cp/R", "H/RT", "S/R"];
+const dbMetricsNames = ["Cp", "H", "S", "G"];
 
-const dbSourceLabel = id => dbState?.sources.find(s => s.id === id)?.label || id;
+const dbSourceLabel = id => dbState?.sources.find(s => s.id === id)?.label || ({
+  [C3_SOURCE]:"C3Mech V4.2.0", "builtin:nasa22":"NASA-22", "builtin:nasa21":"NASA-21",
+  "builtin:nasa23":"NASA-23 + C(gr)",
+})[id] || id;
 const dbOption = (value, label) => '<option value="' + escapeHtml(value) + '">' + escapeHtml(label) + '</option>';
 
 async function refreshThermo(key = selectedSpecies || "CH4") {
@@ -18,11 +39,11 @@ async function refreshThermo(key = selectedSpecies || "CH4") {
   dbState = state;
   const ids = new Set(state.sources.map(s => s.id));
   dbSourceOrder = dbSourceOrder.filter(id => ids.has(id));
-  const added = state.sources.map(s => s.id).filter(id => !dbSourceOrder.includes(id));
-  dbSourceOrder.push(...added);
-  dbConfig.priority.push(...added.filter(id => !dbConfig.priority.includes(id)));
+  if (!dbSourceOrder.length) dbSourceOrder = builtinOrder.filter(id => ids.has(id));
+  dbSourceOrder.push(...state.sources.map(s => s.id).filter(id => !dbSourceOrder.includes(id)));
   selectedSpecies = key;
   if (view === "species") renderThermoDb();
+  $("feedTag").textContent = activeDbLabel();
 }
 
 async function dbAction(action) {
@@ -32,13 +53,17 @@ async function dbAction(action) {
 async function importThermo(path) {
   if (!dbState) await refreshThermo();
   const id = await invoke("db_import", { path });
-  if (!dbConfig.priority.includes(id)) dbConfig.priority.push(id);
+  if ((boot.evidence || boot.action || boot.importDb) && !dbConfig.priority.includes(id)) {
+    if (!dbConfig.priority.length) dbConfig.priority = dbState.sources.map(source => source.id);
+    dbConfig.priority.push(id);
+  }
+  invalidateDbIndex();
   await refreshThermo();
   return id;
 }
 
 function setDbEnabled(id) {
-  const active = new Set(dbConfig.priority);
+  const active = new Set(dbConfig.priority.length ? dbConfig.priority : dbState.sources.map(s => s.id));
   if (active.has(id)) active.delete(id);
   else active.add(id);
   if (active.size === 0) {
@@ -57,68 +82,9 @@ function moveDbSource(index, step) {
   const a = dbSourceOrder[index], b = dbSourceOrder[other];
   dbSourceOrder[index] = b;
   dbSourceOrder[other] = a;
-  dbConfig.priority = dbSourceOrder.filter(id => dbConfig.priority.includes(id));
+  const selected = new Set(dbConfig.priority.length ? dbConfig.priority : dbState.sources.map(s => s.id));
+  dbConfig.priority = dbSourceOrder.filter(id => selected.has(id));
   return refreshThermo();
-}
-
-function evaluateNasa(row, temp) {
-  if (temp < row.temps[0] || temp > row.temps[2]) return null;
-  const [a,b,c,d,e,f,g] = temp < row.temps[1] ? row.low : row.high;
-  const cp = a + temp * (b + temp * (c + temp * (d + temp * e)));
-  const h = a + temp * (b/2 + temp * (c/3 + temp * (d/4 + temp * e/5))) + f/temp;
-  const s = a * Math.log(temp) + temp * (b + temp * (c/2 + temp * (d/3 + temp * e/4))) + g;
-  return [cp,h,s][dbPlotMetric];
-}
-
-function dbColor(index) {
-  return ["var(--accent)", "var(--product)", "var(--solved)", "var(--warning)", "var(--secondary)"][index % 5];
-}
-
-function dbPlot(records, winner, delta) {
-  const width = 520, height = 135;
-  const x0 = 58, y0 = height - 28, x1 = width - 15, y1 = 12;
-  const low = Math.min(...records.map(r => r.temps[0]));
-  const high = Math.max(...records.map(r => r.temps[2]));
-  const ref = records.find(r => r.id === winner) || records[0];
-  const curves = records.map(row => Array.from({length: 65}, (_, i) => {
-    const temp = low + (high-low) * i/64;
-    const value = evaluateNasa(row, temp);
-    const base = evaluateNasa(ref, temp);
-    return [temp, value === null || (delta && base === null) ? null : value - (delta ? base : 0)];
-  }));
-  const points = curves.flat().filter(([, value]) => Number.isFinite(value));
-  if (!points.length) return "";
-  let min = Math.min(...points.map(([, v]) => v));
-  let max = Math.max(...points.map(([, v]) => v));
-  if (max - min < 1e-12) { min -= 0.01; max += 0.01; }
-  const x = temp => x0 + (x1-x0) * (temp-low)/(high-low);
-  const y = value => y0 - (y0-y1) * (value-min)/(max-min);
-  let marks = "";
-  const tick = v => Math.abs(v) >= 0.001 || v === 0 ? Number(v.toPrecision(4)) : v.toExponential(2);
-  for (let i = 0; i <= 4; i++) {
-    const temp = low + (high-low)*i/4;
-    const px = x(temp);
-    marks += svgPath("M" + px + " " + y0 + "V" + y1, "var(--border-subtle)");
-    marks += svgLabel(px, y0+14, Math.round(temp));
-  }
-  for (let i = 0; i <= 2; i++) {
-    const v = min+(max-min)*i/2, py=y(v);
-    marks += svgPath("M" + x0 + " " + py + "H" + x1, "var(--border-default)");
-    marks += svgLabel(x0-6, py+4, tick(v), "end");
-  }
-  curves.forEach((data, index) => {
-    let move = true;
-    let path = "";
-    for (const [temp, value] of data) {
-      if (value === null) { move = true; continue; }
-      path += (move ? "M" : "L") + x(temp).toFixed(2) + " " + y(value).toFixed(2);
-      move = false;
-    }
-    marks += svgPath(path, dbColor(index), 1.6, ["", "5 3", "2 3", "8 3 2 3"][index % 4]);
-  });
-  marks += svgLabel((x0+x1)/2, height - 2, "T / K");
-  return '<svg class="db-plot" role="img" aria-label="' + (delta ? "Δ " : "") + dbMetricsNames[dbPlotMetric] +
-    '" viewBox="0 0 ' + width + ' ' + height + '">' + marks + '</svg>';
 }
 
 function renderDbList() {
@@ -142,11 +108,15 @@ function renderThermoDb() {
   const controls = $("dbControls");
   controls.innerHTML = '<div class="flex"><label class="sel db-select"><select id="dbMode" aria-label="' + bi("Catalog mode", "库模式") + '">' +
     dbOption("merge", bi("Merged", "多库合并")) + dbOption("single", bi("Single library", "单库")) +
-    '</select>' + icon("down", 13) + '</label><button id="dbImport" class="push">' + bi("Import .dat", "导入 .dat") +
+    '</select>' + icon("down", 13) + '</label><button id="dbImport" class="push">' + bi("Import .dat / .thr", "导入 .dat / .thr") +
     '</button><button id="dbApply" class="primary">' + bi("Apply to Solver", "应用到求解器") + '</button></div>' +
-    '<div class="db-source-scroll scroll">' + dbSourceOrder.map((id, i) => {
+    '<div id="dbExternal"><button id="dbExternalLink">Burcat</button> · ' +
+    bi("Download separately and follow the source terms.", "请自行下载并遵守来源条款。") +
+    ' <span id="dbExternalStatus" role="status"></span> <button id="dbRetry">' +
+    bi("Retry", "重试") + '</button></div><div class="meta" id="dbActiveLabel">' + escapeHtml(activeDbLabel()) +
+    '</div><div class="db-source-scroll scroll">' + dbSourceOrder.map((id, i) => {
       const s = dbState.sources.find(source => source.id === id);
-      const enabled = dbConfig.priority.includes(id);
+      const enabled = !dbConfig.priority.length || dbConfig.priority.includes(id);
       const selected = enabled && (!dbConfig.single || id === dbConfig.priority[0]);
       const instance = s && (s.quarantine ? s.clean + " + " + s.quarantine : s.clean);
       return '<div class="db-source"><label title="' + escapeHtml(s.label) + '"><input type="checkbox" data-db-on="' +
@@ -154,17 +124,36 @@ function renderThermoDb() {
         '</span></label><small title="' + escapeHtml(s.license) + '">' + escapeHtml(s.license) +
         '</small><span class="mono meta">' + instance + '</span><button aria-label="' + bi("Higher priority", "提高优先级") +
         '" data-db-move="' + i + '" data-step="-1">▲</button><button aria-label="' + bi("Lower priority", "降低优先级") +
-        '" data-db-move="' + i + '" data-step="1">▼</button></div>';
+        '" data-db-move="' + i + '" data-step="1">▼</button>' +
+        (dbState.imports?.some(item => item.id === id) ? removeButton(id) : '<span></span>') + '</div>';
     }).join("") + '</div><div class="flex"><label class="flex db-quarantine"><input id="dbAllow" type="checkbox"' +
     (dbConfig.quarantined ? " checked" : "") + (dbConfig.single ? " disabled" : "") + '>' +
     bi("Include quarantined", "纳入隔离项") + '</label><button class="push" id="dbAdd">' +
     bi("Add NASA-7", "新增 NASA-7") + '</button></div>';
+  $("dbExternalStatus").textContent = dbExternalText();
+  $("dbExternalStatus").insertAdjacentHTML("afterend", (dbState.imports || []).filter(item => !item.loaded)
+    .map(item => '<span>' + escapeHtml(item.label) + ' ' + removeButton(item.id) + '</span>').join(""));
+  $("dbExternalLink").onclick = () => dbAction(() => invoke("open_thermo_source"));
+  $("dbRetry").onclick = () => dbAction(async () => {
+    await invoke("db_retry_imports");
+    dbExternalError = "";
+    invalidateDbIndex();
+    await refreshThermo();
+  });
+  all("[data-db-remove]", controls).forEach(button => button.onclick = () => dbAction(() => removeThermo(button.dataset.dbRemove)));
   $("dbMode").value = dbConfig.single ? "single" : "merge";
-  $("dbMode").onchange = () => dbAction(() => { dbConfig.single = $("dbMode").value === "single"; return refreshThermo(); });
+  $("dbMode").onchange = () => dbAction(() => {
+    dbConfig.single = $("dbMode").value === "single";
+    if (dbConfig.single && !dbConfig.priority.length) dbConfig.priority = [dbSourceOrder[0]];
+    return refreshThermo();
+  });
   $("dbAllow").onchange = () => dbAction(() => { dbConfig.quarantined = $("dbAllow").checked; return refreshThermo(); });
   $("dbImport").onclick = () => dbAction(async () => {
     const path = await invoke("pick_db_path");
-    if (path) await importThermo(path);
+    if (!path) return;
+    try { await importThermo(path); dbExternalError = ""; }
+    catch (e) { dbExternalError = String(e); }
+    $("dbExternalStatus").textContent = dbExternalText();
   });
   $("dbApply").onclick = () => dbAction(() => applyThermo(true));
   $("dbAdd").onclick = () => openDbEditor();
@@ -190,6 +179,7 @@ function renderDbDetail() {
   const winner = dbState.winner;
   const safe = escapeHtml;
   const detail = $("detail");
+  stopDbCharts();
   const labels = dbMetricsNames.map((name, index) => '<button data-metric="' + index + '" aria-pressed="' +
     (index === dbPlotMetric) + '">' + name + '</button>').join("");
   detail.innerHTML = '<div class="head"><h2>' + safe(selectedSpecies) + '</h2><span class="tag">' +
@@ -200,21 +190,22 @@ function renderDbDetail() {
       safe(dbSourceLabel(row.source)) + '</b><span class="meta mono" title="' + safe(row.note) + '">' +
       row.temps[0] + '–' + row.temps[2] + ' K</span>' +
       (row.id === winner ? '<span class="tag">' + bi("Benchmark", "基准") + '</span>' :
+        row.status === "quarantined" ? '<span class="tag warn">' + bi("Quarantined", "隔离") + '</span>' :
+        row.status === "parse_error" ? '<span class="tag bad">' + bi("Parse error", "解析错误") + '</span>' :
         '<button data-benchmark="' + i + '">' + bi("Set Benchmark", "设为本物种基准") + '</button>') +
       '<button data-db-edit="' + i + '">' + (row.source === "local:edited" ? bi("Edit", "编辑") : bi("Copy & edit", "复制并编辑")) + '</button>' +
-      '</div>').join("") + '</div><div class="db-charts"><h3>' + dbMetricsNames[dbPlotMetric] +
-      '</h3>' + dbPlot(records,winner,false) + '<h3>Δ ' + dbMetricsNames[dbPlotMetric] + ' · ' +
-      bi("vs. benchmark", "相对基准") + '</h3>' + dbPlot(records,winner,true) + '</div>'
+      '</div>').join("") + '</div>' + dbChartMarkup(records,winner)
       : '<div class="advanced-message">' + bi("Select a species from the enabled libraries.", "从已启用的库中选择物种。") + '</div>') +
-    '<footer class="db-footer meta"><span>' + bi("Gas solver scope: NASA-22 species and current feed.", "气相求解范围：NASA-22 物种及当前进料。") +
-    '</span><span>' + bi("Burcat download", "Burcat 官方下载") + ' · ' +
-    ["https:", "", "respecth.elte.hu", "burcat.php"].join("/") + '</span></footer></div>';
+    '<footer class="db-footer meta">' + bi("Gas solver scope: compatible NASA-22 species, the current feed and explicitly added species.",
+      "气相求解范围：兼容的 NASA-22 物种、当前进料和显式添加的物种。") + '</footer></div>';
+  if (records.length) wireDbCharts(records,winner);
   all("[data-metric]", detail).forEach(button => button.onclick = () => {
     dbPlotMetric = Number(button.dataset.metric);
     renderDbDetail();
   });
   all("[data-benchmark]", detail).forEach(button => button.onclick = () => dbAction(async () => {
     const row = records[Number(button.dataset.benchmark)];
+    if (!dbConfig.priority.includes(row.source)) dbConfig.priority.push(row.source);
     dbConfig.benchmarks[selectedSpecies] = [row.source, row.id];
     dbConfig.single = false;
     await refreshThermo();
@@ -257,6 +248,7 @@ function openDbEditor(existing) {
   modalApply = async () => {
     try {
       const row = await invoke("db_edit", {id: local ? existing.id : null, edit:read()});
+      invalidateDbIndex();
       if (!dbConfig.priority.includes(row.source)) dbConfig.priority.unshift(row.source);
       dbConfig.benchmarks[row.key] = [row.source, row.id];
       dbConfig.single = false;
@@ -266,6 +258,7 @@ function openDbEditor(existing) {
   };
   if (local) $("dbDelete").onclick = () => dbAction(async () => {
     await invoke("db_edit", {id:existing.id,edit:null});
+    invalidateDbIndex();
     if (dbConfig.benchmarks[existing.key]?.[1] === existing.id) delete dbConfig.benchmarks[existing.key];
     $("edit").close();
     await refreshThermo();
@@ -273,21 +266,117 @@ function openDbEditor(existing) {
   validate();
 }
 
+function invalidateDbIndex() {
+  dbVersion++;
+  dbIndexCache = null;
+}
+
+function activeDbLabel() {
+  const label = model.graphite ? dbSourceLabel("builtin:nasa23") :
+    activeConfig?.single ? dbSourceLabel(activeConfig.priority[0]) :
+    activeConfig ? bi("Merged libraries", "多库合并") :
+    dbActive ? bi("Restored subset · Apply a library to expand", "已恢复子集 · 应用库后可扩展") :
+    dbSourceLabel(fileSource(model.catalog_id) || "builtin:nasa22");
+  const pending = activeConfig && JSON.stringify(activeConfig) !== JSON.stringify(dbConfig);
+  return [label, (catalog?.species_count ?? 0) + bi(" species", " 个物种"),
+    pending && bi("Pending Apply", "待应用"),dbFallback].filter(Boolean).join(" · ");
+}
+
+async function speciesIndex(graphite, wave) {
+  const config = activeConfig;
+  if (!config || graphite || wave) {
+    const fixed = graphite || wave ? await invoke("get_catalog", {catalogId:"nasa_gas_graphite_23.yaml"}) : catalog;
+    return {hash:dbActive?.merge_hash,items:fixed.species.filter(s => s.raw_name !== "C(gr)").map(s => ({
+      key:s.raw_name,raw_name:s.raw_name,canonical_key:s.raw_name,zh:s.zh,
+      source:graphite || wave ? "builtin:nasa23" : dbActive?.origins?.[s.raw_name] || fileSource(model.catalog_id),
+    }))};
+  }
+  const key = JSON.stringify([config,dbVersion,dbActive?.merge_hash]);
+  if (dbIndexCache?.key !== key) {
+    const entry = {key,promise:null};
+    entry.promise = invoke("db_species", {config}).catch(error => {
+      if (dbIndexCache === entry) dbIndexCache = null;
+      throw error;
+    });
+    dbIndexCache = entry;
+  }
+  return dbIndexCache.promise;
+}
+
+async function prepareThermo(config, requested, preserveSelection = false) {
+  const revision = rev;
+  const feed = model.feed.map(item => ({...item}));
+  const disabled = preserveSelection ? [...model.disabled_products] : [];
+  const applied = await invoke("db_apply", {config,requested:[...new Set([...requested,...feed.map(f => f.raw_name)])]});
+  const next = await invoke("get_catalog", {catalogId:applied.catalog});
+  if (revision !== rev) throw Error(t("modal.speciesStale"));
+  const ids = new Set(next.species.map(s => s.raw_name));
+  const mapped = name => {
+    const raw = applied.resolved[name] || (ids.has(name) ? name : null);
+    if (!raw || !ids.has(raw) || !applied.entry_ids[raw]) throw Error(t("modal.speciesStale") + " " + name);
+    return raw;
+  };
+  return {applied,next,feed:feed.map(f => ({...f,raw_name:mapped(f.raw_name)})),
+    disabled:disabled.map(mapped), selected:applied.resolved[selectedFeed] || selectedFeed};
+}
+
+function commitThermo(prepared, config) {
+  catalog = prepared.next;
+  speciesById = new Map(catalog.species.map(s => [s.raw_name,s]));
+  model.catalog_id = prepared.applied.catalog;
+  model.feed = prepared.feed;
+  model.disabled_products = prepared.disabled;
+  selectedFeed = prepared.selected;
+  dbActive = prepared.applied;
+  activeConfig = structuredClone(config);
+  dbFallback = "";
+  invalidateDbIndex();
+}
+
 async function applyThermo(show) {
-  const applied = await invoke("db_apply", {config:dbConfig, requested:model.feed.map(f => f.raw_name)});
-  const result = await invoke("get_catalog", {catalogId:applied.catalog});
+  const config = structuredClone(dbConfig);
+  const prepared = await prepareThermo(config, []);
+  if (JSON.stringify(config) !== JSON.stringify(dbConfig)) throw Error(t("modal.speciesStale"));
   remember();
-  catalog = result;
-  speciesById = new Map(result.species.map(s => [s.raw_name,s]));
-  model.catalog_id = applied.catalog;
-  model.feed = model.feed.map(f => ({...f, raw_name:applied.names.find(n => n.toLowerCase() === f.raw_name.toLowerCase()) || f.raw_name}));
-  model.disabled_products = [];
+  commitThermo(prepared,config);
   model.graphite = false;
   if (isWave()) model.mode = "HP";
-  dbActive = applied;
-  markStale("reason.catalog", {file:bi("Merged", "多库合并")});
+  markStale("reason.catalog", {file:activeDbLabel()});
   if (show) showView("eq");
-  return {applied, result: await runSolve({silent:!show})};
+  return {applied:prepared.applied,result:await runSolve({silent:!show})};
+}
+
+function removeButton(id) {
+  return '<button data-db-remove="' + escapeHtml(id) + '" title="' + bi("Remove library", "移除库") +
+    '" aria-label="' + bi("Remove library", "移除库") + '">×</button>';
+}
+
+function dbExternalText() {
+  return [dbExternalError, ...(dbState.warnings || []),
+    ...(dbState.imports || []).map(item => {
+      const source = dbState.sources.find(s => s.id === item.id);
+      return item.label + " · " + (source ? source.clean + source.quarantine : bi("Unavailable", "不可用")) +
+        " · " + item.sha256.slice(0,10);
+    })].filter(Boolean).join(" · ") || bi("No user library imported", "尚未导入用户库");
+}
+
+async function removeThermo(id) {
+  if (activeConfig?.priority.includes(id) || Object.values(dbActive?.origins || {}).includes(id)) {
+    throw Error(bi("Apply a library selection that excludes this source before removing it.", "请先应用不含此来源的库配置。"));
+  }
+  const question = bi("Remove the managed library? Historical projects may require reimporting this source.",
+    "移除托管库？历史项目可能需要重新导入此来源。");
+  if (!confirm(question) || !confirm(bi("Confirm removal from the user library store.", "确认从用户库目录移除此来源。"))) return;
+  await invoke("db_remove", {id});
+  dbSourceOrder = dbSourceOrder.filter(source => source !== id);
+  dbConfig.priority = dbConfig.priority.filter(source => source !== id);
+  if (!dbConfig.priority.length) dbConfig = structuredClone(activeConfig || singleConfig(C3_SOURCE));
+  dbConfig.benchmarks = Object.fromEntries(Object.entries(dbConfig.benchmarks).filter(([,value]) => value[0] !== id));
+  const depends = snapshot => snapshot.config?.priority.includes(id) || Object.values(snapshot.active?.origins || {}).includes(id);
+  undoStack = undoStack.filter(snapshot => !depends(snapshot));
+  redoStack = redoStack.filter(snapshot => !depends(snapshot));
+  invalidateDbIndex();
+  await refreshThermo();
 }
 
 function wireThermoDb() {

@@ -16,7 +16,7 @@ use gaseq_domain::rational::BigRational as Q;
 use gaseq_domain::sha256;
 use gaseq_domain::{
     Amount, BackendFactory, Budget, Catalog, Chemistry, Eos, Error,
-    ErrorKind, FeedPhase, FeedState, MixtureState, Pressure, ProblemSpec, ProductSet,
+    ErrorKind, FeedPhase, FeedState, FeedStream, StreamRole, MixtureState, Pressure, ProblemSpec, ProductSet,
     Selection, SolveControl, SolverPolicy, SpecificVolume, Target, TargetOrigin,
     Temperature, Tolerances, TransportPolicy, Unit, Value,
 };
@@ -91,6 +91,7 @@ pub struct FeedItemDto {
 pub struct ProductItemDto {
     pub raw_name: String,
     pub mole_fraction: f64,
+    pub mass_fraction: f64,
     pub mol: f64,
 }
 
@@ -178,6 +179,9 @@ pub struct PhiDto {
     pub value: Option<f64>,
     pub suggestions: Vec<String>,
     pub can_set_phi: bool,
+    /// Φ using the `q`-sign suggested roles while the domain still needs role confirmation.
+    #[serde(default)]
+    pub preview_value: Option<f64>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -380,22 +384,24 @@ pub fn catalog_file_name(catalog_id: &str) -> Result<&'static str, String> {
 
 pub fn catalog_path(catalog_id: &str) -> Result<PathBuf, String> {
     let file = catalog_file_name(catalog_id)?;
-    let portable = exe_dir().join("data").join("catalogs").join(file);
-    if portable.is_file() {
-        return Ok(portable);
+    let exe = exe_dir();
+    let roots = Some(exe.clone())
+        .into_iter()
+        .chain(exe.parent().map(Path::to_path_buf))
+        .chain(std::env::current_dir().ok())
+        .chain([repo_root()]);
+    let mut searched = Vec::new();
+    for root in roots {
+        let path = root.join("data").join("catalogs").join(file);
+        if path.is_file() {
+            return Ok(path);
+        }
+        searched.push(path.display().to_string());
     }
-    let dev = repo_root().join("data").join("catalogs").join(file);
-    if dev.is_file() {
-        return Ok(dev);
-    }
-    Err(format!(
-        "Catalog '{file}' not found in '{}' or '{}'",
-        portable.display(),
-        dev.display()
-    ))
+    Err(format!("Catalog '{file}' not found. Searched: {}", searched.join(", ")))
 }
 
-fn species_zh(raw_name: &str) -> &'static str {
+pub(crate) fn species_zh(raw_name: &str) -> &'static str {
     match raw_name {
         "H2" => "氢气",
         "O2" => "氧气",
@@ -601,22 +607,489 @@ pub fn build_feed_state(
     })
 }
 
+// ---------------------------------------------------------------------------
+// Equivalence ratio (Φ): role inspection, multi-fuel scaling and friendly errors
+// ---------------------------------------------------------------------------
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum PhiRole {
+    Fuel,
+    Oxidizer,
+    Diluent,
+}
+
+impl PhiRole {
+    fn name(self) -> &'static str {
+        match self {
+            PhiRole::Fuel => "Fuel",
+            PhiRole::Oxidizer => "Oxidizer",
+            PhiRole::Diluent => "Diluent",
+        }
+    }
+    fn parse(text: &str) -> Option<Self> {
+        match text.trim().to_ascii_lowercase().as_str() {
+            "fuel" | "燃料" => Some(PhiRole::Fuel),
+            "oxidizer" | "oxidiser" | "oxidant" | "氧化剂" => Some(PhiRole::Oxidizer),
+            "diluent" | "inert" | "稀释气" => Some(PhiRole::Diluent),
+            _ => None,
+        }
+    }
+    fn stream_role(self) -> StreamRole {
+        match self {
+            PhiRole::Fuel => StreamRole::Fuel,
+            PhiRole::Oxidizer => StreamRole::Oxidizer,
+            PhiRole::Diluent => StreamRole::Diluent,
+        }
+    }
+    /// `q > 0` fuel, `q < 0` oxidizer, `q == 0` diluent.
+    fn suggested(q: f64) -> Self {
+        if q > 0.0 {
+            PhiRole::Fuel
+        } else if q < 0.0 {
+            PhiRole::Oxidizer
+        } else {
+            PhiRole::Diluent
+        }
+    }
+}
+
+/// Machine-readable code plus Chinese and English text for one Φ problem or hint.
+#[derive(Clone, Debug)]
+struct PhiNote {
+    code: &'static str,
+    zh: String,
+    en: String,
+}
+
+impl PhiNote {
+    fn new(code: &'static str, zh: impl Into<String>, en: impl Into<String>) -> Self {
+        Self { code, zh: zh.into(), en: en.into() }
+    }
+    fn message(&self) -> String {
+        format!("[{}] {} / {}", self.code, self.zh, self.en)
+    }
+}
+
+fn phi_error(code: &'static str, zh: impl Into<String>, en: impl Into<String>) -> String {
+    PhiNote::new(code, zh, en).message()
+}
+
+/// Wraps a domain error so users never see a raw `InvalidInput: ...` string.
+fn wrap_phi_domain_error(e: &Error) -> String {
+    let (code, zh, en) = match e.kind {
+        ErrorKind::InvalidInput => (
+            "PHI_INVALID_INPUT",
+            "输入无效，请检查 T1、P1 以及各反应物的用量",
+            "Invalid input - please check T1, P1 and the reactant amounts",
+        ),
+        ErrorKind::DataMismatch => (
+            "PHI_SPECIES_MISMATCH",
+            "反应物与当前热力学库不匹配，请确认物种存在于活动库中",
+            "A reactant does not match the active thermo library - make sure every species exists in it",
+        ),
+        _ => (
+            "PHI_CALC_FAILED",
+            "Φ 计算失败",
+            "The equivalence-ratio calculation failed",
+        ),
+    };
+    format!("[{code}] {zh} / {en} ({})", e.message)
+}
+
+fn wrap_phi_string_error(text: &str) -> String {
+    phi_error(
+        "PHI_CATALOG",
+        "无法加载当前热力学目录",
+        format!("The active thermo catalog could not be loaded ({text})"),
+    )
+}
+
+#[derive(Clone, Debug)]
+struct PhiReactant {
+    raw_name: String,
+    species_id: String,
+    mol: f64,
+    kmol: f64,
+    q: f64,
+    suggested: PhiRole,
+    role: PhiRole,
+}
+
+fn lookup_role(
+    roles: Option<&BTreeMap<String, String>>,
+    raw_name: &str,
+    species_raw: &str,
+    species_id: &str,
+) -> Result<Option<PhiRole>, String> {
+    let Some(map) = roles else { return Ok(None) };
+    let Some(text) = map
+        .get(raw_name)
+        .or_else(|| map.get(species_raw))
+        .or_else(|| map.get(species_id))
+    else {
+        return Ok(None);
+    };
+    PhiRole::parse(text).map(Some).ok_or_else(|| {
+        phi_error(
+            "PHI_ROLE_INVALID",
+            format!("反应物 {raw_name} 的角色“{text}”无效，应为 Fuel（燃料）、Oxidizer（氧化剂）或 Diluent（稀释气）"),
+            format!("Invalid role \"{text}\" for {raw_name}; use Fuel, Oxidizer or Diluent"),
+        )
+    })
+}
+
+/// One entry per distinct reactant species (feed order); amounts come from `state`.
+fn phi_reactants(
+    catalog: &Catalog,
+    state: &FeedState,
+    feed: &[FeedItemDto],
+    roles: Option<&BTreeMap<String, String>>,
+) -> Result<Vec<PhiReactant>, String> {
+    let mut out: Vec<PhiReactant> = Vec::new();
+    for item in feed {
+        if !(item.mol > 0.0) {
+            continue;
+        }
+        let sp = catalog
+            .species
+            .iter()
+            .find(|s| s.raw_name == item.raw_name || s.id == item.raw_name)
+            .ok_or_else(|| {
+                phi_error(
+                    "PHI_SPECIES_MISSING",
+                    format!("当前热力学库中找不到反应物 {}", item.raw_name),
+                    format!("Reactant {} is not present in the active thermo library", item.raw_name),
+                )
+            })?;
+        if out.iter().any(|r| r.species_id == sp.id) {
+            continue;
+        }
+        let kmol = state
+            .phases
+            .iter()
+            .find_map(|p| p.amounts.get(&sp.id))
+            .map(|a| a.si())
+            .unwrap_or(0.0);
+        let q = gaseq_domain::phi::oxidation_equivalent(sp);
+        let suggested = PhiRole::suggested(q);
+        let role = lookup_role(roles, &item.raw_name, &sp.raw_name, &sp.id)?.unwrap_or(suggested);
+        out.push(PhiReactant {
+            raw_name: item.raw_name.clone(),
+            species_id: sp.id.clone(),
+            mol: Unit::Mole.from_si(kmol),
+            kmol,
+            q,
+            suggested,
+            role,
+        });
+    }
+    Ok(out)
+}
+
+fn phi_streams(reactants: &[PhiReactant]) -> Vec<FeedStream> {
+    [PhiRole::Fuel, PhiRole::Oxidizer, PhiRole::Diluent]
+        .into_iter()
+        .filter_map(|role| {
+            let mut amounts = BTreeMap::new();
+            for r in reactants.iter().filter(|r| r.role == role && r.kmol > 0.0) {
+                if let Ok(a) = Amount::new(r.kmol) {
+                    amounts.insert(r.species_id.clone(), a);
+                }
+            }
+            (!amounts.is_empty()).then(|| FeedStream {
+                stream_id: role.name().to_string(),
+                role: role.stream_role(),
+                amounts,
+                source: "role confirmation (UI)".to_string(),
+                confirmed: true,
+            })
+        })
+        .collect()
+}
+
+fn phi_state_with_roles(state: &FeedState, reactants: &[PhiReactant]) -> FeedState {
+    let mut s = state.clone();
+    s.streams = phi_streams(reactants);
+    s
+}
+
+fn net_q(reactants: &[PhiReactant], role: PhiRole) -> (usize, f64, f64) {
+    let mut n = 0;
+    let (mut net, mut abs) = (0.0, 0.0);
+    for r in reactants.iter().filter(|r| r.role == role && r.kmol > 0.0) {
+        n += 1;
+        net += r.q * r.kmol;
+        abs += (r.q * r.kmol).abs();
+    }
+    (n, net, abs)
+}
+
+fn names_of(reactants: &[PhiReactant], role: PhiRole) -> String {
+    reactants
+        .iter()
+        .filter(|r| r.role == role && r.kmol > 0.0)
+        .map(|r| r.raw_name.split(',').next().unwrap_or(&r.raw_name).to_string())
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+/// Role sanity check that explains exactly which assignment prevents a finite positive Φ.
+fn phi_role_problem(reactants: &[PhiReactant]) -> Option<PhiNote> {
+    let tol = 1e-12;
+    let (nf, qf, af) = net_q(reactants, PhiRole::Fuel);
+    let (no, qo, ao) = net_q(reactants, PhiRole::Oxidizer);
+    let (nd, qd, ad) = net_q(reactants, PhiRole::Diluent);
+    if nd > 0 && qd.abs() > tol * ad.max(1e-300) {
+        let list = names_of(reactants, PhiRole::Diluent);
+        return Some(PhiNote::new(
+            "PHI_DILUENT_REACTIVE",
+            format!("稀释气（{list}）的 q 合计必须为 0；含 q≠0 的组分请改设为燃料或氧化剂"),
+            format!("Diluent species ({list}) must net to q = 0; assign species with q != 0 as Fuel or Oxidizer"),
+        ));
+    }
+    if nf == 0 {
+        return Some(PhiNote::new(
+            "PHI_NO_FUEL",
+            "没有燃料：请至少把一个 q>0 的反应物（如 CH4、H2、C4H10）设为燃料",
+            "No fuel: assign at least one reactant with q > 0 (e.g. CH4, H2, C4H10) as Fuel",
+        ));
+    }
+    if no == 0 {
+        return Some(PhiNote::new(
+            "PHI_NO_OXIDIZER",
+            "没有氧化剂：请至少把一个 q<0 的反应物（如 O2、N2O）设为氧化剂，否则 Φ 无定义",
+            "No oxidizer: assign at least one reactant with q < 0 (e.g. O2, N2O) as Oxidizer, otherwise Φ is undefined",
+        ));
+    }
+    if qf <= tol * af.max(1e-300) {
+        let list = names_of(reactants, PhiRole::Fuel);
+        return Some(PhiNote::new(
+            "PHI_FUEL_ROLE_MISMATCH",
+            format!("燃料（{list}）的 q 合计 ≤ 0，不是还原性物流，请检查角色"),
+            format!("The fuel group ({list}) has net q <= 0, so it is not reducing - check the roles"),
+        ));
+    }
+    if qo >= -tol * ao.max(1e-300) {
+        let list = names_of(reactants, PhiRole::Oxidizer);
+        return Some(PhiNote::new(
+            "PHI_OXIDIZER_ROLE_MISMATCH",
+            format!("氧化剂（{list}）的 q 合计 ≥ 0，不是氧化性物流，请检查角色"),
+            format!("The oxidizer group ({list}) has net q >= 0, so it is not oxidizing - check the roles"),
+        ));
+    }
+    None
+}
+
+fn phi_assess_roles(
+    catalog: &Catalog,
+    state: &FeedState,
+    reactants: &[PhiReactant],
+) -> Result<gaseq_domain::phi::PhiAssessment, String> {
+    assess_phi(catalog, &phi_state_with_roles(state, reactants))
+        .map_err(|e| wrap_phi_domain_error(&e))
+}
+
+fn feed_from_state(catalog: &Catalog, state: &FeedState) -> Vec<FeedItemDto> {
+    let mut out = Vec::new();
+    for phase in &state.phases {
+        for (id, amount) in &phase.amounts {
+            if let Some(sp) = catalog.species.iter().find(|s| &s.id == id) {
+                out.push(FeedItemDto {
+                    raw_name: sp.raw_name.clone(),
+                    mol: Unit::Mole.from_si(amount.si()),
+                });
+            }
+        }
+    }
+    out
+}
+
+/// Φ obtained when every reactant takes its `q`-sign suggested role.
+fn suggested_phi_preview(catalog: &Catalog, state: &FeedState) -> Option<f64> {
+    let feed = feed_from_state(catalog, state);
+    let reactants = phi_reactants(catalog, state, &feed, None).ok()?;
+    if phi_role_problem(&reactants).is_some() {
+        return None;
+    }
+    phi_assess_roles(catalog, state, &reactants)
+        .ok()?
+        .value()
+        .filter(|v| v.is_finite() && *v > 0.0)
+}
+
 fn phi_dto(catalog: &Catalog, feed_state: &FeedState) -> PhiDto {
     match assess_phi(catalog, feed_state) {
-        Ok(a) => PhiDto {
-            status: format!("{:?}", a.status()),
-            value: a.value(),
-            suggestions: a.suggestions().to_vec(),
-            can_set_phi: matches!(a.status(), PhiStatus::Auto | PhiStatus::Confirmed)
-                && a.value().is_some_and(|v| v.is_finite() && v > 0.0),
-        },
+        Ok(a) => {
+            let usable = matches!(a.status(), PhiStatus::Auto | PhiStatus::Confirmed)
+                && a.value().is_some_and(|v| v.is_finite() && v > 0.0);
+            let preview = (matches!(a.status(), PhiStatus::NeedsConfirmation))
+                .then(|| suggested_phi_preview(catalog, feed_state))
+                .flatten();
+            PhiDto {
+                status: format!("{:?}", a.status()),
+                value: a.value(),
+                suggestions: a.suggestions().to_vec(),
+                can_set_phi: usable || preview.is_some(),
+                preview_value: preview,
+            }
+        }
         Err(e) => PhiDto {
             status: "Error".to_string(),
             value: None,
-            suggestions: vec![e.to_string()],
+            suggestions: vec![wrap_phi_domain_error(&e)],
             can_set_phi: false,
+            preview_value: None,
         },
     }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct PhiReactantDto {
+    pub raw_name: String,
+    pub mol: f64,
+    pub q: f64,
+    pub suggested_role: String,
+    pub role: String,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct PhiInspectDto {
+    pub reactants: Vec<PhiReactantDto>,
+    pub current_phi: Option<f64>,
+    pub status: String,
+    pub code: String,
+    pub guidance_zh: String,
+    pub guidance_en: String,
+    pub guidance: String,
+}
+
+fn parse_scale_target(scale_target: Option<&str>) -> Result<bool, String> {
+    match scale_target.map(|s| s.trim().to_ascii_lowercase()) {
+        None => Ok(false),
+        Some(s) if s.is_empty() || s == "fuel" => Ok(false),
+        Some(s) if s == "oxidizer" || s == "oxidiser" => Ok(true),
+        Some(other) => Err(phi_error(
+            "PHI_SCALE_TARGET_INVALID",
+            format!("缩放目标“{other}”无效，应为 fuel（缩放燃料）或 oxidizer（缩放氧化剂与稀释气）"),
+            format!("Invalid scale target \"{other}\"; use \"fuel\" or \"oxidizer\""),
+        )),
+    }
+}
+
+/// Command backend: classify every reactant by its oxidation equivalent `q`, apply the
+/// confirmed `roles` (if any) and report the exact current Φ with localized guidance.
+pub fn phi_inspect_compute(
+    catalog_id: &str,
+    t1_k: f64,
+    p1_pa: f64,
+    feed: &[FeedItemDto],
+    roles: Option<BTreeMap<String, String>>,
+) -> Result<PhiInspectDto, String> {
+    let (tc, _, _) = load_catalog_raw(catalog_id).map_err(|e| wrap_phi_string_error(&e))?;
+    phi_inspect_with(&tc, t1_k, p1_pa, feed, roles)
+}
+
+pub fn phi_inspect_with(
+    tc: &ThermoCatalog,
+    t1_k: f64,
+    p1_pa: f64,
+    feed: &[FeedItemDto],
+    roles: Option<BTreeMap<String, String>>,
+) -> Result<PhiInspectDto, String> {
+    let state = build_feed_state(tc, t1_k, p1_pa, feed).map_err(|e| wrap_phi_domain_error(&e))?;
+    let reactants = phi_reactants(&tc.catalog, &state, feed, roles.as_ref())?;
+    let confirmed = roles.is_some();
+    let problem = phi_role_problem(&reactants);
+    let (value, status) = match &problem {
+        Some(_) => (None, "Undefined".to_string()),
+        None => {
+            let a = phi_assess_roles(&tc.catalog, &state, &reactants)?;
+            let status = if confirmed {
+                "Confirmed".to_string()
+            } else {
+                // Without confirmed roles, report what the domain would decide on its own.
+                let domain = assess_phi(&tc.catalog, &state).map_err(|e| wrap_phi_domain_error(&e))?;
+                format!("{:?}", domain.status())
+            };
+            (a.value().filter(|v| v.is_finite() && *v > 0.0), status)
+        }
+    };
+    let note = match (&problem, value) {
+        (Some(p), _) => p.clone(),
+        (None, Some(v)) => {
+            let (_, qf, _) = net_q(&reactants, PhiRole::Fuel);
+            let (_, qo, _) = net_q(&reactants, PhiRole::Oxidizer);
+            let hint_zh = if confirmed || status == "Auto" {
+                "可在下方设定目标 Φ。"
+            } else {
+                "角色由 q 的正负自动建议，请确认或调整后再设定目标 Φ。"
+            };
+            let hint_en = if confirmed || status == "Auto" {
+                "Set a target Φ below."
+            } else {
+                "Roles are suggested from the sign of q - confirm or adjust them, then set a target Φ."
+            };
+            PhiNote::new(
+                "PHI_OK",
+                format!("当前 Φ = {v:.4}（燃料 q 合计 {:.4}，氧化剂 q 合计 {:.4}）。{hint_zh}", qf, -qo),
+                format!("Current Φ = {v:.4} (fuel q total {:.4}, oxidizer q total {:.4}). {hint_en}", qf, -qo),
+            )
+        }
+        (None, None) => PhiNote::new(
+            "PHI_UNDEFINED",
+            "当前角色分配无法得到有限的正 Φ，请检查各反应物的角色与用量",
+            "The current role assignment does not give a finite positive Φ - check the roles and amounts",
+        ),
+    };
+    Ok(PhiInspectDto {
+        reactants: reactants
+            .iter()
+            .map(|r| PhiReactantDto {
+                raw_name: r.raw_name.clone(),
+                mol: r.mol,
+                q: r.q,
+                suggested_role: r.suggested.name().to_string(),
+                role: r.role.name().to_string(),
+            })
+            .collect(),
+        current_phi: value,
+        status,
+        code: note.code.to_string(),
+        guidance: format!("{} / {}", note.zh, note.en),
+        guidance_zh: note.zh,
+        guidance_en: note.en,
+    })
+}
+
+fn scale_phi_streams(
+    streams: &[FeedStream],
+    scale_oxidizer_side: bool,
+    factor: f64,
+) -> Result<Vec<FeedStream>, String> {
+    let mut out = streams.to_vec();
+    for stream in &mut out {
+        let selected = if scale_oxidizer_side {
+            matches!(stream.role, StreamRole::Oxidizer | StreamRole::Diluent)
+        } else {
+            matches!(stream.role, StreamRole::Fuel)
+        };
+        if !selected {
+            continue;
+        }
+        for amount in stream.amounts.values_mut() {
+            let before = amount.si();
+            let after = before * factor;
+            if !after.is_finite() || (before > 0.0 && after <= 0.0) {
+                return Err(phi_error(
+                    "PHI_SCALE_UNREPRESENTABLE",
+                    "目标 Φ 与当前 Φ 相差过大，缩放后的用量无法表示",
+                    "The target Φ is too far from the current Φ; the scaled amounts are not representable",
+                ));
+            }
+            *amount = Amount::new(after).map_err(|e| wrap_phi_domain_error(&e))?;
+        }
+    }
+    Ok(out)
 }
 
 pub fn compute_set_phi(
@@ -625,37 +1098,133 @@ pub fn compute_set_phi(
     p1_pa: f64,
     feed: &[FeedItemDto],
     target_phi: f64,
+    roles: Option<BTreeMap<String, String>>,
+    scale_target: Option<String>,
 ) -> Result<(Vec<FeedItemDto>, PhiDto), String> {
     if !target_phi.is_finite() || target_phi <= 0.0 || target_phi > 100.0 {
-        return Err("Target Φ must be in (0, 100]".to_string());
+        return Err(phi_target_error());
     }
-    let (tc, _, _) = load_catalog_raw(catalog_id)?;
-    let feed_state = build_feed_state(&tc, t1_k, p1_pa, feed).map_err(|e| e.to_string())?;
-    let assessment = assess_phi(&tc.catalog, &feed_state).map_err(|e| e.to_string())?;
-    let updated_streams = assessment
-        .set_phi(target_phi)
-        .map_err(|e| e.to_string())?;
+    let (tc, _, _) = load_catalog_raw(catalog_id).map_err(|e| wrap_phi_string_error(&e))?;
+    compute_set_phi_with(&tc, t1_k, p1_pa, feed, target_phi, roles, scale_target)
+}
+
+fn phi_target_error() -> String {
+    phi_error(
+        "PHI_TARGET_RANGE",
+        "目标 Φ 必须是 (0, 100] 内的有限数",
+        "Target Φ must be a finite number in (0, 100]",
+    )
+}
+
+pub fn compute_set_phi_with(
+    tc: &ThermoCatalog,
+    t1_k: f64,
+    p1_pa: f64,
+    feed: &[FeedItemDto],
+    target_phi: f64,
+    roles: Option<BTreeMap<String, String>>,
+    scale_target: Option<String>,
+) -> Result<(Vec<FeedItemDto>, PhiDto), String> {
+    if !target_phi.is_finite() || target_phi <= 0.0 || target_phi > 100.0 {
+        return Err(phi_target_error());
+    }
+    let scale_oxidizer = parse_scale_target(scale_target.as_deref())?;
+    let state = build_feed_state(tc, t1_k, p1_pa, feed).map_err(|e| wrap_phi_domain_error(&e))?;
+    let reactants = phi_reactants(&tc.catalog, &state, feed, roles.as_ref())?;
+    if let Some(problem) = phi_role_problem(&reactants) {
+        return Err(problem.message());
+    }
+    // Without explicit roles an unambiguous feed keeps the classic automatic assessment.
+    let auto_used;
+    let auto = if roles.is_none() {
+        assess_phi(&tc.catalog, &state)
+            .ok()
+            .filter(|a| matches!(a.status(), PhiStatus::Auto) && a.value().is_some())
+    } else {
+        None
+    };
+    auto_used = auto.is_some();
+    let assessment = match auto {
+        Some(a) => a,
+        None => phi_assess_roles(&tc.catalog, &state, &reactants)?,
+    };
+    let current = assessment
+        .value()
+        .filter(|v| v.is_finite() && *v > 0.0)
+        .ok_or_else(|| {
+            phi_error(
+                "PHI_UNDEFINED",
+                "当前角色分配无法得到有限的正 Φ，请检查各反应物的角色与用量",
+                "The current role assignment does not give a finite positive Φ - check the roles and amounts",
+            )
+        })?;
+    let scaled: Vec<FeedStream> = if scale_oxidizer {
+        scale_phi_streams(assessment.streams(), true, current / target_phi)?
+    } else {
+        assessment.set_phi(target_phi).map_err(|_| {
+            phi_error(
+                "PHI_SCALE_UNREPRESENTABLE",
+                "目标 Φ 与当前 Φ 相差过大，缩放后的燃料用量无法表示",
+                "The target Φ is too far from the current Φ; the scaled fuel amounts are not representable",
+            )
+        })?
+    };
     let mut new_kmol: BTreeMap<String, f64> = BTreeMap::new();
-    for s in updated_streams {
-        for (id, amt) in s.amounts {
-            *new_kmol.entry(id).or_insert(0.0) += amt.si();
+    for stream in &scaled {
+        for (id, amount) in &stream.amounts {
+            *new_kmol.entry(id.clone()).or_insert(0.0) += amount.si();
         }
     }
     let new_feed: Vec<FeedItemDto> = feed
         .iter()
         .map(|item| {
-            let mol = new_kmol
-                .get(&item.raw_name)
-                .map(|kmol| Unit::Mole.from_si(*kmol))
+            let species = tc
+                .catalog
+                .species
+                .iter()
+                .find(|s| s.raw_name == item.raw_name || s.id == item.raw_name);
+            let mol = species
+                .and_then(|sp| {
+                    let before = reactants.iter().find(|r| r.species_id == sp.id)?.kmol;
+                    let after = *new_kmol.get(&sp.id)?;
+                    (before > 0.0).then(|| item.mol * (after / before))
+                })
                 .unwrap_or(item.mol);
-            FeedItemDto {
-                raw_name: item.raw_name.clone(),
-                mol,
-            }
+            FeedItemDto { raw_name: item.raw_name.clone(), mol }
         })
         .collect();
-    let new_state = build_feed_state(&tc, t1_k, p1_pa, &new_feed).map_err(|e| e.to_string())?;
-    let dto = phi_dto(&tc.catalog, &new_state);
+    let new_state =
+        build_feed_state(&tc, t1_k, p1_pa, &new_feed).map_err(|e| wrap_phi_domain_error(&e))?;
+    let new_reactants = phi_reactants(&tc.catalog, &new_state, &new_feed, roles.as_ref())
+        .map(|mut list| {
+            // Keep the confirmed roles even when no explicit map was supplied.
+            for r in &mut list {
+                if let Some(old) = reactants.iter().find(|o| o.species_id == r.species_id) {
+                    r.role = old.role;
+                }
+            }
+            list
+        })?;
+    let verified = phi_assess_roles(&tc.catalog, &new_state, &new_reactants)?;
+    let achieved = verified.value().unwrap_or(f64::NAN);
+    if !achieved.is_finite() || (achieved - target_phi).abs() > 1e-9 * target_phi.max(1.0) {
+        return Err(phi_error(
+            "PHI_VERIFY_FAILED",
+            format!("缩放后的 Φ 校验失败（得到 {achieved}，目标 {target_phi}），已放弃修改"),
+            format!("Φ verification failed after scaling (got {achieved}, wanted {target_phi}); nothing was changed"),
+        ));
+    }
+    let dto = if auto_used {
+        phi_dto(&tc.catalog, &new_state)
+    } else {
+        PhiDto {
+            status: format!("{:?}", verified.status()),
+            value: verified.value(),
+            suggestions: verified.suggestions().to_vec(),
+            can_set_phi: true,
+            preview_value: None,
+        }
+    };
     Ok((new_feed, dto))
 }
 
@@ -664,6 +1233,51 @@ fn value_num_and_method(v: &Value, scale: f64) -> (f64, String) {
         Value::Available { number, method, .. } => (number * scale, method.clone()),
         Value::Unavailable(reason) => (f64::NAN, format!("{reason:?}")),
     }
+}
+
+pub(crate) fn product_weights(catalog: &ThermoCatalog) -> BTreeMap<&str, f64> {
+    catalog.catalog.species.iter().map(|s| (s.raw_name.as_str(), s.molecular_weight.si())).collect()
+}
+
+pub(crate) fn product_error(reason: impl Into<String>) -> Error {
+    Error::new(ErrorKind::BackendFailure, reason)
+}
+
+pub(crate) fn product_weight(weights: &BTreeMap<&str, f64>, name: &str) -> Result<f64, Error> {
+    weights.get(name).copied().filter(|mw| mw.is_finite() && *mw > 0.0)
+        .ok_or_else(|| product_error(format!("Missing or invalid molecular weight for {name}")))
+}
+
+pub(crate) fn mixture_products(
+    state: &MixtureState,
+    weights: &BTreeMap<&str, f64>,
+    multiphase: bool,
+) -> Result<Vec<ProductItemDto>, Error> {
+    let amount = state.amount.si();
+    let mass = state.mass.si();
+    let mw = state.bulk_molecular_weight.si();
+    if [amount, mass, mw].iter().any(|n| !n.is_finite() || *n <= 0.0) {
+        return Err(product_error("Invalid total mole, mass or molecular weight for products"));
+    }
+    let mut products = Vec::new();
+    for phase in &state.phases {
+        for (name, &phase_x) in &phase.mole_fractions {
+            let species_amount = phase.species_amounts.get(name).map(|a| a.si()).unwrap_or(0.0);
+            let weight = product_weight(weights, name)?;
+            let (x, y) = if multiphase {
+                (species_amount / amount, species_amount * weight / mass)
+            } else {
+                (phase_x, phase_x * weight / mw)
+            };
+            let mol = Unit::Mole.from_si(species_amount);
+            if [x, y, mol].iter().any(|n| !n.is_finite()) {
+                return Err(product_error(format!("Invalid product quantities for {name}")));
+            }
+            products.push(ProductItemDto {raw_name:name.clone(), mole_fraction:x, mass_fraction:y, mol});
+        }
+    }
+    products.sort_by(|a, b| b.mole_fraction.total_cmp(&a.mole_fraction));
+    Ok(products)
 }
 
 pub fn state_to_dto(state: &MixtureState, use_eq_responses: bool) -> ThermoStateDto {
@@ -1009,6 +1623,7 @@ pub fn solve_live(engine: &Engine, req: SolveRequest) -> SolveResponse {
         value: None,
         suggestions: Vec::new(),
         can_set_phi: false,
+        preview_value: None,
     };
 
     let (tc, _, _) = match load_catalog_raw(&req.catalog_id) {
@@ -1130,30 +1745,12 @@ pub fn solve_live(engine: &Engine, req: SolveRequest) -> SolveResponse {
     let initial_dto = state_to_dto(&initial_checked.state, false);
     let final_dto = state_to_dto(&final_checked.state, !req.frozen);
 
-    let mut products: Vec<ProductItemDto> = final_checked
-        .state
-        .phases
-        .iter()
-        .flat_map(|p| {
-            p.mole_fractions.iter().map(|(id, &x)| {
-                let mol = p
-                    .species_amounts
-                    .get(id)
-                    .map(|a| Unit::Mole.from_si(a.si()))
-                    .unwrap_or(0.0);
-                ProductItemDto {
-                    raw_name: id.clone(),
-                    mole_fraction: x,
-                    mol,
-                }
-            })
-        })
-        .collect();
-    products.sort_by(|a, b| {
-        b.mole_fraction
-            .partial_cmp(&a.mole_fraction)
-            .unwrap_or(std::cmp::Ordering::Equal)
-    });
+    let weights = product_weights(&tc);
+    let products = match mixture_products(&final_checked.state, &weights, false) {
+        Ok(products) => products,
+        Err(error) => return error_response(engine, &req, &tc.catalog.hash, &input_hash,
+            error, Some(initial_dto), phi, None, start),
+    };
 
     let element_balances: Vec<ElementBalanceDto> = ELEMENTS
         .iter()
@@ -1934,5 +2531,153 @@ pub fn encode_delimited_cell(value: &str, delim: char) -> String {
         format!("\"{}\"", safe.replace('"', "\"\""))
     } else {
         safe
+    }
+}
+
+#[cfg(test)]
+mod phi_tests {
+    use super::*;
+
+    fn fixture() -> ThermoCatalog {
+        let path = repo_root().join("data/catalogs/nasa22_gas_he.yaml");
+        let mut text = std::fs::read_to_string(path).unwrap().replace("\r\n", "\n");
+        text = text.replacen("      - CH4\n", "      - CH4\n      - C4H10\n", 1);
+        // Phi accounting only needs the composition; reuse the CH4 NASA-7 block as a stand-in.
+        let start = text.find("  - name: CH4\n").unwrap();
+        let end = text[start..].find("  - name: CH3\n").unwrap() + start;
+        let block = text[start..end]
+            .replace("name: CH4", "name: C4H10")
+            .replace("C: 1\n      H: 4", "C: 4\n      H: 10");
+        text.push_str(&block);
+        ThermoCatalog::parse("phi_fixture", text.as_bytes()).unwrap()
+    }
+
+    fn item(name: &str, mol: f64) -> FeedItemDto {
+        FeedItemDto { raw_name: name.to_string(), mol }
+    }
+
+    fn multi_fuel() -> Vec<FeedItemDto> {
+        vec![item("CH4", 1.0), item("C4H10", 0.5), item("O2", 2.0), item("N2", 7.52)]
+    }
+
+    fn mol(feed: &[FeedItemDto], name: &str) -> f64 {
+        feed.iter().find(|f| f.raw_name == name).unwrap().mol
+    }
+
+    fn phi_of(tc: &ThermoCatalog, feed: &[FeedItemDto]) -> f64 {
+        phi_inspect_with(tc, 298.15, 101325.0, feed, Some(BTreeMap::new()))
+            .unwrap()
+            .current_phi
+            .unwrap()
+    }
+
+    fn roles(pairs: &[(&str, &str)]) -> BTreeMap<String, String> {
+        pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect()
+    }
+
+    #[test]
+    fn inspect_multi_fuel_suggests_roles_and_reports_2_625() {
+        let tc = fixture();
+        let dto = phi_inspect_with(&tc, 298.15, 101325.0, &multi_fuel(), None).unwrap();
+        assert_eq!(dto.status, "NeedsConfirmation");
+        assert_eq!(dto.code, "PHI_OK");
+        assert!((dto.current_phi.unwrap() - 2.625).abs() < 1e-12);
+        let by = |n: &str| dto.reactants.iter().find(|r| r.raw_name == n).unwrap().clone();
+        assert_eq!((by("CH4").q, by("CH4").suggested_role.as_str()), (2.0, "Fuel"));
+        assert_eq!((by("C4H10").q, by("C4H10").suggested_role.as_str()), (6.5, "Fuel"));
+        assert_eq!((by("O2").q, by("O2").suggested_role.as_str()), (-1.0, "Oxidizer"));
+        assert_eq!((by("N2").q, by("N2").role.as_str()), (0.0, "Diluent"));
+        let confirmed = phi_inspect_with(&tc, 298.15, 101325.0, &multi_fuel(), Some(BTreeMap::new())).unwrap();
+        assert_eq!(confirmed.status, "Confirmed");
+        assert!((confirmed.current_phi.unwrap() - 2.625).abs() < 1e-12);
+    }
+
+    #[test]
+    fn top_strip_preview_is_available_when_confirmation_is_needed() {
+        let tc = fixture();
+        let state = build_feed_state(&tc, 298.15, 101325.0, &multi_fuel()).unwrap();
+        let dto = phi_dto(&tc.catalog, &state);
+        assert_eq!(dto.status, "NeedsConfirmation");
+        assert!(dto.value.is_none() && dto.can_set_phi);
+        assert!((dto.preview_value.unwrap() - 2.625).abs() < 1e-12);
+    }
+
+    #[test]
+    fn set_phi_scales_every_fuel_and_keeps_the_fuel_ratio() {
+        let tc = fixture();
+        let (feed, dto) =
+            compute_set_phi_with(&tc, 298.15, 101325.0, &multi_fuel(), 1.0, None, None).unwrap();
+        assert!((phi_of(&tc, &feed) - 1.0).abs() < 1e-12);
+        assert!((dto.value.unwrap() - 1.0).abs() < 1e-12);
+        assert!((mol(&feed, "CH4") / mol(&feed, "C4H10") - 2.0).abs() < 1e-12);
+        assert_eq!(mol(&feed, "O2"), 2.0);
+        assert_eq!(mol(&feed, "N2"), 7.52);
+        assert!((mol(&feed, "CH4") - 1.0 / 2.625).abs() < 1e-12);
+    }
+
+    #[test]
+    fn set_phi_with_confirmed_roles_and_oxidizer_scaling_keeps_fuel_fixed() {
+        let tc = fixture();
+        let r = roles(&[("CH4", "Fuel"), ("C4H10", "Fuel"), ("O2", "Oxidizer"), ("N2", "Diluent")]);
+        let (feed, dto) = compute_set_phi_with(
+            &tc, 298.15, 101325.0, &multi_fuel(), 1.0, Some(r), Some("oxidizer".into()),
+        )
+        .unwrap();
+        assert_eq!(mol(&feed, "CH4"), 1.0);
+        assert_eq!(mol(&feed, "C4H10"), 0.5);
+        assert!((mol(&feed, "O2") - 5.25).abs() < 1e-12);
+        assert!((mol(&feed, "N2") - 19.74).abs() < 1e-12);
+        assert!((phi_of(&tc, &feed) - 1.0).abs() < 1e-12);
+        assert_eq!(dto.status, "Confirmed");
+    }
+
+    #[test]
+    fn classic_ch4_air_keeps_automatic_status() {
+        let tc = fixture();
+        let feed = vec![item("CH4", 1.0), item("O2", 2.0), item("N2", 7.52)];
+        let (scaled, dto) = compute_set_phi_with(&tc, 298.15, 101325.0, &feed, 0.5, None, None).unwrap();
+        assert_eq!(dto.status, "Auto");
+        assert!((mol(&scaled, "CH4") - 0.5).abs() < 1e-12);
+        assert_eq!(mol(&scaled, "O2"), 2.0);
+    }
+
+    #[test]
+    fn user_chosen_role_changes_phi_live() {
+        let tc = fixture();
+        // C4H10 treated as a diluent is not allowed (q != 0) and explains why.
+        let bad = roles(&[("C4H10", "Diluent")]);
+        let dto = phi_inspect_with(&tc, 298.15, 101325.0, &multi_fuel(), Some(bad)).unwrap();
+        assert!(dto.current_phi.is_none());
+        assert_eq!(dto.code, "PHI_DILUENT_REACTIVE");
+        // CH4 alone as fuel (C4H10 -> Oxidizer is rejected as mismatch because net q > 0).
+        let flipped = roles(&[("C4H10", "Oxidizer")]);
+        let dto = phi_inspect_with(&tc, 298.15, 101325.0, &multi_fuel(), Some(flipped)).unwrap();
+        assert!(dto.current_phi.is_none());
+        assert!(dto.guidance_zh.contains("氧化剂") && dto.guidance_en.contains("oxidizer"));
+    }
+
+    #[test]
+    fn invalid_inputs_return_wrapped_bilingual_errors_not_raw_rust_strings() {
+        let tc = fixture();
+        let go = |feed: &[FeedItemDto], target: f64, r: Option<BTreeMap<String, String>>, scale: Option<&str>| {
+            compute_set_phi_with(&tc, 298.15, 101325.0, feed, target, r, scale.map(str::to_string))
+                .unwrap_err()
+        };
+        let cases = [
+            (go(&multi_fuel(), 0.0, None, None), "PHI_TARGET_RANGE"),
+            (go(&multi_fuel(), f64::NAN, None, None), "PHI_TARGET_RANGE"),
+            (go(&multi_fuel(), 1.0, None, Some("sideways")), "PHI_SCALE_TARGET_INVALID"),
+            (go(&multi_fuel(), 1.0, Some(roles(&[("CH4", "Propellant")])), None), "PHI_ROLE_INVALID"),
+            (go(&multi_fuel(), 1.0, Some(roles(&[("O2", "Fuel")])), None), "PHI_NO_OXIDIZER"),
+            (go(&[item("O2", 1.0), item("N2", 3.76)], 1.0, None, None), "PHI_NO_FUEL"),
+            (go(&[item("CH4", 1.0), item("H3O9", 1.0)], 1.0, None, None), "PHI_SPECIES_MISMATCH"),
+            (go(&[item("CH4", 0.0)], 1.0, None, None), "PHI_INVALID_INPUT"),
+            (go(&[item("CH4", -1.0), item("O2", 1.0)], 1.0, None, None), "PHI_INVALID_INPUT"),
+        ];
+        for (message, code) in cases {
+            assert!(message.starts_with(&format!("[{code}]")), "{message}");
+            assert!(message.contains(" / "), "{message}");
+            assert!(!message.starts_with("InvalidInput:") && !message.starts_with("DataMismatch:"), "{message}");
+        }
     }
 }

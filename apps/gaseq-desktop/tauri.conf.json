@@ -1,6 +1,6 @@
 {
   "productName": "Gaseq RS",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "identifier": "org.gaseq.desktop",
   "build": {
     "frontendDist": "web"

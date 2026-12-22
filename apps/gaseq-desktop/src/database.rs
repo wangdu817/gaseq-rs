@@ -2,7 +2,8 @@ use crate::{advanced::GRAPHITE, engine, win_dialog};
 use gaseq_backend_cantera::CanteraWaveGas;
 use gaseq_domain::{Element, catalog::ThermoCatalog, sha256};
 use gaseq_thermo_db as db;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
+mod storage;
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -17,7 +18,7 @@ const SOURCES: [(&str, &str, &str); 3] = [
     ("builtin:nasa23", "NASA-23 + C(gr)", GRAPHITE),
 ];
 
-#[derive(Clone, Debug, Default, Deserialize)]
+#[derive(Clone, Debug, Default, Deserialize, Serialize)]
 #[serde(default)]
 pub struct Config {
     priority: Vec<String>,
@@ -28,6 +29,8 @@ pub struct Config {
 
 pub struct Database {
     sources: Vec<db::ParsedCatalog>,
+    imports: Vec<storage::Import>,
+    warnings: Vec<String>,
 }
 
 type SourceState = Arc<Mutex<Option<Database>>>;
@@ -100,24 +103,31 @@ impl Database {
             .map_err(|e| e.to_string())?;
         let quarantine =
             fs::read(dir.join("c3mech_v420_quarantine.dat")).map_err(|e| e.to_string())?;
-        let isolated = db::parse_nasa7_chemkin(source, &quarantine, false, 101325.0)
+        let isolated_records = db::parse_nasa7_chemkin(source, &quarantine, false, 101325.0)
             .map_err(|e| e.to_string())?;
         if c3.entries.len() != 5115
-            || isolated.entries.len() != 219
-            || isolated
+            || isolated_records.entries.len() != 219
+            || isolated_records
                 .entries
                 .iter()
                 .any(|e| e.status != db::EntryStatus::Quarantined)
         {
             return Err("C3Mech clean / quarantine manifest count differs".into());
         }
-        c3.entries.extend(isolated.entries);
+        c3.entries.extend(isolated_records.entries);
         c3.recompute_counters();
         sources.push(c3);
-        Ok(Self { sources })
+        let mut database = Self { sources, imports: vec![], warnings: vec![] };
+        if !isolated() && crate::parse_cli().import_db.is_none() {
+            storage::load(&mut database);
+        }
+        Ok(database)
     }
 
     fn merge(&self, cfg: &Config) -> Result<db::MergedCatalog, String> {
+        if cfg.priority.is_empty() && !isolated() && crate::parse_cli().import_db.is_none() {
+            return Err("Select at least one thermo library".into());
+        }
         let priority = if cfg.priority.is_empty() {
             self.sources.iter().map(|c| c.source.id.clone()).collect()
         } else {
@@ -159,37 +169,16 @@ impl Database {
     }
 
     fn import(&mut self, path: &Path) -> Result<String, String> {
-        if !path
-            .extension()
-            .and_then(|s| s.to_str())
-            .is_some_and(|s| s.eq_ignore_ascii_case("dat"))
-        {
-            return Err("Select a local CHEMKIN .dat file".into());
+        let record = storage::read_import(path)?;
+        if self.sources.iter().any(|c| c.source.id == record.0.id) {
+            return Err("This thermodynamic library is already imported".into());
         }
-        let bytes = fs::read(path).map_err(|e| e.to_string())?;
-        let hash = sha256::hex_digest(&bytes);
-        let id = format!("import:{}", &hash[..16]);
-        if self.sources.iter().any(|c| c.source.id == id) {
-            return Ok(id);
+        if !isolated() && crate::parse_cli().import_db.is_none() {
+            storage::persist(&record.0, &record.2)?;
+            self.imports.push(record.0.clone());
         }
-        let label = path.file_name().unwrap_or_default().to_string_lossy();
-        let burcat = label.to_ascii_lowercase().contains("burcat")
-            || label.eq_ignore_ascii_case("therm.dat")
-            || bytes
-                .windows(6)
-                .any(|part| part.eq_ignore_ascii_case(b"burcat"));
-        let cat = db::parse_nasa7_chemkin(
-            db::CatalogSource::new(&id, label, "Local Import", false, hash, false),
-            &bytes,
-            burcat,
-            101325.0,
-        )
-        .map_err(|e| e.to_string())?;
-        if cat.entries.is_empty() {
-            return Err("No NASA-7 records in the selected file".into());
-        }
-        self.sources.push(cat);
-        Ok(id)
+        self.sources.push(record.1);
+        Ok(record.0.id)
     }
 
     fn entry(&self, id: &str) -> Option<&db::ThermoEntry> {
@@ -243,8 +232,12 @@ pub async fn db_view(
             "license":c.source.license,"clean":c.entries.len()-c.quarantined_count-c.parse_error_count,
             "quarantine":c.quarantined_count, "sha256":c.source.sha256, "diagnostics":c.diagnostics.len()})).collect();
         let conflicts: BTreeMap<_,_> = merged.conflict_report.conflicts.iter().map(|c| (c.species_key.as_str(), c)).collect();
+        let enabled = |id: &str| {
+            if config.single { config.priority.first().is_some_and(|source| source == id) }
+            else { config.priority.is_empty() || config.priority.iter().any(|source| source == id) }
+        };
         let quarantine: BTreeMap<_,_> = db.sources.iter()
-            .filter(|c| config.priority.is_empty() || config.priority.contains(&c.source.id))
+            .filter(|c| enabled(&c.source.id))
             .flat_map(|c| &c.entries)
             .filter(|e| e.status == db::EntryStatus::Quarantined)
             .map(|e| (e.canonical_key.as_str(), e)).collect();
@@ -255,12 +248,26 @@ pub async fn db_view(
         let winner = merged.entries.get(&key);
         let mut candidates: Vec<_> = conflicts.get(key.as_str()).into_iter().flat_map(|c| &c.candidates)
             .filter_map(|c| db.entry(&c.entry_id)).collect();
+        candidates.extend(winner);
+        let aliases = db::default_alias_table();
+        candidates.extend(db.sources.iter().filter(|c| enabled(&c.source.id))
+            .flat_map(|c| &c.entries)
+            .filter(|e| e.canonical_key == key || e.raw_name == key ||
+                aliases.get(&e.canonical_key).is_some_and(|alias| alias == &key)));
         if candidates.is_empty() {
-            candidates.extend(winner.or_else(|| quarantine.get(key.as_str()).copied()));
+            candidates.extend(quarantine.get(key.as_str()).copied());
         }
-        let records: Vec<_> = candidates.into_iter().map(entry_json).collect();
-        Ok(json!({"sources":sources,"list":list,"records":records,
-            "winner":winner.map(|e| e.entry_id.as_str()),"hash":merged.merged_catalog_hash}))
+        let mut seen = BTreeSet::new();
+        let records: Vec<_> = candidates.into_iter().filter(|e| seen.insert(&e.entry_id))
+            .map(entry_json).collect();
+        let imports: Vec<_> = db.imports.iter().map(|item| json!({
+            "id":item.id,"label":item.label,"sha256":item.sha256,
+            "loaded":db.sources.iter().any(|c| c.source.id == item.id)
+        })).collect();
+        Ok(json!({"sources":sources,"list":list,"records":records,"imports":imports,
+            "warnings":db.warnings,"winner":winner.map(|e| e.entry_id.as_str()),
+            "hash":merged.merged_catalog_hash}))
+
     })).await.map_err(|e| e.to_string())?
 }
 
@@ -373,8 +380,15 @@ fn register(
     names: Vec<String>,
     provenance: db::CatalogProvenanceV2,
 ) -> Result<String, String> {
+    let mut normalized = merged.clone();
+    normalized.entries.clear();
+    for name in &names {
+        let mut entry = merged.entries.get(name).ok_or_else(|| format!("Missing species {name}"))?.clone();
+        entry.elements = compatible(&entry)?;
+        normalized.entries.insert(name.clone(), entry);
+    }
     let subset: Vec<_> = names.iter().map(String::as_str).collect();
-    let yaml = db::emit_cantera_yaml(merged, "gas", Some(&subset)).map_err(|e| e.to_string())?;
+    let yaml = db::emit_cantera_yaml(&normalized, "gas", Some(&subset)).map_err(|e| e.to_string())?;
     let key = format!("session:{}", sha256::hex_digest(yaml.as_bytes()));
     ThermoCatalog::parse(&key, yaml.as_bytes()).map_err(|e| e.to_string())?;
     CanteraWaveGas::new(&yaml, "gas").map_err(|e| e.to_string())?;
@@ -410,33 +424,166 @@ pub async fn db_apply(
     tauri::async_runtime::spawn_blocking(move || with_db(&state, |db| {
         let merged = db.merge(&config)?;
         let (baseline, _, _) = engine::load_catalog_raw(engine::DEFAULT_CATALOG_FILE)?;
-        let by_name = |name: &str| {
-            merged.entries.iter().find(|(k, _)| k.eq_ignore_ascii_case(name))
-                .or_else(|| merged.entries.iter().find(|(_, e)| e.canonical_key.eq_ignore_ascii_case(name)
-                    || e.raw_name.eq_ignore_ascii_case(name)))
-        };
         let mut supported = BTreeSet::new();
-        for name in baseline.catalog.species.iter().map(|s| &s.raw_name) {
-            if let Some((key, _)) = by_name(name) {
-                supported.insert(key.clone());
+        for species in &baseline.catalog.species {
+            if let Ok((key, entry)) = resolve(&merged, &species.raw_name) {
+                if compatible(entry).is_ok() { supported.insert(key.clone()); }
             }
         }
+        let mut resolved = BTreeMap::new();
         for name in &requested {
-            let (key, _) = by_name(name).ok_or_else(|| format!("Species missing from enabled catalogs: {name}"))?;
+            let (key, entry) = resolve(&merged, name)?;
+            compatible(entry)?;
             supported.insert(key.clone());
-        }
-        for key in &supported {
-            let entry = &merged.entries[key];
-            if !entry.phase.is_gas() || entry.is_ion || entry.elements.iter()
-                .any(|(e, n)| Element::try_from(e.as_str()).is_err() || *n <= 0.0 || n.fract() != 0.0) {
-                return Err(format!("Species {key} is incompatible with the neutral gas solver"));
-            }
+            resolved.insert(name, key.clone());
         }
         let names: Vec<_> = supported.into_iter().collect();
-        let catalog = register(&merged, names.clone(), db::CatalogProvenanceV2::from_merged(&merged))?;
+        let catalog = register(&merged, names.clone(), project_provenance(&merged))?;
         let origins: BTreeMap<_,_> = names.iter().map(|k| (k,&merged.entries[k].source_id)).collect();
-        Ok(json!({"catalog":catalog,"names":names,"origins":origins,"merge_hash":merged.merged_catalog_hash}))
+        let entry_ids: BTreeMap<_,_> = names.iter().map(|k| (k,&merged.entries[k].entry_id)).collect();
+        Ok(json!({"catalog":catalog,"names":names,"origins":origins,
+            "merge_hash":merged.merged_catalog_hash,"resolved":resolved,"entry_ids":entry_ids}))
+
     })).await.map_err(|e| e.to_string())?
+}
+
+
+fn isolated() -> bool {
+    let cfg = crate::parse_cli();
+    cfg.evidence || cfg.action.as_deref().is_some_and(|action| !action.is_empty())
+}
+
+fn normalize_symbol(symbol: &str) -> Option<String> {
+    let mut bytes = symbol.trim().bytes();
+    let first = bytes.next()?;
+    if !first.is_ascii_alphabetic() || !bytes.clone().all(|c| c.is_ascii_alphabetic()) {
+        return None;
+    }
+    Some(std::iter::once(first.to_ascii_uppercase() as char)
+        .chain(bytes.map(|c| c.to_ascii_lowercase() as char)).collect())
+}
+
+fn compatible(entry: &db::ThermoEntry) -> Result<BTreeMap<String, f64>, String> {
+    let bad = |reason: &str| format!("Species {}: {reason}", entry.raw_name);
+    if matches!(entry.status, db::EntryStatus::Quarantined | db::EntryStatus::ParseError) {
+        return Err(bad(entry.status.as_str()));
+    }
+    if !entry.phase.is_gas() || entry.is_ion {
+        return Err(bad("only neutral gas species are supported"));
+    }
+    if entry.elements.is_empty() { return Err(bad("empty composition")); }
+    let mut normalized = BTreeMap::new();
+    for (raw, &count) in &entry.elements {
+        let symbol = normalize_symbol(raw).ok_or_else(|| bad(&format!("invalid element {raw:?}")))?;
+        Element::try_from(symbol.as_str()).map_err(|_| bad(&format!("unsupported element {raw:?}")))?;
+        if !count.is_finite() || count <= 0.0 || count.fract() != 0.0 {
+            return Err(bad(&format!("element {raw:?} must have a finite positive integer count")));
+        }
+        if normalized.insert(symbol, count).is_some() {
+            return Err(bad(&format!("duplicate normalized element {raw:?}")));
+        }
+    }
+    Ok(normalized)
+}
+
+fn resolve<'a>(merged: &'a db::MergedCatalog, name: &str) -> Result<(&'a String, &'a db::ThermoEntry), String> {
+    if let Some(exact) = merged.entries.get_key_value(name) { return Ok(exact); }
+    for ignore_case in [false, true] {
+        let matches = |other: &str| if ignore_case { other.eq_ignore_ascii_case(name) } else { other == name };
+        let mut found = merged.entries.iter().filter(|(key, e)|
+            matches(key) || matches(&e.canonical_key) || matches(&e.raw_name));
+        if let Some(first) = found.next() {
+            if found.next().is_some() { return Err(format!("Ambiguous species: {name}")); }
+            return Ok(first);
+        }
+    }
+    Err(format!("Species missing from enabled catalogs: {name}"))
+}
+
+fn project_provenance(merged: &db::MergedCatalog) -> db::CatalogProvenanceV2 {
+    let mut provenance = db::CatalogProvenanceV2::from_merged(merged);
+    for record in &mut provenance.species_provenance {
+        if record.source_id.starts_with("import:") {
+            // User-provided thermo data stays in the managed library store.
+            let verification_fixture = isolated() && !merged.source_manifests.iter()
+                .any(|c| c.id == record.source_id && c.license == "Burcat");
+            if !verification_fixture { record.snapshot = None; }
+        }
+    }
+    provenance
+}
+
+#[tauri::command]
+pub async fn db_species(state: tauri::State<'_, DesktopDb>, config: Config) -> Result<Value, String> {
+    let state = state.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || with_db(&state, |db| {
+        let merged = db.merge(&config)?;
+        let items: Vec<_> = merged.entries.iter().filter(|(_, e)| compatible(e).is_ok()).map(|(key, e)| {
+            let zh = engine::species_zh(&e.raw_name);
+            let zh = if zh.is_empty() { engine::species_zh(&e.canonical_key) } else { zh };
+            json!({"key":key,"raw_name":e.raw_name,"canonical_key":e.canonical_key,
+                "zh":zh,"source":e.source_id,"entry_id":e.entry_id})
+        }).collect();
+        Ok(json!({"hash":merged.merged_catalog_hash,"items":items}))
+    })).await.map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn db_remove(state: tauri::State<'_, DesktopDb>, id: String) -> Result<(), String> {
+    let state = state.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || with_db(&state, |db| {
+        if isolated() { return Err("Verification libraries cannot be removed from the user store".into()); }
+        storage::remove(&id)?;
+        db.imports.retain(|record| record.id != id);
+        db.sources.retain(|source| source.source.id != id);
+        storage::reload(db);
+        Ok(())
+    })).await.map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn db_retry_imports(state: tauri::State<'_, DesktopDb>) -> Result<(), String> {
+    let state = state.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || with_db(&state, |db| {
+        if !isolated() { storage::reload(db); }
+        Ok(())
+    })).await.map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub fn db_catalog_config(state: tauri::State<'_, DesktopDb>, catalog_id: String) -> Result<Value, String> {
+    let (prov, names) = provenance(&catalog_id)?;
+    let config = Config {
+        priority: prov.priority_order.clone(), single: prov.single_source_id.is_some(),
+        quarantined: prov.allow_quarantined, benchmarks: prov.per_species_override.iter()
+            .filter_map(|(k, item)| Some((k.clone(), (item.source_id.clone(), item.entry_id.clone()?))))
+            .collect(),
+    };
+    let valid = with_db(state.inner(), |db| {
+        if !config.priority.iter().all(|id| db.sources.iter().any(|s| &s.source.id == id)) {
+            return Ok(false);
+        }
+        Ok(db.merge(&config)?.merged_catalog_hash == prov.merged_catalog_hash)
+    }).unwrap_or(false);
+    let entries: BTreeMap<_, _> = prov.species_provenance.iter()
+        .filter(|e| names.is_empty() || names.contains(&e.species_key))
+        .map(|e| (&e.species_key, &e.entry_id)).collect();
+    let origins: BTreeMap<_, _> = prov.species_provenance.iter()
+        .filter(|e| entries.contains_key(&e.species_key))
+        .map(|e| (&e.species_key, &e.source_id)).collect();
+    Ok(json!({"config":valid.then_some(config),"catalog":catalog_id,"names":names,
+        "merge_hash":prov.merged_catalog_hash,"entry_ids":entries,"origins":origins}))
+}
+
+#[tauri::command]
+pub fn open_thermo_source() -> Result<(), String> {
+    #[cfg(windows)]
+    let mut command = std::process::Command::new("rundll32.exe");
+    #[cfg(windows)]
+    command.arg("url.dll,FileProtocolHandler");
+    #[cfg(not(windows))]
+    let mut command = std::process::Command::new(if cfg!(target_os = "macos") { "open" } else { "xdg-open" });
+    command.arg("https://respecth.elte.hu/burcat.php").spawn().map(|_| ()).map_err(|e| e.to_string())
 }
 
 pub fn provenance(catalog: &str) -> Result<(db::CatalogProvenanceV2, Vec<String>), String> {

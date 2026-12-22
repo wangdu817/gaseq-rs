@@ -9,6 +9,20 @@ window.GASEQ_I18N = (function () {
 
   const DICT = {
     en: {
+      "update.check": "Check Updates",
+      "update.checking": "Checking for updates…",
+      "update.available": "Update available",
+      "update.up_to_date": "You’re up to date",
+      "update.offline": "Could not check for updates",
+      "update.disabled": "Update checks are disabled",
+      "update.current": "Current version",
+      "update.latest": "Latest version",
+      "update.install": "Download & Install",
+      "update.release": "Open Release Page",
+      "update.portable": "Open Release Page to Download Portable",
+      "update.downloading": "Downloading and verifying the installer…",
+      "update.ready": "Verified installer is ready",
+      "update.failed": "Update action failed",
       // Chrome / header
       "nav.aria": "Workspace views",
       "nav.eq": "Equilibrium",
@@ -28,11 +42,13 @@ window.GASEQ_I18N = (function () {
 
       // Control strip
       "strip.modeAria": "Problem type",
-      "strip.modeTitle.TP": "TP: Fixed temperature & pressure",
-      "strip.modeTitle.HP": "HP: Fixed enthalpy & pressure",
-      "strip.modeTitle.UV": "UV: Fixed internal energy & volume",
-      "strip.modeTitle.SP": "SP: Fixed entropy & pressure",
-      "strip.modeTitle.SV": "SV: Fixed entropy & volume (CR)",
+      "strip.modeTitle.TP": "Specified T & P equilibrium",
+      "strip.modeTitle.HP": "Constant-pressure adiabatic combustion",
+      "strip.modeTitle.UV": "Constant-volume adiabatic combustion",
+      "strip.modeTitle.SP": "Isentropic pressure change",
+      "strip.modeTitle.SV": "Isentropic compression or expansion",
+      "strip.modeTitle.SHOCK": "Incident/reflected shock",
+      "strip.modeTitle.CJ": "Chapman-Jouguet detonation",
       "strip.frozen": "Frozen",
       "strip.eq": "Equilibrium",
       "strip.tunitAria": "Temperature unit",
@@ -74,7 +90,7 @@ window.GASEQ_I18N = (function () {
 
       "prod.title": "Products",
       "prod.traces": "Traces",
-      "prod.copyTitle": "Copy product TSV",
+      "prod.copyTitle": "Copy Products TSV",
       "prod.colSpecies": "Species",
       "prod.colFrac": "Mole fraction",
       "prod.colPpm": "ppm · molar",
@@ -103,7 +119,12 @@ window.GASEQ_I18N = (function () {
       "rail.toRDisabled": "Solve a valid equilibrium/frozen state first (no stale snapshot)",
       "rail.setPhi": "Set Φ",
       "rail.paste": "Paste",
-      "rail.copyTsv": "Copy TSV",
+      "rail.copyAll": "Copy All",
+      "prop.copy": "Copy Properties",
+      "modal.speciesLoading": "Loading eligible species…",
+      "modal.speciesCount": "Showing {shown} / {total}",
+      "modal.speciesEmpty": "No matching species",
+      "modal.speciesStale": "The active library or case changed. Reopen Add Reactant and try again.",
       "rail.csv": "CSV",
       "rail.undo": "Undo",
 
@@ -255,6 +276,26 @@ window.GASEQ_I18N = (function () {
       "modal.phiTitle": "Set Equivalence Ratio (Φ)",
       "modal.phiCurrent": "Current Φ:",
       "modal.phiTarget": "Target Φ",
+      "modal.phiRoles": "Reactant roles",
+      "modal.phiColSpecies": "Reactant",
+      "modal.phiColQ": "q",
+      "modal.phiColRole": "Role",
+      "modal.phiRoleFuel": "Fuel",
+      "modal.phiRoleOxidizer": "Oxidizer",
+      "modal.phiRoleDiluent": "Diluent",
+      "modal.phiScale": "Scaling target",
+      "modal.phiScaleFuel": "Scale fuels proportionally (keeps the multi-fuel ratio)",
+      "modal.phiScaleOxidizer": "Keep fuels fixed, scale oxidizer and diluent",
+      "modal.phiQHint": "q = oxidation equivalent per mol: q > 0 fuel, q < 0 oxidizer, q = 0 diluent.",
+      "modal.phiInspectFail": "Φ analysis unavailable",
+      "strip.phiPreviewTitle": "Φ ≈ {value} using suggested roles (q sign). Click to confirm or adjust the roles.",
+      "preset.title": "Example mixtures",
+      "preset.load": "Load preset",
+      "preset.hint": "Replaces the feed, T1 and P1 (undo with Ctrl+Z).",
+      "preset.choose": "Choose an example…",
+      "preset.loaded": "Loaded example: {name}",
+      "preset.errMissing": "The active thermo library ({lib}) has no {species}. Switch to a library that contains it (e.g. the merged C3Mech V4.2.0 library) and try again. Nothing was changed.",
+      "preset.errStale": "The case or library changed while loading the example. Nothing was changed - please try again.",
       "modal.errPosPhi": "Φ must be > 0",
       "modal.pasteTitle": "Paste Two-Column Feed",
       "modal.pasteHint": "One species and mole amount per line (tab/space/comma). C2H2,acetylene supported.",
@@ -301,6 +342,7 @@ window.GASEQ_I18N = (function () {
       "reason.p1": "P₁ edited",
       "reason.undone": "Undone",
       "reason.phi": "Set Φ applied",
+      "reason.preset": "Example mixture loaded",
       "reason.catalog": "Switched to {file}",
 
       // Roles
@@ -311,6 +353,20 @@ window.GASEQ_I18N = (function () {
     },
 
     zh: {
+      "update.check": "检查更新",
+      "update.checking": "正在检查更新…",
+      "update.available": "有可用更新",
+      "update.up_to_date": "已是最新版本",
+      "update.offline": "无法检查更新",
+      "update.disabled": "更新检查已禁用",
+      "update.current": "当前版本",
+      "update.latest": "最新版本",
+      "update.install": "下载并校验安装",
+      "update.release": "打开 Release 页面",
+      "update.portable": "打开 Release 页面下载便携版",
+      "update.downloading": "正在下载并校验安装程序…",
+      "update.ready": "安装程序已通过校验",
+      "update.failed": "更新操作失败",
       // Chrome / header
       "nav.aria": "工作区视图",
       "nav.eq": "平衡计算",
@@ -330,11 +386,13 @@ window.GASEQ_I18N = (function () {
 
       // Control strip
       "strip.modeAria": "问题类型",
-      "strip.modeTitle.TP": "TP：定温定压",
-      "strip.modeTitle.HP": "HP：定焓定压",
-      "strip.modeTitle.UV": "UV：定内能定容",
-      "strip.modeTitle.SP": "SP：定熵定压",
-      "strip.modeTitle.SV": "SV：定熵定容（压缩比 CR）",
+      "strip.modeTitle.TP": "定温定压平衡",
+      "strip.modeTitle.HP": "定压绝热燃烧",
+      "strip.modeTitle.UV": "定容绝热燃烧",
+      "strip.modeTitle.SP": "定熵定压（指定终压）",
+      "strip.modeTitle.SV": "绝热定熵压缩/膨胀",
+      "strip.modeTitle.SHOCK": "正激波与反射激波",
+      "strip.modeTitle.CJ": "CJ 爆轰",
       "strip.frozen": "冻结态",
       "strip.eq": "平衡态",
       "strip.tunitAria": "温度单位",
@@ -405,7 +463,12 @@ window.GASEQ_I18N = (function () {
       "rail.toRDisabled": "请先求解有效的平衡/冻结状态（禁止过期快照）",
       "rail.setPhi": "设定 Φ",
       "rail.paste": "粘贴",
-      "rail.copyTsv": "复制 TSV",
+      "rail.copyAll": "复制全部",
+      "prop.copy": "复制物性",
+      "modal.speciesLoading": "正在加载可用物种…",
+      "modal.speciesCount": "显示 {shown} / {total}",
+      "modal.speciesEmpty": "没有匹配的物种",
+      "modal.speciesStale": "活动库或算例已更改。请重新打开添加反应物后重试。",
       "rail.csv": "导出 CSV",
       "rail.undo": "撤销",
 
@@ -557,6 +620,26 @@ window.GASEQ_I18N = (function () {
       "modal.phiTitle": "设定当量比 (Φ)",
       "modal.phiCurrent": "当前 Φ：",
       "modal.phiTarget": "目标 Φ",
+      "modal.phiRoles": "反应物角色",
+      "modal.phiColSpecies": "反应物",
+      "modal.phiColQ": "q",
+      "modal.phiColRole": "角色",
+      "modal.phiRoleFuel": "燃料",
+      "modal.phiRoleOxidizer": "氧化剂",
+      "modal.phiRoleDiluent": "稀释气",
+      "modal.phiScale": "缩放目标",
+      "modal.phiScaleFuel": "按比例缩放燃料（保持多燃料配比）",
+      "modal.phiScaleOxidizer": "保持燃料不变，缩放氧化剂与稀释气",
+      "modal.phiQHint": "q 为每 mol 的氧化当量：q>0 为燃料，q<0 为氧化剂，q=0 为稀释气。",
+      "modal.phiInspectFail": "无法分析 Φ",
+      "strip.phiPreviewTitle": "按建议角色（q 的正负）估算 Φ ≈ {value}。点击可确认或调整角色。",
+      "preset.title": "示例混合物预设",
+      "preset.load": "导入示例",
+      "preset.hint": "将替换进料、T1 与 P1（可用 Ctrl+Z 撤销）。",
+      "preset.choose": "选择示例…",
+      "preset.loaded": "已导入示例：{name}",
+      "preset.errMissing": "当前热力学库（{lib}）不含 {species}。请切换到包含该物种的库（如合并的 C3Mech V4.2.0 库）后重试。未做任何更改。",
+      "preset.errStale": "导入示例期间算例或库已变化，未做任何更改，请重试。",
       "modal.errPosPhi": "Φ 必须 > 0",
       "modal.pasteTitle": "粘贴双列进料",
       "modal.pasteHint": "每行一个物种与摩尔数（制表符/空格分隔），支持 C2H2,acetylene。",
@@ -603,6 +686,7 @@ window.GASEQ_I18N = (function () {
       "reason.p1": "P₁ 已编辑",
       "reason.undone": "已撤销",
       "reason.phi": "已应用 Φ",
+      "reason.preset": "已导入示例混合物",
       "reason.catalog": "已切换至 {file}",
 
       // Roles
@@ -749,10 +833,6 @@ window.GASEQ_I18N = (function () {
     document.querySelectorAll("[data-i18n-aria]").forEach(el => {
       el.setAttribute("aria-label", t(el.dataset.i18nAria));
     });
-    const modeSel = document.getElementById("mode");
-    if (modeSel) {
-      modeSel.title = t("strip.modeTitle." + modeSel.value);
-    }
   }
 
   return {

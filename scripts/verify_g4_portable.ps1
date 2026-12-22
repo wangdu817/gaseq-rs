@@ -12,6 +12,7 @@ $w7 = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../evidence/w7'))
 $scratch = Join-Path $w7 '_tmp_stage'
 $install = Join-Path $scratch '测试 目录\Gaseq RS 便携版'
 $exe = Join-Path $install 'gaseq-desktop.exe'
+$launcherLayout = $false
 $profileRoot = Join-Path $env:TEMP 'gaseq-g4-wv2'
 $run = [Guid]::NewGuid().ToString('N')
 $profile = Join-Path $profileRoot $run
@@ -80,7 +81,9 @@ function Run-Desktop([string]$Tag, [string]$Action) {
         $value = [Environment]::GetEnvironmentVariable($key)
         if ($value) { $psi.EnvironmentVariables[$key] = $value }
     }
-    $psi.EnvironmentVariables['PATH'] = "$system32;$install"
+    $psi.EnvironmentVariables['PATH'] = if ($launcherLayout) { $system32 } else { "$system32;$install" }
+    $psi.EnvironmentVariables['GASEQ_LAUNCHER_NO_DIALOG'] = '1'
+    $psi.EnvironmentVariables['GASEQ_LAUNCHER_DIAG_FILE'] = Join-Path $raw "$Tag.launcher.log"
     $psi.EnvironmentVariables['GASEQ_WEBVIEW_DATA'] = $profile
     $psi.EnvironmentVariables['WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS'] =
         '--proxy-server=http://127.0.0.1:1 --disable-background-networking'
@@ -91,15 +94,24 @@ function Run-Desktop([string]$Tag, [string]$Action) {
     $p = [Diagnostics.Process]::Start($psi)
     $modules = [Collections.Generic.Dictionary[string,object]]::new([StringComparer]::OrdinalIgnoreCase)
     $deadline = [DateTime]::UtcNow.AddSeconds(60)
+    $desktop = if ($launcherLayout) { $null } else { $p }
     try {
         while (!$p.HasExited -and [DateTime]::UtcNow -lt $deadline) {
-            $p.Refresh()
+            if ($null -eq $desktop) {
+                $child = Get-CimInstance Win32_Process -Filter "ParentProcessId = $($p.Id) AND Name = 'gaseq-desktop.exe'" |
+                    Select-Object -First 1
+                if ($child) {
+                    $desktop = Get-Process -Id $child.ProcessId -ErrorAction SilentlyContinue
+                }
+            }
+            if ($null -eq $desktop) { Start-Sleep -Milliseconds 100; continue }
+            $desktop.Refresh()
             try {
-                foreach ($m in $p.Modules) {
+                foreach ($m in $desktop.Modules) {
                     $modules[$m.FileName] = [ordered]@{ ModuleName = $m.ModuleName; FileName = $m.FileName }
                 }
             } catch [InvalidOperationException] {
-                if (!$p.HasExited) { throw }
+                if (!$desktop.HasExited) { throw }
             }
             Start-Sleep -Milliseconds 100
         }
@@ -107,6 +119,7 @@ function Run-Desktop([string]$Tag, [string]$Action) {
         if ($p.ExitCode -ne 0) { throw "$Tag exit code $($p.ExitCode)" }
     } finally {
         if (!$p.HasExited) { $p.Kill($true); $p.WaitForExit() }
+        if ($launcherLayout -and $null -ne $desktop) { $desktop.Dispose() }
         $p.Dispose()
     }
     return @($modules.Values)
@@ -114,7 +127,17 @@ function Run-Desktop([string]$Tag, [string]$Action) {
 
 try {
     $source = (Resolve-Path -LiteralPath $PortableDir).Path
-    foreach ($required in 'gaseq-desktop.exe','cantera_shared.dll','data/catalogs/nasa21_gas.yaml','data/catalogs/nasa22_gas_he.yaml') {
+    $launcherLayout = Test-Path -LiteralPath (Join-Path $source 'Gaseq-RS.exe') -PathType Leaf
+    $requiredFiles = @('data/catalogs/nasa21_gas.yaml','data/catalogs/nasa22_gas_he.yaml')
+    if ($launcherLayout) {
+        $exe = Join-Path $install 'Gaseq-RS.exe'
+        $requiredFiles += @('Gaseq-RS.exe','bin/gaseq-desktop.exe','bin/cantera_shared.dll',
+            'data/catalogs/c3mech_v420/c3mech_v420_clean.dat')
+    } else {
+        $requiredFiles += @('gaseq-desktop.exe','cantera_shared.dll')
+    }
+    $receipt.launcher_layout = $launcherLayout
+    foreach ($required in $requiredFiles) {
         if (!(Test-Path -LiteralPath (Join-Path $source $required) -PathType Leaf)) {
             throw "Portable payload missing $required"
         }
@@ -238,7 +261,7 @@ try {
     $reopened = $matrix.open_mismatch
     $schemaVersion = $opened.schema_version
     $checks.roundtrip = $matrix.save.ok -eq $true -and $opened.ok -eq $true -and
-        $schemaVersion -in @('1.0', '2.0') -and $opened.has_snapshot -eq $true -and
+        (($launcherLayout -and $schemaVersion -eq '2.0') -or (!$launcherLayout -and $schemaVersion -in @('1.0', '2.0'))) -and $opened.has_snapshot -eq $true -and
         (Test-Path -LiteralPath $projectPath -PathType Leaf)
     if ($schemaVersion -eq '2.0' -and $checks.roundtrip) {
         $saved = Get-Content -LiteralPath $projectPath -Raw | ConvertFrom-Json -AsHashtable
@@ -269,7 +292,7 @@ try {
         (Test-Path -LiteralPath "$raw/desktop_sweep_live_2400x1600.png" -PathType Leaf)
     $receipt.b05_hp_k = $matrix.b05_hp.t2_k
     $receipt.sweep = $sweep
-    $receipt.clean_environment_path = "$system32;$install"
+    $receipt.clean_environment_path = if ($launcherLayout) { $system32 } else { "$system32;$install" }
 } catch {
     $receipt.errors += $_.ToString() + ' ' + $_.ScriptStackTrace
 } finally {

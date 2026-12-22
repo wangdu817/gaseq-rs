@@ -1,447 +1,236 @@
-<#
-.SYNOPSIS
-  Build Gaseq-RS v1.x Windows release artifacts (portable ZIP, setup.exe, SHA256SUMS, release notes).
-.DESCRIPTION
-  Performs strict preflight compliance checks (0 burcat* files, 0 Debug CRT DLLs, required
-  gaseq-desktop.exe and data/catalogs/c3mech_v420/), creates:
-    - Gaseq-RS-v{Version}-windows-x64-portable.zip
-    - Gaseq-RS-v{Version}-windows-x64-setup.exe (auto-selects NSIS -> Inno Setup -> WiX -> IExpress SFX)
-    - Gaseq-RS-v{Version}.nsi (reusable NSIS template)
-    - SHA256SUMS.txt
-    - RELEASE_NOTES_v{Version}.md
-    - release_manifest_v{Version}.json
-#>
+#Requires -Version 7.0
 [CmdletBinding()]
 param(
-  [Parameter(Mandatory = $false)]
-  [string]$PortableDir = "evidence/w6/portable_stage",
-
-  [Parameter(Mandatory = $false)]
-  [string]$Version = "1.0.0",
-
-  [Parameter(Mandatory = $false)]
-  [string]$OutDir = "dist/v1.0.0"
+    [string]$PortableDir = 'evidence/w10/portable_stage',
+    [string]$Version = '1.0.1',
+    [string]$OutDir = "release_dist_v$Version",
+    [string]$DesktopExe = 'apps/gaseq-desktop/target/release/gaseq-desktop.exe',
+    [string]$LauncherExe = 'apps/gaseq-launcher/target/release/Gaseq-RS.exe',
+    [string]$Dumpbin = 'dumpbin.exe',
+    [string]$AuditJson
 )
 
 Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = 'Stop'
+$repo = Split-Path -Parent $PSScriptRoot
+$PortableDir = [IO.Path]::GetFullPath($PortableDir, $repo)
+$DesktopExe = [IO.Path]::GetFullPath($DesktopExe, $repo)
+$LauncherExe = [IO.Path]::GetFullPath($LauncherExe, $repo)
+$OutDir = [IO.Path]::GetFullPath($OutDir, $repo)
+$baseName = "Gaseq-RS-v$Version-windows-x64"
 
-$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-if (-not [System.IO.Path]::IsPathRooted($PortableDir)) {
-  $PortableDir = Join-Path $RepoRoot $PortableDir
+$iscc = (Get-Command ISCC.exe -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source)
+if (!$iscc) {
+    $iscc = @("$([Environment]::GetEnvironmentVariable('ProgramFiles(x86)'))\Inno Setup 6\ISCC.exe",
+        "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe") |
+        Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
 }
-$PortableDir = (Resolve-Path -LiteralPath $PortableDir).Path
-
-if (-not [System.IO.Path]::IsPathRooted($OutDir)) {
-  $OutDir = Join-Path $RepoRoot $OutDir
-}
-New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
-$OutDir = (Resolve-Path -LiteralPath $OutDir).Path
-
-Write-Host "[Gaseq-RS Release Pack] Version=$Version"
-Write-Host "  RepoRoot    : $RepoRoot"
-Write-Host "  PortableDir : $PortableDir"
-Write-Host "  OutDir      : $OutDir"
-
-# ---------------------------------------------------------------------------
-# 1. Strict Preflight Checks
-# ---------------------------------------------------------------------------
-$ExePath = Join-Path $PortableDir "gaseq-desktop.exe"
-if (-not (Test-Path -LiteralPath $ExePath -PathType Leaf)) {
-  throw "PREFLIGHT FAILED: Missing gaseq-desktop.exe at $ExePath"
+$nsis = Get-Command makensis.exe -ErrorAction SilentlyContinue
+if (!$iscc -and !$nsis) {
+    throw 'Install Inno Setup 6 (recommended) or NSIS before packaging this release.'
 }
 
-$RepoCatalogsDir = Join-Path $RepoRoot "data\catalogs"
-$C3MechDir = Join-Path $RepoCatalogsDir "c3mech_v420"
-$RequiredC3Files = @(
-  "c3mech_v420_clean.dat",
-  "c3mech_v420_manifest.json",
-  "c3mech_v420_quarantine.json",
-  "CITATION.cff",
-  "LICENSE",
-  "USAGE_TERMS.md"
-)
-if (-not (Test-Path -LiteralPath $C3MechDir -PathType Container)) {
-  throw "PREFLIGHT FAILED: Missing data/catalogs/c3mech_v420/ at $C3MechDir"
-}
-foreach ($rf in $RequiredC3Files) {
-  $p = Join-Path $C3MechDir $rf
-  if (-not (Test-Path -LiteralPath $p -PathType Leaf)) {
-    throw "PREFLIGHT FAILED: Missing required C3Mech file: $p"
-  }
-}
+$forbidden = @(Get-ChildItem -LiteralPath $repo -Recurse -Force -File -Filter 'burcat*')
+if ($forbidden.Count) { throw "Forbidden files: $($forbidden.FullName -join ', ')" }
 
-$RequiredDocs = @(
-  (Join-Path $RepoRoot "README.md"),
-  (Join-Path $RepoRoot "README.zh-CN.md"),
-  (Join-Path $RepoRoot "LICENSE"),
-  (Join-Path $RepoRoot "docs\THIRD_PARTY_NOTICES.md"),
-  (Join-Path $RepoRoot "docs\sbom.spdx.json")
-)
-foreach ($d in $RequiredDocs) {
-  if (-not (Test-Path -LiteralPath $d -PathType Leaf)) {
-    throw "PREFLIGHT FAILED: Missing required documentation file: $d"
-  }
-}
+$debugPattern = '^(?:ucrtbased|(?:vcruntime|msvcp|msvcr|concrt|vcomp|mfc|mfcm)\d+(?:_[\w]+)?d)\.dll$'
+$icon = Join-Path $repo 'apps/gaseq-desktop/icons/icon.ico'
+$work = Join-Path ([IO.Path]::GetTempPath()) ('gaseq-release-' + [guid]::NewGuid().ToString('N'))
+$package = Join-Path $work $baseName
+$bin = Join-Path $package 'bin'
+New-Item -ItemType Directory -Path $bin -Force | Out-Null
 
-# Check 0 burcat* files in PortableDir and Repo data/catalogs/
-$BurcatHits = @()
-$BurcatHits += @(Get-ChildItem -LiteralPath $PortableDir -Recurse -File -Filter "burcat*" -ErrorAction SilentlyContinue)
-$BurcatHits += @(Get-ChildItem -LiteralPath $RepoCatalogsDir -Recurse -File -Filter "burcat*" -ErrorAction SilentlyContinue)
-if ($BurcatHits.Count -gt 0) {
-  $names = ($BurcatHits | ForEach-Object { $_.FullName }) -join "; "
-  throw "PREFLIGHT FAILED: Found forbidden burcat* file(s): $names"
-}
-
-# Check 0 Debug CRT DLLs
-$StageDlls = @(Get-ChildItem -LiteralPath $PortableDir -File -Filter "*.dll")
-$DebugCrtHits = @($StageDlls | Where-Object {
-  $_.Name -match '^(vcruntime140d|vcruntime140_1d|msvcp140d|msvcp140_1d|msvcp140_2d|ucrtbased|concrt140d|mfc140d|vcomp140d).*\.dll$'
-})
-if ($DebugCrtHits.Count -gt 0) {
-  $names = ($DebugCrtHits | ForEach-Object { $_.Name }) -join ", "
-  throw "PREFLIGHT FAILED: Found Debug CRT DLL(s): $names"
-}
-
-Write-Host "  Preflight   : PASS (exe ok, $($StageDlls.Count) DLLs, 0 Debug CRT, 0 burcat*, c3mech_v420 ok)"
-
-# ---------------------------------------------------------------------------
-# 2. Assemble Clean Release Staging Folder
-# ---------------------------------------------------------------------------
-$WorkTmp = Join-Path $OutDir "_staging_tmp"
-if (Test-Path -LiteralPath $WorkTmp) {
-  Remove-Item -LiteralPath $WorkTmp -Recurse -Force
-}
-$PkgRoot = Join-Path $WorkTmp "Gaseq-RS-v$Version-windows-x64"
-New-Item -ItemType Directory -Force -Path $PkgRoot | Out-Null
-
-# Copy EXE & DLLs
-Copy-Item -LiteralPath $ExePath -Destination $PkgRoot -Force
-foreach ($dll in $StageDlls) {
-  Copy-Item -LiteralPath $dll.FullName -Destination $PkgRoot -Force
-}
-
-# Copy repository data/catalogs/ (authoritative v1.0.0 catalogs incl. c3mech_v420 & nasa_gas_graphite_23.yaml)
-$DstCatalogs = Join-Path $PkgRoot "data\catalogs"
-New-Item -ItemType Directory -Force -Path $DstCatalogs | Out-Null
-Copy-Item -Path (Join-Path $RepoCatalogsDir "*") -Destination $DstCatalogs -Recurse -Force
-
-# Double-check staged payload for zero burcat*
-$StagedBurcat = @(Get-ChildItem -LiteralPath $PkgRoot -Recurse -File -Filter "burcat*" -ErrorAction SilentlyContinue)
-if ($StagedBurcat.Count -gt 0) {
-  throw "PREFLIGHT FAILED: Staged payload contains burcat* files."
-}
-
-# Copy docs and notices
-$PackDocs = Join-Path $PkgRoot "docs"
-New-Item -ItemType Directory -Path $PackDocs -Force | Out-Null
-Copy-Item -LiteralPath (Join-Path $RepoRoot "docs/screenshots") -Destination $PackDocs -Recurse
-Copy-Item -LiteralPath (Join-Path $RepoRoot "README.md") -Destination $PkgRoot -Force
-Copy-Item -LiteralPath (Join-Path $RepoRoot "README.zh-CN.md") -Destination $PkgRoot -Force
-Copy-Item -LiteralPath (Join-Path $RepoRoot "LICENSE") -Destination $PkgRoot -Force
-Copy-Item -LiteralPath (Join-Path $RepoRoot "docs\THIRD_PARTY_NOTICES.md") -Destination $PkgRoot -Force
-Copy-Item -LiteralPath (Join-Path $RepoRoot "docs\sbom.spdx.json") -Destination $PkgRoot -Force
-
-# ---------------------------------------------------------------------------
-# 3. Build Portable ZIP
-# ---------------------------------------------------------------------------
-$PortableZipName = "Gaseq-RS-v$Version-windows-x64-portable.zip"
-$PortableZipPath = Join-Path $OutDir $PortableZipName
-if (Test-Path -LiteralPath $PortableZipPath) {
-  Remove-Item -LiteralPath $PortableZipPath -Force
-}
-Compress-Archive -Path (Join-Path $PkgRoot "*") -DestinationPath $PortableZipPath -CompressionLevel Optimal -Force
-Write-Host "  Portable ZIP: $PortableZipPath ($((Get-Item -LiteralPath $PortableZipPath).Length) bytes)"
-
-# ---------------------------------------------------------------------------
-# 4. Emit Reusable NSIS Template (.nsi)
-# ---------------------------------------------------------------------------
-$NsiTemplateName = "Gaseq-RS-v$Version.nsi"
-$NsiTemplatePath = Join-Path $OutDir $NsiTemplateName
-$NsiContent = @"
-; Reusable NSIS installer template for Gaseq-RS v$Version
-!include "MUI2.nsh"
-Name "Gaseq-RS v$Version"
-OutFile "Gaseq-RS-v$Version-windows-x64-setup.exe"
-InstallDir "`$LOCALAPPDATA\Programs\Gaseq RS"
-RequestExecutionLevel user
-!insertmacro MUI_PAGE_DIRECTORY
-!insertmacro MUI_PAGE_INSTFILES
-!insertmacro MUI_UNPAGE_CONFIRM
-!insertmacro MUI_UNPAGE_INSTFILES
-!insertmacro MUI_LANGUAGE "English"
-!insertmacro MUI_LANGUAGE "SimpChinese"
-
-Section "Install"
-  SetOutPath "`$INSTDIR"
-  File /r "Gaseq-RS-v$Version-windows-x64\*.*"
-  CreateDirectory "`$SMPROGRAMS\Gaseq RS"
-  CreateShortcut "`$SMPROGRAMS\Gaseq RS\Gaseq-RS.lnk" "`$INSTDIR\gaseq-desktop.exe"
-  CreateShortcut "`$SMPROGRAMS\Gaseq RS\Uninstall Gaseq-RS.lnk" "`$INSTDIR\uninstall.exe"
-  WriteUninstaller "`$INSTDIR\uninstall.exe"
-SectionEnd
-
-Section "Uninstall"
-  Delete "`$SMPROGRAMS\Gaseq RS\Gaseq-RS.lnk"
-  Delete "`$SMPROGRAMS\Gaseq RS\Uninstall Gaseq-RS.lnk"
-  RMDir "`$SMPROGRAMS\Gaseq RS"
-  RMDir /r "`$INSTDIR"
-SectionEnd
-"@
-Set-Content -LiteralPath $NsiTemplatePath -Value $NsiContent -Encoding UTF8
-
-# ---------------------------------------------------------------------------
-# 5. Build Windows Setup Installer (NSIS -> Inno -> WiX -> IExpress SFX)
-# ---------------------------------------------------------------------------
-$SetupExeName = "Gaseq-RS-v$Version-windows-x64-setup.exe"
-$SetupExePath = Join-Path $OutDir $SetupExeName
-if (Test-Path -LiteralPath $SetupExePath) {
-  Remove-Item -LiteralPath $SetupExePath -Force
-}
-
-$InstallerBackend = $null
-$Makensis = Get-Command "makensis.exe" -ErrorAction SilentlyContinue
-$Iscc = Get-Command "ISCC.exe" -ErrorAction SilentlyContinue
-$Iexpress = Get-Command "iexpress.exe" -ErrorAction SilentlyContinue
-
-if ($Makensis) {
-  $InstallerBackend = "nsis"
-  Push-Location $WorkTmp
-  try {
-    & $Makensis.Source "/DVERSION=$Version" $NsiTemplatePath
-    if ($LASTEXITCODE -ne 0) { throw "NSIS build failed with exit code $LASTEXITCODE" }
-    $Built = Join-Path $WorkTmp $SetupExeName
-    if (Test-Path -LiteralPath $Built) { Move-Item -LiteralPath $Built -Destination $SetupExePath -Force }
-  } finally {
-    Pop-Location
-  }
-} elseif ($Iscc) {
-  $InstallerBackend = "inno_setup"
-  $IssPath = Join-Path $WorkTmp "gaseq_v$Version.iss"
-  $IssContent = @"
-[Setup]
-AppName=Gaseq-RS
-AppVersion=$Version
-DefaultDirName={localappdata}\Programs\Gaseq RS
-DefaultGroupName=Gaseq RS
-PrivilegesRequired=lowest
-OutputDir=$OutDir
-OutputBaseFilename=Gaseq-RS-v$Version-windows-x64-setup
-Compression=lzma2
-SolidCompression=yes
-[Files]
-Source: "$PkgRoot\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs
-[Icons]
-Name: "{group}\Gaseq-RS"; Filename: "{app}\gaseq-desktop.exe"
-Name: "{group}\Uninstall Gaseq-RS"; Filename: "{uninstallexe}"
-"@
-  Set-Content -LiteralPath $IssPath -Value $IssContent -Encoding ASCII
-  & $Iscc.Source $IssPath
-  if ($LASTEXITCODE -ne 0) { throw "Inno Setup build failed with exit code $LASTEXITCODE" }
-} elseif ($Iexpress) {
-  $InstallerBackend = "iexpress_sfx"
-  $SfxStage = Join-Path $WorkTmp "sfx"
-  New-Item -ItemType Directory -Force -Path $SfxStage | Out-Null
-
-  # Copy payload zip inside SFX
-  $InnerZip = Join-Path $SfxStage "payload.zip"
-  Copy-Item -LiteralPath $PortableZipPath -Destination $InnerZip -Force
-
-  # PowerShell installer script (default %LOCALAPPDATA%\Programs\Gaseq RS, directory prompt, Start Menu shortcut, uninstaller)
-  $InstallPs1 = Join-Path $SfxStage "install.ps1"
-  $InstallPs1Content = @"
-param(
-  [string]`$InstallDir = "",
-  [switch]`$Silent
-)
-`$ErrorActionPreference = "Stop"
-`$DefaultDir = Join-Path `$env:LOCALAPPDATA "Programs\Gaseq RS"
-if ([string]::IsNullOrWhiteSpace(`$InstallDir)) {
-  if (`$Silent) {
-    `$InstallDir = `$DefaultDir
-  } else {
-    Write-Host "Gaseq-RS v$Version Installer" -ForegroundColor Cyan
-    `$InputDir = Read-Host "Install directory [`$DefaultDir]"
-    if ([string]::IsNullOrWhiteSpace(`$InputDir)) {
-      `$InstallDir = `$DefaultDir
-    } else {
-      `$InstallDir = `$InputDir.Trim('"')
+try {
+    Copy-Item -LiteralPath $DesktopExe -Destination (Join-Path $bin 'gaseq-desktop.exe')
+    Copy-Item -LiteralPath $LauncherExe -Destination (Join-Path $package 'Gaseq-RS.exe')
+    $sourceDlls = @(Get-ChildItem -LiteralPath $PortableDir -File -Filter '*.dll')
+    $removedStubs = @($sourceDlls | Where-Object Name -Like 'api-ms-win-*' | ForEach-Object Name)
+    foreach ($dll in $sourceDlls | Where-Object Name -NotLike 'api-ms-win-*') {
+        Copy-Item -LiteralPath $dll.FullName -Destination $bin
     }
-  }
+    New-Item -ItemType Directory -Path (Join-Path $package 'data') | Out-Null
+    Copy-Item -LiteralPath (Join-Path $repo 'data/catalogs') -Destination (Join-Path $package 'data') -Recurse
+    # The desktop loads the quarantine during catalog restore, including NASA-only projects.
+    & python -B (Join-Path $repo 'evidence/w10/w10_ui_v1/stage_quarantine.py') $repo $package
+    if ($LASTEXITCODE -ne 0) { throw "C3Mech quarantine reconstruction failed (exit $LASTEXITCODE)" }
+    foreach ($path in 'README.md','README.zh-CN.md','LICENSE','docs/THIRD_PARTY_NOTICES.md') {
+        Copy-Item -LiteralPath (Join-Path $repo $path) -Destination $package
+    }
+    New-Item -ItemType Directory -Path (Join-Path $package 'docs') | Out-Null
+    Copy-Item -LiteralPath (Join-Path $repo 'docs/screenshots') -Destination (Join-Path $package 'docs') -Recurse
+
+    $required = @('bin/cantera_shared.dll','bin/MSVCP140.dll','bin/VCRUNTIME140.dll','bin/VCRUNTIME140_1.dll',
+        'data/catalogs/nasa21_gas.yaml','data/catalogs/nasa22_gas_he.yaml')
+    $required += @(@('c3mech_v420_clean.dat','c3mech_v420_manifest.json','c3mech_v420_quarantine.dat','c3mech_v420_quarantine.json',
+        'CITATION.cff','LICENSE','USAGE_TERMS.md') | ForEach-Object { "data/catalogs/c3mech_v420/$_" })
+    foreach ($path in $required) {
+        if (!(Test-Path -LiteralPath (Join-Path $package $path) -PathType Leaf)) {
+            throw "Required payload file missing: $path"
+        }
+    }
+
+    $payloadDlls = @(Get-ChildItem -LiteralPath $bin -File -Filter '*.dll')
+    $privateDlls = @($payloadDlls.Name)
+    $system32 = Join-Path $env:SystemRoot 'System32'
+    $launcherSystemDlls = @('KERNEL32.dll','KERNELBASE.dll','USER32.dll','ADVAPI32.dll',
+        'SHELL32.dll','api-ms-win-core-synch-l1-2-0.dll','NTDLL.dll','BCRYPT.dll','BCRYPTPRIMITIVES.dll','WS2_32.dll','USERENV.dll')
+    $images = @(Get-Item -LiteralPath (Join-Path $package 'Gaseq-RS.exe')) +
+        @(Get-ChildItem -LiteralPath $bin -Recurse -File)
+    $scan = @(foreach ($image in $images) {
+        $report = @(& $Dumpbin /nologo /dependents $image.FullName 2>&1)
+        if ($LASTEXITCODE -ne 0) { throw "dumpbin failed for $($image.FullName): $report" }
+        $deps = @($report | ForEach-Object { ([string]$_).Trim() } |
+            Where-Object { $_ -match '^[\w.-]+\.dll$' } | Sort-Object -Unique)
+        $imports = @(foreach ($dep in $deps) {
+            $systemImage = Get-Item -LiteralPath (Join-Path $system32 $dep) -ErrorAction SilentlyContinue
+            $origin = if ($dep -match $debugPattern) { 'debug_crt' }
+                elseif ($dep -in $privateDlls -and $image.DirectoryName -eq $bin) { 'bin' }
+                elseif ($dep -match '^(api|ext)-ms-win-') { 'windows_api_set' }
+                elseif ($systemImage -and $systemImage.VersionInfo.ProductName -match 'Windows' -and
+                        $dep -notmatch '^(msvcp\d|msvcr\d|vcruntime|concrt|vcomp)') { 'system32' }
+                else { 'missing' }
+            [ordered]@{ name = $dep; origin = $origin }
+        })
+        [ordered]@{
+            image = [IO.Path]::GetRelativePath($package, $image.FullName)
+            bytes = $image.Length
+            sha256 = (Get-FileHash -LiteralPath $image.FullName).Hash
+            imports = $imports
+            dumpbin = @($report | ForEach-Object { [string]$_ })
+        }
+    })
+    $allImports = @($scan | ForEach-Object { $_.imports })
+    $launcherImports = @($scan[0].imports | ForEach-Object { $_.name })
+    $audit = [ordered]@{
+        status = 'FAIL'
+        binary_count = $scan.Count
+        private_dll_count = $payloadDlls.Count
+        dropped_stub_dlls = $removedStubs
+        bundled_stub_count = @($privateDlls -like 'api-ms-win-*').Count
+        debug_crt_count = @($allImports | Where-Object origin -eq debug_crt).Count +
+            @($privateDlls -match $debugPattern).Count
+        unresolved_imports = @($allImports | Where-Object origin -eq missing | ForEach-Object { $_.name } | Sort-Object -Unique)
+        launcher_non_os_imports = @($launcherImports | Where-Object { $_ -notin $launcherSystemDlls })
+        disallowed_files = @(Get-ChildItem -LiteralPath $package -Recurse -Force -File -Filter 'burcat*' | ForEach-Object FullName)
+        binaries = $scan
+    }
+    if ($audit.bundled_stub_count -eq 0 -and $audit.debug_crt_count -eq 0 -and
+        $audit.unresolved_imports.Count -eq 0 -and $audit.launcher_non_os_imports.Count -eq 0 -and
+        $audit.disallowed_files.Count -eq 0 -and $launcherImports.Count -gt 0) {
+        $audit.status = 'PASS'
+    }
+    if ($AuditJson) { $audit | ConvertTo-Json -Depth 9 | Set-Content -LiteralPath $AuditJson -Encoding utf8 }
+    if ($audit.status -ne 'PASS') {
+        throw ("DLL audit failed: " + ([pscustomobject]$audit | Select-Object status,debug_crt_count,unresolved_imports,launcher_non_os_imports | ConvertTo-Json -Compress))
+    }
+
+    # Keep the audited dependency declarations and omit platform entries absent from this payload.
+    $sbom = Get-Content -LiteralPath (Join-Path $repo 'docs/sbom.spdx.json') -Raw | ConvertFrom-Json -AsHashtable
+    $removed = @($sbom.packages | Where-Object {
+        $_.SPDXID -like 'SPDXRef-Linux*' -or
+        ($_.SPDXID -like 'SPDXRef-WindowsDll-*' -and $_.name -notin $privateDlls)
+    } | ForEach-Object { $_.SPDXID })
+    $sbom.packages = @($sbom.packages | Where-Object { $_.SPDXID -notin $removed })
+    $sbom.relationships = @($sbom.relationships | Where-Object {
+        $_.spdxElementId -notin $removed -and $_.relatedSpdxElement -notin $removed
+    })
+    foreach ($dll in $payloadDlls) {
+        $entry = @($sbom.packages | Where-Object { $_.SPDXID -like 'SPDXRef-WindowsDll-*' -and $_.name -eq $dll.Name })
+        $hash = (Get-FileHash -LiteralPath $dll.FullName).Hash
+        if ($entry.Count -ne 1 -or $hash -notin @($entry[0].checksums | Where-Object algorithm -eq SHA256 | ForEach-Object checksumValue)) {
+            throw "Missing or mismatched SBOM record for $($dll.Name)"
+        }
+    }
+    foreach ($image in $scan | Where-Object image -Like '*.exe') {
+        $id = 'SPDXRef-App-' + [IO.Path]::GetFileNameWithoutExtension($image.image)
+        $sbom.packages += [ordered]@{
+            name = [IO.Path]::GetFileName($image.image); SPDXID = $id; versionInfo = $Version
+            downloadLocation = 'NOASSERTION'; filesAnalyzed = $false
+            licenseDeclared = 'BSD-3-Clause'; licenseConcluded = 'NOASSERTION'; copyrightText = 'NOASSERTION'
+            checksums = @([ordered]@{ algorithm = 'SHA256'; checksumValue = $image.sha256.ToLowerInvariant() })
+        }
+        $sbom.relationships += [ordered]@{
+            spdxElementId = 'SPDXRef-DOCUMENT'; relationshipType = 'DESCRIBES'; relatedSpdxElement = $id
+        }
+    }
+    $sbom.name = "Gaseq-RS v$Version Windows x64 release inventory"
+    $sbom.documentNamespace = "https://spdx.org/spdxdocs/gaseq-rs-v$Version-windows-x64-$([guid]::NewGuid())"
+    $sbom.creationInfo.created = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ')
+    $sbom.creationInfo.creators += 'Tool: scripts/build_release_v1.ps1'
+    $sbom | ConvertTo-Json -Depth 16 | Set-Content -LiteralPath (Join-Path $package 'sbom.spdx.json') -Encoding utf8
+
+    $zipName = "$baseName-portable.zip"
+    $setupName = "$baseName-setup.exe"
+    $zip = Join-Path $work $zipName
+    $setup = Join-Path $work $setupName
+    [IO.Compression.ZipFile]::CreateFromDirectory($package, $zip, 'Optimal', $true)
+
+    $chinese = $null
+    if ($iscc) {
+        $backend = 'inno_setup'
+        $innoLanguages = Join-Path (Split-Path -Parent $iscc) 'Languages'
+        $chinese = Get-ChildItem -LiteralPath $innoLanguages -File -Filter '*.isl' -ErrorAction SilentlyContinue |
+            Where-Object BaseName -Match '^(ChineseSimplified|SimplifiedChinese|ChineseSimp|Chs)$' | Select-Object -First 1
+        $innoArgs = @("/DReleaseVersion=$Version", "/DIconFile=$icon", "/DOutputDir=$work", "/DPayloadDir=$package")
+        if ($chinese) { $innoArgs += "/DChineseIsl=$($chinese.FullName)" }
+        & $iscc @innoArgs (Join-Path $PSScriptRoot 'installer/gaseq_rs.iss')
+    } else {
+        $backend = 'nsis'
+        $uninstallFiles = Join-Path $work 'uninstall_files.nsh'
+        $uninstallLines = @(
+            foreach ($file in Get-ChildItem -LiteralPath $package -Recurse -File) {
+                'Delete "$INSTDIR\{0}"' -f ([IO.Path]::GetRelativePath($package, $file.FullName).Replace('$', '$$'))
+            }
+            foreach ($dir in Get-ChildItem -LiteralPath $package -Recurse -Directory | Sort-Object FullName -Descending) {
+                'RMDir "$INSTDIR\{0}"' -f ([IO.Path]::GetRelativePath($package, $dir.FullName).Replace('$', '$$'))
+            }
+        )
+        $uninstallLines | Set-Content -LiteralPath $uninstallFiles -Encoding utf8BOM
+        & $nsis.Source "/DReleaseVersion=$Version" "/DSetupPath=$setup" "/DIconFile=$icon" "/DPayloadDir=$package" "/DUninstallFiles=$uninstallFiles" (Join-Path $PSScriptRoot 'installer/gaseq_rs.nsi')
+    }
+    if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath $setup -PathType Leaf)) {
+        throw "$backend installer compilation failed (exit $LASTEXITCODE)"
+    }
+
+    $artifacts = @(foreach ($file in Get-Item -LiteralPath $setup,$zip) {
+        [ordered]@{ name = $file.Name; bytes = $file.Length; sha256 = (Get-FileHash -LiteralPath $file.FullName).Hash.ToLowerInvariant() }
+    })
+    $artifacts | ForEach-Object { "$($_.sha256)  $($_.name)" } |
+        Set-Content -LiteralPath (Join-Path $work 'SHA256SUMS.txt') -Encoding ascii
+    $notesName = "RELEASE_NOTES_v$Version.md"
+    @"
+# Gaseq-RS v$Version for Windows x64
+
+- Setup installs Gaseq-RS per user at %LOCALAPPDATA%\Programs\Gaseq RS by default. Launch it from the Start Menu. To uninstall, use Windows Installed apps.
+- For portable use, extract the entire ZIP archive first. Open Gaseq-RS.exe in the extracted $baseName folder.
+- The launcher checks the payload and WebView2 Runtime before opening the desktop application. The Windows 10/11 bundle includes the Release VC++ runtime and uses the operating system's UCRT.
+- Verify $setupName and $zipName against SHA256SUMS.txt. See the included notices and SBOM for the native libraries and data catalogs.
+
+请先解压整个 ZIP 压缩包，再在解压后的 $baseName 文件夹中运行 Gaseq-RS.exe。也可运行安装程序，并通过开始菜单启动。
+"@ | Set-Content -LiteralPath (Join-Path $work $notesName) -Encoding utf8
+    $manifestName = "release_manifest_v$Version.json"
+    [ordered]@{
+        version = $Version
+        installer_backend = $backend
+        installer_compiler = if ($iscc) { $iscc } else { $nsis.Source }
+        installer_languages = @(if ($iscc -and !$chinese) { 'en with bilingual captions' } else { 'en'; 'zh' })
+        portable_root = $baseName
+        private_dll_count = $payloadDlls.Count
+        removed_stubs = $removedStubs
+        source_head = (& git -C $repo rev-parse HEAD)
+        root_cargo_lock_sha256 = (Get-FileHash -LiteralPath (Join-Path $repo 'Cargo.lock')).Hash
+        artifacts = $artifacts
+    } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $work $manifestName) -Encoding utf8
+
+    New-Item -ItemType Directory -Path $OutDir -Force | Out-Null
+    foreach ($name in $setupName,$zipName,'SHA256SUMS.txt',$notesName,$manifestName) {
+        Move-Item -LiteralPath (Join-Path $work $name) -Destination (Join-Path $OutDir $name) -Force
+    }
+    Write-Output "Built $setupName and $zipName in $OutDir"
+} finally {
+    $resolved = (Resolve-Path -LiteralPath $work).Path
+    if ([IO.Path]::GetDirectoryName($resolved) -eq [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\') -and
+        [IO.Path]::GetFileName($resolved) -match '^gaseq-release-[a-f0-9]{32}$') {
+        Remove-Item -LiteralPath $resolved -Recurse -Force
+    }
 }
-New-Item -ItemType Directory -Force -Path `$InstallDir | Out-Null
-`$ZipPath = Join-Path `$PSScriptRoot "payload.zip"
-Write-Host "Extracting to `$InstallDir ..."
-Expand-Archive -LiteralPath `$ZipPath -DestinationPath `$InstallDir -Force
-
-# Create uninstaller script
-`$UninstallPs1 = Join-Path `$InstallDir "uninstall.ps1"
-`$UninstallCode = @'
-`$ErrorActionPreference = "SilentlyContinue"
-`$MenuDir = Join-Path `$env:APPDATA "Microsoft\Windows\Start Menu\Programs\Gaseq RS"
-if (Test-Path -LiteralPath `$MenuDir) { Remove-Item -LiteralPath `$MenuDir -Recurse -Force }
-`$Target = `$PSScriptRoot
-Write-Host "Removed Start Menu shortcuts. Delete `$Target manually after closing this window."
-'@
-Set-Content -LiteralPath `$UninstallPs1 -Value `$UninstallCode -Encoding UTF8
-
-# Create Start Menu shortcuts
-`$MenuDir = Join-Path `$env:APPDATA "Microsoft\Windows\Start Menu\Programs\Gaseq RS"
-New-Item -ItemType Directory -Force -Path `$MenuDir | Out-Null
-`$WshShell = New-Object -ComObject WScript.Shell
-`$Shortcut = `$WshShell.CreateShortcut((Join-Path `$MenuDir "Gaseq-RS.lnk"))
-`$Shortcut.TargetPath = Join-Path `$InstallDir "gaseq-desktop.exe"
-`$Shortcut.WorkingDirectory = `$InstallDir
-`$Shortcut.Description = "Gaseq-RS v$Version"
-`$Shortcut.Save()
-
-`$UnShortcut = `$WshShell.CreateShortcut((Join-Path `$MenuDir "Uninstall Gaseq-RS.lnk"))
-`$UnShortcut.TargetPath = "powershell.exe"
-`$UnShortcut.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"`$UninstallPs1`""
-`$UnShortcut.WorkingDirectory = `$InstallDir
-`$UnShortcut.Save()
-
-Write-Host "Gaseq-RS v$Version installed to `$InstallDir" -ForegroundColor Green
-"@
-  Set-Content -LiteralPath $InstallPs1 -Value $InstallPs1Content -Encoding ASCII
-
-  $InstallCmd = Join-Path $SfxStage "install.cmd"
-  Set-Content -LiteralPath $InstallCmd -Value '@echo off' -Encoding ASCII
-  Add-Content -LiteralPath $InstallCmd -Value 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0install.ps1"' -Encoding ASCII
-
-  $SedPath = Join-Path $SfxStage "gaseq_setup.sed"
-  $SedContent = @"
-[Version]
-Class=IEXPRESS
-SEDVersion=3
-[Options]
-PackagePurpose=InstallApp
-ShowInstallProgramWindow=0
-HideExtractAnimation=0
-UseLongFileName=1
-InsideCompressed=0
-CAB_FixedSize=0
-CAB_ResvCodeSigning=0
-RebootMode=N
-InstallPrompt=Install Gaseq-RS v${Version}?
-DisplayLicense=
-FinishMessage=Gaseq-RS v$Version setup finished.
-TargetName=$SetupExePath
-FriendlyName=Gaseq-RS v$Version Setup
-AppLaunched=cmd.exe /c install.cmd
-PostInstallCmd=<None>
-AdminQuietInstCmd=cmd.exe /c install.cmd
-UserQuietInstCmd=cmd.exe /c install.cmd
-SourceFiles=SourceFiles
-[Strings]
-FILE0="payload.zip"
-FILE1="install.ps1"
-FILE2="install.cmd"
-[SourceFiles]
-SourceFiles0=$SfxStage\
-[SourceFiles0]
-%FILE0%=
-%FILE1%=
-%FILE2%=
-"@
-  Set-Content -LiteralPath $SedPath -Value $SedContent -Encoding ASCII
-
-  $IexProc = Start-Process -FilePath $Iexpress.Source -ArgumentList "/N", "/Q", "$SedPath" -WorkingDirectory $SfxStage -Wait -PassThru -NoNewWindow
-  if ($IexProc.ExitCode -ne 0) {
-    throw "IExpress exited with code $($IexProc.ExitCode)"
-  }
-  if (-not (Test-Path -LiteralPath $SetupExePath)) {
-    throw "IExpress failed to generate $SetupExePath"
-  }
-  $SetupSize = (Get-Item -LiteralPath $SetupExePath).Length
-  $ZipSize = (Get-Item -LiteralPath $PortableZipPath).Length
-  if ($SetupSize -lt ($ZipSize * 0.9)) {
-    throw "IExpress setup.exe looks truncated ($SetupSize bytes vs payload zip $ZipSize bytes)"
-  }
-} else {
-  throw "No installer backend available (NSIS, Inno Setup, or IExpress)."
-}
-
-Write-Host "  Setup EXE   : $SetupExePath (backend=$InstallerBackend, $((Get-Item -LiteralPath $SetupExePath).Length) bytes)"
-
-# ---------------------------------------------------------------------------
-# 6. Generate SHA256SUMS.txt, RELEASE_NOTES_v{Version}.md & Manifest
-# ---------------------------------------------------------------------------
-$Artifacts = @($PortableZipPath, $SetupExePath, $NsiTemplatePath)
-$SumsLines = @()
-$ArtifactMeta = @()
-foreach ($a in $Artifacts) {
-  $fi = Get-Item -LiteralPath $a
-  $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $a).Hash.ToLowerInvariant()
-  if ($a -ne $NsiTemplatePath) { $SumsLines += "$hash  $($fi.Name)" }
-  $ArtifactMeta += [ordered]@{
-    name = $fi.Name
-    bytes = $fi.Length
-    sha256 = $hash
-  }
-}
-$ShaSumsPath = Join-Path $OutDir "SHA256SUMS.txt"
-Set-Content -LiteralPath $ShaSumsPath -Value ($SumsLines -join "`n") -Encoding ASCII
-
-$ReleaseNotesPath = Join-Path $OutDir "RELEASE_NOTES_v$Version.md"
-$ReleaseNotes = @"
-# Gaseq-RS v$Version
-
-Release artifacts for **Gaseq-RS v$Version** (Windows x64, 100% offline-capable).
-
-## Artifacts
-
-| File | Description | SHA-256 |
-| --- | --- | --- |
-| ``$SetupExeName`` | Windows installer (backend: ``$InstallerBackend``; default ``%LOCALAPPDATA%\Programs\Gaseq RS``, Start Menu shortcut, ``uninstall.ps1``) | ``$($ArtifactMeta[1].sha256)`` |
-| ``$PortableZipName`` | Portable ZIP archive (``gaseq-desktop.exe``, $($StageDlls.Count) private DLLs, ``data/catalogs/``, bilingual README, notices, SPDX 2.3 SBOM) | ``$($ArtifactMeta[0].sha256)`` |
-
-## Highlights
-
-- **Modes**: ``TP``, ``HP``, ``UV``, ``SP``, ``SV (CR)`` (Frozen & Equilibrium) with variable c_p(T) thermodynamics and bounded ``Sweep`` + SVG / ``2400x1600`` PNG export.
-- **Multiphase & Waves**: Graphite ``C(gr)`` multiphase equilibrium (6/6), incident/reflected normal shocks (10/10 + 2/2 sub-CJ guard + 2/2 overdriven), CJ detonation (6/6).
-- **Multi-Catalog Workbench**: Built-in ``NASA-22``, ``NASA-23+C(gr)``, and cleaned **``C3Mech V4.2.0-rc.3``** (``CC-BY-4.0``, 5,115 clean / 219 quarantined), plus one-click local Burcat ``.dat`` import, per-species conflict arbitration, single-species CRUD with ``30+30`` continuity gate, and ``schema 2.0`` project snapshots.
-- **Localization & UX**: English / Simplified Chinese switch, Windows 11 Mica dark/light themes, 100% offline.
-
-## Citations & Sources
-
-- Chris Morley, [Gaseq: A Chemical Equilibrium Program for Windows](http://www.gaseq.co.uk/).
-- Goodwin et al., [Cantera 3.2.0](https://doi.org/10.5281/zenodo.17620923). Rust 1.85.0, [Tauri v2](https://tauri.app/) and [cxx](https://cxx.rs/) support the desktop build. The bundled notices and SBOM identify the native runtime libraries.
-- NASA Glenn CEA (FCEA2), NASA RP-1311 Parts I and II, and NASA/TP-2002-211556. Shepherd and Browne's [Caltech SDToolbox](http://shepherd.caltech.edu/EDL/PublicResources/sdt/SDToolbox/) informs the shock and CJ methods.
-- [C3Mech V4.2.0](https://github.com/C3Mech/C3Mech/tree/main/RELEASES/V4.2.0) at [c44ea80f437a9d93a0081145f54883c6e7ffb000](https://github.com/C3Mech/C3Mech/commit/c44ea80f437a9d93a0081145f54883c6e7ffb000).
-- Burcat and Ruscic (2005), ANL-05/20 and TAE 960.
-
-## Burcat Database Notice
-
-Alexander Burcat's ``THERM.DAT`` is **not redistributed** in this release. Users can download it from https://respecth.elte.hu/burcat.php and import it locally via the Thermo DB workbench.
-
-## C3Mech V4.2.0 Attribution (``CC-BY-4.0``)
-
-See ``data/catalogs/c3mech_v420/LICENSE``, ``CITATION.cff``, and ``USAGE_TERMS.md``. Cite Pratali Maffei et al. (2025, 2026) and Girhe et al. (2026, ChemRxiv https://doi.org/10.26434/chemrxiv.15011965/v1).
-"@
-Set-Content -LiteralPath $ReleaseNotesPath -Value $ReleaseNotes -Encoding UTF8
-
-$ManifestPath = Join-Path $OutDir "release_manifest_v$Version.json"
-$Manifest = [ordered]@{
-  version = $Version
-  timestamp = (Get-Date).ToUniversalTime().ToString("o")
-  portable_source = $PortableDir
-  installer_backend = $InstallerBackend
-  dll_count = $StageDlls.Count
-  preflight = [ordered]@{
-    exe_present = $true
-    c3mech_v420_present = $true
-    burcat_files = 0
-    debug_crt_dlls = 0
-  }
-  artifacts = $ArtifactMeta
-  root_cargo_lock_sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $RepoRoot "Cargo.lock")).Hash.ToLowerInvariant()
-}
-$Manifest | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $ManifestPath -Encoding UTF8
-
-# Cleanup temporary staging folder
-Remove-Item -LiteralPath $WorkTmp -Recurse -Force
-Write-Host "  Manifest    : $ManifestPath"
-Write-Host "  SHA256SUMS  : $ShaSumsPath"
-Write-Host "  Notes       : $ReleaseNotesPath"
-Write-Host "[Gaseq-RS Release Pack] DONE"

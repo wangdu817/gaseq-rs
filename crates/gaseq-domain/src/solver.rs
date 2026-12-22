@@ -753,21 +753,31 @@ pub fn solve_problem_with_densities(
         let native = (|| {
             guard.check()?;
             backend.prepare(&restricted, &inventory)?;
-            let preset = backend.solve_pair(
-                &target,
-                &initial.state,
-                &Chemistry::Frozen("native-preset".into()),
-                &guard.next()?,
-            )?;
-            let preset = audit_state(
-                preset,
-                &AuditContext {
-                    frozen: Some(&initial.state),
-                    equilibrium: false,
-                    ..context
-                },
-            )?
-            .state;
+            // For unchanged HP the initial feed is already a checked frozen
+            // preset. At a lower feed temperature, absent product species must
+            // not impose their temperature limits on that preset. The native
+            // equilibrium state still passes the full product-set audit below.
+            let preset = if matches!(target, Target::Hp(..))
+                && initial.state.temperature.si() < domain.lower
+            {
+                initial.state.clone()
+            } else {
+                let preset = backend.solve_pair(
+                    &target,
+                    &initial.state,
+                    &Chemistry::Frozen("native-preset".into()),
+                    &guard.next()?,
+                )?;
+                audit_state(
+                    preset,
+                    &AuditContext {
+                        frozen: Some(&initial.state),
+                        equilibrium: false,
+                        ..context
+                    },
+                )?
+                .state
+            };
             guard.check()?;
             backend.prepare(&restricted, &inventory)?;
             let state = backend.solve_pair(&target, &preset, &spec.chemistry, &guard.next()?)?;

@@ -12,6 +12,102 @@ const invoke = (cmd, args = {}) => {
   return tauriApi.invoke(cmd, args);
 };
 
+let updateResult;
+let updateAvailable;
+let updateMessage;
+let updateError;
+let updateBusy = false;
+let manualUpdateRequests = 0;
+
+function setUpdateBadge(result) {
+  updateAvailable = result.status === "update_available" ? result : undefined;
+  $("updateBadge").hidden = !updateAvailable;
+}
+
+function renderUpdateDialog() {
+  const result = updateResult;
+  const available = result?.status === "update_available";
+  $("updateTitle").textContent = t(updateMessage || (available ? "update.available" :
+    result ? "update." + result.status : "update.checking"));
+  $("updateCurrent").textContent = result?.current_version || windowEnv?.app_version || "—";
+  $("updateLatest").textContent = result?.latest_version || "—";
+  const notes = result?.notes?.trim() || "";
+  $("updateNotes").textContent = notes.length > 1400 ? notes.slice(0, 1400) + "…" : notes;
+  $("updateNotes").hidden = !notes;
+  $("updateError").textContent = updateError || result?.error || "";
+  $("updateError").hidden = !$("updateError").textContent;
+  $("updateRelease").hidden = !available || !result.release_url;
+  $("updateRelease").disabled = updateBusy;
+  $("updateRelease").textContent = t(result?.install_mode === "installed" ? "update.release" : "update.portable");
+  $("updateInstall").hidden = !available || result.install_mode !== "installed" ||
+    !result.setup_asset || !result.sha256sums_url;
+  $("updateInstall").disabled = updateBusy;
+}
+
+async function showUpdateDialog(cached) {
+  if (updateBusy) return;
+  updateResult = cached;
+  updateMessage = undefined;
+  updateError = undefined;
+  renderUpdateDialog();
+  if (!$("updateDialog").open) $("updateDialog").showModal();
+  if (cached) return;
+  updateBusy = true;
+  manualUpdateRequests++;
+  try {
+    updateResult = await invoke("check_update", { manual: true });
+    setUpdateBadge(updateResult);
+  } catch (error) {
+    updateMessage = "update.offline";
+    updateError = String(error);
+  } finally {
+    updateBusy = false;
+    renderUpdateDialog();
+  }
+}
+
+async function runUpdateAction(install) {
+  if (updateBusy || updateResult?.status !== "update_available") return;
+  updateBusy = true;
+  updateMessage = install ? "update.downloading" : undefined;
+  updateError = undefined;
+  renderUpdateDialog();
+  try {
+    if (install) {
+      const { setup_asset, sha256sums_url } = updateResult;
+      await invoke("download_and_launch_update", {
+        setupUrl: setup_asset.browser_download_url,
+        sha256sumsUrl: sha256sums_url,
+        assetName: setup_asset.name,
+      });
+      updateMessage = "update.ready";
+    } else {
+      await invoke("open_external_url", { url: updateResult.release_url });
+    }
+  } catch (error) {
+    updateMessage = "update.failed";
+    updateError = String(error);
+  } finally {
+    updateBusy = false;
+    renderUpdateDialog();
+  }
+}
+
+function bindUpdates() {
+  $("checkUpdate").onclick = () => showUpdateDialog();
+  $("updateBadge").onclick = () => showUpdateDialog(updateAvailable);
+  $("updateRelease").onclick = () => runUpdateAction(false);
+  $("updateInstall").onclick = () => runUpdateAction(true);
+  if (boot.evidence || boot.action) return;
+  setTimeout(async () => {
+    const before = manualUpdateRequests;
+    try {
+      const result = await invoke("check_update", { manual: false });
+      if (!before && manualUpdateRequests === before) setUpdateBadge(result);
+    } catch { /* The background check has no visible error state. */ }
+  }, 2500);
+}
+
 // Exact Lucide 24x24 icon paths (verbatim from UI_DESIGN_SYSTEM.md §05)
 const icons = {
   sliders: "M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M10 16v4",
@@ -62,6 +158,7 @@ function hydrateIcons() {
     el.prepend(svg);
   });
   all(".sel").forEach(el => {
+    if (el.id === "modeWrap") return;
     if (!el.querySelector(":scope > svg.sel-arrow")) {
       const wrap = document.createElement("span");
       wrap.innerHTML = icon("down", 14);
@@ -121,6 +218,8 @@ let sweepMeta = {
 let geometry = null;
 let sweepIdx = 0;
 let undoStack = [];
+let redoStack = [];
+let modalSubmission = null;
 let composing = false;
 let paletteIdx = 0;
 let paletteHits = [];
@@ -165,7 +264,30 @@ let legacyProject = null;
 let reflectedProducts = false;
 
 function cloneModel() { return JSON.parse(JSON.stringify(model)); }
-function remember() { undoStack.push(cloneModel()); if (undoStack.length > 30) undoStack.shift(); }
+function historySnapshot() {
+  return {model:cloneModel(),catalog,active:dbActive,config:activeConfig,
+    draft:structuredClone(dbConfig),fallback:dbFallback,selectedFeed,legacyProject};
+}
+function remember() {
+  undoStack.push(historySnapshot());
+  if (undoStack.length > 30) undoStack.shift();
+  redoStack.length = 0;
+}
+function restoreHistory(from,to) {
+  if (!from.length) { toast(t("toast.nothingUndo")); return; }
+  to.push(historySnapshot());
+  const entry = from.pop();
+  ({model,catalog,selectedFeed,legacyProject} = entry);
+  dbActive = entry.active;
+  activeConfig = entry.config;
+  dbConfig = entry.draft;
+  dbFallback = entry.fallback;
+  speciesById = new Map(catalog.species.map(s => [s.raw_name,s]));
+  invalidateDbIndex();
+  markStale("reason.undone");
+  renderAll();
+  if (view === "species") dbAction(() => refreshThermo());
+}
 
 let toastTimer;
 function toast(msg, ms = 3600) {
@@ -241,6 +363,7 @@ function renderTransferButtons() {
 }
 
 function renderStatus(extraReason = "") {
+  updateExportControls();
   const st = $("status");
   const src = $("source");
   const r = lastResult;
@@ -334,6 +457,9 @@ function renderPhi() {
   if (p && Number.isFinite(p.value)) {
     phiBtn.textContent = `Φ ${p.value.toFixed(3)}`;
     phiBtn.title = t("strip.phiTitle", { status: p.status });
+  } else if (p?.status === "NeedsConfirmation" && Number.isFinite(p.preview_value)) {
+    phiBtn.textContent = `Φ ${p.preview_value.toFixed(3)}*`;
+    phiBtn.title = t("strip.phiPreviewTitle", { value: p.preview_value.toFixed(3) });
   } else {
     phiBtn.textContent = `Φ —`;
     phiBtn.title = p?.suggestions?.[0] || t("strip.phiUndefined");
@@ -419,7 +545,8 @@ function renderFeed() {
   const host = $("react");
   const tot = totalMol();
   $("feedCount").textContent = String(model.feed.length);
-  $("feedTag").textContent = `${catalog ? catalog.file_name.replace(".yaml", "") : "nasa22"} · ${t("react.readOnly")}`;
+  $("feedTag").textContent = activeDbLabel();
+  $("feedTag").title = $("feedTag").textContent;
   $("docTitle").innerHTML = docLabel();
 
   const rowsHtml = model.feed.map((item, idx) => {
@@ -532,9 +659,10 @@ function activeProductsList() {
   if (virtualProducts) return virtualProducts;
   const r = lastResult;
   if (!r || !r.products) return [];
-  const source = reflectedProducts && r.advanced?.reflected?.x ?
-    Object.entries(r.advanced.reflected.x).map(([raw_name, mole_fraction]) => ({raw_name, mole_fraction}))
-      .sort((a, b) => b.mole_fraction - a.mole_fraction) : r.products;
+  const source = reflectedProducts && r.advanced?.reflected
+    ? r.reflected_export?.products ?? Object.entries(r.advanced.reflected.x).map(([raw_name,mole_fraction]) =>
+      ({raw_name,mole_fraction})).sort((a,b) => b.mole_fraction-a.mole_fraction)
+    : r.products;
   return traces ? source : source.filter(p => p.mole_fraction >= 1e-6);
 }
 
@@ -633,7 +761,7 @@ function propRow(sym, name, unit, leftVal, rightVal, opts = {}) {
 }
 
 function renderProps() {
-  if (isAdvanced()) { renderAdvancedResults(stale ? null : lastResult?.advanced); return; }
+  if (isAdvanced()) { renderAdvancedResults(stale ? null : lastResult?.advanced); bindCopyProperties(); return; }
   const s1 = lastResult?.initial;
   const s2 = lastResult?.final_state;
   const lT = s1 ? dispT(s1.t_k) : dispT(model.t1_k);
@@ -674,6 +802,7 @@ function renderProps() {
 
   const host = $("thermal");
   host.innerHTML = rows.join("");
+  bindCopyProperties();
   all("[data-edit]", host).forEach(btn => {
     btn.onclick = () => {
       const target = $(btn.dataset.edit);
@@ -776,7 +905,7 @@ function renderDrawer() {
 function renderControlStrip() {
   renderAdvancedStrip();
   $("mode").value = model.mode;
-  $("mode").title = t("strip.modeTitle." + model.mode);
+  syncMode();
   press("freeze", model.frozen);
   $("tunit").value = model.tunit;
   $("punit").value = model.punit;
@@ -826,8 +955,9 @@ async function runSolve(opts = {}) {
   const myReq = payload.request_id;
   const myRev = payload.revision;
   latestDispatchedReq = myReq;
+  busy = true;
+  updateExportControls();
   if (!opts.silent) {
-    busy = true;
     $("compute").classList.add("busy");
     renderStatus();
   }
@@ -903,7 +1033,9 @@ function showDataMismatchDialog(msg) {
 
 async function restoreB05() {
   remember();
+  const resetCatalog = model.catalog_id;
   model = baseModel();
+  model.catalog_id = resetCatalog;
   rev += 1;
   selectedFeed = "CH4";
   figureManualCollapsed = false;
@@ -959,7 +1091,90 @@ function openModal(title, bodyHtml, onApply) {
   $("form").innerHTML = bodyHtml;
   $("error").textContent = "";
   modalApply = onApply;
-  $("edit").showModal();
+  $("apply").disabled = false;
+  if (!$("edit").open) $("edit").showModal();
+}
+
+const PHI_ROLES = ["Fuel", "Oxidizer", "Diluent"];
+const phiQText = q => (q > 0 ? "+" : "") + (q === 0 ? "0.00" : q.toFixed(2));
+
+// Set Φ: reactant roles (q-sign suggested, user adjustable), live current Φ, fuel/oxidizer scaling.
+async function openPhiDialog() {
+  const feedArg = () => model.feed.map(f => ({ raw_name: f.raw_name, mol: f.mol }));
+  const call = roles => invoke("phi_inspect", {
+    catalogId: model.catalog_id, t1K: model.t1_k, p1Pa: model.p1_pa, feed: feedArg(), roles,
+  });
+  let info = null, initialError = "";
+  try { info = await call(null); } catch (err) { initialError = String(err); }
+  const rows = info?.reactants || [];
+  const roleOptions = selected => PHI_ROLES.map(role =>
+    `<option value="${role}"${role === selected ? " selected" : ""}>${escapeHtml(t("modal.phiRole" + role))}</option>`).join("");
+  const table = rows.length ? `
+    <div class="phi-roles-scroll"><table id="mPhiRoles" class="phi-roles" aria-label="${escapeHtml(t("modal.phiRoles"))}">
+      <thead><tr><th>${escapeHtml(t("modal.phiColSpecies"))}</th><th class="num-col">${escapeHtml(t("modal.phiColQ"))}</th><th>${escapeHtml(t("modal.phiColRole"))}</th></tr></thead>
+      <tbody>${rows.map(r => `<tr>
+        <td>${chem(r.raw_name)}</td>
+        <td class="num-col mono">${phiQText(r.q)}</td>
+        <td><span class="dsel"><select class="phi-role" data-sp="${escapeHtml(r.raw_name)}" aria-label="${escapeHtml(r.raw_name)}">${roleOptions(r.role)}</select></span></td>
+      </tr>`).join("")}</tbody>
+    </table></div>
+    <p class="meta">${escapeHtml(t("modal.phiQHint"))}</p>` : "";
+  const fmt = v => Number.isFinite(v) ? v.toFixed(4) : "—";
+  openModal(t("modal.phiTitle"), `
+    <p class="phi-current"><span>${escapeHtml(t("modal.phiCurrent"))}</span> <b id="mPhiCur" class="mono">${fmt(info?.current_phi)}</b></p>
+    <p id="mPhiGuide" class="meta" role="status"></p>
+    ${table}
+    <label>${escapeHtml(t("modal.phiScale"))}
+      <span class="dsel"><select id="mPhiScale" class="phi-select">
+        <option value="fuel">${escapeHtml(t("modal.phiScaleFuel"))}</option>
+        <option value="oxidizer">${escapeHtml(t("modal.phiScaleOxidizer"))}</option>
+      </select></span></label>
+    <label>${escapeHtml(t("modal.phiTarget"))}<input id="mPhi" inputmode="decimal" value="1.0"></label>
+  `, async () => {
+    const val = Number($("mPhi").value);
+    if (!Number.isFinite(val) || val <= 0) { $("error").textContent = t("modal.errPosPhi"); return false; }
+    try {
+      const [newFeed, phiDto] = await invoke("set_phi_preview", {
+        catalogId: model.catalog_id, t1K: model.t1_k, p1Pa: model.p1_pa, feed: feedArg(),
+        targetPhi: val, roles: roleMap(), scaleTarget: $("mPhiScale").value,
+      });
+      remember();
+      model.feed = newFeed;
+      if (lastResult) lastResult.phi = phiDto;
+      markStale("reason.phi");
+      renderAll();
+      return true;
+    } catch (err) {
+      $("error").textContent = String(err);
+      return false;
+    }
+  });
+  const roleMap = () => Object.fromEntries(
+    [...document.querySelectorAll("#mPhiRoles select.phi-role")].map(sel => [sel.dataset.sp, sel.value]));
+  const show = result => {
+    const cur = $("mPhiCur"), guide = $("mPhiGuide");
+    if (!cur || !guide) return;
+    cur.textContent = fmt(result.current_phi);
+    cur.dataset.value = Number.isFinite(result.current_phi) ? String(result.current_phi) : "";
+    guide.textContent = i18n.getLang() === "zh" ? result.guidance_zh : result.guidance_en;
+    guide.classList.toggle("bad", !Number.isFinite(result.current_phi));
+  };
+  if (info) show(info);
+  else { $("mPhiGuide").textContent = t("modal.phiInspectFail"); $("error").textContent = initialError; }
+  let seq = 0;
+  const refresh = async () => {
+    const mine = ++seq;
+    try {
+      const result = await call(roleMap());
+      if (mine === seq && $("edit").open) { show(result); $("error").textContent = ""; }
+    } catch (err) {
+      if (mine === seq && $("edit").open) $("error").textContent = String(err);
+    }
+  };
+  document.querySelectorAll("#mPhiRoles select.phi-role").forEach(sel => { sel.onchange = refresh; });
+  const target = $("mPhi");
+  target.focus();
+  target.select();
 }
 
 async function saveProjectDialog(explicitPath = null) {
@@ -1010,8 +1225,17 @@ async function openProjectDialog(explicitPath = null) {
       if (!explicitPath) toast(res.message, 4000);
       return res;
     }
+    const next = res.active_catalog ? await invoke("get_catalog",{catalogId:res.active_catalog}) : catalog;
+    const recovered = res.active_catalog ? await invoke("db_catalog_config",{catalogId:res.active_catalog}).catch(() => null) : null;
     remember();
-    if (res.active_catalog && res.active_catalog !== model.catalog_id) await switchCatalog(res.active_catalog);
+    catalog = next;
+    speciesById = new Map(next.species.map(species => [species.raw_name,species]));
+    if (res.active_catalog) model.catalog_id = res.active_catalog;
+    dbActive = recovered;
+    activeConfig = recovered?.config || null;
+    dbFallback = "";
+    if (activeConfig) dbConfig = structuredClone(activeConfig);
+    invalidateDbIndex();
     model.mode = res.mode || "HP";
     if (res.advanced) Object.assign(model, res.advanced);
     model.frozen = Boolean(res.frozen);
@@ -1028,6 +1252,7 @@ async function openProjectDialog(explicitPath = null) {
     rev = Math.max(rev + 1, (res.revision || 1));
     selectedFeed = model.feed[0]?.raw_name || "CH4";
     legacyProject = res.legacy_document ? {original:res.legacy_document, model:JSON.stringify(model)} : null;
+    markStale();
     renderAll();
     if (!explicitPath) {
       toast(res.message, 3500);
@@ -1039,49 +1264,6 @@ async function openProjectDialog(explicitPath = null) {
     if (!explicitPath) toast(t("toast.openFail", { err }), 4500);
     return { ok: false, error: String(err) };
   }
-}
-
-// Export TSV / CSV preserving C2H2,acetylene & shortest f64
-function buildExportRows() {
-  const rows = [
-    ["raw_name", "mole_fraction", "mol", "ppm_molar", "status", "mode", "catalog_hash"],
-  ];
-  const r = lastResult;
-  const src = r?.products || [];
-  const status = r ? (stale ? "Stale" : r.status_label) : "Idle";
-  const hash = r?.catalog_hash || catalog?.catalog_hash || "";
-  for (const p of src) {
-    rows.push([
-      p.raw_name,
-      String(p.mole_fraction),
-      String(p.mol),
-      String(p.mole_fraction * 1e6),
-      status,
-      model.mode,
-      hash,
-    ]);
-  }
-  return rows;
-}
-
-async function copyTsv() {
-  const text = await invoke("format_export", { rows: buildExportRows(), format: "tsv" });
-  try {
-    await navigator.clipboard.writeText(text);
-    toast(t("toast.copiedTsv", { n: buildExportRows().length - 1 }));
-  } catch {
-    toast(t("toast.tsvFallback"));
-  }
-}
-
-async function exportCsv() {
-  const text = await invoke("format_export", { rows: buildExportRows(), format: "csv" });
-  const path = await invoke("save_export_file", {
-    name: `gaseq_${model.mode.toLowerCase()}_products.csv`,
-    content: text,
-    isBase64: false,
-  });
-  toast(t("toast.exportedCsv", { name: path.split(/[\\/]/).pop() }));
 }
 
 // Sweep Tab (Live Cantera 3.2.0 via gaseq_app::sweep)
@@ -1114,28 +1296,41 @@ function sweepBounds() {
   return { tLo, tHi: Math.max(tLo + 100, tHi), xLo, xHi: xHi > xLo ? xHi : xLo + 1, zLo, zHi };
 }
 
+function chartGeometry(w,h) {
+  const B = h - 50;
+  return {w,h,L:84,R:w-96,B,H:Math.max(80,B-36)};
+}
+
+function chartTicks({L,R,B,H}, labels, color = "var(--border-default)") {
+  let result = "";
+  for (let i = 0; i <= 5; i++) {
+    const x = L+(R-L)*i/5, y = B-H*i/5;
+    result += svgPath("M"+x+" "+(B-H)+"V"+B+" M"+L+" "+y+"H"+R,color) + labels(x,y,i);
+  }
+  return result;
+}
+
 function renderSweepPlot() {
   if (view !== "sweep") return;
   const svg = $("plot");
   const w = svg.clientWidth || 1000, h = svg.clientHeight || 420;
-  const L = 84, R = w - 96, B = h - 50, H = Math.max(80, B - 36);
+  const frame = chartGeometry(w,h);
+  const {L,R,B,H} = frame;
   const b = sweepBounds();
   const X = i => L + (sweepData.length > 1 ? i / (sweepData.length - 1) : 0) * (R - L);
   const Y = t => B - (t - b.tLo) / (b.tHi - b.tLo) * H;
   const Z = x => B - H * (logAxis ? (Math.log10(x) - b.zLo) / (b.zHi - b.zLo) : (x - b.zLo) / (b.zHi - b.zLo));
   geometry = { X, Y, Z, L, R, B, w, h, H, b };
 
-  let s = "";
-  for (let i = 0; i <= 5; i++) {
-    const x = L + (R - L) * i / 5, y = B - H * i / 5;
+  let s = chartTicks(frame,(x,y,i) => {
     const xVal = b.xLo + (b.xHi - b.xLo) * i / 5;
     const tVal = b.tLo + (b.tHi - b.tLo) * i / 5;
-    const zVal = logAxis ? `1e${(b.zLo + (b.zHi - b.zLo) * i / 5).toFixed(0)}` : (b.zLo + (b.zHi - b.zLo) * i / 5).toExponential(2);
-    s += svgPath(`M${x} 36V${B} M${L} ${y}H${R}`)
-      + svgLabel(x, B + 20, xVal >= 10 ? xVal.toFixed(0) : xVal.toFixed(3))
-      + svgLabel(L - 12, y + 4, tVal.toFixed(0), "end", "var(--accent)")
-      + svgLabel(R + 12, y + 4, zVal, "start", "var(--product)");
-  }
+    const z = b.zLo + (b.zHi - b.zLo) * i / 5;
+    const zVal = logAxis ? "1e"+z.toFixed(0) : z.toExponential(2);
+    return svgLabel(x,B+20,xVal >= 10 ? xVal.toFixed(0) : xVal.toFixed(3)) +
+      svgLabel(L-12,y+4,tVal.toFixed(0),"end","var(--accent)") +
+      svgLabel(R+12,y+4,zVal,"start","var(--product)");
+  });
   const axisLabelLoc = i18n.localizeAxisLabel(sweepMeta.axis);
   const srcLoc = i18n.localizeSource(sweepMeta.sourceLabel);
   s += svgLabel(L, 20, "T (K)", "start", "var(--accent)")
@@ -1374,6 +1569,11 @@ async function switchCatalog(fileName) {
     catalog = next;
     speciesById = new Map(catalog.species.map(s => [s.raw_name, s]));
     model.catalog_id = fileName;
+    const source = fileSource(fileName);
+    activeConfig = source ? singleConfig(source) : null;
+    dbActive = null;
+    if (source && !boot.evidence && !boot.action && !boot.importDb) dbConfig = structuredClone(activeConfig);
+    invalidateDbIndex();
     if (!speciesById.has(selectedSpecies)) selectedSpecies = catalog.species[0].raw_name;
     if (view === "species") renderLibrary();
     markStale("reason.catalog", { file: fileName });
@@ -1390,12 +1590,14 @@ function openSpecies(rawName) {
 }
 
 function showView(name) {
+  closeMode();
+  if (name !== "species") stopDbCharts();
   view = name;
   all("main").forEach(m => { m.hidden = m.id !== name; });
   all("nav button").forEach(b => press(b.dataset.view ? b.id || "" : "", false));
   all("nav button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === name)));
   if (name === "sweep") renderSweepPlot();
-  if (name === "species") return boot.evidence ? refreshThermo() : renderLibrary();
+  if (name === "species") return refreshThermo();
   if (name === "eq") renderSelectedCard();
 }
 
@@ -1423,6 +1625,7 @@ function toggleLanguage(next) {
   if (view === "sweep") renderSweepPlot();
   if (view === "species") renderLibrary();
   if ($("palette").open) renderPalette();
+  if ($("updateDialog").open) renderUpdateDialog();
 }
 
 // Command palette (Ctrl+K + Chinese IME guard)
@@ -1720,7 +1923,10 @@ function wireEvents() {
   $("openProj").onclick = () => openProjectDialog();
   $("saveProj").onclick = () => saveProjectDialog();
 
+  wireMode();
   $("mode").onchange = () => {
+    if ($("mode").value === model.mode) { syncMode(); return; }
+    if (!$("modeList").hidden) closeMode(true);
     remember();
     model.mode = $("mode").value;
     if (!["HP", "TP"].includes(model.mode)) model.graphite = false;
@@ -1766,70 +1972,21 @@ function wireEvents() {
   $("toP").onclick = () => doTransferRtoP();
   $("toR").onclick = () => doTransferPtoR();
   $("reset").onclick = () => restoreB05();
-  $("undo").onclick = () => {
-    if (!undoStack.length) { toast(t("toast.nothingUndo")); return; }
-    model = undoStack.pop();
-    markStale("reason.undone");
-    renderAll();
-  };
+  $("undo").onclick = () => restoreHistory(undoStack,redoStack);
   $("traces").onclick = () => { traces = !traces; renderProducts(); };
   $("reflectComposition").onclick = () => {
     reflectedProducts = !reflectedProducts;
     $("products").scrollTop = 0;
     renderProducts();
+    updateExportControls();
   };
-  $("copy").onclick = () => copyTsv();
-  $("pcopy").onclick = () => copyTsv();
-  $("exportCsv").onclick = () => exportCsv();
+  $("copy").onclick = copyFullReportTsv;
+  $("pcopy").onclick = copyTsv;
+  $("exportCsv").onclick = exportCsv;
+  $("addFeed").onclick = openFeedPicker;
 
-  $("addFeed").onclick = () => {
-    if (!catalog) return;
-    const opts = catalog.species.map(s => `<option value="${escapeHtml(s.raw_name)}">${escapeHtml(s.raw_name)}${s.zh ? " · " + escapeHtml(s.zh) : ""}</option>`).join("");
-    openModal(t("modal.addTitle"), `
-      <label>${escapeHtml(t("modal.species"))}<select id="mSp" style="width:100%;height:30px;background:var(--bg-input);border:1px solid var(--border-default);border-radius:var(--radius-control);padding:0 8px">${opts}</select></label>
-      <label>${escapeHtml(t("modal.amountMol"))}<input id="mMol" value="0.5"></label>
-    `, () => {
-      const sp = $("mSp").value;
-      const mol = Number($("mMol").value);
-      if (!Number.isFinite(mol) || mol <= 0) { $("error").textContent = t("modal.errPosAmount"); return false; }
-      remember();
-      const ex = model.feed.find(f => f.raw_name === sp);
-      if (ex) ex.mol += mol; else model.feed.push({ raw_name: sp, mol });
-      selectedFeed = sp;
-      markStale("reason.feedAdded");
-      renderAll();
-      return true;
-    });
-  };
-
-  $("setPhi").onclick = () => {
-    const cur = lastResult?.phi?.value;
-    openModal(t("modal.phiTitle"), `
-      <p class="meta">${escapeHtml(t("modal.phiCurrent"))} <b class="mono">${Number.isFinite(cur) ? cur.toFixed(4) : "—"}</b></p>
-      <label>${escapeHtml(t("modal.phiTarget"))}<input id="mPhi" value="${Number.isFinite(cur) ? cur.toFixed(2) : "1.0"}"></label>
-    `, async () => {
-      const val = Number($("mPhi").value);
-      if (!Number.isFinite(val) || val <= 0) { $("error").textContent = t("modal.errPosPhi"); return false; }
-      try {
-        const [newFeed, phiDto] = await invoke("set_phi_preview", {
-          catalogId: model.catalog_id,
-          t1K: model.t1_k,
-          p1Pa: model.p1_pa,
-          feed: model.feed,
-          targetPhi: val,
-        });
-        remember();
-        model.feed = newFeed;
-        if (lastResult) lastResult.phi = phiDto;
-        markStale("reason.phi");
-        renderAll();
-        return true;
-      } catch (err) {
-        $("error").textContent = String(err);
-        return false;
-      }
-    });
-  };
+  $("setPhi").onclick = openPhiDialog;
+  $("phi").onclick = openPhiDialog;
 
   $("paste").onclick = () => {
     openModal(t("modal.pasteTitle"), `
@@ -1859,9 +2016,16 @@ function wireEvents() {
 
   $("cancel").onclick = () => $("edit").close();
   $("apply").onclick = async () => {
-    if (!modalApply) { $("edit").close(); return; }
-    const ok = await modalApply();
-    if (ok !== false) $("edit").close();
+    const apply = modalApply;
+    if (!apply) { $("edit").close(); return; }
+    if (modalSubmission === apply) return;
+    modalSubmission = apply;
+    try {
+      const ok = await apply();
+      if (ok !== false && apply === modalApply) $("edit").close();
+    } finally {
+      if (modalSubmission === apply) modalSubmission = null;
+    }
   };
 
   // Virtual scroll handler
@@ -1874,7 +2038,7 @@ function wireEvents() {
   // Sweep events
   $("swAxis").onchange = () => {
     const ax = $("swAxis").value;
-    if (ax === "T") { $("swStart").value = "1200"; $("swEnd").value = "2400"; }
+    if (ax === "T") { $("swStart").value = "300"; $("swEnd").value = "1000"; }
     else if (ax === "P") { $("swStart").value = "0.5"; $("swEnd").value = "10"; }
     else if (ax === "Phi") { $("swStart").value = "0.5"; $("swEnd").value = "1.5"; }
     else { $("swStart").value = "0.5"; $("swEnd").value = "2.0"; }
@@ -1917,7 +2081,12 @@ function wireEvents() {
   // Global keyboard shortcuts with IME guard
   window.addEventListener("keydown", e => {
     if (composing || e.isComposing || e.keyCode === 229) return;
-    if (e.key === "F10") { e.preventDefault(); runSolve(); }
+    if (!e.defaultPrevented && (e.ctrlKey || e.metaKey) && !e.altKey &&
+        !e.target.closest?.("input,textarea,[contenteditable]") && ["z","y"].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+      if (e.shiftKey || e.key.toLowerCase() === "y") restoreHistory(redoStack,undoStack);
+      else restoreHistory(undoStack,redoStack);
+    } else if (e.key === "F10") { e.preventDefault(); runSolve(); }
     else if (e.ctrlKey && e.key.toLowerCase() === "k") {
       e.preventDefault();
       $("palette").showModal();
@@ -2009,6 +2178,7 @@ async function init() {
     await switchCatalog(boot.catalog);
   }
   configureExample(boot.action);
+  configureLibraries();
   if (boot.mode) model.mode = boot.mode;
   if (boot.importDb) {
     try { await importThermo(boot.importDb); } catch (err) { toast(String(err), 6000); }
@@ -2020,6 +2190,17 @@ async function init() {
     selectedFeed = boot.selectFeed;
   }
 
+  if (!boot.evidence && !boot.action && !boot.catalog && !boot.importDb) {
+    const config = singleConfig(C3_SOURCE);
+    try {
+      const prepared = await prepareThermo(config,[]);
+      commitThermo(prepared,config);
+      dbConfig = structuredClone(config);
+    } catch (error) {
+      dbFallback = bi("C3Mech unavailable: ", "C3Mech 不可用：") + String(error);
+    }
+  }
+  if (boot.openProject && !boot.action) await openProjectDialog(boot.openProject);
   renderAll();
   await runSolve({ silent: true });
   renderAll();
@@ -2081,6 +2262,7 @@ async function init() {
     await invoke("report_evidence", { kind: `metrics_${boot.tag}.json`, payload: JSON.stringify(metrics, null, 2) });
   }
   await verifyV1(boot.action);
+  bindUpdates();
   if (boot.verifyIo) await runIoVerification();
   if (boot.stressRace) await runRaceStress();
   if (boot.stressScroll) await runScrollStress();

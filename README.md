@@ -4,17 +4,25 @@
 
 **A high-precision, offline-first combustion & chemical equilibrium desktop workbench built in Rust + Cantera 3.2.0.**
 
-[![Version](https://img.shields.io/badge/version-v1.0.0-blue.svg)](#)
+[![Version](https://img.shields.io/badge/version-v1.0.1-blue.svg)](#)
 [![License](https://img.shields.io/badge/license-BSD--3--Clause-green.svg)](LICENSE)
 [![Cantera](https://img.shields.io/badge/engine-Cantera%203.2.0-orange.svg)](https://cantera.org/)
 [![Platform](https://img.shields.io/badge/platform-Windows%2011%20%7C%20Ubuntu%2022.04-lightgrey.svg)](#build-from-source)
-[![Offline](https://img.shields.io/badge/runtime-100%25%20offline-teal.svg)](#quick-start--offline-installation)
+[![Offline](https://img.shields.io/badge/runtime-offline--first-teal.svg)](#quick-start--offline-installation)
 
 Gaseq-RS modernizes the classic gas-phase chemical equilibrium workflow with deterministic **Cantera 3.2.0** VCS thermodynamics, a pure-Rust multi-catalog NASA-7 database engine (`gaseq-thermo-db`), provenance-tracked project files (`schema 2.0`), and a native bilingual (EN / 中文) desktop interface with Windows 11 Mica dark/light themes.
 
 ---
 
-## v1.0.0 Feature Matrix
+## What's new in v1.0.1
+
+- C3Mech V4.2.0 is the default active library. Element symbols `AR` and `HE` are normalized to `Ar` and `He`.
+- **Set Φ** supports multiple fuels and arbitrary catalog species. Confirm species roles and choose whether to scale the fuel or oxidizer group, preserving proportions within that group. Start with any of nine example mixtures and find reactants with the searchable ComboBox.
+- Hover over equilibrium modes for explanations. The redesigned **Species** view includes a thermodynamic chart and a single-point calculator. The default temperature sweep is **300–1000 K**.
+- **Copy All**, **Copy Properties**, and **Copy Products** share deduplicated TSV output. Product rows include `mass_fraction`.
+- The optional Windows update check uses WinHTTP and GitHub Releases. Solving and library access work offline. Installed builds verify the downloaded installer against `SHA256SUMS.txt` before it can be run. Portable users download and check the full ZIP.
+
+## v1.0.1 Feature Matrix
 
 | Category | Capability | Notes |
 | --- | --- | --- |
@@ -27,7 +35,7 @@ Gaseq-RS modernizes the classic gas-phase chemical equilibrium workflow with det
 | **Multi-Catalog Workbench** | Built-in + Local Import + Conflict Arbitration | Ships with `NASA-22`, `NASA-23+C(gr)`, and cleaned **`C3Mech V4.2.0-rc.3`** (`5,115` clean / `219` quarantined). Supports one-click local **Burcat `.dat`** import, Burcat 18-col safe header parsing, and **per-species conflict arbitration** (`per_species_override`) with `298.15–3000 K` comparison curves. |
 | **Species CRUD & Gate** | Single-species Add / Edit / Delete | Enforced **`30+30` thermodynamic continuity gate** ($\Delta c_p/R$, $\Delta h/RT$, $\Delta s/R$ at $T_{\text{mid}}$), strict Fortran float & element-slot validation. |
 | **Project Format** | `.gaseq.json` **`schema 2.0`** | Lossless upgrade from `schema 1.0`, deterministic JSON serialization, embedded 14-coefficient offline snapshots for non-built-in species, SHA-256 verification. |
-| **Desktop UX** | Bilingual **EN / 中文**, Mica Dark/Light | High-DPI responsive layout (100% / 150% / 200%), 3-state reviewed molecule SVG card, diagnostics drawer, `Ctrl+K` command palette, **100% offline** (zero CDN/telemetry). |
+| **Desktop UX** | Bilingual **EN / 中文**, Mica Dark/Light | High-DPI responsive layout (100% / 150% / 200%), 3-state reviewed molecule SVG card, diagnostics drawer, `Ctrl+K` command palette, and offline-first operation. |
 
 ---
 
@@ -66,13 +74,13 @@ All metrics below are copied directly from the accepted cross-platform qualifica
 ## Quick Start & Offline Installation
 
 ### Windows Installer (`setup.exe`)
-1. Download `Gaseq-RS-v1.0.0-windows-x64-setup.exe` and verify its hash against `SHA256SUMS.txt`.
-2. Run the installer. By default it installs per-user (no admin required) to `%LOCALAPPDATA%\Programs\Gaseq RS`, creates a Start Menu shortcut, and includes an uninstaller (`uninstall.ps1`).
+1. Download the [Windows x64 installer](https://github.com/wangdu817/gaseq-rs/releases/download/v1.0.1/Gaseq-RS-v1.0.1-windows-x64-setup.exe) and check it against [SHA256SUMS.txt](https://github.com/wangdu817/gaseq-rs/releases/download/v1.0.1/SHA256SUMS.txt).
+2. Run the native GUI installer built with **Inno Setup 6.7.3**, which replaces the legacy IExpress package. The default per-user install requires no administrator rights and uses `%LOCALAPPDATA%\Programs\Gaseq RS`. Launch from the Start Menu or uninstall from Windows Installed apps.
 
 ### Windows Portable Archive (`.zip`)
-1. Download `Gaseq-RS-v1.0.0-windows-x64-portable.zip` and verify against `SHA256SUMS.txt`.
-2. Extract to any folder (supports spaces, Unicode paths, and read-only NTFS directories).
-3. Launch `gaseq-desktop.exe`. All 36 private native DLLs and built-in thermodynamic catalogs under `data/catalogs/` are self-contained.
+1. Download the [Windows x64 portable ZIP](https://github.com/wangdu817/gaseq-rs/releases/download/v1.0.1/Gaseq-RS-v1.0.1-windows-x64-portable.zip) and check it against [SHA256SUMS.txt](https://github.com/wangdu817/gaseq-rs/releases/download/v1.0.1/SHA256SUMS.txt).
+2. Extract the entire ZIP to get a single application folder. Spaces, Unicode paths, and read-only NTFS permissions are supported.
+3. Run `Gaseq-RS.exe`, the statically linked Rust launcher, from that folder. The launcher needs no bundled DLLs of its own. Keep the application's private runtime in `bin/` and its catalogs in `data/catalogs/`. Microsoft Edge WebView2 Runtime is required.
 
 ### WebView2 Offline Note
 - **Windows 11** includes the Microsoft Edge WebView2 Evergreen Runtime out of the box.
@@ -82,7 +90,7 @@ All metrics below are copied directly from the accepted cross-platform qualifica
 > **Redistribution Notice**: Due to licensing restrictions, Alexander Burcat's `THERM.DAT` is **NOT bundled** in any Gaseq-RS release or archive.
 
 1. Download the official database directly from **[https://respecth.elte.hu/burcat.php](https://respecth.elte.hu/burcat.php)**.
-2. Open the **Thermo DB** workbench inside Gaseq-RS and import your local `THERM.DAT` / `.dat` file in one click.
+2. In the **Thermo DB** workbench, import a local NASA-7 Burcat `.dat` or `.thr` file. Imported libraries persist in `%APPDATA%\Gaseq-RS\thermo_dbs\` and load automatically on subsequent starts.
 3. Gaseq-RS safely parses Burcat's 18-column header remarks (preventing isomer collisions such as `C2H2` vs `C2H2 Vinylidene`), enforces the `30+30` continuity gate, and embeds 14-coefficient offline snapshots for any non-built-in species you save in a `schema 2.0` project file.
 
 ---
@@ -101,11 +109,14 @@ Set-Location apps\gaseq-desktop
 cargo build --release --locked --offline
 
 # 3. Package portable ZIP + setup.exe + SHA256SUMS + release notes
+Set-Location ..\gaseq-launcher
+cargo build --release --locked --offline
+
 Set-Location ..\..
 pwsh -NoProfile -File scripts/build_release_v1.ps1 `
   -PortableDir evidence/w10/portable_stage `
-  -Version 1.0.0 `
-  -OutDir dist/v1.0.0
+  -Version 1.0.1 `
+  -OutDir release_dist_v1.0.1
 ```
 
 ### Linux (Ubuntu 22.04 LTS)

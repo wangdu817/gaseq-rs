@@ -27,6 +27,7 @@
     <div class="drag-spacer" data-tauri-drag-region></div>
     <button id="openProj" class="chrome-icon" title="Open project (.gaseq.json)" data-i18n-title="title.openProj" data-i="folder"></button>
     <button id="saveProj" class="chrome-icon" title="Save project (.gaseq.json · schema 1.0)" data-i18n-title="title.saveProj" data-i="save"></button>
+    <button id="updateBadge" class="chrome-pill" hidden data-i18n="update.available">Update available</button>
     <button id="langBtn" class="chrome-pill lang-btn" data-i18n="btn.langSwitch" data-i18n-title="title.lang" title="Switch language (中文 / EN)">中文</button>
     <button id="theme" class="chrome-icon" title="Switch theme" data-i18n-title="title.theme" data-i="sun"></button>
     <button id="details" class="chrome-pill" aria-pressed="false" data-i="side"><span class="details-lbl" data-i18n="btn.details">Details</span></button>
@@ -38,8 +39,8 @@
   </header>
 
   <div class="flex" id="strip">
-    <label class="sel">
-      <select id="mode" aria-label="Problem type" data-i18n-aria="strip.modeAria">
+    <div class="sel" id="modeWrap">
+      <select id="mode" hidden tabindex="-1">
         <option value="TP">TP</option>
         <option value="HP" selected>HP</option>
         <option value="UV">UV</option>
@@ -48,7 +49,9 @@
         <option value="SHOCK">Shock</option>
         <option value="CJ">CJ Detonation</option>
       </select>
-    </label>
+      <button id="modeTrigger" type="button" role="combobox" aria-haspopup="listbox" aria-controls="modeList"
+        aria-expanded="false" data-i18n-aria="strip.modeAria"><span id="modeText">HP</span></button>
+    </div>
     <button id="freeze" aria-pressed="false"><span class="toggle"></span><span id="freezeLbl" data-i18n="strip.frozen">Frozen</span></button>
     <span class="sep"></span>
     <label class="chip">T₁ <input class="val" id="temp" inputmode="decimal"><span class="tu"></span></label>
@@ -95,7 +98,7 @@
         <button id="setPhi" data-i="scale"><span data-i18n="rail.setPhi">Set Φ</span></button>
         <hr>
         <button id="paste" data-i="paste"><span data-i18n="rail.paste">Paste</span></button>
-        <button id="copy" data-i="copy"><span data-i18n="rail.copyTsv">Copy TSV</span></button>
+        <button id="copy" data-i="copy"><span data-i18n="rail.copyAll">Copy All</span></button>
         <button id="exportCsv" data-i="copy"><span data-i18n="rail.csv">CSV</span></button>
         <button id="undo" data-i="undo"><span data-i18n="rail.undo">Undo</span></button>
       </div>
@@ -108,7 +111,7 @@
           <span class="meta push source-lbl" id="source">Cantera 3.2.0 · HP</span>
           <button id="traces" data-i="filter" aria-pressed="true"><span data-i18n="prod.traces">Traces</span></button>
           <button id="reflectComposition" hidden>X₂</button>
-          <button id="pcopy" data-i="copy" title="Copy product TSV" data-i18n-title="prod.copyTitle"></button>
+          <button id="pcopy" data-i="copy" title="Copy Products TSV" data-i18n-title="prod.copyTitle" data-i18n-aria="prod.copyTitle"></button>
         </div>
         <div class="row prod cap">
           <span data-i18n="prod.colSpecies">Species</span>
@@ -142,8 +145,8 @@
             <option value="Amount">n (mol)</option>
           </select>
         </label>
-        <label class="chip compact-chip"><span data-i18n="sweep.from">From</span> <input class="val sw-in" id="swStart" value="1200"></label>
-        <label class="chip compact-chip"><span data-i18n="sweep.to">To</span> <input class="val sw-in" id="swEnd" value="2400"></label>
+        <label class="chip compact-chip"><span data-i18n="sweep.from">From</span> <input class="val sw-in" id="swStart" value="300"></label>
+        <label class="chip compact-chip"><span data-i18n="sweep.to">To</span> <input class="val sw-in" id="swEnd" value="1000"></label>
         <label class="chip compact-chip"><span data-i18n="sweep.pts">Pts</span> <input class="val sw-pts" id="swCount" value="25"></label>
         <label class="sel compact-sel" title="Track species mole fraction on right axis" data-i18n-title="sweep.trackTitle">
           <select id="swTrack" aria-label="Track species" data-i18n-aria="sweep.trackTitle">
@@ -198,12 +201,27 @@
       <h2 data-i18n="drawer.title">Diagnostics</h2>
       <button class="push" data-i="x" id="dismiss" title="Close details" data-i18n-title="drawer.closeTitle"></button>
     </div>
+    <button id="checkUpdate" class="push" data-i18n="update.check">Check Updates</button>
     <div id="drawerBody"></div>
   </aside>
 
   <div id="toast" role="status" hidden></div>
 </div>
 
+<dialog id="updateDialog" aria-labelledby="updateTitle">
+  <h2 id="updateTitle"></h2>
+  <dl class="update-versions">
+    <div><dt data-i18n="update.current">Current version</dt><dd id="updateCurrent"></dd></div>
+    <div><dt data-i18n="update.latest">Latest version</dt><dd id="updateLatest"></dd></div>
+  </dl>
+  <p id="updateNotes" hidden></p>
+  <p id="updateError" role="status" hidden></p>
+  <div class="update-actions">
+    <form method="dialog"><button class="push" data-i18n="title.close">Close</button></form>
+    <button id="updateRelease" class="push" hidden></button>
+    <button id="updateInstall" class="push action" hidden data-i18n="update.install">Download &amp; Install</button>
+  </div>
+</dialog>
 <dialog id="palette">
   <div class="flex" data-i="search">
     <input id="find" autocomplete="off" placeholder="Species or command · 物种 / 命令" data-i18n-placeholder="pal.placeholder" aria-label="Search" data-i18n-aria="pal.aria">
@@ -225,11 +243,25 @@
   </div>
 </dialog>
 
+<div id="modeList" role="listbox" data-i18n-aria="strip.modeAria" hidden>
+  <div id="modeOpt-TP" role="option" aria-selected="false"></div>
+  <div id="modeOpt-HP" role="option" aria-selected="true"></div>
+  <div id="modeOpt-UV" role="option" aria-selected="false"></div>
+  <div id="modeOpt-SP" role="option" aria-selected="false"></div>
+  <div id="modeOpt-SV" role="option" aria-selected="false"></div>
+  <div id="modeOpt-SHOCK" role="option" aria-selected="false"></div>
+  <div id="modeOpt-CJ" role="option" aria-selected="false"></div>
+</div>
+<div id="modeTip" role="tooltip" hidden></div>
+<div id="dbTip" role="tooltip" hidden></div>
 <script src="i18n.js"></script>
 <script src="structures.js"></script>
 <script src="advanced.js"></script>
+<script src="ux.js"></script>
+<script src="db-charts.js"></script>
 <script src="database.js"></script>
 <script src="verify-v1.js"></script>
+<script src="exports.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

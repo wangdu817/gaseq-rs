@@ -4,6 +4,7 @@ mod advanced;
 mod engine;
 mod database;
 mod desktop_project;
+mod updater;
 
 use base64::Engine as _;
 use engine::{
@@ -255,7 +256,7 @@ mod win_dialog {
     }
 
     pub fn open_thermo_dialog() -> Option<String> {
-        let filter = OsStr::new("CHEMKIN NASA-7 (*.dat)\0*.dat\0\0").encode_wide().collect();
+        let filter = OsStr::new("CHEMKIN NASA-7 (*.dat;*.thr)\0*.dat;*.thr\0\0").encode_wide().collect();
         open_dialog(filter, "Import local NASA-7 / 导入本地 NASA-7")
     }
 
@@ -559,8 +560,21 @@ fn set_phi_preview(
     p1_pa: f64,
     feed: Vec<FeedItemDto>,
     target_phi: f64,
+    roles: Option<std::collections::BTreeMap<String, String>>,
+    scale_target: Option<String>,
 ) -> Result<(Vec<FeedItemDto>, PhiDto), String> {
-    compute_set_phi(&catalog_id, t1_k, p1_pa, &feed, target_phi)
+    compute_set_phi(&catalog_id, t1_k, p1_pa, &feed, target_phi, roles, scale_target)
+}
+
+#[tauri::command]
+fn phi_inspect(
+    catalog_id: String,
+    t1_k: f64,
+    p1_pa: f64,
+    feed: Vec<FeedItemDto>,
+    roles: Option<std::collections::BTreeMap<String, String>>,
+) -> Result<engine::PhiInspectDto, String> {
+    engine::phi_inspect_compute(&catalog_id, t1_k, p1_pa, &feed, roles)
 }
 
 #[tauri::command]
@@ -825,6 +839,7 @@ fn main() {
     let init_w = cfg.width.unwrap_or(1280.0);
     let init_h = cfg.height.unwrap_or(800.0);
     let auto_exit_ms = cfg.auto_exit_ms;
+    let update_boot_disabled = updater::UpdateBootDisabled(cfg.evidence || cfg.action.is_some());
 
     let app_state = AppState {
         env: env_info,
@@ -836,9 +851,13 @@ fn main() {
 
     let outcome = tauri::Builder::default()
         .manage(app_state)
+        .manage(update_boot_disabled)
         .manage(database::DesktopDb::default())
         .invoke_handler(tauri::generate_handler![
             bootstrap,
+            updater::check_update,
+            updater::download_and_launch_update,
+            updater::open_external_url,
             get_catalog,
             solve_case,
             advanced::solve_advanced,
@@ -848,12 +867,18 @@ fn main() {
             database::db_validate,
             database::db_edit,
             database::db_apply,
+            database::db_species,
+            database::db_remove,
+            database::db_retry_imports,
+            database::db_catalog_config,
+            database::open_thermo_source,
             cancel_active_solve,
             cmd_transfer_p_to_r,
             cmd_transfer_r_to_p,
             start_sweep,
             cancel_sweep,
             set_phi_preview,
+        phi_inspect,
             pick_open_path,
             pick_save_path,
             save_project,
